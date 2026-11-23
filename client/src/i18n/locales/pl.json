@@ -1440,7 +1440,7 @@
       "refund": "Subskrypcja i zwroty · Mindkeep",
       "plans": "Plany · Mindkeep",
       "deleteAccount": "Usuwanie konta · Mindkeep",
-      "app": "Aplikacja MindKeep na Androida: planer, nawyki i budżet · Mindkeep"
+      "app": "Aplikacja MindKeep na iPhone’a i Androida: planer, nawyki i budżet · Mindkeep"
     },
     "descriptions": {
       "home": "Cały dzień w jednym miejscu: zadania, powtórki w 3., 7. i 30. dniu, notatki, nawyki, licznik kalorii i wody oraz budżet w wielu walutach. Start za darmo.",
@@ -1453,7 +1453,7 @@
       "cookies": "Jakich plików cookie i pamięci lokalnej Mindkeep używa do logowania, języka i motywu, do czego służą i jak nimi zarządzać.",
       "refund": "Jak odnawia się subskrypcja Mindkeep, jak ją anulować w portalu Stripe i kiedy możliwy jest zwrot pieniędzy.",
       "deleteAccount": "Jak usunąć konto Mindkeep i wszystkie dane na stronie lub w aplikacji mobilnej oraz co dzieje się po usunięciu.",
-      "app": "Zainstaluj MindKeep z Google Play: zadania na dzień, powtórki, nawyki, kalorie, notatki i budżet w telefonie. To samo konto co na stronie, start za darmo."
+      "app": "Zainstaluj MindKeep z App Store lub Google Play: zadania na dzień, powtórki, nawyki, kalorie, notatki i budżet w telefonie. To samo konto co na stronie, start za darmo."
     }
   },
   "footer": {
@@ -2494,17 +2494,17 @@
     }
   },
   "app": {
-    "eyebrow": "Aplikacja na Androida",
+    "eyebrow": "Aplikacja na iPhone’a i Androida",
     "title": "Cały Twój dzień w kieszeni",
     "subtitle": "Zadania, powtórki, nawyki, jedzenie i pieniądze w jednej aplikacji. Zaloguj się na to samo konto, a wszystko już tam będzie.",
     "getOnPlay": "Pobierz MindKeep z Google Play",
+    "getOnAppStore": "Pobierz MindKeep z App Store",
     "free": "Instalacja za darmo.",
-    "heroNote": "Teraz na Androidzie. To samo konto.",
+    "heroNote": "Teraz na iPhonie i Androidzie. To samo konto.",
     "qrHint": "Skieruj aparat telefonu, aby otworzyć stronę aplikacji.",
     "more": "Co potrafi aplikacja",
-    "iphone": "Na iPhonie na razie używaj MindKeep w przeglądarce.",
     "stripTitle": "MindKeep w telefonie",
-    "stripText": "Aplikacja na Androida używa tego samego konta. Twoje zadania, notatki i budżet już tam są.",
+    "stripText": "Aplikacje na iPhone’a i Androida używają tego samego konta. Twoje zadania, notatki i budżet już tam są.",
     "bannerText": "Otwórz swój dzień w aplikacji",
     "bannerCta": "Zainstaluj",
     "bannerClose": "Ukryj baner aplikacji",
@@ -2529,7 +2529,7 @@
     },
     "stepsTitle": "Trzy kroki na start",
     "steps": {
-      "install": "Zainstaluj MindKeep z Google Play.",
+      "install": "Zainstaluj MindKeep z App Store lub Google Play.",
       "signIn": "Zaloguj się na konto mindkeep.cloud lub załóż je w aplikacji.",
       "choose": "Zostaw potrzebne sekcje. Reszta nie będzie widoczna."
     }

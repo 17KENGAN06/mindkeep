@@ -16,7 +16,7 @@ const POINTS: { key: string; icon: LucideIcon }[] = [
 
 const STEPS = ['install', 'signIn', 'choose'] as const;
 
-/** The Android app (`/app`): the address for social bios and the QR code. */
+/** The iPhone and Android apps (`/app`): the address for social bios and the QR code. */
 export function AppPage() {
   const { t } = useTranslation();
 
@@ -35,7 +35,6 @@ export function AppPage() {
             <div className="mt-7 sm:mt-9">
               <AppDownload placement="app" />
             </div>
-            <p className="mt-5 text-sm text-muted">{t('app.iphone')}</p>
           </Reveal>
           <Reveal trigger="mount" direction="scale" delayMs={120} className="flex justify-center">
             <PhonePreview />

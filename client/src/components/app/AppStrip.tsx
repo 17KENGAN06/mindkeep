@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { AppQr } from '@/components/app/AppQr';
-import { GooglePlayBadge } from '@/components/app/GooglePlayBadge';
+import { StoreBadges } from '@/components/app/StoreBadges';
 import { BrandMark } from '@/components/brand/BrandMark';
 import type { StorePlacement } from '@/config/mobileApp';
 
@@ -23,7 +23,7 @@ export function AppStrip({ placement, className = '' }: AppStripProps) {
         <h2 className="text-lg font-semibold tracking-tight text-ink">{t('app.stripTitle')}</h2>
         <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">{t('app.stripText')}</p>
       </div>
-      <GooglePlayBadge placement={placement} className="w-44" />
+      <StoreBadges placement={placement} className="shrink-0" />
       <AppQr className="hidden w-28 lg:block" />
     </section>
   );

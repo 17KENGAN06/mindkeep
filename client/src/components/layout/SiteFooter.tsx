@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { featureSlugs } from '@/content/features';
 import { useLocalePath } from '@/seo/useLocalePath';
 import { Trans, useTranslation } from 'react-i18next';
-import { GooglePlayBadge } from '@/components/app/GooglePlayBadge';
+import { StoreBadges } from '@/components/app/StoreBadges';
 import { BrandMark } from '@/components/brand/BrandMark';
 import { PaymentMarks } from '@/components/layout/PaymentMarks';
 import { PAGE_SHELL } from '@/config/layout';
@@ -157,7 +157,7 @@ export function SiteFooter({ compact = false, embedded = false, screen = false }
               {t('app.eyebrow')}
             </p>
             <div className="mt-3">
-              <GooglePlayBadge placement="footer" className="w-40" />
+              <StoreBadges placement="footer" size="sm" />
             </div>
             <p className="mt-7 text-[11px] tracking-[0.24em] text-muted uppercase">{t('footer.socialLabel')}</p>
             <div className="mt-3 flex flex-wrap gap-3">

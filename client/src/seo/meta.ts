@@ -2,7 +2,7 @@
  * Search and social metadata for the public pages, shared by the runtime <SeoHead>
  * and the build-time prerender (scripts/prerender.ts). Pure module, relative imports.
  */
-import { GOOGLE_PLAY_URL } from '../config/mobileApp';
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from '../config/mobileApp';
 import { getArticleBySlug } from '../content/blog/articles';
 import { isFeatureSlug } from '../content/features';
 import { absoluteUrl, DEFAULT_LANGUAGE, SEO_LANGUAGES, SITE_URL, type SeoLanguage } from './locale';
@@ -193,8 +193,8 @@ export function pageSeo(path: string, lang: SeoLanguage, t: Translate, list?: Tr
           url,
           description,
           applicationCategory: 'ProductivityApplication',
-          operatingSystem: 'Web, Android',
-          installUrl: GOOGLE_PLAY_URL,
+          operatingSystem: 'Web, iOS, Android',
+          installUrl: [APP_STORE_URL, GOOGLE_PLAY_URL],
           inLanguage: lang,
           image: OG_IMAGE,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
@@ -212,8 +212,8 @@ export function pageSeo(path: string, lang: SeoLanguage, t: Translate, list?: Tr
     url,
     description,
     applicationCategory: 'ProductivityApplication',
-    operatingSystem: 'Android',
-    installUrl: GOOGLE_PLAY_URL,
+    operatingSystem: 'iOS, Android',
+    installUrl: [APP_STORE_URL, GOOGLE_PLAY_URL],
     inLanguage: lang,
     image: OG_IMAGE,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },

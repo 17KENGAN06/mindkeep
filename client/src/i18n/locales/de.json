@@ -1440,7 +1440,7 @@
       "refund": "Abo und Erstattung · Mindkeep",
       "plans": "Pläne · Mindkeep",
       "deleteAccount": "Konto löschen · Mindkeep",
-      "app": "MindKeep-App für Android: Planer, Gewohnheiten und Budget · Mindkeep"
+      "app": "MindKeep-App für iPhone und Android: Planer, Gewohnheiten und Budget · Mindkeep"
     },
     "descriptions": {
       "home": "Der ganze Tag an einem Ort: Aufgaben, Wiederholung an Tag 3, 7 und 30, Notizen, Gewohnheiten, Kalorien- und Wasserzähler und ein Budget in mehreren Währungen. Kostenlos starten.",
@@ -1453,7 +1453,7 @@
       "cookies": "Welche Cookies und welchen lokalen Speicher Mindkeep für Anmeldung, Sprache und Design nutzt, wozu sie dienen und wie du sie steuerst.",
       "refund": "Wie sich das Mindkeep-Abo verlängert, wie du es im Stripe-Kundenportal kündigst und wann eine Erstattung möglich ist.",
       "deleteAccount": "So löschst du dein Mindkeep-Konto mit allen Daten auf der Website oder in der App und was danach passiert.",
-      "app": "MindKeep bei Google Play installieren: Tagesaufgaben, Wiederholungen, Gewohnheiten, Kalorien, Notizen und Budget auf dem Handy. Gleiches Konto wie auf der Website, kostenloser Start."
+      "app": "MindKeep aus dem App Store oder bei Google Play installieren: Tagesaufgaben, Wiederholungen, Gewohnheiten, Kalorien, Notizen und Budget auf dem Handy. Gleiches Konto wie auf der Website, kostenloser Start."
     }
   },
   "footer": {
@@ -2494,17 +2494,17 @@
     }
   },
   "app": {
-    "eyebrow": "Android-App",
+    "eyebrow": "App für iPhone und Android",
     "title": "Dein ganzer Tag in der Tasche",
     "subtitle": "Aufgaben, Wiederholungen, Gewohnheiten, Essen und Geld in einer App. Melde dich mit demselben Konto an und alles ist schon da.",
     "getOnPlay": "MindKeep bei Google Play laden",
+    "getOnAppStore": "MindKeep im App Store laden",
     "free": "Kostenlos zu installieren.",
-    "heroNote": "Jetzt für Android. Gleiches Konto.",
+    "heroNote": "Jetzt für iPhone und Android. Gleiches Konto.",
     "qrHint": "Richte die Handykamera hierauf, um die App-Seite zu öffnen.",
     "more": "Was die App kann",
-    "iphone": "Auf dem iPhone nutzt du MindKeep vorerst im Browser.",
     "stripTitle": "MindKeep auf dem Handy",
-    "stripText": "Die Android-App nutzt dasselbe Konto. Deine Aufgaben, Notizen und dein Budget sind schon drin.",
+    "stripText": "Die Apps für iPhone und Android nutzen dasselbe Konto. Deine Aufgaben, Notizen und dein Budget sind schon drin.",
     "bannerText": "Öffne deinen Tag in der App",
     "bannerCta": "Installieren",
     "bannerClose": "App-Banner ausblenden",
@@ -2529,7 +2529,7 @@
     },
     "stepsTitle": "Drei Schritte zum Start",
     "steps": {
-      "install": "Installiere MindKeep bei Google Play.",
+      "install": "Installiere MindKeep aus dem App Store oder bei Google Play.",
       "signIn": "Melde dich mit deinem mindkeep.cloud-Konto an oder erstelle eines in der App.",
       "choose": "Behalte die Bereiche, die du brauchst. Der Rest bleibt ausgeblendet."
     }

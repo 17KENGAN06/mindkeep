@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { AppQr } from '@/components/app/AppQr';
-import { GooglePlayBadge } from '@/components/app/GooglePlayBadge';
+import { StoreBadges } from '@/components/app/StoreBadges';
 import type { StorePlacement } from '@/config/mobileApp';
 
-/** Store badge; with a QR code beside it where the visitor is on a computer. */
+/** Store badges; with a QR code beside them where the visitor is on a computer. */
 export function AppDownload({ placement }: { placement: StorePlacement }) {
   const { t } = useTranslation();
 
@@ -17,7 +17,7 @@ export function AppDownload({ placement }: { placement: StorePlacement }) {
         </div>
       </div>
       <div className="w-full sm:w-auto">
-        <GooglePlayBadge placement={placement} className="w-52" />
+        <StoreBadges placement={placement} size="lg" />
         <p className="mt-2.5 text-xs text-muted">{t('app.free')}</p>
       </div>
     </div>

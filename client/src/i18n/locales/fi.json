@@ -1440,7 +1440,7 @@
       "refund": "Tilaus ja palautukset · Mindkeep",
       "plans": "Paketit · Mindkeep",
       "deleteAccount": "Tilin poistaminen · Mindkeep",
-      "app": "MindKeep-sovellus Androidille: suunnittelu, tavat ja budjetti · Mindkeep"
+      "app": "MindKeep-sovellus iPhonelle ja Androidille: suunnittelu, tavat ja budjetti · Mindkeep"
     },
     "descriptions": {
       "home": "Koko päivä yhdessä paikassa: tehtävät, kertaus päivinä 3, 7 ja 30, muistiinpanot, tavat, kalori- ja vesilaskuri sekä budjetti useassa valuutassa. Aloita ilmaiseksi.",
@@ -1453,7 +1453,7 @@
       "cookies": "Mitä evästeitä ja paikallista tallennustilaa Mindkeep käyttää kirjautumiseen, kieleen ja teemaan, mihin niitä tarvitaan ja miten niitä hallitaan.",
       "refund": "Miten Mindkeep-tilaus uusiutuu, miten sen voi perua Stripen asiakasportaalissa ja milloin palautus on mahdollinen.",
       "deleteAccount": "Miten poistat Mindkeep-tilisi ja kaikki tiedot verkkosivulla tai mobiilisovelluksessa ja mitä poiston jälkeen tapahtuu.",
-      "app": "Asenna MindKeep Google Playsta: päivän tehtävät, kertaukset, tavat, kalorit, muistiinpanot ja budjetti puhelimessa. Sama tili kuin sivustolla, aloitus ilmaiseksi."
+      "app": "Asenna MindKeep App Storesta tai Google Playsta: päivän tehtävät, kertaukset, tavat, kalorit, muistiinpanot ja budjetti puhelimessa. Sama tili kuin sivustolla, aloitus ilmaiseksi."
     }
   },
   "footer": {
@@ -2494,17 +2494,17 @@
     }
   },
   "app": {
-    "eyebrow": "Android-sovellus",
+    "eyebrow": "Sovellus iPhonelle ja Androidille",
     "title": "Koko päiväsi taskussa",
     "subtitle": "Tehtävät, kertaukset, tavat, ruoka ja raha yhdessä sovelluksessa. Kirjaudu samalla tilillä, niin kaikki on jo valmiina.",
     "getOnPlay": "Lataa MindKeep Google Playsta",
+    "getOnAppStore": "Lataa MindKeep App Storesta",
     "free": "Asennus on ilmainen.",
-    "heroNote": "Nyt Androidille. Sama tili.",
+    "heroNote": "Nyt iPhonelle ja Androidille. Sama tili.",
     "qrHint": "Osoita puhelimen kameralla, niin sovelluksen sivu aukeaa.",
     "more": "Mitä sovellus osaa",
-    "iphone": "iPhonessa MindKeep toimii toistaiseksi selaimessa.",
     "stripTitle": "MindKeep puhelimessa",
-    "stripText": "Android-sovellus käyttää samaa tiliä. Tehtäväsi, muistiinpanosi ja budjettisi ovat siellä jo.",
+    "stripText": "iPhone- ja Android-sovellus käyttävät samaa tiliä. Tehtäväsi, muistiinpanosi ja budjettisi ovat siellä jo.",
     "bannerText": "Avaa päiväsi sovelluksessa",
     "bannerCta": "Asenna",
     "bannerClose": "Piilota sovellusilmoitus",
@@ -2529,7 +2529,7 @@
     },
     "stepsTitle": "Kolme askelta alkuun",
     "steps": {
-      "install": "Asenna MindKeep Google Playsta.",
+      "install": "Asenna MindKeep App Storesta tai Google Playsta.",
       "signIn": "Kirjaudu mindkeep.cloud-tililläsi tai luo tili sovelluksessa.",
       "choose": "Pidä tarvitsemasi osiot. Muut pysyvät poissa näkyvistä."
     }

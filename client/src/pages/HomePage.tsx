@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { GooglePlayBadge } from '@/components/app/GooglePlayBadge';
+import { StoreBadges } from '@/components/app/StoreBadges';
 import { AnimatedSnapSection } from '@/components/home/AnimatedSnapSection';
 import { HeroStage } from '@/components/home/HeroStage';
 import { HomeApp } from '@/components/home/HomeApp';
@@ -133,7 +133,7 @@ export function HomePage() {
                     </Link>
                   </div>
                   <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5 xl:mt-6">
-                    <GooglePlayBadge placement="home" className="w-40" />
+                    <StoreBadges placement="home" size="sm" />
                     <p className="text-sm text-muted">{t('app.heroNote')}</p>
                   </div>
                 </SnapReveal>
