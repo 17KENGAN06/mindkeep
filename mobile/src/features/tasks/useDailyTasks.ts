@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { dailyTasksApi } from '../../api/dailyTasks';
 import { touchPlanUsage } from '../billing/planLimit';
+import { noteGoodMoment } from '../review/storeReview';
 import type {
   CreateDailyTaskPayload,
   DailyTask,
@@ -71,12 +72,13 @@ export function useToggleTask(date?: string) {
       ),
     }),
     onError: (_error, _variables, context) => restoreCachedTasks(queryClient, context?.snapshot),
-    onSuccess: () => {
+    onSuccess: (_data, { completed }) => {
       void invalidateTasks(queryClient);
       void queryClient.invalidateQueries({ queryKey: ['notifications'] });
       if (date) {
         void queryClient.invalidateQueries({ queryKey: [...tasksKey, 'day', date] });
       }
+      if (completed) noteGoodMoment();
     },
   });
 }

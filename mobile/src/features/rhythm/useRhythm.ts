@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { rhythmApi } from '../../api/rhythm';
 import { touchPlanUsage } from '../billing/planLimit';
+import { noteGoodMoment } from '../review/storeReview';
 
 const rhythmKey = ['rhythm'] as const;
 
@@ -57,8 +58,9 @@ export function useSetHabitCheck() {
   return useMutation({
     mutationFn: ({ habitId, date, done }: { habitId: string; date: string; done: boolean }) =>
       rhythmApi.setCheck(habitId, date, done),
-    onSuccess: () => {
+    onSuccess: (_data, { done }) => {
       void queryClient.invalidateQueries({ queryKey: rhythmKey });
+      if (done) noteGoodMoment();
     },
   });
 }
