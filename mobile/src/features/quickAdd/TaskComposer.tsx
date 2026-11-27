@@ -6,6 +6,7 @@ import { CardSheen } from '../../components/CardSheen';
 import { GradientIcon } from '../../components/GradientIcon';
 import { fonts } from '../../config/fonts';
 import { useTheme } from '../theme/useTheme';
+import { isReduceMotion } from '../a11y/reduceMotion';
 import { glow } from '../../utils/glow';
 
 const DURATIONS = [15, 30, 45, 60, 90];
@@ -48,7 +49,7 @@ export function TaskComposer(props: TaskComposerProps) {
         { backgroundColor: colors.panel },
         {
           opacity: appear,
-          transform: [{ translateY: appear.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }],
+          transform: [{ translateY: appear.interpolate({ inputRange: [0, 1], outputRange: [isReduceMotion() ? 0 : 14, 0] }) }],
         },
       ]}
     >
@@ -169,7 +170,7 @@ export function QuickAddToast({ text, tone }: { text: string; tone: 'ok' | 'erro
       style={[
         styles.toast,
         { backgroundColor: `${color}1a`, borderColor: `${color}55` },
-        { opacity: appear, transform: [{ scale: appear.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] },
+        { opacity: appear, transform: [{ scale: appear.interpolate({ inputRange: [0, 1], outputRange: [isReduceMotion() ? 1 : 0.94, 1] }) }] },
       ]}
     >
       <View style={[styles.toastIcon, { backgroundColor: color }]}>

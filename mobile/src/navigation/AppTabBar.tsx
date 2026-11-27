@@ -119,8 +119,8 @@ export function AppTabBar({ state, descriptors, navigation, onAdd, badge }: AppT
                       size={22}
                     />
                     {showBadge ? (
-                      <View style={[styles.badge, { backgroundColor: `${colors.danger}e6`, borderColor: colors.panel }]}>
-                        <Text style={styles.badgeText}>{badge}</Text>
+                      <View style={[styles.badge, { backgroundColor: colors.brand, borderColor: colors.panel }]}>
+                        <Text style={[styles.badgeText, { color: colors.onBrand }]}>{badge}</Text>
                       </View>
                     ) : null}
                   </View>

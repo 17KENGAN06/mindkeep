@@ -502,6 +502,8 @@ export function TasksScreen() {
                 >
                   <View style={styles.taskRow}>
                     <Pressable
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: task.completed, busy: busyId === task.id }}
                       disabled={busyId === task.id}
                       onPress={() => void onToggle(task)}
                       style={styles.taskMain}
@@ -572,7 +574,7 @@ export function TasksScreen() {
                         const step = index + 1;
                         const filled = step <= splitDone;
                         return (
-                          <Pressable
+                          <Pressable accessibilityRole="button"
                             key={step}
                             disabled={busyId === task.id}
                             onPress={() => void onSetPart(task, splitDone === step ? step - 1 : step)}
@@ -590,7 +592,7 @@ export function TasksScreen() {
                       <Text style={[styles.splitLabel, { color: colors.brand }]}>
                         {t('tasks.splitProgress', { done: splitDone, count: splitCount })}
                       </Text>
-                      <Pressable disabled={busyId === task.id} onPress={() => void onSplit(task, 1)}>
+                      <Pressable accessibilityRole="button" disabled={busyId === task.id} onPress={() => void onSplit(task, 1)}>
                         <Text style={[styles.splitAction, { color: colors.muted }]}>{t('tasks.unsplit')}</Text>
                       </Pressable>
                     </View>
@@ -598,7 +600,7 @@ export function TasksScreen() {
                     <View style={styles.splitRow}>
                       <Text style={[styles.splitAction, { color: colors.muted }]}>{t('tasks.splitHint')}</Text>
                       {[2, 3, 4, 5, 6, 7, 8].map((count) => (
-                        <Pressable
+                        <Pressable accessibilityRole="button"
                           key={count}
                           disabled={busyId === task.id}
                           onPress={() => void onSplit(task, count)}
@@ -609,7 +611,7 @@ export function TasksScreen() {
                       ))}
                     </View>
                   ) : (
-                    <Pressable
+                    <Pressable accessibilityRole="button"
                       disabled={busyId === task.id}
                       onPress={() => setPickingId(task.id)}
                       style={[styles.splitBtn, { borderColor: colors.line }]}
@@ -681,7 +683,7 @@ export function TasksScreen() {
             />
           </View>
 
-          <Pressable
+          <Pressable accessibilityRole="button"
             onPress={() => navigation.navigate('MonthPlan')}
             style={[styles.planLink, { backgroundColor: colors.panel, borderColor: colors.line }]}
           >
@@ -782,9 +784,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     flexDirection: 'row',
     gap: 6,
-    height: 36,
+    minHeight: 36,
     justifyContent: 'center',
     paddingHorizontal: 10,
+    paddingVertical: 4,
   },
   importantLabel: {
     fontSize: 12,
@@ -800,7 +803,7 @@ const styles = StyleSheet.create({
   splitChip: {
     alignItems: 'center',
     borderRadius: 10,
-    height: 32,
+    minHeight: 32,
     justifyContent: 'center',
     minWidth: 32,
     paddingHorizontal: 8,

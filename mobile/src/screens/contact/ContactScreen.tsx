@@ -85,7 +85,7 @@ export function ContactScreen() {
       <SectionScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text style={[styles.intro, { color: colors.muted }]}>{t('contact.intro')}</Text>
 
-        <Pressable
+        <Pressable accessibilityRole="button"
           onPress={() => void Linking.openURL(`mailto:${CONTACT_INBOX.partnership}`)}
           style={[styles.mailCard, { backgroundColor: colors.panel, borderColor: colors.line }]}
         >
@@ -93,7 +93,7 @@ export function ContactScreen() {
           <Text style={[styles.mailBody, { color: colors.muted }]}>{t('contact.partnershipBody')}</Text>
           <Text style={[styles.link, { color: colors.brand }]}>{CONTACT_INBOX.partnership}</Text>
         </Pressable>
-        <Pressable
+        <Pressable accessibilityRole="button"
           onPress={() => void Linking.openURL(`mailto:${CONTACT_INBOX.support}`)}
           style={[styles.mailCard, { backgroundColor: colors.panel, borderColor: colors.line }]}
         >

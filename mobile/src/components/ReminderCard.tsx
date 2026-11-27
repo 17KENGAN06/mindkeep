@@ -69,7 +69,7 @@ export function ReminderCard({
         {formatDate(reminder.scheduledAt, language)}
       </Text>
       {reminder.daysOverdue > 0 ? (
-        <Text style={[styles.row, { color: colors.danger }]}>
+        <Text style={[styles.row, { color: colors.ink }]}>
           <Text style={[styles.rowLabel, { color: colors.ink }]}>{t('review.daysOverdue')}: </Text>
           {reminder.daysOverdue}
         </Text>

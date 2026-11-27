@@ -4,7 +4,7 @@
     "slug": "mindkeep",
     "owner": "17kengan06",
     "scheme": "mindkeep",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "primaryColor": "#8eefb4",
@@ -28,9 +28,21 @@
       "supportsTablet": false,
       "bundleIdentifier": "cloud.mindkeep.app",
       "usesAppleSignIn": true,
-      "buildNumber": "11",
+      "buildNumber": "12",
       "infoPlist": {
         "CFBundleDisplayName": "MindKeep",
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": [
+          "en",
+          "ru",
+          "uk",
+          "fi",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl"
+        ],
         "ITSAppUsesNonExemptEncryption": false,
         "LSApplicationQueriesSchemes": [
           "https",
@@ -50,7 +62,7 @@
     },
     "android": {
       "package": "cloud.mindkeep.app",
-      "versionCode": 11,
+      "versionCode": 12,
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#090c0e",

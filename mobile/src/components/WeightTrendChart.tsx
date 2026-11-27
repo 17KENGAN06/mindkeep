@@ -130,7 +130,7 @@ export function WeightTrendChart({
           {WEIGHT_TREND_RANGES.map((value) => {
             const selectedRange = value === range;
             return (
-              <Pressable
+              <Pressable accessibilityRole="button"
                 key={value}
                 onPress={() => setRange(value)}
                 style={[styles.rangeBtn, selectedRange && { backgroundColor: colors.brand }]}
@@ -206,6 +206,9 @@ export function WeightTrendChart({
               return (
                 <Pressable
                   key={point.date}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${formatDate(point.date, language)}, ${formatKg(point.kg)} ${t('fuel.kg')}`}
+                  accessibilityState={{ selected: isActive }}
                   onPress={() => onSelectDate(point.date)}
                   style={[styles.dotHit, { left: point.x - 16, top: point.y - 16 }]}
                 >

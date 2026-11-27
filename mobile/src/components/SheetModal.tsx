@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { AppIcon } from './AppIcon';
 import { useTheme } from '../features/theme/useTheme';
 import { fonts } from '../config/fonts';
+import { isReduceMotion } from '../features/a11y/reduceMotion';
 
 type SheetModalProps = {
   visible: boolean;
@@ -37,7 +38,7 @@ export function SheetModal(props: SheetModalProps) {
   return (
     <Modal
       visible={props.visible}
-      animationType="slide"
+      animationType={isReduceMotion() ? 'fade' : 'slide'}
       presentationStyle="fullScreen"
       statusBarTranslucent
       navigationBarTranslucent

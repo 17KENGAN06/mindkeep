@@ -29,6 +29,7 @@ import { useAuth } from '../auth/useAuth';
 import { mapAuthError } from '../auth/mapAuthError';
 import { useCreateTask } from '../tasks/useDailyTasks';
 import { useTheme } from '../theme/useTheme';
+import { isReduceMotion } from '../a11y/reduceMotion';
 import { useAccountToday } from '../time/useAccountToday';
 import type { MoreStackParamList } from '../../navigation/types';
 import { fonts } from '../../config/fonts';
@@ -164,7 +165,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
       await createTask.mutateAsync({ title: title.trim(), minutes: Math.round(value), date: today });
       setTitle('');
       setMinutes('30');
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      if (!isReduceMotion()) LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
       setTaskOpen(false);
       setMessage(t('quickAdd.taskDone'));
     } catch (caught) {
@@ -207,7 +208,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
         { paddingTop: top + 12, paddingBottom: keyboard > 0 ? keyboard + 16 : bottom + 12 },
       ]}
     >
-      <Pressable accessibilityLabel={t('common.close')} style={StyleSheet.absoluteFill} onPress={onClose} />
+      <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} style={StyleSheet.absoluteFill} onPress={onClose} />
       <Animated.View
         style={[
           styles.sheet,
@@ -215,8 +216,8 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
           {
             opacity: rise,
             transform: [
-              { translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [360, 0] }) },
-              { scale: rise.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) },
+              { translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [isReduceMotion() ? 0 : 360, 0] }) },
+              { scale: rise.interpolate({ inputRange: [0, 1], outputRange: [isReduceMotion() ? 1 : 0.96, 1] }) },
             ],
           },
         ]}

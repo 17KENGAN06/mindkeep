@@ -57,8 +57,8 @@ function MenuGroup({ title, items }: { title: string; items: MenuItem[] }) {
                 {item.title}
               </Text>
               {item.badge ? (
-                <View style={[styles.badge, { backgroundColor: colors.danger }]}>
-                  <Text style={styles.badgeText}>{item.badge}</Text>
+                <View style={[styles.badge, { backgroundColor: colors.brand }]}>
+                  <Text style={[styles.badgeText, { color: colors.onBrand }]}>{item.badge}</Text>
                 </View>
               ) : null}
               {item.value ? (
@@ -273,12 +273,12 @@ export function MoreScreen() {
           onPress={() => void logout()}
           style={({ pressed }) => [
             styles.logout,
-            { borderColor: `${colors.danger}40` },
-            pressed && { backgroundColor: `${colors.danger}14` },
+            { borderColor: colors.line },
+            pressed && { backgroundColor: `${colors.brand}14` },
           ]}
         >
-          <AppIcon name="log-out-outline" color={colors.danger} size={18} />
-          <Text style={[styles.logoutText, { color: colors.danger }]}>{t('common.logout')}</Text>
+          <AppIcon name="log-out-outline" color={colors.muted} size={18} />
+          <Text style={[styles.logoutText, { color: colors.ink }]}>{t('common.logout')}</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>

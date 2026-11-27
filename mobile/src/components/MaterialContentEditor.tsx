@@ -73,7 +73,7 @@ export function MaterialContentEditor({ value, onChange }: MaterialContentEditor
     <View style={styles.wrap}>
       <View style={styles.head}>
         <Text style={[styles.label, { color: colors.muted }]}>{t('materials.fields.content')}</Text>
-        <Pressable onPress={addCode}>
+        <Pressable accessibilityRole="button" onPress={addCode}>
           <Text style={[styles.action, { color: colors.brand }]}>{t('materials.addCodeBlock')}</Text>
         </Pressable>
       </View>
@@ -89,7 +89,7 @@ export function MaterialContentEditor({ value, onChange }: MaterialContentEditor
                 placeholderTextColor={colors.muted}
                 style={[styles.language, { color: colors.muted }]}
               />
-              <Pressable onPress={() => commit(removeCodeBlock(blocks, block.id))}>
+              <Pressable accessibilityRole="button" onPress={() => commit(removeCodeBlock(blocks, block.id))}>
                 <Text style={[styles.action, { color: colors.muted }]}>{t('materials.removeCodeBlock')}</Text>
               </Pressable>
             </View>
@@ -132,7 +132,7 @@ export function MaterialContentEditor({ value, onChange }: MaterialContentEditor
                 { backgroundColor: colors.panel, borderColor: colors.line, color: colors.ink },
               ]}
             />
-            <Pressable onPress={() => addCodeInText(block.id)}>
+            <Pressable accessibilityRole="button" onPress={() => addCodeInText(block.id)}>
               <Text style={[styles.action, { color: colors.brand }]}>{t('materials.insertCodeHere')}</Text>
             </Pressable>
           </View>

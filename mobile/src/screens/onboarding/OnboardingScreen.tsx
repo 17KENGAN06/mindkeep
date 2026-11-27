@@ -56,7 +56,7 @@ export function OnboardingScreen() {
     <SafeAreaView style={[styles.root, { backgroundColor: colors.bg }]}>
       <View style={styles.top}>
         <BrandMark size={40} />
-        <Pressable onPress={() => void logout()}>
+        <Pressable accessibilityRole="button" onPress={() => void logout()}>
           <Text style={[styles.logout, { color: colors.muted }]}>{t('common.logout')}</Text>
         </Pressable>
       </View>

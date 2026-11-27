@@ -10,7 +10,7 @@ export function SourceLink({ href }: { href: string }) {
   const { host, path } = parseSourceUrl(href);
 
   return (
-    <Pressable
+    <Pressable accessibilityRole="button"
       onPress={() => void Linking.openURL(href)}
       style={[styles.row, { backgroundColor: colors.bg, borderColor: colors.line }]}
     >

@@ -139,7 +139,7 @@ export function AdminScreen() {
         <Text style={[styles.empty, { color: colors.muted }]}>{t('admin.subscribersEmpty')}</Text>
       ) : (
         (subscribersQuery.data ?? []).map((item) => (
-          <Pressable
+          <Pressable accessibilityRole="button"
             key={item.id}
             onPress={() => navigation.navigate('AdminUser', { id: item.id })}
             style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
@@ -202,7 +202,7 @@ export function AdminScreen() {
       ) : (
         (testersQuery.data ?? []).map((item) => (
           <View key={item.id} style={[styles.card, styles.matchRow, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-            <Pressable style={styles.matchCopy} onPress={() => navigation.navigate('AdminUser', { id: item.id })}>
+            <Pressable accessibilityRole="button" style={styles.matchCopy} onPress={() => navigation.navigate('AdminUser', { id: item.id })}>
               <Text style={[styles.cardTitle, { color: colors.ink }]} numberOfLines={1}>{item.name}</Text>
               <Text style={[styles.meta, { color: colors.muted }]} numberOfLines={1}>{item.email}</Text>
             </Pressable>
@@ -242,7 +242,7 @@ export function AdminScreen() {
         users.map((item) => {
           const modules = item.modules ?? [];
           return (
-            <Pressable
+            <Pressable accessibilityRole="button"
               key={item.id}
               onPress={() => navigation.navigate('AdminUser', { id: item.id })}
               style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}

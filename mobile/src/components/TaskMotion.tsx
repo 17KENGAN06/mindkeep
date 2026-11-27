@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { AppIcon } from './AppIcon';
 import { useTheme } from '../features/theme/useTheme';
+import { isReduceMotion, useReduceMotion } from '../features/a11y/reduceMotion';
 
 type TaskCardShellProps = {
   children: ReactNode;
@@ -31,6 +32,7 @@ export function TaskCardShell({
   collapsePadding = 10,
   onMeasured,
 }: TaskCardShellProps) {
+  const still = useReduceMotion();
   const enter = useRef(new Animated.Value(appear ? 0 : 1)).current;
   const exit = useRef(new Animated.Value(1)).current;
   const [height, setHeight] = useState<number | null>(null);
@@ -49,6 +51,11 @@ export function TaskCardShell({
 
   useEffect(() => {
     if (!leaving) return;
+    // Reduce Motion: the card goes at once instead of collapsing while the list glides up.
+    if (isReduceMotion()) {
+      onLeftRef.current?.();
+      return;
+    }
     // Height can't use the native driver; the whole exit runs on JS for one short animation.
     Animated.timing(exit, {
       toValue: 0,
@@ -95,7 +102,7 @@ export function TaskCardShell({
         {
           opacity: enter,
           transform: [
-            { translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) },
+            { translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [still ? 0 : 10, 0] }) },
           ],
         },
       ]}
@@ -121,6 +128,11 @@ export function TaskCheck({ checked, borderColor, size = 36 }: TaskCheckProps) {
   useEffect(() => {
     if (first.current) {
       first.current = false;
+      return;
+    }
+    if (isReduceMotion()) {
+      // Only the fill fades; no spring of the box.
+      Animated.timing(tick, { toValue: checked ? 1 : 0, duration: 150, useNativeDriver: true }).start();
       return;
     }
     Animated.parallel([

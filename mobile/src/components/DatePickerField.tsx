@@ -6,6 +6,7 @@ import { AppIcon } from './AppIcon';
 import { MonthGrid } from './MonthGrid';
 import { fonts } from '../config/fonts';
 import { useTheme } from '../features/theme/useTheme';
+import { isReduceMotion } from '../features/a11y/reduceMotion';
 import type { AppLanguage } from '../i18n';
 import { formatDate } from '../utils/date';
 
@@ -86,12 +87,12 @@ function CalendarCard({ title, value, onClose, onPick }: CalendarCardProps) {
 
   return (
     <View style={styles.backdrop}>
-      <Pressable accessibilityLabel={t('common.close')} style={StyleSheet.absoluteFill} onPress={onClose} />
+      <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} style={StyleSheet.absoluteFill} onPress={onClose} />
       <Animated.View
         style={[
           styles.card,
           { backgroundColor: colors.bg, borderColor: colors.line, shadowColor: '#000' },
-          { opacity: appear, transform: [{ scale: appear.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] },
+          { opacity: appear, transform: [{ scale: appear.interpolate({ inputRange: [0, 1], outputRange: [isReduceMotion() ? 1 : 0.94, 1] }) }] },
         ]}
       >
         <View style={styles.head}>

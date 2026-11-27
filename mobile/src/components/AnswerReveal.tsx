@@ -18,7 +18,7 @@ export function AnswerReveal({ question, answer }: AnswerRevealProps) {
     <View style={[styles.wrap, { backgroundColor: `${colors.brand}14`, borderColor: colors.line }]}>
       <Text style={[styles.label, { color: colors.muted }]}>{t('materials.fields.question')}</Text>
       <Text style={[styles.question, { color: colors.ink }]}>{question}</Text>
-      <Pressable onPress={() => setOpen((value) => !value)} style={styles.toggle}>
+      <Pressable accessibilityRole="button" onPress={() => setOpen((value) => !value)} style={styles.toggle}>
         <Text style={[styles.toggleText, { color: colors.brand }]}>
           {open ? t('materials.hideAnswer') : t('materials.revealAnswer')}
         </Text>

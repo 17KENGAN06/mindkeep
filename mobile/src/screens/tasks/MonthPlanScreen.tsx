@@ -69,7 +69,7 @@ export function MonthPlanScreen() {
       ) : null}
 
       <View style={styles.tabs}>
-        <Pressable
+        <Pressable accessibilityRole="button"
           onPress={() => setView('year')}
           style={[
             styles.tab,
@@ -86,7 +86,7 @@ export function MonthPlanScreen() {
             {t('tasks.viewYear')}
           </Text>
         </Pressable>
-        <Pressable
+        <Pressable accessibilityRole="button"
           onPress={() => setView('month')}
           style={[
             styles.tab,
@@ -106,18 +106,18 @@ export function MonthPlanScreen() {
       </View>
 
       <View style={styles.yearRow}>
-        <Pressable onPress={() => setYear((value) => value - 1)} style={[styles.yearBtn, { borderColor: colors.line }]}>
+        <Pressable accessibilityRole="button" onPress={() => setYear((value) => value - 1)} style={[styles.yearBtn, { borderColor: colors.line }]}>
           <Text style={[styles.yearBtnText, { color: colors.ink }]}>‹</Text>
         </Pressable>
         <Text style={[styles.yearLabel, { color: colors.ink }]}>{year}</Text>
-        <Pressable onPress={() => setYear((value) => value + 1)} style={[styles.yearBtn, { borderColor: colors.line }]}>
+        <Pressable accessibilityRole="button" onPress={() => setYear((value) => value + 1)} style={[styles.yearBtn, { borderColor: colors.line }]}>
           <Text style={[styles.yearBtnText, { color: colors.ink }]}>›</Text>
         </Pressable>
       </View>
 
       {view === 'month' ? (
         <View style={styles.yearRow}>
-          <Pressable
+          <Pressable accessibilityRole="button"
             onPress={() => {
               if (month === 1) {
                 setMonth(12);
@@ -131,7 +131,7 @@ export function MonthPlanScreen() {
             <Text style={[styles.yearBtnText, { color: colors.ink }]}>‹</Text>
           </Pressable>
           <Text style={[styles.yearLabel, { color: colors.ink }]}>{formatMonthTitle(year, month, language)}</Text>
-          <Pressable
+          <Pressable accessibilityRole="button"
             onPress={() => {
               if (month === 12) {
                 setMonth(1);
@@ -175,7 +175,7 @@ export function MonthPlanScreen() {
             byMonth.map((item) => {
               const rate = item.total > 0 ? Math.round((item.completed / item.total) * 100) : 0;
               return (
-                <Pressable
+                <Pressable accessibilityRole="button"
                   key={item.month}
                   onPress={() => {
                     setMonth(item.month);

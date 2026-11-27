@@ -119,7 +119,7 @@ export function MaterialsScreen() {
       ) : null}
 
       {materials.map((material) => (
-        <Pressable
+        <Pressable accessibilityRole="button"
           key={material.id}
           onPress={() => navigation.navigate('MaterialDetail', { id: material.id })}
           style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}

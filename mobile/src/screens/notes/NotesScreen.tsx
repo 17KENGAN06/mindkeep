@@ -110,7 +110,7 @@ export function NotesScreen() {
       ) : null}
 
       {notes.map((note) => (
-        <Pressable
+        <Pressable accessibilityRole="button"
           key={note.id}
           onPress={() => navigation.navigate('NoteDetail', { id: note.id })}
           style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}

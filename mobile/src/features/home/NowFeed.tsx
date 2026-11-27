@@ -68,7 +68,7 @@ function Group<T extends { id: string; kind: string }>({
   const [expanded, setExpanded] = useState(false);
   const shown = expanded ? items : items.slice(0, VISIBLE);
   const hidden = items.length - shown.length;
-  const tone = urgent ? colors.danger : colors.brand;
+  const tone = urgent ? colors.ink : colors.brand;
 
   const toggle = () => {
     LayoutAnimation.configureNext(LayoutAnimation.create(240, 'easeInEaseOut', 'opacity'));
@@ -145,11 +145,11 @@ export function NowFeed({
         onPress={() => onOpenReview(item.materialId)}
         style={({ pressed }) => [styles.row, pressed && { backgroundColor: `${colors.brand}0f` }]}
       >
-        <View style={[styles.dot, { backgroundColor: overdue ? colors.danger : colors.brand }]} />
+        <View style={[styles.dot, { backgroundColor: overdue ? `${colors.ink}73` : colors.brand }]} />
         <Text style={[styles.title, { color: colors.ink }]} numberOfLines={1}>
           {item.title}
         </Text>
-        <Text style={[styles.meta, { color: overdue ? colors.danger : colors.muted }]}>
+        <Text style={[styles.meta, { color: overdue ? colors.ink : colors.muted }]}>
           {overdue ? t('todayHub.now.overdue') : t('todayHub.now.today')}
         </Text>
         <AppIcon name="chevron-forward" color={colors.muted} size={15} />

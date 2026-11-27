@@ -17,6 +17,7 @@ import { AppButton } from '../../components/ui';
 import { fonts } from '../../config/fonts';
 import { useOverdueReminders, useTodayReminders } from '../reminders/useReminders';
 import { useTheme } from '../theme/useTheme';
+import { isReduceMotion } from '../a11y/reduceMotion';
 import { useNotifications, useNotificationSummary } from './useNotifications';
 
 /** Where a bell item leads inside the Sections stack. */
@@ -77,10 +78,10 @@ export function NotificationBell({ onOpen, appearance = 'card' }: NotificationBe
               // Header buttons clip their content (iOS: round glass capsule, Android: the header
               // item box): keep the badge inside the button.
               appearance !== 'card' && styles.badgeInset,
-              { backgroundColor: colors.danger, borderColor: colors.bg },
+              { backgroundColor: colors.brand, borderColor: colors.bg },
             ]}
           >
-            <Text style={[styles.badgeText, appearance !== 'card' && styles.badgeTextInset]}>
+            <Text style={[styles.badgeText, appearance !== 'card' && styles.badgeTextInset, { color: colors.onBrand }]}>
               {badge > 99 ? '99+' : badge}
             </Text>
           </View>
@@ -149,7 +150,7 @@ function BellPanel({
 
   return (
     <View style={styles.backdrop}>
-      <Pressable
+      <Pressable accessibilityRole="button"
         accessibilityLabel={t('common.close')}
         style={StyleSheet.absoluteFill}
         onPress={onClose}
@@ -164,7 +165,7 @@ function BellPanel({
           },
           {
             transform: [
-              { translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [480, 0] }) },
+              { translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [isReduceMotion() ? 0 : 480, 0] }) },
             ],
           },
         ]}
@@ -233,7 +234,7 @@ function BellPanel({
           />
           <Section
             title={`${t('notifications.bellOverdue')} · ${late.length}`}
-            tone={colors.danger}
+            tone={colors.ink}
             empty={t('notifications.bellEmptyOverdue')}
             items={late.map((reminder) => ({
               key: reminder.id,

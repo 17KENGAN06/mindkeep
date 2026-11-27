@@ -76,7 +76,12 @@ function HabitMonthCard({
           </Text>
         </View>
         {habit.formed ? <Badge tone="brand" label={t('rhythm.formed')} /> : null}
-        <Pressable onPress={onDelete} hitSlop={8}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${t('common.delete')}: ${habit.title}`}
+          onPress={onDelete}
+          hitSlop={8}
+        >
           <AppIcon name="trash-outline" color={colors.muted} size={18} />
         </Pressable>
       </View>
@@ -101,6 +106,9 @@ function HabitMonthCard({
           return (
             <View key={cell.date} style={styles.cell}>
               <Pressable
+                accessibilityRole="checkbox"
+                accessibilityLabel={`${habit.title}, ${cell.day}`}
+                accessibilityState={{ checked: done, disabled: future || busy }}
                 disabled={future || busy}
                 onPress={() => onToggle(cell.date, done)}
                 style={[
@@ -111,7 +119,7 @@ function HabitMonthCard({
                   },
                 ]}
               >
-                <Text style={[styles.cellDay, { color: done ? colors.onBrand : isToday ? colors.brand : colors.ink }]}>
+                <Text maxFontSizeMultiplier={1.6} style={[styles.cellDay, { color: done ? colors.onBrand : isToday ? colors.brand : colors.ink }]}>
                   {cell.day}
                 </Text>
               </Pressable>
@@ -181,13 +189,23 @@ export function RhythmScreen() {
       <Text style={[styles.lead, { color: colors.muted }]}>{t('rhythm.subtitle', { days: cycleDays })}</Text>
 
       <View style={styles.monthRow}>
-        <Pressable onPress={() => shiftMonth(-1)} style={[styles.monthBtn, { borderColor: colors.line }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('calendar.prevMonth')}
+          onPress={() => shiftMonth(-1)}
+          style={[styles.monthBtn, { borderColor: colors.line }]}
+        >
           <AppIcon name="chevron-back" color={colors.ink} size={18} />
         </Pressable>
         <Text style={[styles.monthTitle, { color: colors.ink }]} numberOfLines={1}>
           {formatMonthTitle(year, month, language)}
         </Text>
-        <Pressable onPress={() => shiftMonth(1)} style={[styles.monthBtn, { borderColor: colors.line }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('calendar.nextMonth')}
+          onPress={() => shiftMonth(1)}
+          style={[styles.monthBtn, { borderColor: colors.line }]}
+        >
           <AppIcon name="chevron-forward" color={colors.ink} size={18} />
         </Pressable>
       </View>
@@ -263,6 +281,7 @@ const styles = StyleSheet.create({
   weekLabel: { flex: 1, fontSize: 11, fontFamily: fonts.semibold, textAlign: 'center', textTransform: 'uppercase' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: {
+    // Fixed: the tile fills it with flex; its day number is capped instead (maxFontSizeMultiplier).
     height: 42,
     padding: 3,
     width: '14.285%',

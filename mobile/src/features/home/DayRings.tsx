@@ -5,6 +5,7 @@ import { AppIcon, type AppIconName } from '../../components/AppIcon';
 import { CardSheen } from '../../components/CardSheen';
 import { fonts } from '../../config/fonts';
 import { useTheme } from '../theme/useTheme';
+import { isReduceMotion } from '../a11y/reduceMotion';
 
 const SIZE = 60;
 const STROKE = 5;
@@ -35,7 +36,8 @@ function Ring({ ring }: { ring: DayRing }) {
   useEffect(() => {
     Animated.timing(fill, {
       toValue: target,
-      duration: 700,
+      // Reduce Motion: the ring shows its value at once instead of sweeping.
+      duration: isReduceMotion() ? 0 : 700,
       easing: Easing.bezier(0.22, 1, 0.36, 1),
       useNativeDriver: false,
     }).start();

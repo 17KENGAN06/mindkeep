@@ -7,6 +7,7 @@ import { AppButton } from '../../components/ui';
 import { GradientIcon } from '../../components/GradientIcon';
 import { fonts } from '../../config/fonts';
 import { useTheme } from '../theme/useTheme';
+import { isReduceMotion } from '../a11y/reduceMotion';
 import { requestPermission } from './localReminders';
 import { phoneRemindersAvailable } from './notificationsModule';
 import { updateReminderSettings, useReminderSettings } from './useLocalReminders';
@@ -65,7 +66,7 @@ function PromptBody({ onDone }: { onDone: () => void }) {
           { backgroundColor: colors.bg, borderColor: colors.line, paddingBottom: Math.max(insets.bottom, 12) + 10 },
           {
             opacity: rise,
-            transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [360, 0] }) }],
+            transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [isReduceMotion() ? 0 : 360, 0] }) }],
           },
         ]}
       >

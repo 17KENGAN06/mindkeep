@@ -146,8 +146,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     flexDirection: 'row',
     gap: 6,
-    height: 42,
+    // minHeight, not height: the label can grow with the phone's text size.
+    minHeight: 42,
     paddingHorizontal: 12,
+    paddingVertical: 6,
   },
   row: {
     alignItems: 'center',

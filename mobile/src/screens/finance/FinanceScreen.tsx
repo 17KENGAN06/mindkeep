@@ -437,13 +437,13 @@ export function FinanceScreen() {
         </View>
 
         <View style={styles.monthRow}>
-          <Pressable onPress={() => shiftPeriod(-1)} style={[styles.navBtn, { borderColor: colors.line }]}>
+          <Pressable accessibilityRole="button" onPress={() => shiftPeriod(-1)} style={[styles.navBtn, { borderColor: colors.line }]}>
             <Text style={[styles.navText, { color: colors.ink }]}>‹</Text>
           </Pressable>
           <Text style={[styles.monthTitle, { color: colors.ink }]}>
             {view === 'year' ? String(year) : formatMonthTitle(year, month, language)}
           </Text>
-          <Pressable onPress={() => shiftPeriod(1)} style={[styles.navBtn, { borderColor: colors.line }]}>
+          <Pressable accessibilityRole="button" onPress={() => shiftPeriod(1)} style={[styles.navBtn, { borderColor: colors.line }]}>
             <Text style={[styles.navText, { color: colors.ink }]}>›</Text>
           </Pressable>
         </View>
@@ -592,7 +592,7 @@ export function FinanceScreen() {
                 ) : null}
                 {view === 'year'
                   ? months.map((item) => (
-                      <Pressable
+                      <Pressable accessibilityRole="button"
                         key={`${bucket.currency}-${item.month}`}
                         onPress={() => {
                           setMonth(item.month);

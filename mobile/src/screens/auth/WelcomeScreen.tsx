@@ -8,6 +8,7 @@ import { AppButton } from '../../components/ui';
 import { BlurTargetView } from 'expo-blur';
 import { fonts } from '../../config/fonts';
 import { useTheme } from '../../features/theme/useTheme';
+import { isReduceMotion } from '../../features/a11y/reduceMotion';
 
 /** Space above the hero: the floating header plus breathing room. */
 const CONTENT_TOP = AUTH_HEADER_HEIGHT + 28;
@@ -34,7 +35,7 @@ function Reveal({ delay, children }: { delay: number; children: ReactNode }) {
       style={{
         opacity: value,
         transform: [
-          { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) },
+          { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [isReduceMotion() ? 0 : 18, 0] }) },
         ],
       }}
     >

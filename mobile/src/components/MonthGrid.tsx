@@ -70,7 +70,7 @@ export function MonthGrid({
   const summaryByDate = new Map(days.map((day) => [day.date, day]));
   const showImportantLegend = days.some((day) => (day.important ?? 0) > 0);
   const statusColor: Record<Exclude<DayStatus, 'none'>, string> = {
-    overdue: colors.danger,
+    overdue: `${colors.ink}73`,
     pending: colors.warn,
     completed: colors.brand,
   };
@@ -95,7 +95,7 @@ export function MonthGrid({
   return (
     <View style={[styles.wrap, { backgroundColor: colors.panel, borderColor: colors.line }]}>
       <View style={styles.nav}>
-        <Pressable onPress={prev} style={styles.navBtn} accessibilityLabel={t('calendar.prevMonth')}>
+        <Pressable accessibilityRole="button" onPress={prev} style={styles.navBtn} accessibilityLabel={t('calendar.prevMonth')}>
           <Text style={[styles.navText, { color: colors.brand }]}>‹</Text>
         </Pressable>
         {compact ? (
@@ -114,7 +114,7 @@ export function MonthGrid({
         ) : (
           <Text style={[styles.title, { color: colors.ink }]}>{formatMonthTitle(year, month, language)}</Text>
         )}
-        <Pressable onPress={next} style={styles.navBtn} accessibilityLabel={t('calendar.nextMonth')}>
+        <Pressable accessibilityRole="button" onPress={next} style={styles.navBtn} accessibilityLabel={t('calendar.nextMonth')}>
           <Text style={[styles.navText, { color: colors.brand }]}>›</Text>
         </Pressable>
       </View>
@@ -136,7 +136,7 @@ export function MonthGrid({
           const selected = key === selectedDate;
           const isToday = key === today;
           return (
-            <Pressable
+            <Pressable accessibilityRole="button"
               key={key}
               onPress={() => onSelectDate(key)}
               style={[
@@ -147,6 +147,7 @@ export function MonthGrid({
               ]}
             >
               <Text
+                maxFontSizeMultiplier={1.6}
                 style={[
                   styles.day,
                   { color: colors.ink },
@@ -175,7 +176,7 @@ export function MonthGrid({
 
       {weekOnly ? null : (
       <View style={styles.legend}>
-        <LegendDot color={colors.danger} label={t('calendar.legend.overdue')} />
+        <LegendDot color={`${colors.ink}73`} label={t('calendar.legend.overdue')} />
         <LegendDot color={colors.warn} label={t('calendar.legend.pending')} />
         <LegendDot color={colors.brand} label={t('calendar.legend.completed')} />
         {showImportantLegend ? (
@@ -213,7 +214,7 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: {
     alignItems: 'center',
-    height: 48,
+    minHeight: 48,
     justifyContent: 'center',
     width: '14.285%',
   },

@@ -140,7 +140,7 @@ export function MaterialDetailScreen() {
       {dueReminder ? (
         <View style={[styles.block, { backgroundColor: `${colors.brand}14`, borderColor: `${colors.brand}55` }]}>
           <Text style={[styles.blockTitle, { color: colors.ink }]}>{t('review.title')}</Text>
-          <Text style={[styles.meta, { color: dueReminder.status === 'OVERDUE' ? colors.danger : colors.muted }]}>
+          <Text style={[styles.meta, { color: dueReminder.status === 'OVERDUE' ? colors.ink : colors.muted }]}>
             #{dueReminder.sequenceNumber} · {t(`materials.intervals.${dueReminder.intervalType}`)} ·{' '}
             {formatDate(dueReminder.scheduledAt, language)}
           </Text>

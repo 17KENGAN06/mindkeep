@@ -627,7 +627,7 @@ export function TodayScreen() {
                 </Text>
               ) : null}
               <View style={styles.subRow}>
-                <Pressable
+                <Pressable accessibilityRole="button"
                   onPress={() => open('Account')}
                   style={[
                     styles.planChip,

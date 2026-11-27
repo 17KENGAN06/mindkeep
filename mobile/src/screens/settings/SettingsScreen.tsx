@@ -78,7 +78,7 @@ export function SettingsScreen() {
         {APP_MODULES.map((module) => {
           const on = modules.includes(module);
           return (
-            <Pressable
+            <Pressable accessibilityRole="button"
               key={module}
               onPress={() => toggle(module)}
               style={[

@@ -16,6 +16,8 @@ import { AuthProvider } from './src/features/auth/AuthProvider';
 import { clearStoredToken } from './src/features/auth/session';
 import { ThemeProvider, hydrateTheme } from './src/features/theme/ThemeProvider';
 import { hydrateLanguage } from './src/i18n';
+// Reads the phone's Reduce Motion setting early, before the first animated screen mounts.
+import './src/features/a11y/reduceMotion';
 import { AppUpdateGate } from './src/features/appUpdate/AppUpdateGate';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { palettes, type ThemeMode } from './src/theme';
