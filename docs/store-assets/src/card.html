@@ -1,0 +1,169 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MindKeep store card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  /*
+   * One store screenshot card, drawn on a 1320 px wide canvas and zoomed to the window width.
+   * Query: ?lang=en&card=1&h=2868&w=1320 (w = output width in px)  (h = canvas height: 2868 App Store 6.9", 2870 for 6.3", 2347 for Play 9:16)
+   * Texts and file names come from cards.json; the raw phone screenshot from ../raw/<lang>/<file>.
+   * A missing screenshot shows a placeholder, so the layout can be checked before the shots exist.
+   */
+  :root {
+    --bg: #07110d;
+    --ink: #f5f7f6;
+    --muted: #a3b0ad;
+    --accent: #82f0be;
+    --accent-2: #5fdba3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow: hidden; background: var(--bg); }
+  body { width: 1320px; transform-origin: 0 0; font-family: Manrope, system-ui, sans-serif; color: var(--ink); }
+
+  .card { position: relative; width: 1320px; height: var(--h, 2868px); overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+
+  /* Background: deep green-black, mint glow behind the phone, the site's dot grid, a soft horizon arc. */
+  .bg { position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(1100px 900px at 50% 78%, rgb(130 240 190 / 0.22), transparent 70%),
+      radial-gradient(900px 700px at 12% 4%, rgb(95 219 163 / 0.12), transparent 70%),
+      radial-gradient(800px 800px at 100% 40%, rgb(34 197 94 / 0.08), transparent 70%),
+      linear-gradient(180deg, #08120e 0%, #07110d 45%, #06100c 100%);
+  }
+  .dots { position: absolute; inset: 0; z-index: 0; opacity: 0.55;
+    background-image: radial-gradient(rgb(255 255 255 / 0.09) 2px, transparent 2.4px);
+    background-size: 44px 44px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 40%, transparent 75%);
+            mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 40%, transparent 75%);
+  }
+  .arc { position: absolute; z-index: 0; left: 50%; width: 2600px; height: 2600px; border-radius: 50%;
+    transform: translateX(-50%); top: calc(var(--h, 2868px) * 0.56);
+    border-top: 3px solid rgb(130 240 190 / 0.45);
+    box-shadow: 0 -40px 120px -40px rgb(130 240 190 / 0.35);
+  }
+
+  .head { position: relative; z-index: 2; width: 100%; padding: calc(var(--h, 2868px) * 0.052) 100px 0; text-align: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 18px; font-family: Unbounded, sans-serif; font-weight: 600;
+    font-size: 34px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow img { width: 58px; height: 58px; }
+  h1 { margin: 38px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 104px; line-height: 1.06;
+    letter-spacing: -0.02em; text-wrap: balance; }
+  h1 .line { display: block; white-space: nowrap; }
+  h1 .accent { color: var(--accent); }
+  .sub { margin: 36px auto 0; max-width: 1040px; min-height: calc(2 * 1.38em); font-size: 46px; line-height: 1.38; font-weight: 500; color: var(--muted); text-wrap: balance; }
+
+  /* Phone: fills the space under the text, keeps the screenshot's aspect ratio. */
+  .stage { position: relative; z-index: 2; flex: 1; width: 100%; display: flex; justify-content: center; align-items: flex-start;
+    padding-top: calc(var(--h, 2868px) * 0.042); min-height: 0; }
+  .phone { position: relative; height: calc(100% + 460px); aspect-ratio: 1290 / 2796; padding: 26px; border-radius: 150px;
+    background: linear-gradient(160deg, #2a3236 0%, #12181b 38%, #0b0f11 100%);
+    box-shadow:
+      0 0 0 3px rgb(255 255 255 / 0.10) inset,
+      0 0 0 2px #050708,
+      0 60px 160px -30px rgb(0 0 0 / 0.85),
+      0 0 180px -20px rgb(130 240 190 / 0.35);
+  }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 124px; overflow: hidden; background: #090c0e; container-type: size; }
+  .screen img.shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .island { position: absolute; z-index: 4; top: 2.7cqw; left: 50%; transform: translateX(-50%); width: 29.5cqw; height: 8.6cqw; border-radius: 5cqw; background: #000; }
+
+  /* Clean status bar drawn over the screenshot's own (time 9:41, full signal and battery). */
+  .status { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 14cqw; display: flex; align-items: center; justify-content: space-between; padding: 1.4cqw 8.4cqw 0 11cqw; font: 600 4.1cqw/1 -apple-system, "SF Pro Text", Manrope, sans-serif; letter-spacing: -0.01em; }
+  .status .icons { display: flex; gap: 1.5cqw; align-items: center; }
+  .status svg { display: block; height: 2.9cqw; width: auto; }
+
+  .placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+    background: repeating-linear-gradient(45deg, #0f1518 0 40px, #11191c 40px 80px); color: #6f7d7a; font-size: 48px; text-align: center; padding: 80px; }
+  .placeholder b { color: var(--accent); font-family: Unbounded, sans-serif; font-size: 60px; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="bg"></div>
+  <div class="dots"></div>
+  <div class="arc"></div>
+  <header class="head">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+  </header>
+  <div class="stage">
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="island"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const lang = q.get('lang') || 'en';
+  const index = Number(q.get('card') || 1) - 1;
+  const h = Number(q.get('h') || 2868);
+  document.documentElement.style.setProperty('--h', h + 'px');
+  document.body.style.zoom = String(Number(q.get('w') || window.innerWidth) / 1320);
+
+  const cfg = await fetch('cards.json').then((r) => r.json());
+  const card = cfg.cards[index];
+  const text = card.text[lang] || card.text.en;
+  const theme = cfg.screens[card.theme || 'dark'];
+
+  const eyebrow = document.getElementById('eyebrow');
+  if (index === 0) {
+    eyebrow.innerHTML = '<img src="../../../client/public/favicon.svg" alt=""><span>MindKeep</span>';
+  } else {
+    eyebrow.textContent = text.eyebrow;
+  }
+  const title = document.getElementById('title');
+  // Exactly two lines: white first part, mint second part; shrink the font until both fit.
+  for (const [i, part] of text.title.entries()) {
+    const line = document.createElement('span');
+    line.className = i ? 'line accent' : 'line';
+    line.textContent = part;
+    title.appendChild(line);
+  }
+  document.getElementById('sub').textContent = text.sub;
+
+  const screen = document.getElementById('screen');
+  screen.style.background = theme.bg;
+  const status = document.createElement('div');
+  status.className = 'status';
+  status.style.background = theme.bg;
+  status.style.color = theme.ink;
+  const c = theme.ink;
+  status.innerHTML =
+    '<span>9:41</span><span class="icons">' +
+    '<svg width="62" height="40" viewBox="0 0 62 40"><rect x="0" y="28" width="11" height="12" rx="3" fill="' + c + '"/><rect x="17" y="20" width="11" height="20" rx="3" fill="' + c + '"/><rect x="34" y="11" width="11" height="29" rx="3" fill="' + c + '"/><rect x="51" y="2" width="11" height="38" rx="3" fill="' + c + '"/></svg>' +
+    '<svg width="56" height="40" viewBox="0 0 56 40"><path d="M28 38 21 30a10 10 0 0 1 14 0Z" fill="' + c + '"/><path d="M28 10a26 26 0 0 1 19 8l-5 5a19 19 0 0 0-28 0l-5-5a26 26 0 0 1 19-8Z" fill="' + c + '"/><path d="M28 -2a38 38 0 0 1 27 11l-5 5A31 31 0 0 0 6 14l-5-5A38 38 0 0 1 28 -2Z" fill="' + c + '" opacity="1"/></svg>' +
+    '<svg width="88" height="40" viewBox="0 0 88 40"><rect x="1.5" y="3.5" width="76" height="33" rx="10" fill="none" stroke="' + c + '" stroke-opacity="0.45" stroke-width="3"/><rect x="6" y="8" width="67" height="24" rx="6" fill="' + c + '"/><rect x="81" y="14" width="5" height="12" rx="2.5" fill="' + c + '" fill-opacity="0.45"/></svg>' +
+    '</span>';
+
+  const img = new Image();
+  img.className = 'shot';
+  img.alt = '';
+  img.onload = () => { screen.prepend(img); screen.appendChild(status); document.body.dataset.ready = '1'; };
+  img.onerror = () => {
+    const ph = document.createElement('div');
+    ph.className = 'placeholder';
+    ph.innerHTML = '<b>' + String(index + 1).padStart(2, '0') + '</b><span>raw/' + lang + '/' + card.file + '</span><span>' + card.screen + '</span>';
+    screen.prepend(ph);
+    document.body.dataset.ready = '1';
+  };
+  img.src = '../raw/' + lang + '/' + card.file;
+
+  await document.fonts.ready;
+  let size = 104;
+  const maxW = 1320 - 2 * 90;
+  while (size > 60 && [...title.children].some((l) => l.scrollWidth > maxW)) {
+    size -= 2;
+    title.style.fontSize = size + 'px';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,5 @@
-# Rendered Play screenshots are large and rebuilt from the cards on the Desktop.
+# Rendered store screenshots are large and rebuilt with render-cards.mjs; raw phone shots stay local.
 out/google-play/
 raw/
 out/app-store-6.3/
+out/app-store-6.9/

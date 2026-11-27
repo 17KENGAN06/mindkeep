@@ -1,0 +1,64 @@
+{
+  "screens": {
+    "dark": { "bg": "#090c0e", "ink": "#f5f7f6" },
+    "light": { "bg": "#fafbfb", "ink": "#101416" }
+  },
+  "cards": [
+    {
+      "file": "01-home.png",
+      "screen": "Home (Today) with the four rings and the Now list",
+      "text": {
+        "en": { "eyebrow": "MindKeep", "title": ["Your whole day", "in one place"], "sub": "Tasks, reviews, habits, food and money on one calm screen." },
+        "ru": { "eyebrow": "MindKeep", "title": ["Весь день", "на одном экране"], "sub": "Задачи, повторения, привычки, питание и бюджет в одном спокойном месте." }
+      }
+    },
+    {
+      "file": "02-tasks.png",
+      "screen": "Tasks: today's list with times and progress",
+      "text": {
+        "en": { "eyebrow": "Daily tasks", "title": ["Plan the day,", "tick it off"], "sub": "Tasks with time estimates and a clear picture of what is left." },
+        "ru": { "eyebrow": "Задачи на день", "title": ["Спланируйте день", "и отмечайте"], "sub": "Задачи с оценкой времени и понятным прогрессом дня." }
+      }
+    },
+    {
+      "file": "03-reviews.png",
+      "screen": "Reviews: materials due on day 3, 7 and 30",
+      "text": {
+        "en": { "eyebrow": "Spaced reviews", "title": ["Remember", "what you learn"], "sub": "Reviews on day 3, 7 and 30, scheduled for you." },
+        "ru": { "eyebrow": "Повторения", "title": ["Запоминайте", "изученное"], "sub": "Повторения на 3, 7 и 30 день, по расписанию." }
+      }
+    },
+    {
+      "file": "04-habits.png",
+      "screen": "Habits: rhythm grid with a few streaks",
+      "text": {
+        "en": { "eyebrow": "Habits", "title": ["Habits", "that stick"], "sub": "A simple grid shows every day you kept your rhythm." },
+        "ru": { "eyebrow": "Привычки", "title": ["Привычки,", "которые держатся"], "sub": "Простая сетка показывает каждый день, когда вы держали ритм." }
+      }
+    },
+    {
+      "file": "05-nutrition.png",
+      "screen": "Nutrition: calories, macros, water and steps for today",
+      "text": {
+        "en": { "eyebrow": "Nutrition", "title": ["Calories", "without the fuss"], "sub": "Meals, macros, water and steps. With Pro, a photo of the plate is enough." },
+        "ru": { "eyebrow": "Питание", "title": ["Калории", "без лишней возни"], "sub": "Еда, БЖУ, вода и шаги. С тарифом Pro хватит фото тарелки." }
+      }
+    },
+    {
+      "file": "06-budget.png",
+      "screen": "Budget: balance per currency and recent operations",
+      "text": {
+        "en": { "eyebrow": "Budget", "title": ["Money", "in every currency"], "sub": "Income and spending per currency and category, at a glance." },
+        "ru": { "eyebrow": "Бюджет", "title": ["Деньги", "в любой валюте"], "sub": "Доходы и расходы по валютам и категориям с одного взгляда." }
+      }
+    },
+    {
+      "file": "07-notes.png",
+      "screen": "Notes: a few notes in the list",
+      "text": {
+        "en": { "eyebrow": "Notes", "title": ["Notes", "next to your plans"], "sub": "Ideas and lists, always at hand. The same account on the web." },
+        "ru": { "eyebrow": "Заметки", "title": ["Заметки", "рядом с планами"], "sub": "Идеи и списки всегда под рукой. Тот же аккаунт и на сайте." }
+      }
+    }
+  ]
+}

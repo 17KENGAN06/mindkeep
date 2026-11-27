@@ -126,7 +126,101 @@ MindKeep — спокойный ежедневник для того, что в�
 **Что нового (1.0):**
 Первый выпуск MindKeep для iPhone: задачи, привычки, повторения 3·7·30, питание, заметки и бюджет в одном месте.
 
-## Google Play
+## Google Play — listing v2 (Nov 2026, calmer and more premium)
+
+Plain text only: Play shows `**` and `#` literally, so headings are plain lines.
+
+### English (en-US)
+
+**App name (30):** MindKeep: Planner & Habits
+
+**Short description (80):** Plan the day, keep habits, remember what you learn. One calm app.
+
+**Full description (4000):**
+```
+MindKeep is a quiet place for your whole day.
+
+Plan it in the evening, open it in the morning, and see only what matters today: tasks, reviews, habits, food and money on one calm screen. No feeds, no ads, no noise.
+
+Your day on one screen
+Four rings show how today is going: tasks, reviews, habits and calories. "Now" lists what needs you first.
+
+Tasks with real time
+Give every task its minutes and see the shape of your day before it starts. Split big work into parts. Plan the week, then look at the whole month.
+
+Remember what you learn
+Save a topic once. MindKeep brings it back on day 3, day 7 and day 30, on fixed dates you can plan around.
+
+Habits, one square a day
+A simple grid for every habit. Miss a day, come back the next.
+
+Food, water and steps
+A daily calorie goal with protein, fat and carbs, glasses of water, a steps goal and your weight trend. With Pro, a photo of your plate fills in the meal.
+
+Money in every currency
+Income and spending per currency and category, with monthly totals.
+
+Notes next to your plans
+Ideas, lists and quick thoughts, always at hand.
+
+Built to stay out of your way
+• Turn off the sections you don't need
+• One account on Android, iPhone and mindkeep.cloud
+• Nine languages
+• No ads, no tracking
+• Delete your account and all of its data in the app at any time
+
+Free to start. Plus removes the limits. Pro adds photo entry for meals and receipts.
+
+Questions or ideas: contact@mindkeep.cloud
+```
+
+### Russian (ru-RU)
+
+**App name (30):** MindKeep: ежедневник, привычки
+
+**Short description (80):** Планируйте день, держите привычки, запоминайте изученное. Всё в одном.
+
+**Full description (4000):**
+```
+MindKeep — спокойное место для всего вашего дня.
+
+Планируйте вечером, открывайте утром и видьте только то, что важно сегодня: задачи, повторения, привычки, питание и деньги на одном спокойном экране. Без ленты, без рекламы, без шума.
+
+День на одном экране
+Четыре кольца показывают, как идёт день: задачи, повторения, привычки и калории. «Сейчас» подсказывает, с чего начать.
+
+Задачи с реальным временем
+У каждой задачи свои минуты, и вы видите форму дня ещё до его начала. Большое делится на части. Спланируйте неделю, а потом посмотрите на весь месяц.
+
+Запоминайте изученное
+Сохраните тему один раз. MindKeep вернёт её на 3-й, 7-й и 30-й день, в фиксированные даты, под которые удобно планировать.
+
+Привычки — клетка в день
+Простая сетка для каждой привычки. Пропустили день — продолжайте на следующий.
+
+Питание, вода и шаги
+Норма калорий с белками, жирами и углеводами, стаканы воды, цель по шагам и динамика веса. С Pro достаточно сфотографировать тарелку.
+
+Деньги в любой валюте
+Доходы и расходы по валютам и категориям, итоги за месяц.
+
+Заметки рядом с планами
+Идеи, списки и мысли всегда под рукой.
+
+Не мешает жить
+• Отключайте разделы, которые не нужны
+• Один аккаунт на Android, iPhone и mindkeep.cloud
+• Девять языков
+• Без рекламы и трекинга
+• Аккаунт и все данные можно удалить в приложении в любой момент
+
+Начать можно бесплатно. Plus снимает лимиты. Pro добавляет ввод еды и чеков по фото.
+
+Вопросы и идеи: contact@mindkeep.cloud
+```
+
+## Google Play (v1, first listing)
 
 Use the same description texts as above (Play allows 4000 characters). Play-only fields:
 
