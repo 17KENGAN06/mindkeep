@@ -170,7 +170,14 @@
     "emptyTodayTitle": "Nada para hoy",
     "emptyTodayDescription": "Vuelve cuando llegue el siguiente día de repaso fijo.",
     "emptyUpcomingTitle": "No hay repasos próximos",
-    "emptyUpcomingDescription": "Añade materiales para generar un calendario de 3 / 7 / 30 días."
+    "emptyUpcomingDescription": "Añade materiales para generar un calendario de 3 / 7 / 30 días.",
+    "dueNow": "Repasar ahora",
+    "allDoneTitle": "Todo al día",
+    "allDoneBody": "El próximo repaso llega en su día. Añade lo que aprendiste hoy.",
+    "howTitle": "Cómo funciona",
+    "howBody": "Añade lo que aprendiste hoy: una nota, un enlace o tus propias palabras. MindKeep lo trae de vuelta el día 3, 7 y 30 para que no se olvide.",
+    "showAll": "Ver todos ({{count}})",
+    "showLess": "Ver menos"
   },
   "calendar": {
     "title": "Calendario de repasos",
@@ -514,6 +521,12 @@
       "contentRequired": "Escribe una nota",
       "contentMax": "La nota es demasiado larga",
       "url": "Introduce un enlace http o https válido"
+    },
+    "thought": {
+      "label": "Idea",
+      "placeholder": "Una idea, un pensamiento, una línea para guardar…",
+      "save": "Guardar idea",
+      "saved": "Idea guardada"
     }
   },
   "notifications": {
@@ -1142,7 +1155,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Ilimitado",
     "limitReached": "Límite Free. Abre Cuenta para suscribirte.",
-    "mealsHint": "Comidas: hoy más 7 días. Gráfico de peso: 30 días.",
+    "mealsHint": "Comidas: hoy más 30 días. Gráfico de peso: 90 días.",
     "features": {
       "materials": "Materiales",
       "reviewCategories": "Categorías de repaso",
@@ -1154,15 +1167,15 @@
       "sessions": "Dispositivos"
     },
     "limits": {
-      "materials": "Free: 20 materiales activos. La suscripción en Cuenta quita el límite.",
-      "reviewCategories": "Free: 3 categorías de repaso. La suscripción en Cuenta quita el límite.",
-      "habits": "Free: 3 hábitos. La suscripción en Cuenta quita el límite.",
-      "notes": "Free: 20 notas. La suscripción en Cuenta quita el límite.",
-      "tasks": "Free: 45 tareas al mes. La suscripción en Cuenta quita el límite.",
-      "financeOperations": "Free: 25 operaciones al mes. La suscripción en Cuenta quita el límite.",
-      "financeCategories": "Free: 5 categorías de presupuesto. La suscripción en Cuenta quita el límite.",
-      "meals": "Free guarda comidas de hoy y 7 días. La suscripción abre todo el diario.",
-      "sessions": "Free: 2 dispositivos. La suscripción en Cuenta quita el límite."
+      "materials": "Free: 100 materiales activos. La suscripción en Cuenta quita el límite.",
+      "reviewCategories": "Free: 10 categorías de repaso. La suscripción en Cuenta quita el límite.",
+      "habits": "Free: 7 hábitos. La suscripción en Cuenta quita el límite.",
+      "notes": "Free: 100 notas. La suscripción en Cuenta quita el límite.",
+      "tasks": "Free: 300 tareas al mes. La suscripción en Cuenta quita el límite.",
+      "financeOperations": "Free: 150 operaciones al mes. La suscripción en Cuenta quita el límite.",
+      "financeCategories": "Free: 15 categorías de presupuesto. La suscripción en Cuenta quita el límite.",
+      "meals": "Free guarda comidas de hoy y 30 días. La suscripción abre todo el diario.",
+      "sessions": "Free: 3 dispositivos. La suscripción en Cuenta quita el límite."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Esta cuenta no tiene límites como admin. Los botones de abajo son solo para probar Stripe.",
@@ -1189,15 +1202,15 @@
       "usageLead": "Límites actuales de esta cuenta.",
       "limitReached": "Límite Free.",
       "limits": {
-        "materials": "Free: 20 materiales activos.",
-        "reviewCategories": "Free: 3 categorías de repaso.",
-        "habits": "Free: 3 hábitos.",
-        "notes": "Free: 20 notas.",
-        "tasks": "Free: 45 tareas al mes.",
-        "financeOperations": "Free: 25 operaciones al mes.",
-        "financeCategories": "Free: 5 categorías de presupuesto.",
-        "meals": "Free guarda comidas de hoy y 7 días.",
-        "sessions": "Free: 2 dispositivos."
+        "materials": "Free: 100 materiales activos.",
+        "reviewCategories": "Free: 10 categorías de repaso.",
+        "habits": "Free: 7 hábitos.",
+        "notes": "Free: 100 notas.",
+        "tasks": "Free: 300 tareas al mes.",
+        "financeOperations": "Free: 150 operaciones al mes.",
+        "financeCategories": "Free: 15 categorías de presupuesto.",
+        "meals": "Free guarda comidas de hoy y 30 días.",
+        "sessions": "Free: 3 dispositivos."
       }
     },
     "cancelCta": "Detener la renovación",
@@ -1243,9 +1256,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "cobrado cada mes",
       "freeCaps": {
-        "study": "20 materiales · 45 tareas / mes · 3 categorías de repaso",
-        "life": "3 hábitos · 20 notas · 5 categorías de presupuesto",
-        "body": "25 movimientos / mes · comidas 7 días · 2 dispositivos"
+        "study": "100 materiales · 300 tareas / mes · 10 categorías de repaso",
+        "life": "7 hábitos · 100 notas · 15 categorías de presupuesto",
+        "body": "150 movimientos / mes · comidas 30 días · 3 dispositivos"
       }
     }
   },
@@ -1270,9 +1283,11 @@
       "note": "Idea o apuntes",
       "material": "Repaso 3 · 7 · 30",
       "expense": "Directo al presupuesto",
-      "nutrition": "Comidas, calorías, foto"
+      "nutrition": "Comidas, calorías, foto",
+      "thought": "Solo el texto"
     },
-    "nutrition": "Nutrición"
+    "nutrition": "Nutrición",
+    "thought": "Idea"
   },
   "hub": {
     "tasksToday": "Hoy: {{count}}",
@@ -1454,5 +1469,11 @@
     "title": "Análisis de fotos con Google Gemini",
     "body": "Para estimar una comida o leer un recibo, MindKeep envía tu foto (y lo que escribiste sobre la comida) a través de nuestro servidor a Google Gemini, un servicio de IA de Google. Se usa solo para obtener el resultado. MindKeep no guarda la foto y no se envía nada hasta que lo permitas.",
     "allow": "Permitir"
+  },
+  "trial": {
+    "note": "Cada cuenta nueva recibe Plus gratis durante 14 días. Sin tarjeta. Después sigues en Free y conservas todo.",
+    "until": "Plus es gratis hasta el {{date}}. Después sigues en Free y conservas todos tus datos.",
+    "keep": "Mantener Plus",
+    "badge": "14 días de Plus gratis"
   }
 }

@@ -4,9 +4,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { FormattedText } from '@/components/ui/FormattedText';
 import { SourceLink } from '@/components/ui/SourceLink';
-import type { AppLanguage } from '@/i18n';
 import type { Reminder } from '@/types/reminder';
-import { formatDate } from '@/utils/date';
 
 type ReminderCardProps = {
   reminder: Reminder;
@@ -27,101 +25,62 @@ export function ReminderCard({
   onComplete,
   onSkip,
 }: ReminderCardProps) {
-  const { t, i18n } = useTranslation();
-  const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
+  const { t } = useTranslation();
   const { material } = reminder;
+  const overdue = reminder.status === 'OVERDUE' || reminder.daysOverdue > 0;
   return (
-    <article className="rounded-2xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5">
+    <article className={`rounded-2xl bg-panel p-4 shadow-sm ring-1 sm:p-5 ${overdue ? 'ring-red-400/50' : 'ring-line'}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h3 className="text-base font-semibold text-ink">{material.title}</h3>
+        <div className="min-w-0">
+          <Link to={`/materials/${material.id}`} className="text-base font-semibold text-ink no-underline hover:text-brand-500">
+            {material.title}
+          </Link>
           <p className="mt-1 text-sm text-muted">
-            {material.category?.name ?? t('materials.fields.noCategory')}
+            {material.category?.name ?? t('materials.fields.noCategory')} · #{reminder.sequenceNumber} ·{' '}
+            {t(`materials.intervals.${reminder.intervalType}`)}
           </p>
         </div>
-        <Badge
-          tone={
-            reminder.status === 'OVERDUE'
-              ? 'danger'
-              : reminder.daysOverdue > 0
-                ? 'danger'
-                : 'warning'
-          }
-        >
-          {t(`materials.reminderStatus.${reminder.status}`)}
-        </Badge>
+        {overdue ? <Badge tone="danger">{t('materials.reminderStatus.OVERDUE')}</Badge> : null}
       </div>
-
-      <dl className="mt-3 grid gap-1 text-sm text-muted">
-        <div>
-          <dt className="inline font-medium text-ink">{t('review.learnedAt')}: </dt>
-          <dd className="inline">{formatDate(material.learnedAt, language)}</dd>
-        </div>
-        <div>
-          <dt className="inline font-medium text-ink">{t('review.sequence')}: </dt>
-          <dd className="inline">
-            #{reminder.sequenceNumber} · {t(`materials.intervals.${reminder.intervalType}`)}
-          </dd>
-        </div>
-        <div>
-          <dt className="inline font-medium text-ink">{t('review.scheduledAt')}: </dt>
-          <dd className="inline">{formatDate(reminder.scheduledAt, language)}</dd>
-        </div>
-        {reminder.daysOverdue > 0 ? (
-          <div>
-            <dt className="inline font-medium text-ink">{t('review.daysOverdue')}: </dt>
-            <dd className="inline font-semibold text-ink">{reminder.daysOverdue}</dd>
-          </div>
-        ) : null}
-      </dl>
 
       {material.sourceUrl ? (
         <SourceLink href={material.sourceUrl} actionLabel={t('materials.openSource')} />
       ) : null}
 
       {material.content?.trim() ? (
-        <div className="mt-4 rounded-2xl bg-brand-50/30 px-4 py-4 ring-1 ring-line/70">
-          <p className="rounded-xl bg-brand-50 px-3 py-2 text-sm font-semibold text-ink ring-1 ring-brand-200">
+        <details className="group mt-3 rounded-2xl bg-brand-50/30 px-4 py-3 ring-1 ring-line/70">
+          <summary className="cursor-pointer text-sm font-semibold text-ink marker:text-brand-500">
             {t('materials.fields.content')}
-          </p>
-          <div className="mt-4">
+          </summary>
+          <div className="mt-3">
             <FormattedText text={material.content} />
           </div>
-        </div>
+        </details>
       ) : null}
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Link to={`/materials/${material.id}`}>
-          <Button variant="secondary" type="button">
-            {t('review.openMaterial')}
+      {canResolve ? (
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            type="button"
+            isLoading={isCompleting}
+            loadingText={t('review.processing')}
+            disabled={actionsDisabled}
+            onClick={() => onComplete(reminder.id)}
+          >
+            {t('review.completed')}
           </Button>
-        </Link>
-        {canResolve ? (
-          <>
-            <Button
-              type="button"
-              isLoading={isCompleting}
-              loadingText={t('review.processing')}
-              disabled={actionsDisabled}
-              onClick={() => onComplete(reminder.id)}
-            >
-              {t('review.completed')}
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              isLoading={isSkipping}
-              loadingText={t('review.processing')}
-              disabled={actionsDisabled}
-              onClick={() => onSkip(reminder.id)}
-            >
-              {t('review.skip')}
-            </Button>
-          </>
-        ) : (
-          <p className="flex min-h-11 items-center text-sm text-muted">{t('review.notDue')}</p>
-        )}
-      </div>
+          <Button
+            type="button"
+            variant="ghost"
+            isLoading={isSkipping}
+            loadingText={t('review.processing')}
+            disabled={actionsDisabled}
+            onClick={() => onSkip(reminder.id)}
+          >
+            {t('review.skip')}
+          </Button>
+        </div>
+      ) : null}
     </article>
   );
 }

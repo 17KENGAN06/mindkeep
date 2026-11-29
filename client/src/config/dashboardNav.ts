@@ -76,40 +76,13 @@ export const dashboardNav: DashboardNavEntry[] = [
     ],
   },
   {
-    type: 'group',
-    id: 'repetition',
+    // One entry: today, calendar, materials and categories are tabs inside the section.
+    type: 'link',
+    id: 'review',
     labelKey: 'nav.repetition',
-    children: [
-      {
-        type: 'link',
-        id: 'review',
-        labelKey: 'nav.review',
-        to: '/review',
-        module: 'review',
-      },
-      {
-        type: 'link',
-        id: 'calendar',
-        labelKey: 'nav.reviewCalendar',
-        to: '/calendar',
-        module: 'review',
-      },
-      {
-        type: 'link',
-        id: 'materials',
-        labelKey: 'nav.materials',
-        to: '/materials',
-        module: 'review',
-        matchPrefixes: ['/materials'],
-      },
-      {
-        type: 'link',
-        id: 'categories',
-        labelKey: 'nav.categories',
-        to: '/categories',
-        module: 'review',
-      },
-    ],
+    to: '/review',
+    module: 'review',
+    matchPrefixes: ['/review', '/calendar', '/materials', '/categories'],
   },
   {
     type: 'group',

@@ -16,6 +16,7 @@ import { mapAuthError } from '@/features/auth/mapAuthError';
 import { useAuth } from '@/features/auth/useAuth';
 import { accountPlan } from '@/features/billing/planLimit';
 import { PAGE_SHELL, PAGE_SHELL_Y } from '@/config/layout';
+import { TrialNote } from '@/components/billing/TrialNote';
 import { useLocalePath } from '@/seo/useLocalePath';
 
 type PaidPlan = 'plus' | 'pro';
@@ -205,6 +206,7 @@ export function PlansPage() {
             {t('plans.title')}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{t('plans.subtitle')}</p>
+          <TrialNote className="mt-5" />
         </Reveal>
 
         <div className="mt-8 flex flex-wrap items-center gap-2">

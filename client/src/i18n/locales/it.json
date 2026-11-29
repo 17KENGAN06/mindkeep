@@ -615,9 +615,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "addebito ogni mese",
       "freeCaps": {
-        "study": "20 materiali · 45 compiti / mese · 3 categorie di ripasso",
-        "life": "3 abitudini · 20 note · 5 categorie di budget",
-        "body": "25 movimenti / mese · pasti 7 giorni · 2 dispositivi"
+        "study": "100 materiali · 300 compiti / mese · 10 categorie di ripasso",
+        "life": "7 abitudini · 100 note · 15 categorie di budget",
+        "body": "150 movimenti / mese · pasti 30 giorni · 3 dispositivi"
       }
     }
   },
@@ -1311,7 +1311,20 @@
     "emptyTodayTitle": "Niente per oggi",
     "emptyTodayDescription": "Torna quando arriva il prossimo giorno di ripasso fisso.",
     "emptyUpcomingTitle": "Nessun ripasso in arrivo",
-    "emptyUpcomingDescription": "Aggiungi materiali per generare un calendario di 3 / 7 / 30 giorni."
+    "emptyUpcomingDescription": "Aggiungi materiali per generare un calendario di 3 / 7 / 30 giorni.",
+    "dueNow": "Da ripassare ora",
+    "allDoneTitle": "Tutto in pari",
+    "allDoneBody": "Il prossimo ripasso arriva nel suo giorno. Aggiungi ciò che hai imparato oggi.",
+    "howTitle": "Come funziona",
+    "howBody": "Aggiungi ciò che hai imparato oggi: una nota, un link o parole tue. MindKeep lo riporta nei giorni 3, 7 e 30 perché resti.",
+    "showAll": "Mostra tutti ({{count}})",
+    "showLess": "Mostra meno",
+    "tabs": {
+      "today": "Oggi",
+      "calendar": "Calendario",
+      "materials": "Materiali",
+      "categories": "Categorie"
+    }
   },
   "notifications": {
     "title": "Notifiche",
@@ -1402,7 +1415,7 @@
   },
   "seo": {
     "titles": {
-      "home": "Mindkeep — planner giornaliero, ripetizione dilazionata e calorie",
+      "home": "Mindkeep — agenda, lista di cose da fare e habit tracker",
       "login": "Accedi · Mindkeep",
       "register": "Inizia gratis · Mindkeep",
       "dashboard": "Panoramica · Mindkeep",
@@ -1443,7 +1456,7 @@
       "app": "App MindKeep per iPhone e Android: planner, abitudini e budget · Mindkeep"
     },
     "descriptions": {
-      "home": "Tutta la giornata in un solo posto: attività, ripassi al giorno 3, 7 e 30, note, abitudini, contacalorie e acqua e un budget in più valute. Inizia gratis.",
+      "home": "Agenda, lista di cose da fare e habit tracker con ripassi ai giorni 3, 7 e 30, calorie, acqua e budget. Sul web, iPhone e Android. Inizia gratis.",
       "plans": "Confronta i piani Mindkeep Free, Plus e Pro: limiti di ogni piano, prezzi mensili e annuali e cosa include la scansione del cibo con IA in Pro.",
       "guide": "Come usare Mindkeep: scegli i moduli, pianifica le attività, ripassa al giorno 3, 7 e 30 e tieni traccia di calorie, abitudini e budget.",
       "blog": "Articoli pratici su memoria, concentrazione, alimentazione e soldi: ripetizione dilazionata, vocabolario, pomodoro, regola dell’80/20, calorie e spese.",
@@ -1919,7 +1932,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Illimitato",
     "limitReached": "Limite Free raggiunto. Apri Account per abbonarti.",
-    "mealsHint": "Pasti: oggi più 7 giorni. Grafico peso: 30 giorni.",
+    "mealsHint": "Pasti: oggi più 30 giorni. Grafico peso: 90 giorni.",
     "features": {
       "materials": "Materiali",
       "reviewCategories": "Categorie di ripasso",
@@ -1931,15 +1944,15 @@
       "sessions": "Dispositivi"
     },
     "limits": {
-      "materials": "Free: 20 materiali attivi. L’abbonamento in Account toglie il limite.",
-      "reviewCategories": "Free: 3 categorie di ripasso. L’abbonamento in Account toglie il limite.",
-      "habits": "Free: 3 abitudini. L’abbonamento in Account toglie il limite.",
-      "notes": "Free: 20 note. L’abbonamento in Account toglie il limite.",
-      "tasks": "Free: 45 attività al mese. L’abbonamento in Account toglie il limite.",
-      "financeOperations": "Free: 25 operazioni al mese. L’abbonamento in Account toglie il limite.",
-      "financeCategories": "Free: 5 categorie budget. L’abbonamento in Account toglie il limite.",
-      "meals": "Free registra i pasti di oggi e degli ultimi 7 giorni. L’abbonamento apre tutto il diario.",
-      "sessions": "Free: 2 dispositivi. L’abbonamento in Account toglie il limite."
+      "materials": "Free: 100 materiali attivi. L’abbonamento in Account toglie il limite.",
+      "reviewCategories": "Free: 10 categorie di ripasso. L’abbonamento in Account toglie il limite.",
+      "habits": "Free: 7 abitudini. L’abbonamento in Account toglie il limite.",
+      "notes": "Free: 100 note. L’abbonamento in Account toglie il limite.",
+      "tasks": "Free: 300 attività al mese. L’abbonamento in Account toglie il limite.",
+      "financeOperations": "Free: 150 operazioni al mese. L’abbonamento in Account toglie il limite.",
+      "financeCategories": "Free: 15 categorie budget. L’abbonamento in Account toglie il limite.",
+      "meals": "Free registra i pasti di oggi e degli ultimi 30 giorni. L’abbonamento apre tutto il diario.",
+      "sessions": "Free: 3 dispositivi. L’abbonamento in Account toglie il limite."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Questo account è illimitato da admin. I pulsanti sotto servono solo a testare Stripe.",
@@ -2065,7 +2078,7 @@
       "billed": "Niente carta.",
       "includes": [
         "Compiti del giorno, ripasso 3·7·30, note, abitudini, budget e diario pasti",
-        "Tetti: 20 materiali, 45 compiti/mese, 3 abitudini, 20 note, pasti 7 giorni, 2 dispositivi",
+        "Tetti: 100 materiali, 300 compiti/mese, 7 abitudini, 100 note, pasti 30 giorni, 3 dispositivi",
         "Calorie e spese le inserisci a mano"
       ],
       "limits": [],
@@ -2337,7 +2350,7 @@
           "Apri Mindkeep quando arriva un ripasso e prova a ricordare prima di guardare.",
           "Segna il ripasso come fatto. Il prossimo è già pianificato."
         ],
-        "plan": "Free include fino a 20 materiali e 3 categorie. Plus e Pro tolgono i limiti.",
+        "plan": "Free include fino a 100 materiali e 10 categorie. Plus e Pro tolgono i limiti.",
         "faq": [
           {
             "q": "Perché intervalli fissi e non un algoritmo?",
@@ -2383,7 +2396,7 @@
           "Aggiungi i pasti durante la giornata, a mano o, in Pro, con una foto.",
           "Guarda l’anello del giorno e lo storico per vedere com’è andata la settimana."
         ],
-        "plan": "Free conserva 7 giorni di storico dei pasti. Plus tutto lo storico. Pro aggiunge la scansione da foto.",
+        "plan": "Free conserva 30 giorni di storico dei pasti. Plus tutto lo storico. Pro aggiunge la scansione da foto.",
         "faq": [
           {
             "q": "Come funziona la scansione da foto?",
@@ -2429,7 +2442,7 @@
           "Aggiungi entrate e uscite man mano, o fotografa uno scontrino in Pro.",
           "Guarda il mese per valuta e categoria per capire cosa cambiare."
         ],
-        "plan": "Free include 25 movimenti al mese e 5 categorie. Plus e Pro tolgono i limiti; Pro aggiunge la scansione degli scontrini.",
+        "plan": "Free include 150 movimenti al mese e 15 categorie. Plus e Pro tolgono i limiti; Pro aggiunge la scansione degli scontrini.",
         "faq": [
           {
             "q": "Mindkeep converte le valute?",
@@ -2475,7 +2488,7 @@
           "Copia un giorno su altri giorni o incolla un elenco quando la settimana si ripete.",
           "Spunta le attività e guarda ogni giorno arrivare al 100%."
         ],
-        "plan": "Free include 45 attività al mese, 3 abitudini e 20 note. Plus e Pro tolgono i limiti.",
+        "plan": "Free include 300 attività al mese, 7 abitudini e 100 note. Plus e Pro tolgono i limiti.",
         "faq": [
           {
             "q": "Posso pianificare più giorni in anticipo?",
@@ -2488,6 +2501,144 @@
           {
             "q": "Ci sono promemoria?",
             "a": "Sì. Le attività importanti e i ripassi del giorno compaiono nelle notifiche sul sito."
+          }
+        ]
+      },
+      "habit-tracker": {
+        "nav": "Habit tracker",
+        "seoTitle": "Habit tracker con griglia di 30 giorni e serie · Mindkeep",
+        "description": "Segui le abitudini quotidiane su una semplice griglia mensile, guarda serie e progressi e spuntale accanto alle attività. Gratis fino a 7 abitudini.",
+        "eyebrow": "Abitudini",
+        "title": "Un habit tracker che continuerai a usare",
+        "lead": "Una casella al giorno e tutto il mese a colpo d’occhio. Spunti un’abitudine in un secondo, guardi crescere la serie e tieni le abitudini accanto alle attività del giorno, non in un’altra app.",
+        "points": [
+          {
+            "title": "Un tocco al giorno",
+            "text": "Ogni abitudine ha la sua griglia del mese. Tocca la casella di oggi per spuntarla e di nuovo per annullare."
+          },
+          {
+            "title": "Serie e progressi",
+            "text": "Vedi la serie attuale, quanti giorni ce l’hai fatta questo mese e quanta parte del mese è fatta."
+          },
+          {
+            "title": "30 giorni per consolidarla",
+            "text": "Quando un’abitudine raggiunge 30 giorni spuntati, viene mostrata come consolidata: è entrata nella tua routine."
+          },
+          {
+            "title": "Accanto alla tua giornata",
+            "text": "Le abitudini non ancora spuntate compaiono nella schermata iniziale con le attività e i ripassi di oggi, così è difficile dimenticarle."
+          }
+        ],
+        "steps": [
+          "Aggiungi un’abitudine da mantenere, per esempio 20 minuti di camminata.",
+          "Spunta la casella di oggi quando è fatta.",
+          "Guarda il mese per vedere i buchi e mantenere la serie."
+        ],
+        "plan": "La versione gratuita include 7 abitudini. Plus e Pro tolgono il limite.",
+        "faq": [
+          {
+            "q": "E se salto un giorno?",
+            "a": "La casella resta vuota e la serie riparte, ma ogni giorno riuscito conta comunque nel mese."
+          },
+          {
+            "q": "Posso spuntare un giorno passato?",
+            "a": "Sì, ogni giorno passato del mese si può spuntare o togliere. I giorni futuri restano chiusi."
+          },
+          {
+            "q": "Funziona sul telefono?",
+            "a": "Sì. Le stesse abitudini sono nell’app MindKeep per iPhone e Android, con un solo account."
+          }
+        ]
+      },
+      "to-do-list": {
+        "nav": "Lista di cose da fare",
+        "seoTitle": "Lista di cose da fare con tempi e promemoria · Mindkeep",
+        "description": "Una lista di cose da fare per ogni giorno: attività con minuti, le importanti in cima, quelle grandi in parti e giornate da copiare. Gratis per 300 attività al mese.",
+        "eyebrow": "Attività",
+        "title": "Una lista di cose da fare che sa quanto dura tutto",
+        "lead": "Scrivi le attività di oggi con i minuti che servono e vedi se la giornata ci sta prima che inizi. Le importanti restano in cima, quelle grandi si dividono in parti.",
+        "points": [
+          {
+            "title": "Minuti per ogni attività",
+            "text": "Aggiungi una stima e vedi il totale del giorno: basta pianificare dieci ore in una giornata di otto."
+          },
+          {
+            "title": "L’importante in cima",
+            "text": "Segna un’attività come importante per tenerla prima nella lista e ricevere un promemoria."
+          },
+          {
+            "title": "Parti per le attività grandi",
+            "text": "Dividi un’attività e spunta le parti una alla volta, per esempio quattro blocchi da 25 minuti."
+          },
+          {
+            "title": "Copia, incolla, ripeti",
+            "text": "Copia una giornata su altri giorni o incolla un intero elenco quando il piano si ripete."
+          }
+        ],
+        "steps": [
+          "Aggiungi le attività di oggi con quanto durano.",
+          "Segna la più importante.",
+          "Spunta man mano; ciò che non è finito resta sul suo giorno come in ritardo."
+        ],
+        "plan": "La versione gratuita include 300 attività al mese. Plus e Pro tolgono il limite.",
+        "faq": [
+          {
+            "q": "C’è una vista settimana o mese?",
+            "a": "Sì. Sul computer hai una bacheca settimanale e una vista del mese; sul telefono pianifichi qualsiasi giorno del mese."
+          },
+          {
+            "q": "Le attività non finite passano a domani?",
+            "a": "No. Restano sul loro giorno e risultano in ritardo: decidi tu cosa farne."
+          },
+          {
+            "q": "Posso usarla sul telefono?",
+            "a": "Sì. MindKeep per iPhone e Android usa lo stesso account: un’attività aggiunta sul computer compare sul telefono."
+          }
+        ]
+      },
+      "study-planner": {
+        "nav": "Planner di studio",
+        "seoTitle": "Planner di studio con ripassi ai giorni 3, 7 e 30 · Mindkeep",
+        "description": "Pianifica le sessioni di studio come attività, salva ciò che hai studiato e ripassa nei giorni fissi 3, 7 e 30. Un planner tranquillo per scuola, università e lingue.",
+        "eyebrow": "Studio",
+        "title": "Un planner di studio che ricorda i ripassi per te",
+        "lead": "Pianifica quando studiare, salva ciò che hai visto e MindKeep mette i ripassi nel calendario ai giorni 3, 7 e 30. Piano di studio e memoria nello stesso posto.",
+        "points": [
+          {
+            "title": "Sessioni come attività",
+            "text": "Pianifica le sessioni con i minuti e dividi quelle lunghe in parti, per esempio blocchi da 25 minuti."
+          },
+          {
+            "title": "Ripassi a giorni fissi",
+            "text": "Ogni argomento salvato torna dopo 3, 7 e 30 giorni. Le date non si spostano, così esami e settimane piene si pianificano facilmente."
+          },
+          {
+            "title": "Un calendario dei ripassi",
+            "text": "Vedi quali argomenti sono previsti ogni giorno del mese e cosa è in ritardo."
+          },
+          {
+            "title": "Domande e codice",
+            "text": "Aggiungi una domanda con risposta nascosta per metterti alla prova e blocchi di codice per gli appunti di programmazione."
+          }
+        ],
+        "steps": [
+          "Pianifica le sessioni di studio della settimana come attività.",
+          "Dopo ogni sessione salva l’argomento come materiale in una categoria.",
+          "Apri Ripasso ogni giorno e fai ciò che è previsto."
+        ],
+        "plan": "La versione gratuita include fino a 100 materiali, 10 categorie e 300 attività al mese. Plus e Pro tolgono i limiti.",
+        "faq": [
+          {
+            "q": "Per chi è?",
+            "a": "Per studenti, chi impara una lingua e chiunque prepari esami o un nuovo lavoro e voglia ripassare con regolarità senza mazzi di flashcard."
+          },
+          {
+            "q": "È un’app di flashcard?",
+            "a": "Non proprio. Salvi argomenti con note, link e una domanda facoltativa, e MindKeep pianifica quando ripassarli."
+          },
+          {
+            "q": "Posso raggruppare per materia?",
+            "a": "Sì. Organizza gli argomenti in categorie per materia o corso."
           }
         ]
       }
@@ -2533,5 +2684,11 @@
       "signIn": "Accedi con il tuo account mindkeep.cloud o creane uno nell’app.",
       "choose": "Tieni le sezioni che ti servono. Le altre restano nascoste."
     }
+  },
+  "trial": {
+    "note": "Ogni nuovo account riceve Plus gratis per 14 giorni. Senza carta. Poi resti su Free e conservi tutto.",
+    "until": "Plus è gratis fino al {{date}}. Poi resti su Free e conservi tutti i tuoi dati.",
+    "keep": "Tieni Plus",
+    "badge": "14 giorni di Plus gratis"
   }
 }

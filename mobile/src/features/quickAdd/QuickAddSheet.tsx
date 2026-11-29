@@ -21,6 +21,7 @@ import { GradientIcon } from '../../components/GradientIcon';
 import { formatDateLong } from '../../utils/date';
 import type { AppLanguage } from '../../i18n';
 import { QuickAddToast, TaskComposer } from './TaskComposer';
+import { ThoughtComposer } from '../notes/ThoughtComposer';
 
 const TILE_RADIUS = 18;
 const SHEET_RADIUS = 30;
@@ -88,6 +89,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
   const showNutrition = userHasModule(user, 'nutrition');
   const createTask = useCreateTask();
   const [taskOpen, setTaskOpen] = useState(startWithTask);
+  const [thoughtOpen, setThoughtOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [minutes, setMinutes] = useState('30');
   const [message, setMessage] = useState<string | null>(null);
@@ -108,6 +110,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
   if (visible !== wasVisible) {
     setWasVisible(visible);
     if (visible) {
+      setThoughtOpen(false);
       setTaskOpen(startWithTask);
       setTitle('');
       setMinutes('30');
@@ -191,6 +194,15 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
     actions.push({ key: 'nutrition', icon: 'restaurant-outline', title: t('quickAdd.nutrition'), onPress: () => go({ screen: 'Fuel' }) });
   }
   if (userHasModule(user, 'notes')) {
+    actions.push({
+      key: 'thought',
+      icon: 'chatbubble-ellipses-outline',
+      title: t('quickAdd.thought'),
+      onPress: () => {
+        LayoutAnimation.configureNext(LayoutAnimation.create(260, 'easeInEaseOut', 'opacity'));
+        setThoughtOpen(true);
+      },
+    });
     actions.push({ key: 'note', icon: 'document-text-outline', title: t('quickAdd.note'), onPress: () => go({ screen: 'NoteCreate' }) });
   }
   if (userHasModule(user, 'review')) {
@@ -224,7 +236,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
       >
         <CardSheen glow={0.1} radius={SHEET_RADIUS} />
         <View style={styles.head}>
-          {taskOpen ? (
+          {taskOpen || thoughtOpen ? (
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t('common.back')}
@@ -232,6 +244,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
               onPress={() => {
                 LayoutAnimation.configureNext(LayoutAnimation.create(260, 'easeInEaseOut', 'opacity'));
                 setTaskOpen(false);
+                setThoughtOpen(false);
               }}
               style={[styles.close, { backgroundColor: `${colors.panel}e6`, borderColor: colors.line }]}
             >
@@ -254,7 +267,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
         </View>
 
         {/* The task form takes the tiles' place, so the card never grows past the keyboard. */}
-        {taskOpen ? null : (
+        {taskOpen || thoughtOpen ? null : (
           <View style={styles.grid}>
             {actions.map((action) => (
               <Pressable
@@ -307,6 +320,16 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
             onSubmit={() => void onAddTask()}
             // The Tasks screen's bulk tools, one tap from here.
             onTool={(tool) => go({ screen: 'TasksHome', params: { open: tool, at: Date.now() } })}
+          />
+        ) : null}
+
+        {thoughtOpen ? (
+          <ThoughtComposer
+            autoFocus
+            onSaved={() => {
+              setThoughtOpen(false);
+              setMessage(t('notes.thought.saved'));
+            }}
           />
         ) : null}
 

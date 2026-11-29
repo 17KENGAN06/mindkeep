@@ -170,7 +170,14 @@
     "emptyTodayTitle": "Niente per oggi",
     "emptyTodayDescription": "Torna quando arriva il prossimo giorno di ripasso fisso.",
     "emptyUpcomingTitle": "Nessun ripasso in arrivo",
-    "emptyUpcomingDescription": "Aggiungi materiali per generare un calendario di 3 / 7 / 30 giorni."
+    "emptyUpcomingDescription": "Aggiungi materiali per generare un calendario di 3 / 7 / 30 giorni.",
+    "dueNow": "Da ripassare ora",
+    "allDoneTitle": "Tutto in pari",
+    "allDoneBody": "Il prossimo ripasso arriva nel suo giorno. Aggiungi ciò che hai imparato oggi.",
+    "howTitle": "Come funziona",
+    "howBody": "Aggiungi ciò che hai imparato oggi: una nota, un link o parole tue. MindKeep lo riporta nei giorni 3, 7 e 30 perché resti.",
+    "showAll": "Mostra tutti ({{count}})",
+    "showLess": "Mostra meno"
   },
   "calendar": {
     "title": "Calendario dei ripassi",
@@ -514,6 +521,12 @@
       "contentRequired": "Scrivi una nota",
       "contentMax": "La nota è troppo lunga",
       "url": "Inserisci un link http o https valido"
+    },
+    "thought": {
+      "label": "Pensiero",
+      "placeholder": "Un pensiero, un’idea, una riga da tenere…",
+      "save": "Salva pensiero",
+      "saved": "Pensiero salvato"
     }
   },
   "notifications": {
@@ -1142,7 +1155,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Illimitato",
     "limitReached": "Limite Free raggiunto. Apri Account per abbonarti.",
-    "mealsHint": "Pasti: oggi più 7 giorni. Grafico peso: 30 giorni.",
+    "mealsHint": "Pasti: oggi più 30 giorni. Grafico peso: 90 giorni.",
     "features": {
       "materials": "Materiali",
       "reviewCategories": "Categorie di ripasso",
@@ -1154,15 +1167,15 @@
       "sessions": "Dispositivi"
     },
     "limits": {
-      "materials": "Free: 20 materiali attivi. L’abbonamento in Account toglie il limite.",
-      "reviewCategories": "Free: 3 categorie di ripasso. L’abbonamento in Account toglie il limite.",
-      "habits": "Free: 3 abitudini. L’abbonamento in Account toglie il limite.",
-      "notes": "Free: 20 note. L’abbonamento in Account toglie il limite.",
-      "tasks": "Free: 45 attività al mese. L’abbonamento in Account toglie il limite.",
-      "financeOperations": "Free: 25 operazioni al mese. L’abbonamento in Account toglie il limite.",
-      "financeCategories": "Free: 5 categorie budget. L’abbonamento in Account toglie il limite.",
-      "meals": "Free registra i pasti di oggi e degli ultimi 7 giorni. L’abbonamento apre tutto il diario.",
-      "sessions": "Free: 2 dispositivi. L’abbonamento in Account toglie il limite."
+      "materials": "Free: 100 materiali attivi. L’abbonamento in Account toglie il limite.",
+      "reviewCategories": "Free: 10 categorie di ripasso. L’abbonamento in Account toglie il limite.",
+      "habits": "Free: 7 abitudini. L’abbonamento in Account toglie il limite.",
+      "notes": "Free: 100 note. L’abbonamento in Account toglie il limite.",
+      "tasks": "Free: 300 attività al mese. L’abbonamento in Account toglie il limite.",
+      "financeOperations": "Free: 150 operazioni al mese. L’abbonamento in Account toglie il limite.",
+      "financeCategories": "Free: 15 categorie budget. L’abbonamento in Account toglie il limite.",
+      "meals": "Free registra i pasti di oggi e degli ultimi 30 giorni. L’abbonamento apre tutto il diario.",
+      "sessions": "Free: 3 dispositivi. L’abbonamento in Account toglie il limite."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Questo account è illimitato da admin. I pulsanti sotto servono solo a testare Stripe.",
@@ -1189,15 +1202,15 @@
       "usageLead": "Limiti attuali di questo account.",
       "limitReached": "Limite Free raggiunto.",
       "limits": {
-        "materials": "Free: 20 materiali attivi.",
-        "reviewCategories": "Free: 3 categorie di ripasso.",
-        "habits": "Free: 3 abitudini.",
-        "notes": "Free: 20 note.",
-        "tasks": "Free: 45 attività al mese.",
-        "financeOperations": "Free: 25 operazioni al mese.",
-        "financeCategories": "Free: 5 categorie budget.",
-        "meals": "Free registra i pasti di oggi e degli ultimi 7 giorni.",
-        "sessions": "Free: 2 dispositivi."
+        "materials": "Free: 100 materiali attivi.",
+        "reviewCategories": "Free: 10 categorie di ripasso.",
+        "habits": "Free: 7 abitudini.",
+        "notes": "Free: 100 note.",
+        "tasks": "Free: 300 attività al mese.",
+        "financeOperations": "Free: 150 operazioni al mese.",
+        "financeCategories": "Free: 15 categorie budget.",
+        "meals": "Free registra i pasti di oggi e degli ultimi 30 giorni.",
+        "sessions": "Free: 3 dispositivi."
       }
     },
     "cancelCta": "Ferma il rinnovo",
@@ -1243,9 +1256,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "addebito ogni mese",
       "freeCaps": {
-        "study": "20 materiali · 45 compiti / mese · 3 categorie di ripasso",
-        "life": "3 abitudini · 20 note · 5 categorie di budget",
-        "body": "25 movimenti / mese · pasti 7 giorni · 2 dispositivi"
+        "study": "100 materiali · 300 compiti / mese · 10 categorie di ripasso",
+        "life": "7 abitudini · 100 note · 15 categorie di budget",
+        "body": "150 movimenti / mese · pasti 30 giorni · 3 dispositivi"
       }
     }
   },
@@ -1270,9 +1283,11 @@
       "note": "Idea o appunti",
       "material": "Ripasso 3 · 7 · 30",
       "expense": "Subito nel budget",
-      "nutrition": "Pasti, calorie, foto"
+      "nutrition": "Pasti, calorie, foto",
+      "thought": "Solo il testo"
     },
-    "nutrition": "Alimentazione"
+    "nutrition": "Alimentazione",
+    "thought": "Pensiero"
   },
   "hub": {
     "tasksToday": "Oggi: {{count}}",
@@ -1454,5 +1469,11 @@
     "title": "Analisi della foto con Google Gemini",
     "body": "Per stimare un pasto o leggere uno scontrino, MindKeep invia la foto (e ciò che hai scritto sul pasto) tramite il nostro server a Google Gemini, un servizio di IA di Google. Viene usata solo per ottenere il risultato. MindKeep non conserva la foto e nulla viene inviato finché non lo consenti.",
     "allow": "Consenti"
+  },
+  "trial": {
+    "note": "Ogni nuovo account riceve Plus gratis per 14 giorni. Senza carta. Poi resti su Free e conservi tutto.",
+    "until": "Plus è gratis fino al {{date}}. Poi resti su Free e conservi tutti i tuoi dati.",
+    "keep": "Tieni Plus",
+    "badge": "14 giorni di Plus gratis"
   }
 }

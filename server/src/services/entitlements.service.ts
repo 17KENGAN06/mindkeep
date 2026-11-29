@@ -5,6 +5,7 @@ import {
   parseDateKeyUtc,
   shiftDateKey,
   throwPlanLimit,
+  trialActive,
   utcMonthRangeFromDateKey,
   type PlanFeature,
 } from '@/config/entitlements.js';
@@ -20,6 +21,7 @@ export type EntitlementUser = {
   plan: UserPlan;
   planExpiresAt: Date | null;
   betaTester: boolean;
+  trialEndsAt?: Date | null;
 };
 
 /** Where the plan in effect comes from. Additive API field: older clients ignore it. */
@@ -89,6 +91,7 @@ const entitlementSelect = {
   plan: true,
   planExpiresAt: true,
   betaTester: true,
+  trialEndsAt: true,
   storeSubscription: { select: storePlanSelect },
 } as const;
 
@@ -148,7 +151,8 @@ export async function getEntitlement(
   const { storeSubscription, ...record } = user;
   const effective = effectivePlan(record, storeSubscription);
   const merged = { ...record, plan: effective.plan, planExpiresAt: effective.planExpiresAt };
-  return { ...merged, pro: isPaidUser(merged), automation: hasAutomation(merged) };
+  // The free trial lifts the caps like Plus; the photo scans (automation) stay Pro only.
+  return { ...merged, pro: isPaidUser(merged) || trialActive(record.trialEndsAt), automation: hasAutomation(merged) };
 }
 
 async function usedFor(
@@ -319,8 +323,12 @@ export async function getUsageSnapshot(userId: string) {
     limit: unlimited ? null : item.limit,
   });
 
+  const trial = !isPaidUser(entitlement) && trialActive(entitlement.trialEndsAt);
   return {
     pro: entitlement.pro,
+    /** Additive: the free Plus trial is running and when it ends. */
+    trialActive: trial,
+    trialEndsAt: trial ? (entitlement.trialEndsAt ?? null) : null,
     timezone: entitlement.timezone,
     usage: {
       materials: shown(materials),

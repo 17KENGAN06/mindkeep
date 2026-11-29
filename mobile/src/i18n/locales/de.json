@@ -170,7 +170,14 @@
     "emptyTodayTitle": "Nichts für heute",
     "emptyTodayDescription": "Komm zurück, wenn der nächste feste Wiederholungstag da ist.",
     "emptyUpcomingTitle": "Keine kommenden Wiederholungen",
-    "emptyUpcomingDescription": "Füge Materialien hinzu, um einen 3 / 7 / 30-Tage-Plan zu erzeugen."
+    "emptyUpcomingDescription": "Füge Materialien hinzu, um einen 3 / 7 / 30-Tage-Plan zu erzeugen.",
+    "dueNow": "Jetzt wiederholen",
+    "allDoneTitle": "Alles erledigt",
+    "allDoneBody": "Die nächste Wiederholung kommt an ihrem Tag. Füge hinzu, was du heute gelernt hast.",
+    "howTitle": "So funktioniert es",
+    "howBody": "Füge hinzu, was du heute gelernt hast: eine Notiz, einen Link oder eigene Worte. MindKeep bringt es an Tag 3, 7 und 30 zurück, damit es bleibt.",
+    "showAll": "Alle anzeigen ({{count}})",
+    "showLess": "Weniger anzeigen"
   },
   "calendar": {
     "title": "Wiederholungskalender",
@@ -514,6 +521,12 @@
       "contentRequired": "Schreib eine Notiz",
       "contentMax": "Die Notiz ist zu lang",
       "url": "Gib einen gültigen http- oder https-Link ein"
+    },
+    "thought": {
+      "label": "Gedanke",
+      "placeholder": "Ein Gedanke, eine Idee, eine Zeile zum Merken…",
+      "save": "Gedanken speichern",
+      "saved": "Gedanke gespeichert"
     }
   },
   "notifications": {
@@ -1142,7 +1155,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Unbegrenzt",
     "limitReached": "Free-Limit erreicht. Öffne Konto, um zu abonnieren.",
-    "mealsHint": "Mahlzeiten: heute plus 7 Tage. Gewichtskurve: 30 Tage.",
+    "mealsHint": "Mahlzeiten: heute plus 30 Tage. Gewichtskurve: 90 Tage.",
     "features": {
       "materials": "Materialien",
       "reviewCategories": "Wiederholungskategorien",
@@ -1154,15 +1167,15 @@
       "sessions": "Geräte"
     },
     "limits": {
-      "materials": "Free: 20 aktive Materialien. Abo im Konto hebt das Limit auf.",
-      "reviewCategories": "Free: 3 Wiederholungskategorien. Abo im Konto hebt das Limit auf.",
-      "habits": "Free: 3 Gewohnheiten. Abo im Konto hebt das Limit auf.",
-      "notes": "Free: 20 Notizen. Abo im Konto hebt das Limit auf.",
-      "tasks": "Free: 45 Aufgaben pro Monat. Abo im Konto hebt das Limit auf.",
-      "financeOperations": "Free: 25 Buchungen pro Monat. Abo im Konto hebt das Limit auf.",
-      "financeCategories": "Free: 5 Budgetkategorien. Abo im Konto hebt das Limit auf.",
-      "meals": "Free speichert Mahlzeiten für heute und 7 Tage. Abo öffnet das ganze Tagebuch.",
-      "sessions": "Free: 2 Geräte. Abo im Konto hebt das Limit auf."
+      "materials": "Free: 100 aktive Materialien. Abo im Konto hebt das Limit auf.",
+      "reviewCategories": "Free: 10 Wiederholungskategorien. Abo im Konto hebt das Limit auf.",
+      "habits": "Free: 7 Gewohnheiten. Abo im Konto hebt das Limit auf.",
+      "notes": "Free: 100 Notizen. Abo im Konto hebt das Limit auf.",
+      "tasks": "Free: 300 Aufgaben pro Monat. Abo im Konto hebt das Limit auf.",
+      "financeOperations": "Free: 150 Buchungen pro Monat. Abo im Konto hebt das Limit auf.",
+      "financeCategories": "Free: 15 Budgetkategorien. Abo im Konto hebt das Limit auf.",
+      "meals": "Free speichert Mahlzeiten für heute und 30 Tage. Abo öffnet das ganze Tagebuch.",
+      "sessions": "Free: 3 Geräte. Abo im Konto hebt das Limit auf."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Dieses Konto ist als Admin unbegrenzt. Die Buttons unten nur zum Stripe-Test.",
@@ -1189,15 +1202,15 @@
       "usageLead": "Aktuelle Limits dieses Kontos.",
       "limitReached": "Free-Limit erreicht.",
       "limits": {
-        "materials": "Free: 20 aktive Materialien.",
-        "reviewCategories": "Free: 3 Wiederholungskategorien.",
-        "habits": "Free: 3 Gewohnheiten.",
-        "notes": "Free: 20 Notizen.",
-        "tasks": "Free: 45 Aufgaben pro Monat.",
-        "financeOperations": "Free: 25 Buchungen pro Monat.",
-        "financeCategories": "Free: 5 Budgetkategorien.",
-        "meals": "Free speichert Mahlzeiten für heute und 7 Tage.",
-        "sessions": "Free: 2 Geräte."
+        "materials": "Free: 100 aktive Materialien.",
+        "reviewCategories": "Free: 10 Wiederholungskategorien.",
+        "habits": "Free: 7 Gewohnheiten.",
+        "notes": "Free: 100 Notizen.",
+        "tasks": "Free: 300 Aufgaben pro Monat.",
+        "financeOperations": "Free: 150 Buchungen pro Monat.",
+        "financeCategories": "Free: 15 Budgetkategorien.",
+        "meals": "Free speichert Mahlzeiten für heute und 30 Tage.",
+        "sessions": "Free: 3 Geräte."
       }
     },
     "cancelCta": "Verlängerung stoppen",
@@ -1243,9 +1256,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "jeden Monat abgerechnet",
       "freeCaps": {
-        "study": "20 Materialien · 45 Aufgaben / Monat · 3 Wiederholungskategorien",
-        "life": "3 Gewohnheiten · 20 Notizen · 5 Budgetkategorien",
-        "body": "25 Finanzeinträge / Monat · Mahlzeiten 7 Tage · 2 Geräte"
+        "study": "100 Materialien · 300 Aufgaben / Monat · 10 Wiederholungskategorien",
+        "life": "7 Gewohnheiten · 100 Notizen · 15 Budgetkategorien",
+        "body": "150 Finanzeinträge / Monat · Mahlzeiten 30 Tage · 3 Geräte"
       }
     }
   },
@@ -1270,9 +1283,11 @@
       "note": "Gedanke oder Notiz",
       "material": "Wiederholung 3 · 7 · 30",
       "expense": "Direkt ins Budget",
-      "nutrition": "Mahlzeiten, Kalorien, Foto"
+      "nutrition": "Mahlzeiten, Kalorien, Foto",
+      "thought": "Nur der Text"
     },
-    "nutrition": "Ernährung"
+    "nutrition": "Ernährung",
+    "thought": "Gedanke"
   },
   "hub": {
     "tasksToday": "Heute: {{count}}",
@@ -1454,5 +1469,11 @@
     "title": "Fotoanalyse mit Google Gemini",
     "body": "Um eine Mahlzeit zu schätzen oder einen Beleg zu lesen, sendet MindKeep dein Foto (und was du zur Mahlzeit geschrieben hast) über unseren Server an Google Gemini, einen KI-Dienst von Google. Es wird nur für das Ergebnis verwendet. MindKeep speichert das Foto nicht, und nichts wird gesendet, bevor du es erlaubst.",
     "allow": "Erlauben"
+  },
+  "trial": {
+    "note": "Jedes neue Konto bekommt Plus 14 Tage kostenlos. Ohne Karte. Danach bleibst du bei Free und behältst alles.",
+    "until": "Plus ist bis {{date}} kostenlos. Danach bleibst du bei Free und behältst alle Daten.",
+    "keep": "Plus behalten",
+    "badge": "14 Tage Plus kostenlos"
   }
 }

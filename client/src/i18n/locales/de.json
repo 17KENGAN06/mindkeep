@@ -615,9 +615,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "jeden Monat abgerechnet",
       "freeCaps": {
-        "study": "20 Materialien · 45 Aufgaben / Monat · 3 Wiederholungskategorien",
-        "life": "3 Gewohnheiten · 20 Notizen · 5 Budgetkategorien",
-        "body": "25 Finanzeinträge / Monat · Mahlzeiten 7 Tage · 2 Geräte"
+        "study": "100 Materialien · 300 Aufgaben / Monat · 10 Wiederholungskategorien",
+        "life": "7 Gewohnheiten · 100 Notizen · 15 Budgetkategorien",
+        "body": "150 Finanzeinträge / Monat · Mahlzeiten 30 Tage · 3 Geräte"
       }
     }
   },
@@ -1311,7 +1311,20 @@
     "emptyTodayTitle": "Nichts für heute",
     "emptyTodayDescription": "Komm zurück, wenn der nächste feste Wiederholungstag da ist.",
     "emptyUpcomingTitle": "Keine kommenden Wiederholungen",
-    "emptyUpcomingDescription": "Füge Materialien hinzu, um einen 3 / 7 / 30-Tage-Plan zu erzeugen."
+    "emptyUpcomingDescription": "Füge Materialien hinzu, um einen 3 / 7 / 30-Tage-Plan zu erzeugen.",
+    "dueNow": "Jetzt wiederholen",
+    "allDoneTitle": "Alles erledigt",
+    "allDoneBody": "Die nächste Wiederholung kommt an ihrem Tag. Füge hinzu, was du heute gelernt hast.",
+    "howTitle": "So funktioniert es",
+    "howBody": "Füge hinzu, was du heute gelernt hast: eine Notiz, einen Link oder eigene Worte. MindKeep bringt es an Tag 3, 7 und 30 zurück, damit es bleibt.",
+    "showAll": "Alle anzeigen ({{count}})",
+    "showLess": "Weniger anzeigen",
+    "tabs": {
+      "today": "Heute",
+      "calendar": "Kalender",
+      "materials": "Materialien",
+      "categories": "Kategorien"
+    }
   },
   "notifications": {
     "title": "Benachrichtigungen",
@@ -1402,7 +1415,7 @@
   },
   "seo": {
     "titles": {
-      "home": "Mindkeep — Tagesplaner, verteilte Wiederholung und Kalorienzähler",
+      "home": "Mindkeep — Tagesplaner, To-do-Liste & Habit Tracker",
       "login": "Anmelden · Mindkeep",
       "register": "Kostenlos starten · Mindkeep",
       "dashboard": "Übersicht · Mindkeep",
@@ -1443,7 +1456,7 @@
       "app": "MindKeep-App für iPhone und Android: Planer, Gewohnheiten und Budget · Mindkeep"
     },
     "descriptions": {
-      "home": "Der ganze Tag an einem Ort: Aufgaben, Wiederholung an Tag 3, 7 und 30, Notizen, Gewohnheiten, Kalorien- und Wasserzähler und ein Budget in mehreren Währungen. Kostenlos starten.",
+      "home": "Tagesplaner, To-do-Liste und Habit Tracker mit Wiederholung an Tag 3, 7 und 30, Kalorien, Wasser und Budget. Im Web, auf iPhone und Android. Kostenlos starten.",
       "plans": "Vergleiche die Mindkeep-Pläne Free, Plus und Pro: Limits jedes Plans, Monats- und Jahrespreise und was der KI-Essensscan in Pro umfasst.",
       "guide": "So nutzt du Mindkeep: Module wählen, Aufgaben planen, Stoff an Tag 3, 7 und 30 wiederholen, Kalorien, Gewohnheiten und Budget verfolgen.",
       "blog": "Praktische Artikel zu Gedächtnis, Fokus, Ernährung und Geld: verteilte Wiederholung, Vokabeln lernen, Pomodoro, die 80/20-Regel, Kalorien zählen und Ausgaben erfassen.",
@@ -1919,7 +1932,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Unbegrenzt",
     "limitReached": "Free-Limit erreicht. Öffne Konto, um zu abonnieren.",
-    "mealsHint": "Mahlzeiten: heute plus 7 Tage. Gewichtskurve: 30 Tage.",
+    "mealsHint": "Mahlzeiten: heute plus 30 Tage. Gewichtskurve: 90 Tage.",
     "features": {
       "materials": "Materialien",
       "reviewCategories": "Wiederholungskategorien",
@@ -1931,15 +1944,15 @@
       "sessions": "Geräte"
     },
     "limits": {
-      "materials": "Free: 20 aktive Materialien. Abo im Konto hebt das Limit auf.",
-      "reviewCategories": "Free: 3 Wiederholungskategorien. Abo im Konto hebt das Limit auf.",
-      "habits": "Free: 3 Gewohnheiten. Abo im Konto hebt das Limit auf.",
-      "notes": "Free: 20 Notizen. Abo im Konto hebt das Limit auf.",
-      "tasks": "Free: 45 Aufgaben pro Monat. Abo im Konto hebt das Limit auf.",
-      "financeOperations": "Free: 25 Buchungen pro Monat. Abo im Konto hebt das Limit auf.",
-      "financeCategories": "Free: 5 Budgetkategorien. Abo im Konto hebt das Limit auf.",
-      "meals": "Free speichert Mahlzeiten für heute und 7 Tage. Abo öffnet das ganze Tagebuch.",
-      "sessions": "Free: 2 Geräte. Abo im Konto hebt das Limit auf."
+      "materials": "Free: 100 aktive Materialien. Abo im Konto hebt das Limit auf.",
+      "reviewCategories": "Free: 10 Wiederholungskategorien. Abo im Konto hebt das Limit auf.",
+      "habits": "Free: 7 Gewohnheiten. Abo im Konto hebt das Limit auf.",
+      "notes": "Free: 100 Notizen. Abo im Konto hebt das Limit auf.",
+      "tasks": "Free: 300 Aufgaben pro Monat. Abo im Konto hebt das Limit auf.",
+      "financeOperations": "Free: 150 Buchungen pro Monat. Abo im Konto hebt das Limit auf.",
+      "financeCategories": "Free: 15 Budgetkategorien. Abo im Konto hebt das Limit auf.",
+      "meals": "Free speichert Mahlzeiten für heute und 30 Tage. Abo öffnet das ganze Tagebuch.",
+      "sessions": "Free: 3 Geräte. Abo im Konto hebt das Limit auf."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Dieses Konto ist als Admin unbegrenzt. Die Buttons unten nur zum Stripe-Test.",
@@ -2065,7 +2078,7 @@
       "billed": "Keine Karte.",
       "includes": [
         "Tagesaufgaben, 3·7·30-Review, Notizen, Habits, Budget und Essenstagebuch",
-        "Limits: 20 Materialien, 45 Aufgaben/Monat, 3 Habits, 20 Notizen, Essen 7 Tage, 2 Geräte",
+        "Limits: 100 Materialien, 300 Aufgaben/Monat, 7 Habits, 100 Notizen, Essen 30 Tage, 3 Geräte",
         "Kalorien und Ausgaben trägst du per Hand ein"
       ],
       "limits": [],
@@ -2337,7 +2350,7 @@
           "Öffne Mindkeep, wenn eine Wiederholung fällig ist, und versuch dich zu erinnern, bevor du nachschaust.",
           "Hak die Wiederholung ab. Die nächste ist schon geplant."
         ],
-        "plan": "Free umfasst bis zu 20 Materialien und 3 Kategorien. Plus und Pro heben die Grenzen auf.",
+        "plan": "Free umfasst bis zu 100 Materialien und 10 Kategorien. Plus und Pro heben die Grenzen auf.",
         "faq": [
           {
             "q": "Warum feste Abstände statt eines Algorithmus?",
@@ -2383,7 +2396,7 @@
           "Füg Mahlzeiten im Laufe des Tages hinzu, per Hand oder in Pro per Foto.",
           "Schau dir den Tagesring und den Verlauf an, um zu sehen, wie die Woche lief."
         ],
-        "plan": "Free speichert 7 Tage Mahlzeitenverlauf. Plus den ganzen Verlauf. Pro bringt den Fotoscan dazu.",
+        "plan": "Free speichert 30 Tage Mahlzeitenverlauf. Plus den ganzen Verlauf. Pro bringt den Fotoscan dazu.",
         "faq": [
           {
             "q": "Wie funktioniert der Fotoscan?",
@@ -2429,7 +2442,7 @@
           "Erfasse Einnahmen und Ausgaben, wenn sie anfallen, oder fotografier in Pro den Bon.",
           "Schau dir den Monat nach Währung und Kategorie an, um zu sehen, was du ändern willst."
         ],
-        "plan": "Free umfasst 25 Buchungen im Monat und 5 Kategorien. Plus und Pro heben die Grenzen auf, Pro bringt den Belegscan dazu.",
+        "plan": "Free umfasst 150 Buchungen im Monat und 15 Kategorien. Plus und Pro heben die Grenzen auf, Pro bringt den Belegscan dazu.",
         "faq": [
           {
             "q": "Rechnet Mindkeep Währungen um?",
@@ -2475,7 +2488,7 @@
           "Kopier einen Tag auf andere Tage oder füg eine Liste ein, wenn sich die Woche wiederholt.",
           "Hak Aufgaben ab und sieh zu, wie jeder Tag 100 % erreicht."
         ],
-        "plan": "Free umfasst 45 Aufgaben im Monat, 3 Gewohnheiten und 20 Notizen. Plus und Pro heben die Grenzen auf.",
+        "plan": "Free umfasst 300 Aufgaben im Monat, 7 Gewohnheiten und 100 Notizen. Plus und Pro heben die Grenzen auf.",
         "faq": [
           {
             "q": "Kann ich mehrere Tage im Voraus planen?",
@@ -2488,6 +2501,144 @@
           {
             "q": "Gibt es Erinnerungen?",
             "a": "Ja. Wichtige Aufgaben und fällige Wiederholungen erscheinen in den Benachrichtigungen auf der Website."
+          }
+        ]
+      },
+      "habit-tracker": {
+        "nav": "Habit Tracker",
+        "seoTitle": "Habit Tracker mit 30-Tage-Raster und Serien · Mindkeep",
+        "description": "Verfolge tägliche Gewohnheiten in einem einfachen Monatsraster, sieh Serien und Fortschritt und hake Gewohnheiten neben deinen Aufgaben ab. Kostenlos bis 7 Gewohnheiten.",
+        "eyebrow": "Gewohnheiten",
+        "title": "Ein Habit Tracker, den du weiter benutzt",
+        "lead": "Ein Kästchen pro Tag, der ganze Monat auf einen Blick. Eine Gewohnheit ist in einer Sekunde abgehakt, die Serie wächst, und deine Gewohnheiten stehen neben den Aufgaben des Tages statt in einer anderen App.",
+        "points": [
+          {
+            "title": "Ein Tipp pro Tag",
+            "text": "Jede Gewohnheit hat ein Monatsraster. Tippe auf das heutige Kästchen zum Abhaken, noch einmal zum Rückgängigmachen."
+          },
+          {
+            "title": "Serien und Fortschritt",
+            "text": "Sieh deine aktuelle Serie, wie viele Tage du diesen Monat geschafft hast und wie viel vom Monat erledigt ist."
+          },
+          {
+            "title": "30 Tage zum Festigen",
+            "text": "Hat eine Gewohnheit 30 abgehakte Tage, wird sie als gefestigt angezeigt – sie ist Teil deiner Routine geworden."
+          },
+          {
+            "title": "Neben deinem Tag",
+            "text": "Noch offene Gewohnheiten erscheinen auf dem Startbildschirm bei den Aufgaben und Wiederholungen von heute, so vergisst du sie kaum."
+          }
+        ],
+        "steps": [
+          "Füge eine Gewohnheit hinzu, zum Beispiel 20 Minuten Spazierengehen.",
+          "Hake das heutige Kästchen ab, wenn es erledigt ist.",
+          "Schau auf den Monat, erkenne Lücken und halte die Serie."
+        ],
+        "plan": "Kostenlos sind 7 Gewohnheiten enthalten. Plus und Pro heben die Grenze auf.",
+        "faq": [
+          {
+            "q": "Was, wenn ich einen Tag verpasse?",
+            "a": "Das Kästchen bleibt leer und die Serie beginnt neu, aber jeder geschaffte Tag zählt weiter im Monat."
+          },
+          {
+            "q": "Kann ich einen vergangenen Tag abhaken?",
+            "a": "Ja, jeder vergangene Tag des Monats lässt sich abhaken oder wieder öffnen. Zukünftige Tage bleiben gesperrt."
+          },
+          {
+            "q": "Funktioniert es auf dem Handy?",
+            "a": "Ja. Dieselben Gewohnheiten sind in der MindKeep-App für iPhone und Android, mit einem Konto."
+          }
+        ]
+      },
+      "to-do-list": {
+        "nav": "To-do-Liste",
+        "seoTitle": "To-do-Liste mit Zeitschätzung und Erinnerungen · Mindkeep",
+        "description": "Eine To-do-Liste für jeden Tag: Aufgaben mit Minuten, Wichtiges oben, große Aufgaben in Teilen und Tage zum Kopieren. Kostenlos 300 Aufgaben im Monat.",
+        "eyebrow": "Aufgaben",
+        "title": "Eine To-do-Liste, die weiß, wie lange alles dauert",
+        "lead": "Schreib die Aufgaben von heute mit den Minuten auf, die sie brauchen, und sieh vor Tagesbeginn, ob alles passt. Wichtige Aufgaben bleiben oben, große werden in Teile zerlegt.",
+        "points": [
+          {
+            "title": "Minuten für jede Aufgabe",
+            "text": "Gib eine Zeitschätzung an und sieh die Tagessumme – keine zehn Stunden Arbeit mehr in einem Acht-Stunden-Tag."
+          },
+          {
+            "title": "Wichtiges oben",
+            "text": "Markiere eine Aufgabe als wichtig, damit sie oben steht und dich erinnert."
+          },
+          {
+            "title": "Teile für große Aufgaben",
+            "text": "Teile eine Aufgabe auf und hake die Teile einzeln ab, zum Beispiel vier Blöcke à 25 Minuten."
+          },
+          {
+            "title": "Kopieren und wiederholen",
+            "text": "Kopiere einen Tag auf andere Tage oder füge eine ganze Liste auf einmal ein, wenn sich der Plan wiederholt."
+          }
+        ],
+        "steps": [
+          "Füge die Aufgaben von heute mit ihrer Dauer hinzu.",
+          "Markiere die wichtigste.",
+          "Hake ab, was erledigt ist; Offenes bleibt als überfällig an seinem Tag."
+        ],
+        "plan": "Kostenlos sind 300 Aufgaben im Monat enthalten. Plus und Pro heben die Grenze auf.",
+        "faq": [
+          {
+            "q": "Gibt es eine Wochen- oder Monatsansicht?",
+            "a": "Ja. Am Computer gibt es ein Wochenboard und eine Monatsansicht, am Handy planst du jeden Tag des Monats."
+          },
+          {
+            "q": "Wandern offene Aufgaben auf morgen?",
+            "a": "Nein. Sie bleiben an ihrem Tag und werden als überfällig angezeigt – du entscheidest, was damit passiert."
+          },
+          {
+            "q": "Kann ich es am Handy nutzen?",
+            "a": "Ja. MindKeep für iPhone und Android nutzt dasselbe Konto: Eine am Computer angelegte Aufgabe erscheint auf dem Handy."
+          }
+        ]
+      },
+      "study-planner": {
+        "nav": "Lernplaner",
+        "seoTitle": "Lernplaner mit Wiederholungen an Tag 3, 7 und 30 · Mindkeep",
+        "description": "Plane Lerneinheiten als Aufgaben, speichere den Stoff und erhalte Wiederholungen an festen Tagen 3, 7 und 30. Ein ruhiger Lernplaner für Schule, Studium und Sprachen.",
+        "eyebrow": "Lernen",
+        "title": "Ein Lernplaner, der sich die Wiederholungen für dich merkt",
+        "lead": "Plane, wann du lernst, speichere den Stoff – und MindKeep trägt die Wiederholungen an Tag 3, 7 und 30 in deinen Kalender ein. Lernplan und Gedächtnis an einem Ort.",
+        "points": [
+          {
+            "title": "Lerneinheiten als Aufgaben",
+            "text": "Plane Einheiten mit Minuten und teile lange in konzentrierte Teile, zum Beispiel 25-Minuten-Blöcke."
+          },
+          {
+            "title": "Wiederholungen an festen Tagen",
+            "text": "Jedes gespeicherte Thema kommt nach 3, 7 und 30 Tagen wieder. Die Termine verschieben sich nie, so lassen sich Prüfungen und volle Wochen gut planen."
+          },
+          {
+            "title": "Ein Wiederholungskalender",
+            "text": "Sieh, welche Themen an welchem Tag des Monats fällig sind und was überfällig ist."
+          },
+          {
+            "title": "Fragen und Code",
+            "text": "Füge eine Frage mit verdeckter Antwort zum Selbsttest hinzu und Codeblöcke für Programmiernotizen."
+          }
+        ],
+        "steps": [
+          "Plane die Lerneinheiten dieser Woche als Aufgaben.",
+          "Speichere nach jeder Einheit das Thema als Lernstoff in einer Kategorie.",
+          "Öffne jeden Tag Wiederholen und geh durch, was fällig ist."
+        ],
+        "plan": "Kostenlos sind bis zu 100 Lernstoffe, 10 Kategorien und 300 Aufgaben im Monat enthalten. Plus und Pro heben die Grenzen auf.",
+        "faq": [
+          {
+            "q": "Für wen ist das?",
+            "a": "Für Studierende, Sprachlernende und alle, die sich auf Prüfungen oder einen neuen Job vorbereiten und regelmäßig wiederholen wollen – ohne Karteikartenstapel."
+          },
+          {
+            "q": "Ist das eine Karteikarten-App?",
+            "a": "Nicht ganz. Du speicherst Themen mit Notizen, Links und optional einer Frage, und MindKeep plant, wann du sie wiederholst."
+          },
+          {
+            "q": "Kann ich Themen nach Fächern ordnen?",
+            "a": "Ja. Ordne Themen Kategorien für Fächer oder Kurse zu."
           }
         ]
       }
@@ -2533,5 +2684,11 @@
       "signIn": "Melde dich mit deinem mindkeep.cloud-Konto an oder erstelle eines in der App.",
       "choose": "Behalte die Bereiche, die du brauchst. Der Rest bleibt ausgeblendet."
     }
+  },
+  "trial": {
+    "note": "Jedes neue Konto bekommt Plus 14 Tage kostenlos. Ohne Karte. Danach bleibst du bei Free und behältst alles.",
+    "until": "Plus ist bis {{date}} kostenlos. Danach bleibst du bei Free und behältst alle Daten.",
+    "keep": "Plus behalten",
+    "badge": "14 Tage Plus kostenlos"
   }
 }

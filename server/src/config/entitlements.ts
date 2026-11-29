@@ -1,17 +1,25 @@
 import { AppError } from '@/utils/AppError.js';
 
 export const FREE_LIMITS = {
-  materials: 20,
-  reviewCategories: 3,
-  habits: 3,
-  notes: 20,
-  tasksPerMonth: 45,
-  financeOperationsPerMonth: 25,
-  financeCategories: 5,
-  mealHistoryDays: 7,
-  weightHistoryDays: 30,
-  sessions: 2,
+  materials: 100,
+  reviewCategories: 10,
+  habits: 7,
+  notes: 100,
+  tasksPerMonth: 300,
+  financeOperationsPerMonth: 150,
+  financeCategories: 15,
+  mealHistoryDays: 30,
+  weightHistoryDays: 90,
+  sessions: 3,
 } as const;
+
+/** Every account gets Plus for this many days (set by the database default on User.trialEndsAt). */
+export const TRIAL_DAYS = 14;
+
+/** The free Plus trial is running. */
+export function trialActive(trialEndsAt: Date | null | undefined, now: number = Date.now()): boolean {
+  return Boolean(trialEndsAt && trialEndsAt.getTime() > now);
+}
 
 export type PlanFeature =
   | 'materials'

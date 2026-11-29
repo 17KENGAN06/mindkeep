@@ -170,7 +170,14 @@
     "emptyTodayTitle": "Nic na dziś",
     "emptyTodayDescription": "Wróć, gdy nadejdzie kolejny stały dzień powtórki.",
     "emptyUpcomingTitle": "Brak nadchodzących powtórek",
-    "emptyUpcomingDescription": "Dodaj materiały, żeby utworzyć harmonogram 3 / 7 / 30 dni."
+    "emptyUpcomingDescription": "Dodaj materiały, żeby utworzyć harmonogram 3 / 7 / 30 dni.",
+    "dueNow": "Do powtórki teraz",
+    "allDoneTitle": "Wszystko powtórzone",
+    "allDoneBody": "Następna powtórka przyjdzie w swoim dniu. Dodaj, czego nauczyłeś się dziś.",
+    "howTitle": "Jak to działa",
+    "howBody": "Dodaj, czego nauczyłeś się dziś: notatkę, link lub własne słowa. MindKeep przypomni o tym w dniu 3, 7 i 30, żeby zostało w pamięci.",
+    "showAll": "Pokaż wszystkie ({{count}})",
+    "showLess": "Pokaż mniej"
   },
   "calendar": {
     "title": "Kalendarz powtórek",
@@ -514,6 +521,12 @@
       "contentRequired": "Napisz notatkę",
       "contentMax": "Notatka jest zbyt długa",
       "url": "Podaj poprawny link http lub https"
+    },
+    "thought": {
+      "label": "Myśl",
+      "placeholder": "Myśl, pomysł, zdanie do zapamiętania…",
+      "save": "Zapisz myśl",
+      "saved": "Myśl zapisana"
     }
   },
   "notifications": {
@@ -1142,7 +1155,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Bez limitu",
     "limitReached": "Limit Free. Otwórz Konto, aby wykupić subskrypcję.",
-    "mealsHint": "Posiłki: dziś i 7 dni. Wykres wagi: 30 dni.",
+    "mealsHint": "Posiłki: dziś i 30 dni. Wykres wagi: 90 dni.",
     "features": {
       "materials": "Materiały",
       "reviewCategories": "Kategorie powtórek",
@@ -1154,15 +1167,15 @@
       "sessions": "Urządzenia"
     },
     "limits": {
-      "materials": "Free: 20 aktywnych materiałów. Subskrypcja w Koncie zdejmuje limit.",
-      "reviewCategories": "Free: 3 kategorie powtórek. Subskrypcja w Koncie zdejmuje limit.",
-      "habits": "Free: 3 nawyki. Subskrypcja w Koncie zdejmuje limit.",
-      "notes": "Free: 20 notatek. Subskrypcja w Koncie zdejmuje limit.",
-      "tasks": "Free: 45 zadań miesięcznie. Subskrypcja w Koncie zdejmuje limit.",
-      "financeOperations": "Free: 25 operacji miesięcznie. Subskrypcja w Koncie zdejmuje limit.",
-      "financeCategories": "Free: 5 kategorii budżetu. Subskrypcja w Koncie zdejmuje limit.",
-      "meals": "Free zapisuje posiłki z dziś i 7 dni. Subskrypcja otwiera cały dziennik.",
-      "sessions": "Free: 2 urządzenia. Subskrypcja w Koncie zdejmuje limit."
+      "materials": "Free: 100 aktywnych materiałów. Subskrypcja w Koncie zdejmuje limit.",
+      "reviewCategories": "Free: 10 kategorii powtórek. Subskrypcja w Koncie zdejmuje limit.",
+      "habits": "Free: 7 nawyków. Subskrypcja w Koncie zdejmuje limit.",
+      "notes": "Free: 100 notatek. Subskrypcja w Koncie zdejmuje limit.",
+      "tasks": "Free: 300 zadań miesięcznie. Subskrypcja w Koncie zdejmuje limit.",
+      "financeOperations": "Free: 150 operacji miesięcznie. Subskrypcja w Koncie zdejmuje limit.",
+      "financeCategories": "Free: 15 kategorii budżetu. Subskrypcja w Koncie zdejmuje limit.",
+      "meals": "Free zapisuje posiłki z dziś i 30 dni. Subskrypcja otwiera cały dziennik.",
+      "sessions": "Free: 3 urządzenia. Subskrypcja w Koncie zdejmuje limit."
     },
     "adminUnlimited": "Admin",
     "adminHint": "To konto nie ma limitów jako admin. Przyciski poniżej tylko do testu Stripe.",
@@ -1189,15 +1202,15 @@
       "usageLead": "Obecne limity tego konta.",
       "limitReached": "Limit Free.",
       "limits": {
-        "materials": "Free: 20 aktywnych materiałów.",
-        "reviewCategories": "Free: 3 kategorie powtórek.",
-        "habits": "Free: 3 nawyki.",
-        "notes": "Free: 20 notatek.",
-        "tasks": "Free: 45 zadań miesięcznie.",
-        "financeOperations": "Free: 25 operacji miesięcznie.",
-        "financeCategories": "Free: 5 kategorii budżetu.",
-        "meals": "Free zapisuje posiłki z dziś i 7 dni.",
-        "sessions": "Free: 2 urządzenia."
+        "materials": "Free: 100 aktywnych materiałów.",
+        "reviewCategories": "Free: 10 kategorii powtórek.",
+        "habits": "Free: 7 nawyków.",
+        "notes": "Free: 100 notatek.",
+        "tasks": "Free: 300 zadań miesięcznie.",
+        "financeOperations": "Free: 150 operacji miesięcznie.",
+        "financeCategories": "Free: 15 kategorii budżetu.",
+        "meals": "Free zapisuje posiłki z dziś i 30 dni.",
+        "sessions": "Free: 3 urządzenia."
       }
     },
     "cancelCta": "Zatrzymaj odnawianie",
@@ -1243,9 +1256,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "płatność co miesiąc",
       "freeCaps": {
-        "study": "20 materiałów · 45 zadań / miesiąc · 3 kategorie powtórek",
-        "life": "3 nawyki · 20 notatek · 5 kategorii budżetu",
-        "body": "25 wpisów finansów / miesiąc · posiłki 7 dni · 2 urządzenia"
+        "study": "100 materiałów · 300 zadań / miesiąc · 10 kategorii powtórek",
+        "life": "7 nawyków · 100 notatek · 15 kategorii budżetu",
+        "body": "150 wpisów finansów / miesiąc · posiłki 30 dni · 3 urządzenia"
       }
     }
   },
@@ -1270,9 +1283,11 @@
       "note": "Myśl lub notatka",
       "material": "Powtórki 3 · 7 · 30",
       "expense": "Prosto do budżetu",
-      "nutrition": "Posiłki, kalorie, zdjęcie"
+      "nutrition": "Posiłki, kalorie, zdjęcie",
+      "thought": "Sam tekst"
     },
-    "nutrition": "Odżywianie"
+    "nutrition": "Odżywianie",
+    "thought": "Myśl"
   },
   "hub": {
     "tasksToday": "Dziś: {{count}}",
@@ -1454,5 +1469,11 @@
     "title": "Analiza zdjęcia przez Google Gemini",
     "body": "Aby oszacować posiłek lub odczytać paragon, MindKeep wysyła zdjęcie (i to, co napisałeś o posiłku) przez nasz serwer do Google Gemini — usługi AI od Google. Służy ono tylko do uzyskania wyniku. MindKeep nie przechowuje zdjęcia i nic nie jest wysyłane, dopóki na to nie pozwolisz.",
     "allow": "Zezwól"
+  },
+  "trial": {
+    "note": "Każde nowe konto dostaje Plus za darmo na 14 dni. Bez karty. Potem zostajesz na Free i zachowujesz wszystko.",
+    "until": "Plus jest darmowy do {{date}}. Potem zostajesz na Free i zachowujesz wszystkie dane.",
+    "keep": "Zachowaj Plus",
+    "badge": "14 dni Plus za darmo"
   }
 }

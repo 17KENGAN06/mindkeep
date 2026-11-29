@@ -615,9 +615,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "płatność co miesiąc",
       "freeCaps": {
-        "study": "20 materiałów · 45 zadań / miesiąc · 3 kategorie powtórek",
-        "life": "3 nawyki · 20 notatek · 5 kategorii budżetu",
-        "body": "25 wpisów finansów / miesiąc · posiłki 7 dni · 2 urządzenia"
+        "study": "100 materiałów · 300 zadań / miesiąc · 10 kategorii powtórek",
+        "life": "7 nawyków · 100 notatek · 15 kategorii budżetu",
+        "body": "150 wpisów finansów / miesiąc · posiłki 30 dni · 3 urządzenia"
       }
     }
   },
@@ -1311,7 +1311,20 @@
     "emptyTodayTitle": "Nic na dziś",
     "emptyTodayDescription": "Wróć, gdy nadejdzie kolejny stały dzień powtórki.",
     "emptyUpcomingTitle": "Brak nadchodzących powtórek",
-    "emptyUpcomingDescription": "Dodaj materiały, żeby utworzyć harmonogram 3 / 7 / 30 dni."
+    "emptyUpcomingDescription": "Dodaj materiały, żeby utworzyć harmonogram 3 / 7 / 30 dni.",
+    "dueNow": "Do powtórki teraz",
+    "allDoneTitle": "Wszystko powtórzone",
+    "allDoneBody": "Następna powtórka przyjdzie w swoim dniu. Dodaj, czego nauczyłeś się dziś.",
+    "howTitle": "Jak to działa",
+    "howBody": "Dodaj, czego nauczyłeś się dziś: notatkę, link lub własne słowa. MindKeep przypomni o tym w dniu 3, 7 i 30, żeby zostało w pamięci.",
+    "showAll": "Pokaż wszystkie ({{count}})",
+    "showLess": "Pokaż mniej",
+    "tabs": {
+      "today": "Dziś",
+      "calendar": "Kalendarz",
+      "materials": "Materiały",
+      "categories": "Kategorie"
+    }
   },
   "notifications": {
     "title": "Powiadomienia",
@@ -1402,7 +1415,7 @@
   },
   "seo": {
     "titles": {
-      "home": "Mindkeep — planer dnia, powtórki rozłożone w czasie i licznik kalorii",
+      "home": "Mindkeep — planer dnia, lista zadań i tracker nawyków",
       "login": "Zaloguj się · Mindkeep",
       "register": "Zacznij za darmo · Mindkeep",
       "dashboard": "Przegląd · Mindkeep",
@@ -1443,7 +1456,7 @@
       "app": "Aplikacja MindKeep na iPhone’a i Androida: planer, nawyki i budżet · Mindkeep"
     },
     "descriptions": {
-      "home": "Cały dzień w jednym miejscu: zadania, powtórki w 3., 7. i 30. dniu, notatki, nawyki, licznik kalorii i wody oraz budżet w wielu walutach. Start za darmo.",
+      "home": "Planer dnia, lista zadań i tracker nawyków z powtórkami w 3., 7. i 30. dniu, kaloriami, wodą i budżetem. W przeglądarce, na iPhonie i Androidzie. Start za darmo.",
       "plans": "Porównaj plany Mindkeep: Free, Plus i Pro. Limity każdego planu, ceny miesięczne i roczne oraz co obejmuje skan jedzenia AI w Pro.",
       "guide": "Jak korzystać z Mindkeep: wybierz moduły, planuj zadania, powtarzaj materiał w 3., 7. i 30. dniu, śledź kalorie, nawyki i budżet.",
       "blog": "Praktyczne artykuły o pamięci, skupieniu, odżywianiu i pieniądzach: powtórki rozłożone w czasie, nauka słówek, Pomodoro, zasada 80/20, liczenie kalorii i wydatki.",
@@ -1919,7 +1932,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Bez limitu",
     "limitReached": "Limit Free. Otwórz Konto, aby wykupić subskrypcję.",
-    "mealsHint": "Posiłki: dziś i 7 dni. Wykres wagi: 30 dni.",
+    "mealsHint": "Posiłki: dziś i 30 dni. Wykres wagi: 90 dni.",
     "features": {
       "materials": "Materiały",
       "reviewCategories": "Kategorie powtórek",
@@ -1931,15 +1944,15 @@
       "sessions": "Urządzenia"
     },
     "limits": {
-      "materials": "Free: 20 aktywnych materiałów. Subskrypcja w Koncie zdejmuje limit.",
-      "reviewCategories": "Free: 3 kategorie powtórek. Subskrypcja w Koncie zdejmuje limit.",
-      "habits": "Free: 3 nawyki. Subskrypcja w Koncie zdejmuje limit.",
-      "notes": "Free: 20 notatek. Subskrypcja w Koncie zdejmuje limit.",
-      "tasks": "Free: 45 zadań miesięcznie. Subskrypcja w Koncie zdejmuje limit.",
-      "financeOperations": "Free: 25 operacji miesięcznie. Subskrypcja w Koncie zdejmuje limit.",
-      "financeCategories": "Free: 5 kategorii budżetu. Subskrypcja w Koncie zdejmuje limit.",
-      "meals": "Free zapisuje posiłki z dziś i 7 dni. Subskrypcja otwiera cały dziennik.",
-      "sessions": "Free: 2 urządzenia. Subskrypcja w Koncie zdejmuje limit."
+      "materials": "Free: 100 aktywnych materiałów. Subskrypcja w Koncie zdejmuje limit.",
+      "reviewCategories": "Free: 10 kategorii powtórek. Subskrypcja w Koncie zdejmuje limit.",
+      "habits": "Free: 7 nawyków. Subskrypcja w Koncie zdejmuje limit.",
+      "notes": "Free: 100 notatek. Subskrypcja w Koncie zdejmuje limit.",
+      "tasks": "Free: 300 zadań miesięcznie. Subskrypcja w Koncie zdejmuje limit.",
+      "financeOperations": "Free: 150 operacji miesięcznie. Subskrypcja w Koncie zdejmuje limit.",
+      "financeCategories": "Free: 15 kategorii budżetu. Subskrypcja w Koncie zdejmuje limit.",
+      "meals": "Free zapisuje posiłki z dziś i 30 dni. Subskrypcja otwiera cały dziennik.",
+      "sessions": "Free: 3 urządzenia. Subskrypcja w Koncie zdejmuje limit."
     },
     "adminUnlimited": "Admin",
     "adminHint": "To konto nie ma limitów jako admin. Przyciski poniżej tylko do testu Stripe.",
@@ -2065,7 +2078,7 @@
       "billed": "Bez karty.",
       "includes": [
         "Zadania dnia, powtórki 3·7·30, notatki, nawyki, budżet i dziennik posiłków",
-        "Limity: 20 materiałów, 45 zadań/mies., 3 nawyki, 20 notatek, posiłki 7 dni, 2 urządzenia",
+        "Limity: 100 materiałów, 300 zadań/mies., 7 nawyków, 100 notatek, posiłki 30 dni, 3 urządzenia",
         "Kalorie i wydatki wpisujesz ręcznie"
       ],
       "limits": [],
@@ -2337,7 +2350,7 @@
           "Gdy przyjdzie powtórka, otwórz Mindkeep i spróbuj przypomnieć sobie, zanim zajrzysz.",
           "Oznacz powtórkę jako zrobioną. Kolejna jest już zaplanowana."
         ],
-        "plan": "Free obejmuje do 20 materiałów i 3 kategorie. Plus i Pro znoszą limity.",
+        "plan": "Free obejmuje do 100 materiałów i 10 kategorii. Plus i Pro znoszą limity.",
         "faq": [
           {
             "q": "Dlaczego stałe odstępy, a nie algorytm?",
@@ -2383,7 +2396,7 @@
           "Dodawaj posiłki w ciągu dnia — ręcznie albo, w Pro, ze zdjęcia.",
           "Sprawdzaj pierścień dnia i historię, aby zobaczyć, jak minął tydzień."
         ],
-        "plan": "Free przechowuje 7 dni historii posiłków. Plus — całą historię. Pro dodaje skan ze zdjęcia.",
+        "plan": "Free przechowuje 30 dni historii posiłków. Plus — całą historię. Pro dodaje skan ze zdjęcia.",
         "faq": [
           {
             "q": "Jak działa skan ze zdjęcia?",
@@ -2429,7 +2442,7 @@
           "Dodawaj przychody i wydatki na bieżąco albo zrób zdjęcie paragonu w Pro.",
           "Przeglądaj miesiąc według walut i kategorii, aby zobaczyć, co zmienić."
         ],
-        "plan": "Free obejmuje 25 operacji miesięcznie i 5 kategorii. Plus i Pro znoszą limity, Pro dodaje skan paragonów.",
+        "plan": "Free obejmuje 150 operacji miesięcznie i 15 kategorii. Plus i Pro znoszą limity, Pro dodaje skan paragonów.",
         "faq": [
           {
             "q": "Czy Mindkeep przelicza waluty?",
@@ -2475,7 +2488,7 @@
           "Skopiuj dzień na inne dni albo wklej listę, gdy tydzień się powtarza.",
           "Odhaczaj zadania i patrz, jak każdy dzień dochodzi do 100%."
         ],
-        "plan": "Free obejmuje 45 zadań miesięcznie, 3 nawyki i 20 notatek. Plus i Pro znoszą limity.",
+        "plan": "Free obejmuje 300 zadań miesięcznie, 7 nawyków i 100 notatek. Plus i Pro znoszą limity.",
         "faq": [
           {
             "q": "Czy mogę planować kilka dni naprzód?",
@@ -2488,6 +2501,144 @@
           {
             "q": "Czy są przypomnienia?",
             "a": "Tak. Ważne zadania i dzisiejsze powtórki pojawiają się w powiadomieniach na stronie."
+          }
+        ]
+      },
+      "habit-tracker": {
+        "nav": "Tracker nawyków",
+        "seoTitle": "Tracker nawyków z siatką na 30 dni i seriami · Mindkeep",
+        "description": "Śledź codzienne nawyki na prostej siatce miesiąca, oglądaj serie i postępy i odhaczaj je obok zadań. Za darmo do 7 nawyków.",
+        "eyebrow": "Nawyki",
+        "title": "Tracker nawyków, którego nie porzucisz",
+        "lead": "Jedno pole dziennie i cały miesiąc na jednym ekranie. Odhaczasz nawyk w sekundę, seria rośnie, a nawyki są obok zadań na dziś, a nie w osobnej aplikacji.",
+        "points": [
+          {
+            "title": "Jedno dotknięcie dziennie",
+            "text": "Każdy nawyk ma swoją siatkę miesiąca. Dotknij dzisiejszego pola, aby odhaczyć, i jeszcze raz, aby cofnąć."
+          },
+          {
+            "title": "Serie i postęp",
+            "text": "Zobacz aktualną serię, ile dni udało się w tym miesiącu i jaka część miesiąca jest zrobiona."
+          },
+          {
+            "title": "30 dni do utrwalenia",
+            "text": "Gdy nawyk ma 30 odhaczonych dni, jest oznaczony jako utrwalony – stał się częścią rutyny."
+          },
+          {
+            "title": "Obok Twojego dnia",
+            "text": "Nieodhaczone nawyki widać na ekranie głównym razem z zadaniami i powtórkami na dziś, więc trudno o nich zapomnieć."
+          }
+        ],
+        "steps": [
+          "Dodaj nawyk, który chcesz utrzymać, np. 20 minut spaceru.",
+          "Odhacz dzisiejsze pole, gdy go wykonasz.",
+          "Patrz na miesiąc, zauważaj luki i podtrzymuj serię."
+        ],
+        "plan": "Wersja darmowa obejmuje 7 nawyków. Plus i Pro znoszą limit.",
+        "faq": [
+          {
+            "q": "Co jeśli opuszczę dzień?",
+            "a": "Pole zostaje puste, a seria zaczyna się od nowa, ale każdy wykonany dzień nadal liczy się w miesiącu."
+          },
+          {
+            "q": "Czy mogę odhaczyć miniony dzień?",
+            "a": "Tak, każdy miniony dzień miesiąca można odhaczyć lub odznaczyć. Przyszłe dni są zamknięte."
+          },
+          {
+            "q": "Czy działa na telefonie?",
+            "a": "Tak. Te same nawyki są w aplikacji MindKeep na iPhone’a i Androida, z jednym kontem."
+          }
+        ]
+      },
+      "to-do-list": {
+        "nav": "Lista zadań",
+        "seoTitle": "Lista zadań z czasem i przypomnieniami · Mindkeep",
+        "description": "Lista zadań na każdy dzień: zadania z minutami, ważne na górze, duże podzielone na części i dni do skopiowania. Za darmo 300 zadań miesięcznie.",
+        "eyebrow": "Zadania",
+        "title": "Lista zadań, która wie, ile wszystko zajmie",
+        "lead": "Zapisz dzisiejsze zadania z minutami, których potrzebują, i zobacz, czy dzień się zmieści, zanim się zacznie. Ważne zostają na górze, duże dzielą się na części.",
+        "points": [
+          {
+            "title": "Minuty przy każdym zadaniu",
+            "text": "Dodaj szacowany czas i zobacz sumę dnia – koniec z planowaniem dziesięciu godzin w ośmiogodzinnym dniu."
+          },
+          {
+            "title": "Ważne na górze",
+            "text": "Oznacz zadanie jako ważne, aby było pierwsze na liście i przyszło przypomnienie."
+          },
+          {
+            "title": "Części dużych zadań",
+            "text": "Podziel zadanie i odhaczaj części po kolei, np. cztery bloki po 25 minut."
+          },
+          {
+            "title": "Kopiuj, wklej, powtarzaj",
+            "text": "Skopiuj dzień na inne dni albo wklej całą listę naraz, gdy plan się powtarza."
+          }
+        ],
+        "steps": [
+          "Dodaj dzisiejsze zadania z czasem, jaki zajmą.",
+          "Oznacz najważniejsze.",
+          "Odhaczaj na bieżąco; niezrobione zostają w swoim dniu jako zaległe."
+        ],
+        "plan": "Wersja darmowa obejmuje 300 zadań miesięcznie. Plus i Pro znoszą limit.",
+        "faq": [
+          {
+            "q": "Czy jest widok tygodnia lub miesiąca?",
+            "a": "Tak. Na komputerze jest tablica tygodnia i widok miesiąca, na telefonie zaplanujesz dowolny dzień miesiąca."
+          },
+          {
+            "q": "Czy niezrobione zadania przechodzą na jutro?",
+            "a": "Nie. Zostają w swoim dniu jako zaległe – Ty decydujesz, co z nimi zrobić."
+          },
+          {
+            "q": "Czy mogę korzystać na telefonie?",
+            "a": "Tak. MindKeep na iPhone’a i Androida używa tego samego konta: zadanie dodane na komputerze pojawi się na telefonie."
+          }
+        ]
+      },
+      "study-planner": {
+        "nav": "Planer nauki",
+        "seoTitle": "Planer nauki z powtórkami w 3, 7 i 30 dniu · Mindkeep",
+        "description": "Planuj sesje nauki jako zadania, zapisuj przerobiony materiał i powtarzaj w stałych dniach 3, 7 i 30. Spokojny planer nauki do szkoły, na studia i do języków.",
+        "eyebrow": "Nauka",
+        "title": "Planer nauki, który pamięta o powtórkach za Ciebie",
+        "lead": "Planuj, kiedy się uczyć, zapisuj, co przerobiłeś, a MindKeep wstawi powtórki do kalendarza w 3, 7 i 30 dniu. Plan nauki i pamięć w jednym miejscu.",
+        "points": [
+          {
+            "title": "Sesje jako zadania",
+            "text": "Planuj sesje z minutami i dziel długie na części, np. bloki po 25 minut."
+          },
+          {
+            "title": "Powtórki w stałe dni",
+            "text": "Każdy zapisany temat wraca po 3, 7 i 30 dniach. Daty się nie przesuwają, więc egzaminy i pracowite tygodnie łatwo zaplanować."
+          },
+          {
+            "title": "Kalendarz powtórek",
+            "text": "Zobacz, które tematy przypadają na każdy dzień miesiąca i co jest zaległe."
+          },
+          {
+            "title": "Pytania i kod",
+            "text": "Dodaj pytanie z ukrytą odpowiedzią, by się sprawdzić, oraz bloki kodu do notatek z programowania."
+          }
+        ],
+        "steps": [
+          "Zaplanuj sesje nauki na ten tydzień jako zadania.",
+          "Po każdej sesji zapisz temat jako materiał w kategorii.",
+          "Codziennie otwieraj Powtórki i przerabiaj to, co na dziś."
+        ],
+        "plan": "Wersja darmowa obejmuje do 100 materiałów, 10 kategorii i 300 zadań miesięcznie. Plus i Pro znoszą limity.",
+        "faq": [
+          {
+            "q": "Dla kogo to jest?",
+            "a": "Dla studentów, osób uczących się języka i każdego, kto przygotowuje się do egzaminów lub nowej pracy i chce regularnie powtarzać bez talii fiszek."
+          },
+          {
+            "q": "Czy to aplikacja z fiszkami?",
+            "a": "Nie do końca. Zapisujesz tematy z notatkami, linkami i opcjonalnym pytaniem, a MindKeep planuje, kiedy je powtórzyć."
+          },
+          {
+            "q": "Czy mogę grupować tematy według przedmiotów?",
+            "a": "Tak. Układaj tematy w kategorie według przedmiotów lub kursów."
           }
         ]
       }
@@ -2533,5 +2684,11 @@
       "signIn": "Zaloguj się na konto mindkeep.cloud lub załóż je w aplikacji.",
       "choose": "Zostaw potrzebne sekcje. Reszta nie będzie widoczna."
     }
+  },
+  "trial": {
+    "note": "Każde nowe konto dostaje Plus za darmo na 14 dni. Bez karty. Potem zostajesz na Free i zachowujesz wszystko.",
+    "until": "Plus jest darmowy do {{date}}. Potem zostajesz na Free i zachowujesz wszystkie dane.",
+    "keep": "Zachowaj Plus",
+    "badge": "14 dni Plus za darmo"
   }
 }

@@ -14,6 +14,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { AppButton, ChoiceChip } from '../../components/ui';
 import { useNotes } from '../../features/notes/useNotes';
+import { ThoughtComposer } from '../../features/notes/ThoughtComposer';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
 import { useTheme } from '../../features/theme/useTheme';
 import type { AppLanguage } from '../../i18n';
@@ -64,7 +65,8 @@ export function NotesScreen() {
       }
     >
       <Text style={[styles.subtitle, { color: colors.muted }]}>{t('notes.subtitle')}</Text>
-      <AppButton label={t('notes.create')} onPress={() => navigation.navigate('NoteCreate')} />
+      <ThoughtComposer />
+      <AppButton variant="secondary" label={t('notes.create')} onPress={() => navigation.navigate('NoteCreate')} />
 
       <TextInput
         style={[

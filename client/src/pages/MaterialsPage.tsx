@@ -1,4 +1,5 @@
 ﻿import { useMemo, useState } from 'react';
+import { ReviewTabs } from '@/components/reminders/ReviewTabs';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MaterialCard } from '@/components/materials/MaterialCard';
@@ -33,6 +34,7 @@ export function MaterialsPage() {
 
   return (
     <div className="space-y-6">
+      <ReviewTabs />
       <section className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-ink">{t('materials.title')}</h1>

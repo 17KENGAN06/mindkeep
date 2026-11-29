@@ -1,4 +1,5 @@
 ﻿import { useMemo, useState } from 'react';
+import { ReviewTabs } from '@/components/reminders/ReviewTabs';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Calendar } from '@/components/Calendar';
@@ -42,6 +43,7 @@ export function CalendarPage() {
 
   return (
     <div className="space-y-6">
+      <ReviewTabs />
       <section className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-ink">{t('calendar.title')}</h1>

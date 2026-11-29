@@ -170,7 +170,14 @@
     "emptyTodayTitle": "Rien pour aujourd'hui",
     "emptyTodayDescription": "Reviens quand le prochain jour de révision fixe arrive.",
     "emptyUpcomingTitle": "Aucune révision à venir",
-    "emptyUpcomingDescription": "Ajoute des fiches pour générer un calendrier 3 / 7 / 30 jours."
+    "emptyUpcomingDescription": "Ajoute des fiches pour générer un calendrier 3 / 7 / 30 jours.",
+    "dueNow": "À réviser maintenant",
+    "allDoneTitle": "Tout est à jour",
+    "allDoneBody": "La prochaine révision arrive le jour prévu. Ajoutez ce que vous avez appris aujourd’hui.",
+    "howTitle": "Comment ça marche",
+    "howBody": "Ajoutez ce que vous avez appris aujourd’hui : une note, un lien ou vos propres mots. MindKeep le ramène aux jours 3, 7 et 30 pour que ça reste.",
+    "showAll": "Tout afficher ({{count}})",
+    "showLess": "Afficher moins"
   },
   "calendar": {
     "title": "Calendrier des révisions",
@@ -514,6 +521,12 @@
       "contentRequired": "Écris une note",
       "contentMax": "La note est trop longue",
       "url": "Saisis un lien http ou https valide"
+    },
+    "thought": {
+      "label": "Pensée",
+      "placeholder": "Une pensée, une idée, une ligne à garder…",
+      "save": "Enregistrer la pensée",
+      "saved": "Pensée enregistrée"
     }
   },
   "notifications": {
@@ -1142,7 +1155,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Illimité",
     "limitReached": "Plafond Free atteint. Ouvrez Compte pour vous abonner.",
-    "mealsHint": "Repas : aujourd’hui plus 7 jours. Courbe de poids : 30 jours.",
+    "mealsHint": "Repas : aujourd’hui plus 30 jours. Courbe de poids : 90 jours.",
     "features": {
       "materials": "Matériaux",
       "reviewCategories": "Catégories de révision",
@@ -1154,15 +1167,15 @@
       "sessions": "Appareils"
     },
     "limits": {
-      "materials": "Free : 20 matériaux actifs. L’abonnement dans Compte enlève le plafond.",
-      "reviewCategories": "Free : 3 catégories de révision. L’abonnement dans Compte enlève le plafond.",
-      "habits": "Free : 3 habitudes. L’abonnement dans Compte enlève le plafond.",
-      "notes": "Free : 20 notes. L’abonnement dans Compte enlève le plafond.",
-      "tasks": "Free : 45 tâches par mois. L’abonnement dans Compte enlève le plafond.",
-      "financeOperations": "Free : 25 opérations par mois. L’abonnement dans Compte enlève le plafond.",
-      "financeCategories": "Free : 5 catégories budget. L’abonnement dans Compte enlève le plafond.",
-      "meals": "Free enregistre les repas d’aujourd’hui et des 7 derniers jours. L’abonnement ouvre tout le journal.",
-      "sessions": "Free : 2 appareils. L’abonnement dans Compte enlève le plafond."
+      "materials": "Free : 100 matériaux actifs. L’abonnement dans Compte enlève le plafond.",
+      "reviewCategories": "Free : 10 catégories de révision. L’abonnement dans Compte enlève le plafond.",
+      "habits": "Free : 7 habitudes. L’abonnement dans Compte enlève le plafond.",
+      "notes": "Free : 100 notes. L’abonnement dans Compte enlève le plafond.",
+      "tasks": "Free : 300 tâches par mois. L’abonnement dans Compte enlève le plafond.",
+      "financeOperations": "Free : 150 opérations par mois. L’abonnement dans Compte enlève le plafond.",
+      "financeCategories": "Free : 15 catégories budget. L’abonnement dans Compte enlève le plafond.",
+      "meals": "Free enregistre les repas d’aujourd’hui et des 30 derniers jours. L’abonnement ouvre tout le journal.",
+      "sessions": "Free : 3 appareils. L’abonnement dans Compte enlève le plafond."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Ce compte est illimité en tant qu’admin. Les boutons ci-dessous servent seulement à tester Stripe.",
@@ -1189,15 +1202,15 @@
       "usageLead": "Plafonds actuels de ce compte.",
       "limitReached": "Plafond Free atteint.",
       "limits": {
-        "materials": "Free : 20 matériaux actifs.",
-        "reviewCategories": "Free : 3 catégories de révision.",
-        "habits": "Free : 3 habitudes.",
-        "notes": "Free : 20 notes.",
-        "tasks": "Free : 45 tâches par mois.",
-        "financeOperations": "Free : 25 opérations par mois.",
-        "financeCategories": "Free : 5 catégories budget.",
-        "meals": "Free enregistre les repas d’aujourd’hui et des 7 derniers jours.",
-        "sessions": "Free : 2 appareils."
+        "materials": "Free : 100 matériaux actifs.",
+        "reviewCategories": "Free : 10 catégories de révision.",
+        "habits": "Free : 7 habitudes.",
+        "notes": "Free : 100 notes.",
+        "tasks": "Free : 300 tâches par mois.",
+        "financeOperations": "Free : 150 opérations par mois.",
+        "financeCategories": "Free : 15 catégories budget.",
+        "meals": "Free enregistre les repas d’aujourd’hui et des 30 derniers jours.",
+        "sessions": "Free : 3 appareils."
       }
     },
     "cancelCta": "Arrêter le renouvellement",
@@ -1243,9 +1256,9 @@
       "monthPrice": "4,99 €",
       "monthBilled": "prélevé chaque mois",
       "freeCaps": {
-        "study": "20 matériaux · 45 tâches / mois · 3 catégories de révision",
-        "life": "3 habitudes · 20 notes · 5 catégories budget",
-        "body": "25 opérations / mois · repas 7 jours · 2 appareils"
+        "study": "100 matériaux · 300 tâches / mois · 10 catégories de révision",
+        "life": "7 habitudes · 100 notes · 15 catégories budget",
+        "body": "150 opérations / mois · repas 30 jours · 3 appareils"
       }
     }
   },
@@ -1270,9 +1283,11 @@
       "note": "Idée ou notes",
       "material": "Révision 3 · 7 · 30",
       "expense": "Direct au budget",
-      "nutrition": "Repas, calories, photo"
+      "nutrition": "Repas, calories, photo",
+      "thought": "Juste le texte"
     },
-    "nutrition": "Nutrition"
+    "nutrition": "Nutrition",
+    "thought": "Pensée"
   },
   "hub": {
     "tasksToday": "Aujourd’hui : {{count}}",
@@ -1454,5 +1469,11 @@
     "title": "Analyse de photo par Google Gemini",
     "body": "Pour estimer un repas ou lire un ticket, MindKeep envoie ta photo (et ce que tu as écrit sur le repas) via notre serveur à Google Gemini, un service d'IA de Google. Elle sert uniquement à obtenir le résultat. MindKeep ne conserve pas la photo, et rien n'est envoyé avant que tu l'autorises.",
     "allow": "Autoriser"
+  },
+  "trial": {
+    "note": "Chaque nouveau compte reçoit Plus gratuitement pendant 14 jours. Sans carte. Ensuite vous restez sur Free et gardez tout.",
+    "until": "Plus est gratuit jusqu’au {{date}}. Ensuite vous restez sur Free et gardez toutes vos données.",
+    "keep": "Garder Plus",
+    "badge": "14 jours de Plus offerts"
   }
 }

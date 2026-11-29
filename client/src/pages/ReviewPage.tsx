@@ -1,8 +1,10 @@
 ﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Plus } from 'lucide-react';
 import { ApiError } from '@/api/client';
 import { ReminderCard } from '@/components/reminders/ReminderCard';
+import { ReviewTabs } from '@/components/reminders/ReviewTabs';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
@@ -14,60 +16,45 @@ import {
   useTodayReminders,
   useUpcomingReminders,
 } from '@/features/reminders/useReminders';
+import type { AppLanguage } from '@/i18n';
 import type { Reminder } from '@/types/reminder';
+import { formatDate } from '@/utils/date';
 
-function ReminderSection({
-  title,
-  reminders,
-  emptyTitle,
-  emptyDescription,
-  pendingId,
-  action,
-  onComplete,
-  onSkip,
-  completePending,
-  skipPending,
-  canResolve = true,
-}: {
-  title: string;
-  reminders: Reminder[] | undefined;
-  emptyTitle: string;
-  emptyDescription: string;
-  pendingId: string | null;
-  action: 'complete' | 'skip' | null;
-  onComplete: (id: string) => void;
-  onSkip: (id: string) => void;
-  completePending: boolean;
-  skipPending: boolean;
-  canResolve?: boolean;
-}) {
-  if (!reminders) return null;
+const UPCOMING_PREVIEW = 3;
 
+/** Upcoming reviews as one-line rows; the first few, the rest on demand. */
+function UpcomingList({ reminders }: { reminders: Reminder[] }) {
+  const { t, i18n } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+  const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
+  const shown = expanded ? reminders : reminders.slice(0, UPCOMING_PREVIEW);
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-semibold text-ink">
-        {title}{' '}
-        <span className="text-sm font-normal text-muted">({reminders.length})</span>
+        {t('review.upcoming')} <span className="text-sm font-normal text-muted">({reminders.length})</span>
       </h2>
-
-      {reminders.length === 0 ? (
-        <EmptyState title={emptyTitle} description={emptyDescription} />
-      ) : (
-        <div className="space-y-3">
-          {reminders.map((reminder) => (
-            <ReminderCard
-              key={reminder.id}
-              reminder={reminder}
-              isCompleting={completePending && pendingId === reminder.id && action === 'complete'}
-              isSkipping={skipPending && pendingId === reminder.id && action === 'skip'}
-              canResolve={canResolve}
-              actionsDisabled={completePending || skipPending}
-              onComplete={onComplete}
-              onSkip={onSkip}
-            />
-          ))}
-        </div>
-      )}
+      <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-panel ring-1 ring-line">
+        {shown.map((reminder) => (
+          <li key={reminder.id}>
+            <Link
+              to={`/materials/${reminder.material.id}`}
+              className="flex items-center justify-between gap-3 px-4 py-3 text-sm no-underline hover:bg-brand-50/40"
+            >
+              <span className="min-w-0 truncate font-semibold text-ink">{reminder.material.title}</span>
+              <span className="shrink-0 text-muted">{formatDate(reminder.scheduledAt, language)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {reminders.length > UPCOMING_PREVIEW ? (
+        <button
+          type="button"
+          className="text-sm font-semibold text-brand-500 hover:text-brand-400"
+          onClick={() => setExpanded((value) => !value)}
+        >
+          {expanded ? t('review.showLess') : t('review.showAll', { count: reminders.length })}
+        </button>
+      ) : null}
     </section>
   );
 }
@@ -133,22 +120,21 @@ export function ReviewPage() {
   if (isLoading) return <Loader />;
   if (isError) return <ErrorMessage message={t('auth.errors.generic')} />;
 
-  const totalOpen =
-    (overdueQuery.data?.length ?? 0) +
-    (todayQuery.data?.length ?? 0);
+  // Overdue first, then today: one list of what to review now.
+  const dueNow = [...(overdueQuery.data ?? []), ...(todayQuery.data ?? [])];
+  const upcoming = upcomingQuery.data ?? [];
+  const nothingAtAll = dueNow.length === 0 && upcoming.length === 0;
 
   return (
-    <div className="space-y-8">
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-ink">{t('review.title')}</h1>
-          <p className="mt-1 text-sm text-muted">{t('review.subtitle')}</p>
-          <p className="mt-2 text-sm font-medium text-brand-500">
-            {t('review.openCount', { count: totalOpen })}
-          </p>
-        </div>
-        <Link to="/calendar">
-          <Button variant="secondary">{t('nav.reviewCalendar')}</Button>
+    <div className="space-y-6">
+      <ReviewTabs />
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-2xl font-semibold text-ink">{t('review.title')}</h1>
+        <Link to="/materials/new">
+          <Button className="gap-2">
+            <Plus className="h-4 w-4" aria-hidden />
+            {t('materials.create')}
+          </Button>
         </Link>
       </section>
 
@@ -159,45 +145,34 @@ export function ReviewPage() {
       ) : null}
       <ErrorMessage message={errorMessage ?? undefined} />
 
-      <ReminderSection
-        title={t('review.overdue')}
-        reminders={overdueQuery.data}
-        emptyTitle={t('review.emptyOverdueTitle')}
-        emptyDescription={t('review.emptyOverdueDescription')}
-        pendingId={pendingId}
-        action={action}
-        onComplete={(id) => void handleComplete(id)}
-        onSkip={(id) => void handleSkip(id)}
-        completePending={completeReminder.isPending}
-        skipPending={skipReminder.isPending}
-      />
+      {nothingAtAll ? (
+        <EmptyState title={t('review.howTitle')} description={t('review.howBody')} />
+      ) : (
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-ink">
+            {t('review.dueNow')} <span className="text-sm font-normal text-muted">({dueNow.length})</span>
+          </h2>
+          {dueNow.length === 0 ? (
+            <EmptyState title={t('review.allDoneTitle')} description={t('review.allDoneBody')} />
+          ) : (
+            <div className="space-y-3">
+              {dueNow.map((reminder) => (
+                <ReminderCard
+                  key={reminder.id}
+                  reminder={reminder}
+                  isCompleting={completeReminder.isPending && pendingId === reminder.id && action === 'complete'}
+                  isSkipping={skipReminder.isPending && pendingId === reminder.id && action === 'skip'}
+                  actionsDisabled={completeReminder.isPending || skipReminder.isPending}
+                  onComplete={(id) => void handleComplete(id)}
+                  onSkip={(id) => void handleSkip(id)}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
-      <ReminderSection
-        title={t('review.today')}
-        reminders={todayQuery.data}
-        emptyTitle={t('review.emptyTodayTitle')}
-        emptyDescription={t('review.emptyTodayDescription')}
-        pendingId={pendingId}
-        action={action}
-        onComplete={(id) => void handleComplete(id)}
-        onSkip={(id) => void handleSkip(id)}
-        completePending={completeReminder.isPending}
-        skipPending={skipReminder.isPending}
-      />
-
-      <ReminderSection
-        title={t('review.upcoming')}
-        reminders={upcomingQuery.data}
-        emptyTitle={t('review.emptyUpcomingTitle')}
-        emptyDescription={t('review.emptyUpcomingDescription')}
-        pendingId={pendingId}
-        action={action}
-        onComplete={(id) => void handleComplete(id)}
-        onSkip={(id) => void handleSkip(id)}
-        completePending={completeReminder.isPending}
-        skipPending={skipReminder.isPending}
-        canResolve={false}
-      />
+      {upcoming.length > 0 ? <UpcomingList reminders={upcoming} /> : null}
     </div>
   );
 }

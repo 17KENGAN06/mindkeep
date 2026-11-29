@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PlanCards } from '@/components/billing/PlanCards';
+import { TrialNote } from '@/components/billing/TrialNote';
 import { SnapReveal } from '@/components/home/SnapReveal';
 import { Button } from '@/components/ui/Button';
 import { HOME_SNAP_SHELL } from '@/config/layout';
@@ -27,6 +28,7 @@ export function HomePricing() {
         <p className="mt-3 max-w-2xl text-sm text-muted sm:mt-4 sm:text-base xl:text-lg">
           {t('plans.subtitle')}
         </p>
+        <TrialNote className="mt-4" />
       </SnapReveal>
 
       <SnapReveal delay={0.1} className="mt-6 lg:mt-8">

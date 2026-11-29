@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { SectionScrollView } from '../components/SectionScrollView';
 import { AppButton, ChoiceChip } from '../components/ui';
+import { TrialBanner } from '../features/billing/TrialBanner';
 import { fonts } from '../config/fonts';
 import { mapAuthError } from '../features/auth/mapAuthError';
 import { useAuth } from '../features/auth/useAuth';
@@ -131,6 +132,7 @@ export function PlansScreen() {
   return (
     <View style={[styles.root, { backgroundColor: colors.bg }]}>
       <SectionScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.content}>
+        <TrialBanner />
         <Text style={[styles.lead, { color: colors.muted }]}>{t('iap.lead')}</Text>
 
         {notice ? <Text style={[styles.notice, { color: colors.brand }]}>{notice}</Text> : null}

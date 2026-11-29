@@ -615,9 +615,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "veloitetaan joka kuukausi",
       "freeCaps": {
-        "study": "20 materiaalia · 45 tehtävää / kk · 3 kertauskategoriaa",
-        "life": "3 tapaa · 20 muistiinpanoa · 5 budjettikategoriaa",
-        "body": "25 talousmerkintää / kk · ateriat 7 pv · 2 laitetta"
+        "study": "100 materiaalia · 300 tehtävää / kk · 10 kertauskategoriaa",
+        "life": "7 tapaa · 100 muistiinpanoa · 15 budjettikategoriaa",
+        "body": "150 talousmerkintää / kk · ateriat 30 pv · 3 laitetta"
       }
     }
   },
@@ -1311,7 +1311,20 @@
     "emptyTodayTitle": "Ei mitään tänään",
     "emptyTodayDescription": "Palaa, kun seuraava kiinteä kertauspäivä koittaa.",
     "emptyUpcomingTitle": "Ei tulevia kertauksia",
-    "emptyUpcomingDescription": "Lisää materiaaleja luodaksesi 3 / 7 / 30 päivän aikataulun."
+    "emptyUpcomingDescription": "Lisää materiaaleja luodaksesi 3 / 7 / 30 päivän aikataulun.",
+    "dueNow": "Kertaa nyt",
+    "allDoneTitle": "Kaikki kerrattu",
+    "allDoneBody": "Seuraava kertaus tulee omana päivänään. Lisää, mitä opit tänään.",
+    "howTitle": "Näin se toimii",
+    "howBody": "Lisää, mitä opit tänään: muistiinpano, linkki tai omin sanoin. MindKeep tuo sen takaisin päivinä 3, 7 ja 30, jotta se pysyy mielessä.",
+    "showAll": "Näytä kaikki ({{count}})",
+    "showLess": "Näytä vähemmän",
+    "tabs": {
+      "today": "Tänään",
+      "calendar": "Kalenteri",
+      "materials": "Materiaalit",
+      "categories": "Kategoriat"
+    }
   },
   "notifications": {
     "title": "Ilmoitukset",
@@ -1402,7 +1415,7 @@
   },
   "seo": {
     "titles": {
-      "home": "Mindkeep — päiväsuunnittelija, kertaus ja kalorilaskuri",
+      "home": "Mindkeep — päiväsuunnittelija, tehtävälista ja tavat",
       "login": "Kirjaudu · Mindkeep",
       "register": "Aloita · Mindkeep",
       "dashboard": "Yhteenveto · Mindkeep",
@@ -1443,7 +1456,7 @@
       "app": "MindKeep-sovellus iPhonelle ja Androidille: suunnittelu, tavat ja budjetti · Mindkeep"
     },
     "descriptions": {
-      "home": "Koko päivä yhdessä paikassa: tehtävät, kertaus päivinä 3, 7 ja 30, muistiinpanot, tavat, kalori- ja vesilaskuri sekä budjetti useassa valuutassa. Aloita ilmaiseksi.",
+      "home": "Päiväsuunnittelija, tehtävälista ja tapaseuranta, kertaus päivinä 3, 7 ja 30, kalorit, vesi ja budjetti. Verkossa, iPhonessa ja Androidissa. Aloita ilmaiseksi.",
       "plans": "Vertaa Mindkeepin Free-, Plus- ja Pro-tilauksia: kunkin rajat, kuukausi- ja vuosihinnat sekä mitä Pron tekoälyruokaskannaus sisältää.",
       "guide": "Näin käytät Mindkeepiä: valitse osiot, suunnittele tehtävät, kertaa päivinä 3, 7 ja 30 ja seuraa kaloreita, tapoja ja budjettia.",
       "blog": "Käytännön artikkeleita muistista, keskittymisestä, ravinnosta ja rahasta: hajautettu kertaus, sanaston oppiminen, Pomodoro, 80/20-sääntö, kalorit ja menojen seuranta.",
@@ -1919,7 +1932,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Rajaton",
     "limitReached": "Free-raja täynnä. Avaa Tili tilataksesi.",
-    "mealsHint": "Ateriat: tänään plus 7 päivää. Painokäyrä: 30 päivää.",
+    "mealsHint": "Ateriat: tänään plus 30 päivää. Painokäyrä: 90 päivää.",
     "features": {
       "materials": "Materiaalit",
       "reviewCategories": "Kertauskategoriat",
@@ -1931,15 +1944,15 @@
       "sessions": "Laitteet"
     },
     "limits": {
-      "materials": "Free: 20 aktiivista materiaalia. Tilaus Tilillä poistaa rajan.",
-      "reviewCategories": "Free: 3 kertauskategoriaa. Tilaus Tilillä poistaa rajan.",
-      "habits": "Free: 3 tapaa. Tilaus Tilillä poistaa rajan.",
-      "notes": "Free: 20 muistiinpanoa. Tilaus Tilillä poistaa rajan.",
-      "tasks": "Free: 45 tehtävää kuukaudessa. Tilaus Tilillä poistaa rajan.",
-      "financeOperations": "Free: 25 tapahtumaa kuukaudessa. Tilaus Tilillä poistaa rajan.",
-      "financeCategories": "Free: 5 budjettikategoriaa. Tilaus Tilillä poistaa rajan.",
-      "meals": "Free tallentaa ateriat tältä päivältä ja 7 päivältä. Tilaus avaa koko päiväkirjan.",
-      "sessions": "Free: 2 laitetta. Tilaus Tilillä poistaa rajan."
+      "materials": "Free: 100 aktiivista materiaalia. Tilaus Tilillä poistaa rajan.",
+      "reviewCategories": "Free: 10 kertauskategoriaa. Tilaus Tilillä poistaa rajan.",
+      "habits": "Free: 7 tapaa. Tilaus Tilillä poistaa rajan.",
+      "notes": "Free: 100 muistiinpanoa. Tilaus Tilillä poistaa rajan.",
+      "tasks": "Free: 300 tehtävää kuukaudessa. Tilaus Tilillä poistaa rajan.",
+      "financeOperations": "Free: 150 tapahtumaa kuukaudessa. Tilaus Tilillä poistaa rajan.",
+      "financeCategories": "Free: 15 budjettikategoriaa. Tilaus Tilillä poistaa rajan.",
+      "meals": "Free tallentaa ateriat tältä päivältä ja 30 päivältä. Tilaus avaa koko päiväkirjan.",
+      "sessions": "Free: 3 laitetta. Tilaus Tilillä poistaa rajan."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Tämä tili on adminina rajaton. Napit alla ovat vain Stripe-testiä varten.",
@@ -2065,7 +2078,7 @@
       "billed": "Ei korttia.",
       "includes": [
         "Päivän tehtävät, kertaus 3·7·30, muistiinpanot, tavat, budjetti ja ruokapäiväkirja",
-        "Rajat: 20 materiaalia, 45 tehtävää/kk, 3 tapaa, 20 muistiinpanoa, ateriat 7 pv, 2 laitetta",
+        "Rajat: 100 materiaalia, 300 tehtävää/kk, 7 tapaa, 100 muistiinpanoa, ateriat 30 pv, 3 laitetta",
         "Kalorit ja kulut syötät käsin"
       ],
       "limits": [],
@@ -2337,7 +2350,7 @@
           "Avaa Mindkeep, kun kertaus on vuorossa, ja yritä muistaa ennen kuin katsot.",
           "Merkitse kertaus tehdyksi. Seuraava on jo ajoitettu."
         ],
-        "plan": "Free sisältää enintään 20 materiaalia ja 3 kategoriaa. Plus ja Pro poistavat rajat.",
+        "plan": "Free sisältää enintään 100 materiaalia ja 10 kategoriaa. Plus ja Pro poistavat rajat.",
         "faq": [
           {
             "q": "Miksi kiinteät välit eikä algoritmi?",
@@ -2383,7 +2396,7 @@
           "Lisää ateriat päivän mittaan käsin tai Prossa kuvasta.",
           "Katso päivän rengasta ja historiaa nähdäksesi, miten viikko meni."
         ],
-        "plan": "Free säilyttää 7 päivän ateriahistorian. Plus koko historian. Pro lisää kuvatunnistuksen.",
+        "plan": "Free säilyttää 30 päivän ateriahistorian. Plus koko historian. Pro lisää kuvatunnistuksen.",
         "faq": [
           {
             "q": "Miten kuvatunnistus toimii?",
@@ -2429,7 +2442,7 @@
           "Lisää tulot ja menot sitä mukaa kuin niitä tulee tai kuvaa kuitti Prossa.",
           "Katso kuukautta valuutoittain ja kategorioittain nähdäksesi, mitä muuttaa."
         ],
-        "plan": "Free sisältää 25 tapahtumaa kuukaudessa ja 5 kategoriaa. Plus ja Pro poistavat rajat, Pro lisää kuittien tunnistuksen.",
+        "plan": "Free sisältää 150 tapahtumaa kuukaudessa ja 15 kategoriaa. Plus ja Pro poistavat rajat, Pro lisää kuittien tunnistuksen.",
         "faq": [
           {
             "q": "Muuntaako Mindkeep valuuttoja?",
@@ -2475,7 +2488,7 @@
           "Kopioi päivä muille päiville tai liitä lista, kun viikko toistuu.",
           "Merkitse tehtävät tehdyiksi ja katso, miten jokainen päivä yltää 100 %:iin."
         ],
-        "plan": "Free sisältää 45 tehtävää kuukaudessa, 3 tapaa ja 20 muistiinpanoa. Plus ja Pro poistavat rajat.",
+        "plan": "Free sisältää 300 tehtävää kuukaudessa, 7 tapaa ja 100 muistiinpanoa. Plus ja Pro poistavat rajat.",
         "faq": [
           {
             "q": "Voinko suunnitella useita päiviä etukäteen?",
@@ -2488,6 +2501,144 @@
           {
             "q": "Saanko muistutuksia?",
             "a": "Kyllä. Tärkeät tehtävät ja päivän kertaukset näkyvät verkkosivun ilmoituksissa."
+          }
+        ]
+      },
+      "habit-tracker": {
+        "nav": "Tapaseuranta",
+        "seoTitle": "Tapaseuranta 30 päivän ruudukolla ja putkilla · Mindkeep",
+        "description": "Seuraa päivittäisiä tapoja yksinkertaisessa kuukausiruudukossa, näe putket ja edistyminen ja kuittaa tavat tehtäviesi vieressä. Ilmainen 7 tapaan asti.",
+        "eyebrow": "Tavat",
+        "title": "Tapaseuranta, jota jaksat käyttää",
+        "lead": "Yksi ruutu päivässä ja koko kuukausi yhdellä silmäyksellä. Kuittaat tavan sekunnissa, putki kasvaa ja tavat ovat päivän tehtävien vieressä eivätkä toisessa sovelluksessa.",
+        "points": [
+          {
+            "title": "Yksi napautus päivässä",
+            "text": "Jokaisella tavalla on oma kuukausiruudukko. Napauta tämän päivän ruutua kuitataksesi ja uudelleen peruaksesi."
+          },
+          {
+            "title": "Putket ja edistyminen",
+            "text": "Näet nykyisen putken, montako päivää onnistui tässä kuussa ja kuinka suuri osa kuukaudesta on tehty."
+          },
+          {
+            "title": "30 päivää vakiintumiseen",
+            "text": "Kun tavalla on 30 kuitattua päivää, se näkyy vakiintuneena: siitä on tullut osa rutiinia."
+          },
+          {
+            "title": "Päiväsi vieressä",
+            "text": "Kuittaamattomat tavat näkyvät aloitusnäytössä tämän päivän tehtävien ja kertausten kanssa, joten niitä on vaikea unohtaa."
+          }
+        ],
+        "steps": [
+          "Lisää tapa, jonka haluat pitää, esimerkiksi 20 minuutin kävely.",
+          "Kuittaa tämän päivän ruutu, kun se on tehty.",
+          "Katso kuukautta, huomaa aukot ja pidä putki käynnissä."
+        ],
+        "plan": "Ilmaisversiossa on 7 tapaa. Plus ja Pro poistavat rajan.",
+        "faq": [
+          {
+            "q": "Entä jos jää päivä väliin?",
+            "a": "Ruutu jää tyhjäksi ja putki alkaa alusta, mutta jokainen onnistunut päivä lasketaan silti kuukauteen."
+          },
+          {
+            "q": "Voinko kuitata menneen päivän?",
+            "a": "Kyllä, jokaisen kuluneen päivän voi kuitata tai poistaa kuittauksen. Tulevat päivät ovat suljettuja."
+          },
+          {
+            "q": "Toimiiko puhelimessa?",
+            "a": "Kyllä. Samat tavat ovat MindKeep-sovelluksessa iPhonelle ja Androidille samalla tilillä."
+          }
+        ]
+      },
+      "to-do-list": {
+        "nav": "Tehtävälista",
+        "seoTitle": "Tehtävälista aika-arvioilla ja muistutuksilla · Mindkeep",
+        "description": "Tehtävälista joka päivälle: tehtävät minuutteineen, tärkeät ylimpänä, isot osiin ja päivät kopioitavissa. Ilmainen 300 tehtävään kuukaudessa.",
+        "eyebrow": "Tehtävät",
+        "title": "Tehtävälista, joka tietää, kauanko kaikki kestää",
+        "lead": "Kirjaa päivän tehtävät ja niihin tarvittavat minuutit ja näe ennen päivän alkua, mahtuuko kaikki. Tärkeät pysyvät ylimpänä, isot jaetaan osiin.",
+        "points": [
+          {
+            "title": "Minuutit jokaiselle tehtävälle",
+            "text": "Lisää aika-arvio ja näe päivän summa – ei enää kymmentä tuntia töitä kahdeksan tunnin päivään."
+          },
+          {
+            "title": "Tärkeät ylimpänä",
+            "text": "Merkitse tehtävä tärkeäksi, niin se pysyy listan kärjessä ja saat muistutuksen."
+          },
+          {
+            "title": "Osat isoille tehtäville",
+            "text": "Jaa tehtävä osiin ja kuittaa ne yksi kerrallaan, esimerkiksi neljä 25 minuutin jaksoa."
+          },
+          {
+            "title": "Kopioi, liitä, toista",
+            "text": "Kopioi päivä muille päiville tai liitä koko lista kerralla, kun suunnitelma toistuu."
+          }
+        ],
+        "steps": [
+          "Lisää päivän tehtävät ja niiden kesto.",
+          "Merkitse tärkein.",
+          "Kuittaa sitä mukaa; keskeneräiset jäävät päivälleen myöhässä oleviksi."
+        ],
+        "plan": "Ilmaisversiossa on 300 tehtävää kuukaudessa. Plus ja Pro poistavat rajan.",
+        "faq": [
+          {
+            "q": "Onko viikko- tai kuukausinäkymää?",
+            "a": "Kyllä. Tietokoneella on viikkotaulu ja kuukausinäkymä, puhelimella voit suunnitella minkä tahansa kuukauden päivän."
+          },
+          {
+            "q": "Siirtyvätkö keskeneräiset huomiselle?",
+            "a": "Eivät. Ne jäävät päivälleen ja näkyvät myöhässä olevina – sinä päätät, mitä niille tehdään."
+          },
+          {
+            "q": "Voinko käyttää puhelimella?",
+            "a": "Kyllä. MindKeep iPhonelle ja Androidille käyttää samaa tiliä: tietokoneella lisätty tehtävä näkyy puhelimessa."
+          }
+        ]
+      },
+      "study-planner": {
+        "nav": "Opiskelusuunnittelija",
+        "seoTitle": "Opiskelusuunnittelija ja kertaukset päivinä 3, 7 ja 30 · Mindkeep",
+        "description": "Suunnittele opiskelukerrat tehtävinä, tallenna opittu ja kertaa kiinteinä päivinä 3, 7 ja 30. Rauhallinen opiskelusuunnittelija kouluun, opintoihin ja kieliin.",
+        "eyebrow": "Opiskelu",
+        "title": "Opiskelusuunnittelija, joka muistaa kertaukset puolestasi",
+        "lead": "Suunnittele, milloin opiskelet, tallenna opittu, ja MindKeep lisää kertaukset kalenteriin päiville 3, 7 ja 30. Opiskelusuunnitelma ja muisti samassa paikassa.",
+        "points": [
+          {
+            "title": "Opiskelukerrat tehtävinä",
+            "text": "Suunnittele kerrat minuutteineen ja jaa pitkät osiin, esimerkiksi 25 minuutin jaksoihin."
+          },
+          {
+            "title": "Kertaukset kiinteinä päivinä",
+            "text": "Jokainen tallennettu aihe palaa 3, 7 ja 30 päivän päästä. Päivät eivät siirry, joten tentit ja kiireiset viikot on helppo suunnitella."
+          },
+          {
+            "title": "Kertauskalenteri",
+            "text": "Näet, mitkä aiheet ovat vuorossa kunakin kuukauden päivänä ja mikä on myöhässä."
+          },
+          {
+            "title": "Kysymykset ja koodi",
+            "text": "Lisää kysymys piilotetulla vastauksella itsesi testaamiseen ja koodilohkoja ohjelmointimuistiinpanoihin."
+          }
+        ],
+        "steps": [
+          "Suunnittele tämän viikon opiskelukerrat tehtävinä.",
+          "Tallenna jokaisen kerran jälkeen aihe materiaaliksi kategoriaan.",
+          "Avaa Kertaus joka päivä ja käy läpi vuorossa olevat."
+        ],
+        "plan": "Ilmaisversiossa on enintään 100 materiaalia, 10 kategoriaa ja 300 tehtävää kuukaudessa. Plus ja Pro poistavat rajat.",
+        "faq": [
+          {
+            "q": "Kenelle tämä on?",
+            "a": "Opiskelijoille, kieltä opetteleville ja kaikille, jotka valmistautuvat kokeisiin tai uuteen työhön ja haluavat kerrata säännöllisesti ilman korttipakkoja."
+          },
+          {
+            "q": "Onko tämä muistikorttisovellus?",
+            "a": "Ei aivan. Tallennat aiheita muistiinpanoineen, linkkeineen ja halutessasi kysymyksen kanssa, ja MindKeep ajoittaa kertaukset."
+          },
+          {
+            "q": "Voinko ryhmitellä aiheet oppiaineittain?",
+            "a": "Kyllä. Järjestä aiheet kategorioihin oppiaineen tai kurssin mukaan."
           }
         ]
       }
@@ -2533,5 +2684,11 @@
       "signIn": "Kirjaudu mindkeep.cloud-tililläsi tai luo tili sovelluksessa.",
       "choose": "Pidä tarvitsemasi osiot. Muut pysyvät poissa näkyvistä."
     }
+  },
+  "trial": {
+    "note": "Jokainen uusi tili saa Plusin ilmaiseksi 14 päiväksi. Korttia ei tarvita. Sen jälkeen jatkat Free-tasolla ja kaikki tiedot säilyvät.",
+    "until": "Plus on ilmainen {{date}} asti. Sen jälkeen jatkat Free-tasolla ja kaikki tiedot säilyvät.",
+    "keep": "Pidä Plus",
+    "badge": "14 päivää Plusia ilmaiseksi"
   }
 }

@@ -18,6 +18,9 @@ export type BillingStatus = {
   hasStripeCustomer: boolean;
   subscribed: boolean;
   betaTester: boolean;
+  /** Free Plus trial (caps lifted, scan stays Pro). Older APIs omit it. */
+  trialActive?: boolean;
+  trialEndsAt?: string | null;
   pendingPlan: 'PLUS' | 'PRO' | null;
   pendingInterval: 'MONTH' | 'YEAR' | null;
   pendingChangeAt: string | null;

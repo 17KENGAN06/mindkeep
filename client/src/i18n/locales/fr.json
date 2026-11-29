@@ -615,9 +615,9 @@
       "monthPrice": "4,99 €",
       "monthBilled": "prélevé chaque mois",
       "freeCaps": {
-        "study": "20 matériaux · 45 tâches / mois · 3 catégories de révision",
-        "life": "3 habitudes · 20 notes · 5 catégories budget",
-        "body": "25 opérations / mois · repas 7 jours · 2 appareils"
+        "study": "100 matériaux · 300 tâches / mois · 10 catégories de révision",
+        "life": "7 habitudes · 100 notes · 15 catégories budget",
+        "body": "150 opérations / mois · repas 30 jours · 3 appareils"
       }
     }
   },
@@ -1311,7 +1311,20 @@
     "emptyTodayTitle": "Rien pour aujourd'hui",
     "emptyTodayDescription": "Reviens quand le prochain jour de révision fixe arrive.",
     "emptyUpcomingTitle": "Aucune révision à venir",
-    "emptyUpcomingDescription": "Ajoute des fiches pour générer un calendrier 3 / 7 / 30 jours."
+    "emptyUpcomingDescription": "Ajoute des fiches pour générer un calendrier 3 / 7 / 30 jours.",
+    "dueNow": "À réviser maintenant",
+    "allDoneTitle": "Tout est à jour",
+    "allDoneBody": "La prochaine révision arrive le jour prévu. Ajoutez ce que vous avez appris aujourd’hui.",
+    "howTitle": "Comment ça marche",
+    "howBody": "Ajoutez ce que vous avez appris aujourd’hui : une note, un lien ou vos propres mots. MindKeep le ramène aux jours 3, 7 et 30 pour que ça reste.",
+    "showAll": "Tout afficher ({{count}})",
+    "showLess": "Afficher moins",
+    "tabs": {
+      "today": "Aujourd’hui",
+      "calendar": "Calendrier",
+      "materials": "Supports",
+      "categories": "Catégories"
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -1402,7 +1415,7 @@
   },
   "seo": {
     "titles": {
-      "home": "Mindkeep — planificateur, répétition espacée et compteur de calories",
+      "home": "Mindkeep — agenda, liste de tâches et suivi des habitudes",
       "login": "Connexion · Mindkeep",
       "register": "Commencer gratuitement · Mindkeep",
       "dashboard": "Vue d'ensemble · Mindkeep",
@@ -1443,7 +1456,7 @@
       "app": "Appli MindKeep pour iPhone et Android : planning, habitudes et budget · Mindkeep"
     },
     "descriptions": {
-      "home": "Toute votre journée au même endroit : tâches, révisions aux jours 3, 7 et 30, notes, habitudes, suivi des calories et de l’eau et budget multidevise. Gratuit pour commencer.",
+      "home": "Agenda, liste de tâches et suivi des habitudes avec révisions aux jours 3, 7 et 30, calories, eau et budget. Sur le web, iPhone et Android. Gratuit pour commencer.",
       "plans": "Comparez les offres Mindkeep Free, Plus et Pro : limites de chaque offre, prix mensuels et annuels et ce que comprend le scan de repas IA de Pro.",
       "guide": "Comment utiliser Mindkeep : choisissez vos modules, planifiez vos tâches, révisez aux jours 3, 7 et 30 et suivez calories, habitudes et budget.",
       "blog": "Des articles pratiques sur la mémoire, la concentration, la nutrition et l’argent : répétition espacée, vocabulaire, Pomodoro, règle des 80/20, calories et dépenses.",
@@ -1919,7 +1932,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Illimité",
     "limitReached": "Plafond Free atteint. Ouvrez Compte pour vous abonner.",
-    "mealsHint": "Repas : aujourd’hui plus 7 jours. Courbe de poids : 30 jours.",
+    "mealsHint": "Repas : aujourd’hui plus 30 jours. Courbe de poids : 90 jours.",
     "features": {
       "materials": "Matériaux",
       "reviewCategories": "Catégories de révision",
@@ -1931,15 +1944,15 @@
       "sessions": "Appareils"
     },
     "limits": {
-      "materials": "Free : 20 matériaux actifs. L’abonnement dans Compte enlève le plafond.",
-      "reviewCategories": "Free : 3 catégories de révision. L’abonnement dans Compte enlève le plafond.",
-      "habits": "Free : 3 habitudes. L’abonnement dans Compte enlève le plafond.",
-      "notes": "Free : 20 notes. L’abonnement dans Compte enlève le plafond.",
-      "tasks": "Free : 45 tâches par mois. L’abonnement dans Compte enlève le plafond.",
-      "financeOperations": "Free : 25 opérations par mois. L’abonnement dans Compte enlève le plafond.",
-      "financeCategories": "Free : 5 catégories budget. L’abonnement dans Compte enlève le plafond.",
-      "meals": "Free enregistre les repas d’aujourd’hui et des 7 derniers jours. L’abonnement ouvre tout le journal.",
-      "sessions": "Free : 2 appareils. L’abonnement dans Compte enlève le plafond."
+      "materials": "Free : 100 matériaux actifs. L’abonnement dans Compte enlève le plafond.",
+      "reviewCategories": "Free : 10 catégories de révision. L’abonnement dans Compte enlève le plafond.",
+      "habits": "Free : 7 habitudes. L’abonnement dans Compte enlève le plafond.",
+      "notes": "Free : 100 notes. L’abonnement dans Compte enlève le plafond.",
+      "tasks": "Free : 300 tâches par mois. L’abonnement dans Compte enlève le plafond.",
+      "financeOperations": "Free : 150 opérations par mois. L’abonnement dans Compte enlève le plafond.",
+      "financeCategories": "Free : 15 catégories budget. L’abonnement dans Compte enlève le plafond.",
+      "meals": "Free enregistre les repas d’aujourd’hui et des 30 derniers jours. L’abonnement ouvre tout le journal.",
+      "sessions": "Free : 3 appareils. L’abonnement dans Compte enlève le plafond."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Ce compte est illimité en tant qu’admin. Les boutons ci-dessous servent seulement à tester Stripe.",
@@ -2065,7 +2078,7 @@
       "billed": "Sans carte.",
       "includes": [
         "Tâches du jour, révision 3·7·30, notes, habitudes, budget et journal des repas",
-        "Plafonds : 20 matières, 45 tâches/mois, 3 habitudes, 20 notes, repas 7 jours, 2 appareils",
+        "Plafonds : 100 matières, 300 tâches/mois, 7 habitudes, 100 notes, repas 30 jours, 3 appareils",
         "Calories et dépenses : vous les saisissez à la main"
       ],
       "limits": [],
@@ -2337,7 +2350,7 @@
           "Ouvrez Mindkeep quand une révision arrive et essayez de vous rappeler avant de regarder.",
           "Marquez la révision comme faite. La suivante est déjà planifiée."
         ],
-        "plan": "Free comprend jusqu’à 20 supports et 3 catégories. Plus et Pro suppriment les limites.",
+        "plan": "Free comprend jusqu’à 100 supports et 10 catégories. Plus et Pro suppriment les limites.",
         "faq": [
           {
             "q": "Pourquoi des intervalles fixes plutôt qu’un algorithme ?",
@@ -2383,7 +2396,7 @@
           "Ajoutez vos repas au fil de la journée, à la main ou, en Pro, en photo.",
           "Consultez l’anneau du jour et l’historique pour voir comment s’est passée la semaine."
         ],
-        "plan": "Free conserve 7 jours d’historique des repas. Plus garde tout l’historique. Pro ajoute le scan photo.",
+        "plan": "Free conserve 30 jours d’historique des repas. Plus garde tout l’historique. Pro ajoute le scan photo.",
         "faq": [
           {
             "q": "Comment fonctionne le scan photo ?",
@@ -2429,7 +2442,7 @@
           "Ajoutez revenus et dépenses au fil de l’eau, ou photographiez un ticket en Pro.",
           "Regardez le mois par devise et par catégorie pour voir ce qu’il faut changer."
         ],
-        "plan": "Free comprend 25 opérations par mois et 5 catégories. Plus et Pro suppriment les limites ; Pro ajoute le scan des tickets.",
+        "plan": "Free comprend 150 opérations par mois et 15 catégories. Plus et Pro suppriment les limites ; Pro ajoute le scan des tickets.",
         "faq": [
           {
             "q": "Mindkeep convertit-il les devises ?",
@@ -2475,7 +2488,7 @@
           "Copiez une journée sur d’autres jours ou collez une liste quand la semaine se répète.",
           "Cochez les tâches et regardez chaque journée atteindre 100 %."
         ],
-        "plan": "Free comprend 45 tâches par mois, 3 habitudes et 20 notes. Plus et Pro suppriment les limites.",
+        "plan": "Free comprend 300 tâches par mois, 7 habitudes et 100 notes. Plus et Pro suppriment les limites.",
         "faq": [
           {
             "q": "Puis-je planifier plusieurs jours à l’avance ?",
@@ -2488,6 +2501,144 @@
           {
             "q": "Y a-t-il des rappels ?",
             "a": "Oui. Les tâches importantes et les révisions du jour apparaissent dans les notifications du site."
+          }
+        ]
+      },
+      "habit-tracker": {
+        "nav": "Suivi des habitudes",
+        "seoTitle": "Suivi des habitudes avec grille de 30 jours et séries · Mindkeep",
+        "description": "Suivez vos habitudes quotidiennes sur une grille mensuelle simple, voyez vos séries et vos progrès, et cochez-les à côté de vos tâches. Gratuit jusqu’à 7 habitudes.",
+        "eyebrow": "Habitudes",
+        "title": "Un suivi des habitudes que vous garderez",
+        "lead": "Une case par jour, tout le mois d’un coup d’œil. Cochez une habitude en une seconde, regardez la série grandir et gardez vos habitudes à côté des tâches du jour plutôt que dans une autre app.",
+        "points": [
+          {
+            "title": "Une touche par jour",
+            "text": "Chaque habitude a sa grille du mois. Touchez la case du jour pour la cocher, touchez à nouveau pour annuler."
+          },
+          {
+            "title": "Séries et progrès",
+            "text": "Voyez votre série en cours, le nombre de jours réussis ce mois-ci et la part du mois accomplie."
+          },
+          {
+            "title": "30 jours pour l’ancrer",
+            "text": "Quand une habitude atteint 30 jours cochés, elle est marquée comme ancrée : elle fait partie de votre routine."
+          },
+          {
+            "title": "À côté de votre journée",
+            "text": "Les habitudes non cochées apparaissent sur l’écran d’accueil avec les tâches et révisions du jour, difficile de les oublier."
+          }
+        ],
+        "steps": [
+          "Ajoutez une habitude à tenir, par exemple 20 minutes de marche.",
+          "Cochez la case du jour une fois faite.",
+          "Regardez le mois pour repérer les trous et prolonger la série."
+        ],
+        "plan": "La version gratuite inclut 7 habitudes. Plus et Pro suppriment la limite.",
+        "faq": [
+          {
+            "q": "Et si je saute un jour ?",
+            "a": "La case reste vide et la série repart, mais chaque jour réussi compte toujours dans le mois."
+          },
+          {
+            "q": "Puis-je cocher un jour passé ?",
+            "a": "Oui, chaque jour passé du mois peut être coché ou décoché. Les jours futurs restent fermés."
+          },
+          {
+            "q": "Ça marche sur téléphone ?",
+            "a": "Oui. Les mêmes habitudes sont dans l’app MindKeep pour iPhone et Android, avec un seul compte."
+          }
+        ]
+      },
+      "to-do-list": {
+        "nav": "Liste de tâches",
+        "seoTitle": "Liste de tâches avec durées et rappels · Mindkeep",
+        "description": "Une liste de tâches pour chaque jour : tâches avec minutes, l’important en haut, grandes tâches en parties et journées à copier. Gratuit pour 300 tâches par mois.",
+        "eyebrow": "Tâches",
+        "title": "Une liste de tâches qui sait combien de temps tout prend",
+        "lead": "Notez les tâches du jour avec les minutes nécessaires et voyez si la journée tient avant même qu’elle commence. L’important reste en haut, les grosses tâches se découpent.",
+        "points": [
+          {
+            "title": "Des minutes pour chaque tâche",
+            "text": "Ajoutez une estimation et voyez le total de la journée : fini les dix heures de travail dans une journée de huit."
+          },
+          {
+            "title": "L’important en haut",
+            "text": "Marquez une tâche comme importante pour la garder en tête de liste et recevoir un rappel."
+          },
+          {
+            "title": "Des parties pour les grosses tâches",
+            "text": "Découpez une tâche et cochez les parties une à une, par exemple quatre blocs de 25 minutes."
+          },
+          {
+            "title": "Copier, coller, répéter",
+            "text": "Copiez une journée vers d’autres jours ou collez une liste entière quand le plan se répète."
+          }
+        ],
+        "steps": [
+          "Ajoutez les tâches du jour avec leur durée.",
+          "Marquez la plus importante.",
+          "Cochez au fur et à mesure ; ce qui n’est pas fini reste sur son jour, en retard."
+        ],
+        "plan": "La version gratuite inclut 300 tâches par mois. Plus et Pro suppriment la limite.",
+        "faq": [
+          {
+            "q": "Y a-t-il une vue semaine ou mois ?",
+            "a": "Oui. Sur ordinateur, un tableau de la semaine et une vue du mois ; sur téléphone, vous planifiez n’importe quel jour du mois."
+          },
+          {
+            "q": "Les tâches non faites passent-elles au lendemain ?",
+            "a": "Non. Elles restent sur leur jour et apparaissent en retard : c’est vous qui décidez."
+          },
+          {
+            "q": "Puis-je l’utiliser sur mon téléphone ?",
+            "a": "Oui. MindKeep pour iPhone et Android utilise le même compte : une tâche ajoutée sur l’ordinateur apparaît sur le téléphone."
+          }
+        ]
+      },
+      "study-planner": {
+        "nav": "Planning de révision",
+        "seoTitle": "Planning de révision avec rappels aux jours 3, 7 et 30 · Mindkeep",
+        "description": "Planifiez vos séances d’étude comme des tâches, enregistrez ce que vous avez vu et révisez aux jours fixes 3, 7 et 30. Un planning calme pour l’école, la fac et les langues.",
+        "eyebrow": "Études",
+        "title": "Un planning d’études qui retient les révisions pour vous",
+        "lead": "Planifiez quand étudier, enregistrez ce que vous avez vu, et MindKeep place les révisions dans votre calendrier aux jours 3, 7 et 30. Planning et mémoire au même endroit.",
+        "points": [
+          {
+            "title": "Les séances comme des tâches",
+            "text": "Planifiez vos séances avec des minutes et découpez les longues en parties, par exemple des blocs de 25 minutes."
+          },
+          {
+            "title": "Des révisions à jours fixes",
+            "text": "Chaque sujet enregistré revient après 3, 7 et 30 jours. Les dates ne bougent jamais : examens et semaines chargées se planifient facilement."
+          },
+          {
+            "title": "Un calendrier des révisions",
+            "text": "Voyez quels sujets sont prévus chaque jour du mois et ce qui est en retard."
+          },
+          {
+            "title": "Questions et code",
+            "text": "Ajoutez une question à réponse cachée pour vous tester, et des blocs de code pour les notes de programmation."
+          }
+        ],
+        "steps": [
+          "Planifiez les séances de la semaine comme des tâches.",
+          "Après chaque séance, enregistrez le sujet comme support dans une catégorie.",
+          "Ouvrez Révision chaque jour et faites ce qui est prévu."
+        ],
+        "plan": "La version gratuite inclut jusqu’à 100 supports, 10 catégories et 300 tâches par mois. Plus et Pro suppriment les limites.",
+        "faq": [
+          {
+            "q": "Pour qui ?",
+            "a": "Étudiants, personnes qui apprennent une langue et tous ceux qui préparent des examens ou un nouveau poste et veulent réviser régulièrement sans paquets de fiches."
+          },
+          {
+            "q": "Est-ce une app de flashcards ?",
+            "a": "Pas vraiment. Vous enregistrez des sujets avec notes, liens et une question facultative, et MindKeep planifie quand les réviser."
+          },
+          {
+            "q": "Puis-je regrouper par matière ?",
+            "a": "Oui. Classez les sujets dans des catégories par matière ou par cours."
           }
         ]
       }
@@ -2533,5 +2684,11 @@
       "signIn": "Connectez-vous avec votre compte mindkeep.cloud ou créez-en un dans l’appli.",
       "choose": "Gardez les sections utiles. Le reste ne s’affiche pas."
     }
+  },
+  "trial": {
+    "note": "Chaque nouveau compte reçoit Plus gratuitement pendant 14 jours. Sans carte. Ensuite vous restez sur Free et gardez tout.",
+    "until": "Plus est gratuit jusqu’au {{date}}. Ensuite vous restez sur Free et gardez toutes vos données.",
+    "keep": "Garder Plus",
+    "badge": "14 jours de Plus offerts"
   }
 }

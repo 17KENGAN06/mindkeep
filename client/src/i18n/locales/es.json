@@ -615,9 +615,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "cobrado cada mes",
       "freeCaps": {
-        "study": "20 materiales · 45 tareas / mes · 3 categorías de repaso",
-        "life": "3 hábitos · 20 notas · 5 categorías de presupuesto",
-        "body": "25 movimientos / mes · comidas 7 días · 2 dispositivos"
+        "study": "100 materiales · 300 tareas / mes · 10 categorías de repaso",
+        "life": "7 hábitos · 100 notas · 15 categorías de presupuesto",
+        "body": "150 movimientos / mes · comidas 30 días · 3 dispositivos"
       }
     }
   },
@@ -1311,7 +1311,20 @@
     "emptyTodayTitle": "Nada para hoy",
     "emptyTodayDescription": "Vuelve cuando llegue el siguiente día de repaso fijo.",
     "emptyUpcomingTitle": "No hay repasos próximos",
-    "emptyUpcomingDescription": "Añade materiales para generar un calendario de 3 / 7 / 30 días."
+    "emptyUpcomingDescription": "Añade materiales para generar un calendario de 3 / 7 / 30 días.",
+    "dueNow": "Repasar ahora",
+    "allDoneTitle": "Todo al día",
+    "allDoneBody": "El próximo repaso llega en su día. Añade lo que aprendiste hoy.",
+    "howTitle": "Cómo funciona",
+    "howBody": "Añade lo que aprendiste hoy: una nota, un enlace o tus propias palabras. MindKeep lo trae de vuelta el día 3, 7 y 30 para que no se olvide.",
+    "showAll": "Ver todos ({{count}})",
+    "showLess": "Ver menos",
+    "tabs": {
+      "today": "Hoy",
+      "calendar": "Calendario",
+      "materials": "Materiales",
+      "categories": "Categorías"
+    }
   },
   "notifications": {
     "title": "Notificaciones",
@@ -1402,7 +1415,7 @@
   },
   "seo": {
     "titles": {
-      "home": "Mindkeep — planificador diario, repaso espaciado y contador de calorías",
+      "home": "Mindkeep — agenda diaria, lista de tareas y hábitos",
       "login": "Iniciar sesión · Mindkeep",
       "register": "Empezar gratis · Mindkeep",
       "dashboard": "Resumen · Mindkeep",
@@ -1443,7 +1456,7 @@
       "app": "App MindKeep para iPhone y Android: planificador, hábitos y presupuesto · Mindkeep"
     },
     "descriptions": {
-      "home": "Todo tu día en un solo lugar: tareas, repasos los días 3, 7 y 30, notas, hábitos, contador de calorías y agua y un presupuesto en varias monedas. Empieza gratis.",
+      "home": "Agenda diaria, lista de tareas y tracker de hábitos con repasos los días 3, 7 y 30, calorías, agua y presupuesto. En la web, iPhone y Android. Empieza gratis.",
       "plans": "Compara los planes de Mindkeep Free, Plus y Pro: límites de cada plan, precios mensuales y anuales y qué incluye el escaneo de comida con IA en Pro.",
       "guide": "Cómo usar Mindkeep: elige tus módulos, planifica tareas, repasa los días 3, 7 y 30 y controla calorías, hábitos y presupuesto.",
       "blog": "Artículos prácticos sobre memoria, concentración, nutrición y dinero: repaso espaciado, vocabulario, Pomodoro, la regla del 80/20, calorías y control de gastos.",
@@ -1919,7 +1932,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Ilimitado",
     "limitReached": "Límite Free. Abre Cuenta para suscribirte.",
-    "mealsHint": "Comidas: hoy más 7 días. Gráfico de peso: 30 días.",
+    "mealsHint": "Comidas: hoy más 30 días. Gráfico de peso: 90 días.",
     "features": {
       "materials": "Materiales",
       "reviewCategories": "Categorías de repaso",
@@ -1931,15 +1944,15 @@
       "sessions": "Dispositivos"
     },
     "limits": {
-      "materials": "Free: 20 materiales activos. La suscripción en Cuenta quita el límite.",
-      "reviewCategories": "Free: 3 categorías de repaso. La suscripción en Cuenta quita el límite.",
-      "habits": "Free: 3 hábitos. La suscripción en Cuenta quita el límite.",
-      "notes": "Free: 20 notas. La suscripción en Cuenta quita el límite.",
-      "tasks": "Free: 45 tareas al mes. La suscripción en Cuenta quita el límite.",
-      "financeOperations": "Free: 25 operaciones al mes. La suscripción en Cuenta quita el límite.",
-      "financeCategories": "Free: 5 categorías de presupuesto. La suscripción en Cuenta quita el límite.",
-      "meals": "Free guarda comidas de hoy y 7 días. La suscripción abre todo el diario.",
-      "sessions": "Free: 2 dispositivos. La suscripción en Cuenta quita el límite."
+      "materials": "Free: 100 materiales activos. La suscripción en Cuenta quita el límite.",
+      "reviewCategories": "Free: 10 categorías de repaso. La suscripción en Cuenta quita el límite.",
+      "habits": "Free: 7 hábitos. La suscripción en Cuenta quita el límite.",
+      "notes": "Free: 100 notas. La suscripción en Cuenta quita el límite.",
+      "tasks": "Free: 300 tareas al mes. La suscripción en Cuenta quita el límite.",
+      "financeOperations": "Free: 150 operaciones al mes. La suscripción en Cuenta quita el límite.",
+      "financeCategories": "Free: 15 categorías de presupuesto. La suscripción en Cuenta quita el límite.",
+      "meals": "Free guarda comidas de hoy y 30 días. La suscripción abre todo el diario.",
+      "sessions": "Free: 3 dispositivos. La suscripción en Cuenta quita el límite."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Esta cuenta no tiene límites como admin. Los botones de abajo son solo para probar Stripe.",
@@ -2065,7 +2078,7 @@
       "billed": "Sin tarjeta.",
       "includes": [
         "Tareas del día, repaso 3·7·30, notas, hábitos, presupuesto y diario de comidas",
-        "Topes: 20 materiales, 45 tareas/mes, 3 hábitos, 20 notas, comidas 7 días, 2 dispositivos",
+        "Topes: 100 materiales, 300 tareas/mes, 7 hábitos, 100 notas, comidas 30 días, 3 dispositivos",
         "Calorías y gastos: los apuntas a mano"
       ],
       "limits": [],
@@ -2337,7 +2350,7 @@
           "Abre Mindkeep cuando toque un repaso e intenta recordar antes de mirar.",
           "Marca el repaso como hecho. El siguiente ya está programado."
         ],
-        "plan": "Free incluye hasta 20 materiales y 3 categorías. Plus y Pro quitan los límites.",
+        "plan": "Free incluye hasta 100 materiales y 10 categorías. Plus y Pro quitan los límites.",
         "faq": [
           {
             "q": "¿Por qué intervalos fijos y no un algoritmo?",
@@ -2383,7 +2396,7 @@
           "Añade comidas a lo largo del día, a mano o, en Pro, con una foto.",
           "Revisa el anillo del día y el historial para ver cómo fue la semana."
         ],
-        "plan": "Free guarda 7 días de historial de comidas. Plus guarda todo el historial. Pro añade el escaneo por foto.",
+        "plan": "Free guarda 30 días de historial de comidas. Plus guarda todo el historial. Pro añade el escaneo por foto.",
         "faq": [
           {
             "q": "¿Cómo funciona el escaneo por foto?",
@@ -2429,7 +2442,7 @@
           "Añade ingresos y gastos según ocurren, o fotografía el ticket en Pro.",
           "Mira el mes por moneda y categoría para ver qué cambiar."
         ],
-        "plan": "Free incluye 25 movimientos al mes y 5 categorías. Plus y Pro quitan los límites; Pro añade el escaneo de tickets.",
+        "plan": "Free incluye 150 movimientos al mes y 15 categorías. Plus y Pro quitan los límites; Pro añade el escaneo de tickets.",
         "faq": [
           {
             "q": "¿Mindkeep convierte monedas?",
@@ -2475,7 +2488,7 @@
           "Copia un día a otros días o pega una lista cuando la semana se repite.",
           "Marca las tareas y mira cómo cada día llega al 100 %."
         ],
-        "plan": "Free incluye 45 tareas al mes, 3 hábitos y 20 notas. Plus y Pro quitan los límites.",
+        "plan": "Free incluye 300 tareas al mes, 7 hábitos y 100 notas. Plus y Pro quitan los límites.",
         "faq": [
           {
             "q": "¿Puedo planificar varios días por adelantado?",
@@ -2488,6 +2501,144 @@
           {
             "q": "¿Hay recordatorios?",
             "a": "Sí. Las tareas importantes y los repasos del día aparecen en las notificaciones de la web."
+          }
+        ]
+      },
+      "habit-tracker": {
+        "nav": "Tracker de hábitos",
+        "seoTitle": "Tracker de hábitos con cuadrícula de 30 días y rachas · Mindkeep",
+        "description": "Sigue tus hábitos diarios en una cuadrícula mensual sencilla, mira rachas y progreso y márcalos junto a tus tareas. Gratis hasta 7 hábitos.",
+        "eyebrow": "Hábitos",
+        "title": "Un tracker de hábitos que seguirás usando",
+        "lead": "Una casilla al día y todo el mes de un vistazo. Marca un hábito en un segundo, mira crecer la racha y ten tus hábitos junto a las tareas del día en lugar de en otra app.",
+        "points": [
+          {
+            "title": "Un toque al día",
+            "text": "Cada hábito tiene su cuadrícula del mes. Toca la casilla de hoy para marcarla y otra vez para deshacer."
+          },
+          {
+            "title": "Rachas y progreso",
+            "text": "Ve tu racha actual, cuántos días lo lograste este mes y qué parte del mes está hecha."
+          },
+          {
+            "title": "30 días para afianzarlo",
+            "text": "Cuando un hábito llega a 30 días marcados, aparece como formado: ya es parte de tu rutina."
+          },
+          {
+            "title": "Junto a tu día",
+            "text": "Los hábitos sin marcar aparecen en la pantalla de inicio con las tareas y repasos de hoy, así es difícil olvidarlos."
+          }
+        ],
+        "steps": [
+          "Añade un hábito que quieras mantener, por ejemplo caminar 20 minutos.",
+          "Marca la casilla de hoy cuando lo hagas.",
+          "Mira el mes para ver los huecos y mantener la racha."
+        ],
+        "plan": "La versión gratuita incluye 7 hábitos. Plus y Pro quitan el límite.",
+        "faq": [
+          {
+            "q": "¿Qué pasa si me salto un día?",
+            "a": "La casilla queda vacía y la racha vuelve a empezar, pero cada día cumplido sigue contando en el mes."
+          },
+          {
+            "q": "¿Puedo marcar un día pasado?",
+            "a": "Sí, cualquier día pasado del mes se puede marcar o desmarcar. Los días futuros quedan cerrados."
+          },
+          {
+            "q": "¿Funciona en el móvil?",
+            "a": "Sí. Los mismos hábitos están en la app MindKeep para iPhone y Android, con una sola cuenta."
+          }
+        ]
+      },
+      "to-do-list": {
+        "nav": "Lista de tareas",
+        "seoTitle": "Lista de tareas con tiempos y recordatorios · Mindkeep",
+        "description": "Una lista de tareas para cada día: tareas con minutos, lo importante arriba, tareas grandes en partes y días para copiar. Gratis para 300 tareas al mes.",
+        "eyebrow": "Tareas",
+        "title": "Una lista de tareas que sabe cuánto tarda cada cosa",
+        "lead": "Apunta las tareas de hoy con los minutos que necesita cada una y mira si el día cabe antes de empezar. Lo importante queda arriba y lo grande se divide en partes.",
+        "points": [
+          {
+            "title": "Minutos en cada tarea",
+            "text": "Añade una estimación y mira el total del día: se acabó planear diez horas en una jornada de ocho."
+          },
+          {
+            "title": "Lo importante arriba",
+            "text": "Marca una tarea como importante para tenerla primero en la lista y recibir un recordatorio."
+          },
+          {
+            "title": "Partes para tareas grandes",
+            "text": "Divide una tarea y marca las partes una a una, por ejemplo cuatro bloques de 25 minutos."
+          },
+          {
+            "title": "Copiar, pegar, repetir",
+            "text": "Copia un día a otros días o pega una lista entera cuando el plan se repite."
+          }
+        ],
+        "steps": [
+          "Añade las tareas de hoy con lo que tardan.",
+          "Marca la más importante.",
+          "Marca lo que terminas; lo pendiente queda en su día como atrasado."
+        ],
+        "plan": "La versión gratuita incluye 300 tareas al mes. Plus y Pro quitan el límite.",
+        "faq": [
+          {
+            "q": "¿Hay vista de semana o de mes?",
+            "a": "Sí. En el ordenador tienes un tablero semanal y una vista del mes; en el móvil planificas cualquier día del mes."
+          },
+          {
+            "q": "¿Las tareas sin terminar pasan a mañana?",
+            "a": "No. Se quedan en su día y aparecen como atrasadas; tú decides qué hacer con ellas."
+          },
+          {
+            "q": "¿Puedo usarla en el móvil?",
+            "a": "Sí. MindKeep para iPhone y Android usa la misma cuenta: una tarea añadida en el ordenador aparece en el móvil."
+          }
+        ]
+      },
+      "study-planner": {
+        "nav": "Planificador de estudio",
+        "seoTitle": "Planificador de estudio con repasos en los días 3, 7 y 30 · Mindkeep",
+        "description": "Planifica sesiones de estudio como tareas, guarda lo que has visto y repasa en días fijos 3, 7 y 30. Un planificador tranquilo para el colegio, la universidad y los idiomas.",
+        "eyebrow": "Estudio",
+        "title": "Un planificador de estudio que recuerda los repasos por ti",
+        "lead": "Planifica cuándo estudiar, guarda lo que has visto y MindKeep pone los repasos en tu calendario en los días 3, 7 y 30. Tu plan de estudio y tu memoria en un solo lugar.",
+        "points": [
+          {
+            "title": "Sesiones como tareas",
+            "text": "Planifica sesiones con minutos y divide las largas en partes, por ejemplo bloques de 25 minutos."
+          },
+          {
+            "title": "Repasos en días fijos",
+            "text": "Cada tema guardado vuelve a los 3, 7 y 30 días. Las fechas no se mueven, así que exámenes y semanas cargadas se planifican fácilmente."
+          },
+          {
+            "title": "Un calendario de repasos",
+            "text": "Ve qué temas tocan cada día del mes y qué está atrasado."
+          },
+          {
+            "title": "Preguntas y código",
+            "text": "Añade una pregunta con respuesta oculta para ponerte a prueba y bloques de código para notas de programación."
+          }
+        ],
+        "steps": [
+          "Planifica las sesiones de estudio de esta semana como tareas.",
+          "Tras cada sesión, guarda el tema como material en una categoría.",
+          "Abre Repaso cada día y haz lo que toca."
+        ],
+        "plan": "La versión gratuita incluye hasta 100 materiales, 10 categorías y 300 tareas al mes. Plus y Pro quitan los límites.",
+        "faq": [
+          {
+            "q": "¿Para quién es?",
+            "a": "Para estudiantes, quienes aprenden un idioma y cualquiera que prepare exámenes o un nuevo trabajo y quiera repasar con regularidad sin mazos de tarjetas."
+          },
+          {
+            "q": "¿Es una app de flashcards?",
+            "a": "No exactamente. Guardas temas con notas, enlaces y una pregunta opcional, y MindKeep decide cuándo repasarlos."
+          },
+          {
+            "q": "¿Puedo agrupar temas por asignatura?",
+            "a": "Sí. Organiza los temas en categorías por asignatura o curso."
           }
         ]
       }
@@ -2533,5 +2684,11 @@
       "signIn": "Entra con tu cuenta de mindkeep.cloud o crea una en la app.",
       "choose": "Deja las secciones que necesitas. El resto no se ve."
     }
+  },
+  "trial": {
+    "note": "Cada cuenta nueva recibe Plus gratis durante 14 días. Sin tarjeta. Después sigues en Free y conservas todo.",
+    "until": "Plus es gratis hasta el {{date}}. Después sigues en Free y conservas todos tus datos.",
+    "keep": "Mantener Plus",
+    "badge": "14 días de Plus gratis"
   }
 }

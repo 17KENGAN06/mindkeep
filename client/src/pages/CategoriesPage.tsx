@@ -1,4 +1,5 @@
 ﻿import { zodResolver } from '@hookform/resolvers/zod';
+import { ReviewTabs } from '@/components/reminders/ReviewTabs';
 import { Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -94,6 +95,7 @@ export function CategoriesPage() {
 
   return (
     <div className="space-y-6">
+      <ReviewTabs />
       <section>
         <h1 className="text-2xl font-semibold text-ink">{t('categories.title')}</h1>
         <p className="mt-1 text-sm text-muted">{t('categories.subtitle')}</p>

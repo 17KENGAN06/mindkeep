@@ -47,6 +47,7 @@ import {
   type PlanSource,
   type StorePlan,
 } from '@/services/entitlements.service.js';
+import { trialActive } from '@/config/entitlements.js';
 import { AppError } from '@/utils/AppError.js';
 import { hashPassword, verifyPassword } from '@/utils/password.js';
 
@@ -64,6 +65,7 @@ const userRecordSelect = {
   planExpiresAt: true,
   cancelAtPeriodEnd: true,
   betaTester: true,
+  trialEndsAt: true,
   onboardingCompletedAt: true,
   enabledModules: true,
   createdAt: true,
@@ -94,6 +96,12 @@ export type PublicUser = {
   /** Where the paid plan comes from (web Stripe or an app store); null when free. Additive. */
   planSource: PlanSource | null;
   betaTester: boolean;
+  /**
+   * Free Plus trial (additive). While it runs, `plan` stays FREE so older clients keep their
+   * upgrade flow, but the server lifts the caps like Plus.
+   */
+  trialActive: boolean;
+  trialEndsAt: Date | null;
   onboardingCompleted: boolean;
   enabledModules: AppModule[];
   createdAt: Date;
@@ -114,6 +122,7 @@ type UserRecord = {
   planExpiresAt: Date | null;
   cancelAtPeriodEnd: boolean;
   betaTester: boolean;
+  trialEndsAt: Date | null;
   onboardingCompletedAt: Date | null;
   enabledModules: string[];
   createdAt: Date;
@@ -146,6 +155,8 @@ function toPublicUser(user: UserRecord): PublicUser {
     cancelAtPeriodEnd: paid ? (store ? !store.willRenew : user.cancelAtPeriodEnd) : false,
     planSource: paid ? effective.source : null,
     betaTester: user.betaTester,
+    trialActive: !paid && trialActive(user.trialEndsAt),
+    trialEndsAt: !paid && trialActive(user.trialEndsAt) ? user.trialEndsAt : null,
     onboardingCompleted: Boolean(user.onboardingCompletedAt),
     enabledModules: user.onboardingCompletedAt
       ? normalizeAppModules(user.enabledModules).length > 0

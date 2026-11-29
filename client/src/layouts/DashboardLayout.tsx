@@ -6,6 +6,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { Reveal } from '@/components/motion/Reveal';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { PlansCta } from '@/components/layout/PlansCta';
+import { TrialBanner } from '@/components/billing/TrialNote';
 import { PAGE_SHELL_Y } from '@/config/layout';
 import { dashboardNav } from '@/config/dashboardNav';
 import { useAuth } from '@/features/auth/useAuth';
@@ -33,6 +34,8 @@ export function DashboardLayout() {
             </div>
           </div>
         </header>
+
+        <TrialBanner />
 
         <Reveal key={location.pathname} trigger="mount" className="min-w-0 overflow-visible">
           <Outlet />

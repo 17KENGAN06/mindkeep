@@ -1,7 +1,10 @@
 import {
   ArrowRight,
+  BookOpenCheck,
   CalendarCheck,
+  Flame,
   GraduationCap,
+  ListChecks,
   Utensils,
   Wallet,
   type LucideIcon,
@@ -23,6 +26,9 @@ const ICONS: Record<FeatureSlug, LucideIcon> = {
   'calorie-tracker': Utensils,
   'budget-tracker': Wallet,
   'daily-planner': CalendarCheck,
+  'habit-tracker': Flame,
+  'to-do-list': ListChecks,
+  'study-planner': BookOpenCheck,
 };
 
 type Point = { title: string; text: string };

@@ -114,6 +114,8 @@ model User {
   pendingInterval      PlanInterval?
   pendingChangeAt      DateTime?
   betaTester           Boolean       @default(false)
+  /// Plus for free until then: 14 days from signup (existing users got 14 days on release).
+  trialEndsAt          DateTime?     @default(dbgenerated("(now() + '14 days'::interval)"))
   onboardingCompletedAt DateTime?
   enabledModules        String[]     @default([])
   createdAt    DateTime @default(now())

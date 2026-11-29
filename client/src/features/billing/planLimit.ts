@@ -60,7 +60,14 @@ export function usePlanUsage() {
 
 export type PlanUsageFeature = keyof BillingStatus['usage'];
 
-export type PlanAccount = Pick<User, 'plan' | 'role' | 'betaTester'> | null | undefined;
+export type PlanAccount = Pick<User, 'plan' | 'role' | 'betaTester' | 'trialActive' | 'trialEndsAt'> | null | undefined;
+
+/** Whole days left in the free Plus trial (0 when none). Counts the current day. */
+export function trialDaysLeft(user?: PlanAccount, now: number = Date.now()): number {
+  if (!user?.trialActive || !user.trialEndsAt) return 0;
+  const ms = new Date(user.trialEndsAt).getTime() - now;
+  return ms > 0 ? Math.max(1, Math.ceil(ms / 86_400_000)) : 0;
+}
 
 export function accountPlan(user?: PlanAccount): UserPlan {
   if (!user) return 'FREE';
@@ -69,9 +76,9 @@ export function accountPlan(user?: PlanAccount): UserPlan {
   return 'FREE';
 }
 
-/** Quantity caps are lifted on Plus and Pro. */
+/** Quantity caps are lifted on Plus and Pro, and during the free Plus trial. */
 export function isProAccount(user?: PlanAccount): boolean {
-  return accountPlan(user) !== 'FREE';
+  return accountPlan(user) !== 'FREE' || trialDaysLeft(user) > 0;
 }
 
 export function isPaidAccount(user?: PlanAccount): boolean {

@@ -98,3 +98,13 @@ test('keepLatestPerUtcMonth keeps the newest rows per month', () => {
     ['mid', 'new', 'oct'],
   );
 });
+
+test('the free trial runs until trialEndsAt and stops after it', async () => {
+  const { trialActive, TRIAL_DAYS } = await import('@/config/entitlements.js');
+  const now = Date.UTC(2026, 11, 1);
+  assert.equal(TRIAL_DAYS, 14);
+  assert.equal(trialActive(new Date(now + 60_000), now), true);
+  assert.equal(trialActive(new Date(now - 60_000), now), false);
+  assert.equal(trialActive(null, now), false);
+  assert.equal(trialActive(undefined, now), false);
+});

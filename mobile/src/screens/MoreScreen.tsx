@@ -9,7 +9,7 @@ import { BrandMark } from '../components/BrandMark';
 import { CardSheen } from '../components/CardSheen';
 import { GradientIcon } from '../components/GradientIcon';
 import { userHasModule } from '../config/appModules';
-import { isProAccount } from '../features/billing/planLimit';
+import { isProAccount, trialDaysLeft } from '../features/billing/planLimit';
 import { useAuth } from '../features/auth/useAuth';
 import { useUnreadNotificationsCount } from '../features/notifications/useNotifications';
 import { useDashboardStatistics } from '../features/statistics/useStatistics';
@@ -174,7 +174,9 @@ export function MoreScreen() {
   const unread = unreadQuery.data ?? 0;
   const planLabel = isProAccount(user)
     ? t(user?.plan === 'PLUS' ? 'billing.plusLabel' : 'billing.proLabel')
-    : t('billing.freeLabel');
+    : trialDaysLeft(user) > 0
+      ? t('trial.badge')
+      : t('billing.freeLabel');
 
   const { today } = useAccountToday();
   const showTasks = userHasModule(user, 'tasks');

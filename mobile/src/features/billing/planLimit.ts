@@ -65,6 +65,16 @@ export function hasAutomation(user?: Pick<User, 'plan' | 'role' | 'betaTester'> 
   return user.plan === 'PRO' || user.role === 'ADMIN' || Boolean(user.betaTester);
 }
 
+/** Whole days left in the free Plus trial (0 when none, or when the account already pays). */
+export function trialDaysLeft(
+  user?: Pick<User, 'plan' | 'trialActive' | 'trialEndsAt'> | null,
+  now: number = Date.now(),
+): number {
+  if (!user?.trialActive || !user.trialEndsAt || (user.plan && user.plan !== 'FREE')) return 0;
+  const ms = new Date(user.trialEndsAt).getTime() - now;
+  return ms > 0 ? Math.max(1, Math.ceil(ms / 86_400_000)) : 0;
+}
+
 export function isProAccount(user?: Pick<User, 'plan' | 'role' | 'betaTester'> | null): boolean {
   if (!user) return false;
   return user.plan === 'PRO' || user.plan === 'PLUS' || user.role === 'ADMIN' || Boolean(user.betaTester);

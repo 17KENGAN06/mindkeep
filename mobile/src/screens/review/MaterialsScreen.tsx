@@ -90,6 +90,7 @@ export function MaterialsScreen() {
             onPress={() => setCategoryId(category.id)}
           />
         ))}
+        <ChoiceChip icon="pricetags-outline" label={t('categories.title')} selected={false} onPress={() => navigation.navigate('Categories')} />
       </ScrollView>
 
       <View style={styles.chips}>

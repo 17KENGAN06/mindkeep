@@ -18,6 +18,9 @@ export type User = {
   /** Where the paid plan comes from: web (Stripe) or an app store. Older APIs omit it. */
   planSource?: 'stripe' | 'app_store' | 'play_store' | null;
   betaTester?: boolean;
+  /** Free Plus trial: `plan` stays FREE while it runs. Older APIs omit it. */
+  trialActive?: boolean;
+  trialEndsAt?: string | null;
   onboardingCompleted?: boolean;
   enabledModules?: string[];
   createdAt: string;

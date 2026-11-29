@@ -615,9 +615,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "billed every month",
       "freeCaps": {
-        "study": "20 materials · 45 tasks / month · 3 review categories",
-        "life": "3 habits · 20 notes · 5 budget categories",
-        "body": "25 finance records / month · meals 7 days · 2 devices"
+        "study": "100 materials · 300 tasks / month · 10 review categories",
+        "life": "7 habits · 100 notes · 15 budget categories",
+        "body": "150 finance records / month · meals 30 days · 3 devices"
       }
     }
   },
@@ -1311,7 +1311,20 @@
     "emptyTodayTitle": "Nothing for today",
     "emptyTodayDescription": "Come back when the next fixed review day arrives.",
     "emptyUpcomingTitle": "No upcoming reviews",
-    "emptyUpcomingDescription": "Add materials to generate a 3 / 7 / 30 day schedule."
+    "emptyUpcomingDescription": "Add materials to generate a 3 / 7 / 30 day schedule.",
+    "dueNow": "To review now",
+    "allDoneTitle": "All caught up",
+    "allDoneBody": "The next review comes back on its day. Add what you learned today.",
+    "howTitle": "How it works",
+    "howBody": "Add what you learned today: a note, a link or your own words. MindKeep brings it back on day 3, 7 and 30 so it stays with you.",
+    "showAll": "Show all ({{count}})",
+    "showLess": "Show less",
+    "tabs": {
+      "today": "Today",
+      "calendar": "Calendar",
+      "materials": "Materials",
+      "categories": "Categories"
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -1402,7 +1415,7 @@
   },
   "seo": {
     "titles": {
-      "home": "Mindkeep — daily planner, spaced repetition & calorie tracker",
+      "home": "Mindkeep — daily planner, to-do list & habit tracker",
       "login": "Sign in · Mindkeep",
       "register": "Start free · Mindkeep",
       "dashboard": "Overview · Mindkeep",
@@ -1443,7 +1456,7 @@
       "app": "MindKeep app for iPhone and Android: planner, habits and budget · Mindkeep"
     },
     "descriptions": {
-      "home": "Plan your day in one place: daily tasks, spaced repetition on days 3, 7 and 30, notes, habits, a calorie and water tracker and a multi-currency budget. Free to start.",
+      "home": "Daily planner, to-do list and habit tracker with spaced repetition on days 3, 7 and 30, calories, water and a budget. On the web, iPhone and Android. Free to start.",
       "plans": "Compare Mindkeep plans: Free, Plus and Pro. See the limits of each plan, monthly and yearly prices, and what the AI food scan in Pro includes.",
       "guide": "How to use Mindkeep: choose your modules, plan daily tasks, review material on days 3, 7 and 30, and track calories, habits and your budget.",
       "blog": "Practical articles on memory, focus, nutrition and money: spaced repetition, learning vocabulary, Pomodoro, the 80/20 rule, counting calories and tracking expenses.",
@@ -2114,7 +2127,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Unlimited",
     "limitReached": "Free limit reached. Open Account to subscribe.",
-    "mealsHint": "Meals: today plus 7 days. Weight chart: 30 days.",
+    "mealsHint": "Meals: today plus 30 days. Weight chart: 90 days.",
     "features": {
       "materials": "Materials",
       "reviewCategories": "Review categories",
@@ -2126,15 +2139,15 @@
       "sessions": "Signed-in devices"
     },
     "limits": {
-      "materials": "Free includes 20 active materials. Subscribe on Account for more.",
-      "reviewCategories": "Free includes 3 review categories. Subscribe on Account for more.",
-      "habits": "Free includes 3 habits. Subscribe on Account for more.",
-      "notes": "Free includes 20 notes. Subscribe on Account for more.",
-      "tasks": "Free includes 45 tasks per month. Subscribe on Account for more.",
-      "financeOperations": "Free includes 25 finance operations per month. Subscribe on Account for more.",
-      "financeCategories": "Free includes 5 finance categories. Subscribe on Account for more.",
-      "meals": "Free can log meals for today and the last 7 days. Subscribe on Account for the full diary.",
-      "sessions": "Free includes 2 signed-in devices. Subscribe on Account for more."
+      "materials": "Free includes 100 active materials. Subscribe on Account for more.",
+      "reviewCategories": "Free includes 10 review categories. Subscribe on Account for more.",
+      "habits": "Free includes 7 habits. Subscribe on Account for more.",
+      "notes": "Free includes 100 notes. Subscribe on Account for more.",
+      "tasks": "Free includes 300 tasks per month. Subscribe on Account for more.",
+      "financeOperations": "Free includes 150 finance operations per month. Subscribe on Account for more.",
+      "financeCategories": "Free includes 15 finance categories. Subscribe on Account for more.",
+      "meals": "Free can log meals for today and the last 30 days. Subscribe on Account for the full diary.",
+      "sessions": "Free includes 3 signed-in devices. Subscribe on Account for more."
     },
     "adminUnlimited": "Admin",
     "adminHint": "This account is unlimited as admin. Use the buttons below only to test Stripe.",
@@ -2258,7 +2271,7 @@
       "billed": "No card.",
       "includes": [
         "Day tasks, 3·7·30 review, notes, habits, budget, and a food diary",
-        "Caps: 20 materials, 45 tasks/month, 3 habits, 20 notes, 7 days of meals, 2 devices",
+        "Caps: 100 materials, 300 tasks/month, 7 habits, 100 notes, 30 days of meals, 3 devices",
         "Calories and spending: you enter them by hand"
       ],
       "limits": [],
@@ -2337,7 +2350,7 @@
           "Open Mindkeep when a review is due and try to recall before you look.",
           "Mark the review done and move on. The next one is already planned."
         ],
-        "plan": "Free includes up to 20 materials and 3 categories. Plus and Pro remove the caps.",
+        "plan": "Free includes up to 100 materials and 10 categories. Plus and Pro remove the caps.",
         "faq": [
           {
             "q": "Why fixed intervals instead of an algorithm?",
@@ -2383,7 +2396,7 @@
           "Add meals as you go, by typing or, in Pro, with a photo.",
           "Check the day’s ring and history to see how the week went."
         ],
-        "plan": "Free keeps 7 days of meal history. Plus keeps the full history. Pro adds the photo scan.",
+        "plan": "Free keeps 30 days of meal history. Plus keeps the full history. Pro adds the photo scan.",
         "faq": [
           {
             "q": "How does the photo scan work?",
@@ -2429,7 +2442,7 @@
           "Add income and expenses as they happen, or snap a receipt in Pro.",
           "Look at the month by currency and category to see what to change."
         ],
-        "plan": "Free includes 25 operations a month and 5 categories. Plus and Pro remove the caps; Pro adds the receipt scan.",
+        "plan": "Free includes 150 operations a month and 15 categories. Plus and Pro remove the caps; Pro adds the receipt scan.",
         "faq": [
           {
             "q": "Does Mindkeep convert currencies?",
@@ -2475,7 +2488,7 @@
           "Copy a day to other days or paste a list when the week repeats.",
           "Tick tasks off and watch each day reach 100%."
         ],
-        "plan": "Free includes 45 tasks a month, 3 habits and 20 notes. Plus and Pro remove the caps.",
+        "plan": "Free includes 300 tasks a month, 7 habits and 100 notes. Plus and Pro remove the caps.",
         "faq": [
           {
             "q": "Can I plan several days ahead?",
@@ -2488,6 +2501,144 @@
           {
             "q": "Do I get reminders?",
             "a": "Yes. Important tasks and due reviews appear in the notifications on the website."
+          }
+        ]
+      },
+      "habit-tracker": {
+        "nav": "Habit tracker",
+        "seoTitle": "Habit tracker with a 30-day grid and streaks · Mindkeep",
+        "description": "Track daily habits on a simple monthly grid, see streaks and progress, and tick habits off next to your tasks. Free for up to 7 habits.",
+        "eyebrow": "Habits",
+        "title": "A habit tracker you will keep using",
+        "lead": "One square a day, the whole month at a glance. Tick a habit in a second, watch the streak grow and keep your habits next to the day’s tasks instead of in another app.",
+        "points": [
+          {
+            "title": "One tap a day",
+            "text": "Each habit gets a monthly grid. Tap today’s square to mark it done, tap again to undo."
+          },
+          {
+            "title": "Streaks and progress",
+            "text": "See your current streak, how many days you managed this month and how much of the month is done."
+          },
+          {
+            "title": "30 days to settle",
+            "text": "When a habit reaches 30 marked days, it is shown as formed, so you know it has become part of your routine."
+          },
+          {
+            "title": "Next to your day",
+            "text": "Habits you have not ticked yet show up on the home screen with today’s tasks and reviews, so they are hard to forget."
+          }
+        ],
+        "steps": [
+          "Add a habit you want to keep, for example a 20-minute walk.",
+          "Tick today’s square when it is done.",
+          "Look at the month to see the gaps and keep the streak going."
+        ],
+        "plan": "Free includes 7 habits. Plus and Pro remove the cap.",
+        "faq": [
+          {
+            "q": "What if I miss a day?",
+            "a": "The square stays empty and the streak starts again, but every day you did it still counts in the month."
+          },
+          {
+            "q": "Can I mark a past day?",
+            "a": "Yes, any past day of the month can be ticked or unticked. Future days stay closed."
+          },
+          {
+            "q": "Does it work on my phone?",
+            "a": "Yes. The same habits are in the MindKeep app for iPhone and Android, with one account."
+          }
+        ]
+      },
+      "to-do-list": {
+        "nav": "To-do list",
+        "seoTitle": "To-do list with time estimates and reminders · Mindkeep",
+        "description": "A to-do list for every day: add tasks with minutes, keep important ones on top, split big tasks into parts and copy a day forward. Free for 300 tasks a month.",
+        "eyebrow": "Tasks",
+        "title": "A to-do list that knows how long things take",
+        "lead": "Write down today’s tasks with the minutes each one needs and see whether the day fits before it starts. Important tasks stay on top, big ones break into parts.",
+        "points": [
+          {
+            "title": "Minutes on every task",
+            "text": "Add a time estimate and see the total for the day, so you stop planning ten hours into an eight-hour day."
+          },
+          {
+            "title": "Important on top",
+            "text": "Mark a task as important to keep it first in the list and get a reminder about it."
+          },
+          {
+            "title": "Parts for big tasks",
+            "text": "Split a task into parts and tick them off one by one, for example four blocks of 25 minutes."
+          },
+          {
+            "title": "Copy, paste, repeat",
+            "text": "Copy a day to other days, or paste a whole list at once when the plan repeats."
+          }
+        ],
+        "steps": [
+          "Add today’s tasks with how long they take.",
+          "Mark the one that matters most as important.",
+          "Tick tasks off as you go; unfinished ones stay on their day as overdue."
+        ],
+        "plan": "Free includes 300 tasks a month. Plus and Pro remove the cap.",
+        "faq": [
+          {
+            "q": "Is there a week or month view?",
+            "a": "Yes. On a computer you get a week board and a month view; on the phone you can plan any day of the month."
+          },
+          {
+            "q": "Do unfinished tasks move to tomorrow?",
+            "a": "No. They stay on their day and show as overdue, so you decide what happens to them."
+          },
+          {
+            "q": "Can I use it on my phone?",
+            "a": "Yes. MindKeep for iPhone and Android uses the same account, so a task added on the computer shows up on the phone."
+          }
+        ]
+      },
+      "study-planner": {
+        "nav": "Study planner",
+        "seoTitle": "Study planner with reviews on day 3, 7 and 30 · Mindkeep",
+        "description": "Plan study sessions as tasks, save what you covered and get reviews on fixed days 3, 7 and 30. A calm study planner for school, university and languages.",
+        "eyebrow": "Study",
+        "title": "A study planner that remembers the reviews for you",
+        "lead": "Plan when you study, save what you covered, and MindKeep puts the reviews in your calendar on day 3, 7 and 30. Your study plan and your memory work in one place.",
+        "points": [
+          {
+            "title": "Study sessions as tasks",
+            "text": "Plan sessions with minutes and split long ones into focused parts, for example 25-minute blocks."
+          },
+          {
+            "title": "Reviews on fixed days",
+            "text": "Every topic you save comes back after 3, 7 and 30 days. The dates never move, so exams and busy weeks are easy to plan."
+          },
+          {
+            "title": "A review calendar",
+            "text": "See which topics are due on each day of the month and what is overdue."
+          },
+          {
+            "title": "Questions and code",
+            "text": "Add a question with a hidden answer to test yourself, and code blocks for programming notes."
+          }
+        ],
+        "steps": [
+          "Plan this week’s study sessions as tasks.",
+          "After each session, save the topic as a material in a category.",
+          "Open Review each day and go through what is due."
+        ],
+        "plan": "Free includes up to 100 materials, 10 categories and 300 tasks a month. Plus and Pro remove the caps.",
+        "faq": [
+          {
+            "q": "Who is it for?",
+            "a": "Students, people learning a language and anyone preparing for exams or a new job who wants regular reviews without flashcard decks."
+          },
+          {
+            "q": "Is it a flashcard app?",
+            "a": "Not exactly. You save topics with notes, links and an optional question, and MindKeep schedules when to review them."
+          },
+          {
+            "q": "Can I group topics by subject?",
+            "a": "Yes. Put topics into categories for subjects or courses."
           }
         ]
       }
@@ -2533,5 +2684,11 @@
       "signIn": "Sign in with your mindkeep.cloud account, or create one in the app.",
       "choose": "Keep the sections you need. The rest stays out of sight."
     }
+  },
+  "trial": {
+    "note": "Every new account gets Plus free for 14 days. No card needed. After that you stay on Free and keep everything.",
+    "until": "Plus is free until {{date}}. After that you stay on Free and keep all your data.",
+    "keep": "Keep Plus",
+    "badge": "14 days of Plus free"
   }
 }

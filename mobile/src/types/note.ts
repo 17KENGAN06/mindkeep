@@ -11,6 +11,8 @@ export type Note = {
 };
 
 export type NotePayload = {
+  /** "snippet" = a thought without a title. Omitted = a page. */
+  kind?: NoteKind;
   title: string;
   content: string;
   sourceUrl?: string | null;

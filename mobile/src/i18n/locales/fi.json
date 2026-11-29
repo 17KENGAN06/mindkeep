@@ -170,7 +170,14 @@
     "emptyTodayTitle": "Ei mitään tänään",
     "emptyTodayDescription": "Palaa, kun seuraava kiinteä kertauspäivä koittaa.",
     "emptyUpcomingTitle": "Ei tulevia kertauksia",
-    "emptyUpcomingDescription": "Lisää materiaaleja luodaksesi 3 / 7 / 30 päivän aikataulun."
+    "emptyUpcomingDescription": "Lisää materiaaleja luodaksesi 3 / 7 / 30 päivän aikataulun.",
+    "dueNow": "Kertaa nyt",
+    "allDoneTitle": "Kaikki kerrattu",
+    "allDoneBody": "Seuraava kertaus tulee omana päivänään. Lisää, mitä opit tänään.",
+    "howTitle": "Näin se toimii",
+    "howBody": "Lisää, mitä opit tänään: muistiinpano, linkki tai omin sanoin. MindKeep tuo sen takaisin päivinä 3, 7 ja 30, jotta se pysyy mielessä.",
+    "showAll": "Näytä kaikki ({{count}})",
+    "showLess": "Näytä vähemmän"
   },
   "calendar": {
     "title": "Kertauskalenteri",
@@ -514,6 +521,12 @@
       "contentRequired": "Kirjoita muistiinpano",
       "contentMax": "Muistiinpano on liian pitkä",
       "url": "Anna kelvollinen http- tai https-linkki"
+    },
+    "thought": {
+      "label": "Ajatus",
+      "placeholder": "Ajatus, idea, rivi muistiin…",
+      "save": "Tallenna ajatus",
+      "saved": "Ajatus tallennettu"
     }
   },
   "notifications": {
@@ -1142,7 +1155,7 @@
     "of": "{{used}} / {{limit}}",
     "unlimited": "Rajaton",
     "limitReached": "Free-raja täynnä. Avaa Tili tilataksesi.",
-    "mealsHint": "Ateriat: tänään plus 7 päivää. Painokäyrä: 30 päivää.",
+    "mealsHint": "Ateriat: tänään plus 30 päivää. Painokäyrä: 90 päivää.",
     "features": {
       "materials": "Materiaalit",
       "reviewCategories": "Kertauskategoriat",
@@ -1154,15 +1167,15 @@
       "sessions": "Laitteet"
     },
     "limits": {
-      "materials": "Free: 20 aktiivista materiaalia. Tilaus Tilillä poistaa rajan.",
-      "reviewCategories": "Free: 3 kertauskategoriaa. Tilaus Tilillä poistaa rajan.",
-      "habits": "Free: 3 tapaa. Tilaus Tilillä poistaa rajan.",
-      "notes": "Free: 20 muistiinpanoa. Tilaus Tilillä poistaa rajan.",
-      "tasks": "Free: 45 tehtävää kuukaudessa. Tilaus Tilillä poistaa rajan.",
-      "financeOperations": "Free: 25 tapahtumaa kuukaudessa. Tilaus Tilillä poistaa rajan.",
-      "financeCategories": "Free: 5 budjettikategoriaa. Tilaus Tilillä poistaa rajan.",
-      "meals": "Free tallentaa ateriat tältä päivältä ja 7 päivältä. Tilaus avaa koko päiväkirjan.",
-      "sessions": "Free: 2 laitetta. Tilaus Tilillä poistaa rajan."
+      "materials": "Free: 100 aktiivista materiaalia. Tilaus Tilillä poistaa rajan.",
+      "reviewCategories": "Free: 10 kertauskategoriaa. Tilaus Tilillä poistaa rajan.",
+      "habits": "Free: 7 tapaa. Tilaus Tilillä poistaa rajan.",
+      "notes": "Free: 100 muistiinpanoa. Tilaus Tilillä poistaa rajan.",
+      "tasks": "Free: 300 tehtävää kuukaudessa. Tilaus Tilillä poistaa rajan.",
+      "financeOperations": "Free: 150 tapahtumaa kuukaudessa. Tilaus Tilillä poistaa rajan.",
+      "financeCategories": "Free: 15 budjettikategoriaa. Tilaus Tilillä poistaa rajan.",
+      "meals": "Free tallentaa ateriat tältä päivältä ja 30 päivältä. Tilaus avaa koko päiväkirjan.",
+      "sessions": "Free: 3 laitetta. Tilaus Tilillä poistaa rajan."
     },
     "adminUnlimited": "Admin",
     "adminHint": "Tämä tili on adminina rajaton. Napit alla ovat vain Stripe-testiä varten.",
@@ -1189,15 +1202,15 @@
       "usageLead": "Tämän tilin nykyiset rajat.",
       "limitReached": "Free-raja täynnä.",
       "limits": {
-        "materials": "Free: 20 aktiivista materiaalia.",
-        "reviewCategories": "Free: 3 kertauskategoriaa.",
-        "habits": "Free: 3 tapaa.",
-        "notes": "Free: 20 muistiinpanoa.",
-        "tasks": "Free: 45 tehtävää kuukaudessa.",
-        "financeOperations": "Free: 25 tapahtumaa kuukaudessa.",
-        "financeCategories": "Free: 5 budjettikategoriaa.",
-        "meals": "Free tallentaa ateriat tältä päivältä ja 7 päivältä.",
-        "sessions": "Free: 2 laitetta."
+        "materials": "Free: 100 aktiivista materiaalia.",
+        "reviewCategories": "Free: 10 kertauskategoriaa.",
+        "habits": "Free: 7 tapaa.",
+        "notes": "Free: 100 muistiinpanoa.",
+        "tasks": "Free: 300 tehtävää kuukaudessa.",
+        "financeOperations": "Free: 150 tapahtumaa kuukaudessa.",
+        "financeCategories": "Free: 15 budjettikategoriaa.",
+        "meals": "Free tallentaa ateriat tältä päivältä ja 30 päivältä.",
+        "sessions": "Free: 3 laitetta."
       }
     },
     "cancelCta": "Pysäytä uusiminen",
@@ -1243,9 +1256,9 @@
       "monthPrice": "€4.99",
       "monthBilled": "veloitetaan joka kuukausi",
       "freeCaps": {
-        "study": "20 materiaalia · 45 tehtävää / kk · 3 kertauskategoriaa",
-        "life": "3 tapaa · 20 muistiinpanoa · 5 budjettikategoriaa",
-        "body": "25 talousmerkintää / kk · ateriat 7 pv · 2 laitetta"
+        "study": "100 materiaalia · 300 tehtävää / kk · 10 kertauskategoriaa",
+        "life": "7 tapaa · 100 muistiinpanoa · 15 budjettikategoriaa",
+        "body": "150 talousmerkintää / kk · ateriat 30 pv · 3 laitetta"
       }
     }
   },
@@ -1270,9 +1283,11 @@
       "note": "Ajatus tai muistiinpano",
       "material": "Kertaus 3 · 7 · 30",
       "expense": "Suoraan budjettiin",
-      "nutrition": "Ateriat, kalorit, kuva"
+      "nutrition": "Ateriat, kalorit, kuva",
+      "thought": "Pelkkä teksti"
     },
-    "nutrition": "Ravinto"
+    "nutrition": "Ravinto",
+    "thought": "Ajatus"
   },
   "hub": {
     "tasksToday": "Tänään: {{count}}",
@@ -1454,5 +1469,11 @@
     "title": "Kuva-analyysi Google Geminillä",
     "body": "Arvioidakseen aterian tai lukeakseen kuitin MindKeep lähettää kuvan (ja mitä kirjoitit ateriasta) palvelimemme kautta Google Geminille, Googlen tekoälypalvelulle. Sitä käytetään vain tuloksen saamiseen. MindKeep ei tallenna kuvaa, eikä mitään lähetetä ennen kuin sallit sen.",
     "allow": "Salli"
+  },
+  "trial": {
+    "note": "Jokainen uusi tili saa Plusin ilmaiseksi 14 päiväksi. Korttia ei tarvita. Sen jälkeen jatkat Free-tasolla ja kaikki tiedot säilyvät.",
+    "until": "Plus on ilmainen {{date}} asti. Sen jälkeen jatkat Free-tasolla ja kaikki tiedot säilyvät.",
+    "keep": "Pidä Plus",
+    "badge": "14 päivää Plusia ilmaiseksi"
   }
 }
