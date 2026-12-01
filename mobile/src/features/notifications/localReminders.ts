@@ -71,7 +71,7 @@ async function ensureChannel(name: string): Promise<void> {
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
     name,
     importance: Notifications.AndroidImportance.DEFAULT,
-    lightColor: '#82f0be',
+    lightColor: '#8fe6c0',
   });
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { AppIcon, type AppIconName } from '../../components/AppIcon';
 import { CardSheen } from '../../components/CardSheen';
 import { fonts } from '../../config/fonts';
@@ -8,7 +8,7 @@ import { useTheme } from '../theme/useTheme';
 import { isReduceMotion } from '../a11y/reduceMotion';
 
 const SIZE = 60;
-const STROKE = 5;
+const STROKE = 4;
 const RADIUS = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const CARD_RADIUS = 24;
@@ -28,7 +28,7 @@ export type DayRing = {
 };
 
 function Ring({ ring }: { ring: DayRing }) {
-  const { colors } = useTheme();
+  const { colors, theme } = useTheme();
   const fill = useRef(new Animated.Value(0)).current;
   const target = Math.max(0, Math.min(1, Number.isFinite(ring.progress) ? ring.progress : 0));
 
@@ -44,6 +44,9 @@ function Ring({ ring }: { ring: DayRing }) {
   }, [fill, target]);
 
   const tone = ring.over ? colors.danger : colors.brand;
+  // Brand rings: lighter mint at the top into a deeper one at the bottom (dark theme only).
+  const gradientId = `ring-${ring.key}`;
+  const stroke = ring.over || theme === 'light' ? tone : `url(#${gradientId})`;
   const complete = target >= 1 && !ring.over;
 
   return (
@@ -55,6 +58,12 @@ function Ring({ ring }: { ring: DayRing }) {
     >
       <View style={styles.dial}>
         <Svg width={SIZE} height={SIZE} style={styles.svg}>
+          <Defs>
+            <LinearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor="#b4f5d8" />
+              <Stop offset="1" stopColor="#5fcf9c" />
+            </LinearGradient>
+          </Defs>
           <Circle
             cx={SIZE / 2}
             cy={SIZE / 2}
@@ -67,7 +76,7 @@ function Ring({ ring }: { ring: DayRing }) {
             cx={SIZE / 2}
             cy={SIZE / 2}
             r={RADIUS}
-            stroke={tone}
+            stroke={stroke}
             strokeWidth={STROKE}
             strokeLinecap="round"
             fill={complete ? `${colors.brand}1f` : 'none'}

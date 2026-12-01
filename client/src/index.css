@@ -42,8 +42,8 @@ html[data-theme='dark'] {
   --app-ink: #f5f7f6;
   --app-muted: #8f9a9c;
   --app-line: rgb(255 255 255 / 0.08);
-  --app-accent: #82f0be;
-  --app-accent-soft: rgb(130 240 190 / 0.16);
+  --app-accent: #8fe6c0;
+  --app-accent-soft: rgb(143 230 192 / 0.16);
   --app-on-brand: #07110d;
   --app-top-light: rgb(255 255 255 / 0.06);
   --app-dot: rgb(255 255 255 / 0.1);
@@ -54,10 +54,10 @@ html[data-theme='dark'] {
   --app-brand-100: #1d2a29;
   --app-brand-200: #2a3b38;
   --app-brand-300: #3d6f5c;
-  --app-brand-400: #5fdba3;
-  --app-brand-500: #82f0be;
-  --app-brand-600: #6ee0ac;
-  --app-brand-700: #22c55e;
+  --app-brand-400: #6fd6a9;
+  --app-brand-500: #8fe6c0;
+  --app-brand-600: #7adcb2;
+  --app-brand-700: #8fe6c0;
   --app-brand-800: #348a5a;
   --app-brand-900: #256344;
 
@@ -145,10 +145,10 @@ html[data-theme='light'] {
      plain CSS cursors (no lag, no effects). Text fields keep the system I-beam. */
   @media (hover: hover) and (pointer: fine) {
     html {
-      --mk-cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v16.2l4.1-3.9 2.7 6 2.9-1.3-2.7-5.9h5.7z' fill='%2382f0be' stroke='%2307110d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2;
-      --mk-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 14.8V3.9a1.5 1.5 0 0 1 3 0V10V9.1a1.5 1.5 0 0 1 3 0v1.3V9.9a1.45 1.45 0 0 1 2.9 0V11v-.1a1.4 1.4 0 0 1 2.8 0v4.7C19.2 19.2 16.7 22 13.4 22h-1.6c-1.9 0-3.5-.9-4.6-2.4l-3.1-4.2a1.3 1.3 0 0 1 2.1-1.6z' fill='%2382f0be' stroke='%2307110d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 9 3;
-      --mk-cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6.2 13.6V8.2c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v2.6V5.4c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v5.2V4.8c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v5.9V7c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v7.6c0 3.9-3.1 7-7 7h-.7c-2.2 0-4.2-1.1-5.4-2.9L3.2 14.5c-.5-.7-.3-1.7.4-2.2.7-.5 1.6-.3 2.1.4z' fill='%2382f0be' stroke='%2307110d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12;
-      --mk-cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7.4 12.4c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v-1c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v.3c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v.6c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5v3.2c0 3.6-2.9 6.5-6.5 6.5h-1c-2 0-3.9-1-5-2.7l-1.6-2.5c-.5-.7-.3-1.7.4-2.1.7-.5 1.6-.3 2.1.4l.6.9z' fill='%2382f0be' stroke='%2307110d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12;
+      --mk-cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v16.2l4.1-3.9 2.7 6 2.9-1.3-2.7-5.9h5.7z' fill='%238fe6c0' stroke='%2307110d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2;
+      --mk-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 14.8V3.9a1.5 1.5 0 0 1 3 0V10V9.1a1.5 1.5 0 0 1 3 0v1.3V9.9a1.45 1.45 0 0 1 2.9 0V11v-.1a1.4 1.4 0 0 1 2.8 0v4.7C19.2 19.2 16.7 22 13.4 22h-1.6c-1.9 0-3.5-.9-4.6-2.4l-3.1-4.2a1.3 1.3 0 0 1 2.1-1.6z' fill='%238fe6c0' stroke='%2307110d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 9 3;
+      --mk-cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6.2 13.6V8.2c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v2.6V5.4c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v5.2V4.8c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v5.9V7c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v7.6c0 3.9-3.1 7-7 7h-.7c-2.2 0-4.2-1.1-5.4-2.9L3.2 14.5c-.5-.7-.3-1.7.4-2.2.7-.5 1.6-.3 2.1.4z' fill='%238fe6c0' stroke='%2307110d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12;
+      --mk-cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7.4 12.4c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v-1c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v.3c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v.6c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5v3.2c0 3.6-2.9 6.5-6.5 6.5h-1c-2 0-3.9-1-5-2.7l-1.6-2.5c-.5-.7-.3-1.7.4-2.1.7-.5 1.6-.3 2.1.4l.6.9z' fill='%238fe6c0' stroke='%2307110d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12;
       cursor: var(--mk-cursor-arrow), auto;
     }
 
@@ -1167,4 +1167,43 @@ form.rounded-3xl.bg-panel {
 .dash-card a.text-brand-500.no-underline:hover {
   color: var(--app-ink);
   text-decoration: none;
+}
+
+/*
+  Primary button ("quiet premium", same as the app's AppButton in mobile/src/components/premium.ts):
+  dark theme = dark surface, faint mint glow from the top, mint hairline brighter along the top,
+  ivory label. Light theme keeps the solid brand fill.
+*/
+@layer components {
+  .mk-primary {
+    background-color: var(--app-brand-500);
+    color: var(--app-on-brand);
+  }
+  .mk-primary:hover {
+    background-color: var(--app-brand-400);
+  }
+
+  html:not([data-theme='light']) .mk-primary {
+    color: #eef3f0;
+    letter-spacing: 0.02em;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgb(143 230 192 / 0.1), transparent 70%),
+      linear-gradient(180deg, #151f1a 0%, #0e1512 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(143 230 192 / 0.42),
+      inset 0 1px 0 rgb(190 250 222 / 0.28),
+      0 1px 0 rgb(0 0 0 / 0.4);
+  }
+  html:not([data-theme='light']) .mk-primary:hover {
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgb(143 230 192 / 0.18), transparent 70%),
+      linear-gradient(180deg, #18241f 0%, #111a16 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(143 230 192 / 0.75),
+      inset 0 1px 0 rgb(190 250 222 / 0.32),
+      0 1px 0 rgb(0 0 0 / 0.4);
+  }
+  html:not([data-theme='light']) .mk-primary svg {
+    color: var(--app-accent);
+  }
 }

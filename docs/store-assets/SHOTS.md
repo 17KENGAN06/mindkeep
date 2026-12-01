@@ -53,6 +53,15 @@ Spanish: irregular verbs (Languages) · Photosynthesis summary (Biology) · Java
 
 **Заметки:** Поездка в Лиссабон — билеты, отель, что посмотреть · Список книг на 2027 · Идеи подарков для Маши · Рецепт: чечевичный суп · Идеи для своего проекта
 
+## iPad 13" set (required since 1.0.7, the first build with iPad support)
+
+App Store Connect refuses an iPad-capable build without iPad screenshots, and they must be real iPad screenshots (stretched iPhone shots get rejected under 2.3.3).
+
+1. Install the 1.0.7 TestFlight build **on an iPad** (any iPad works: 13" iPad Pro/Air give 2064×2752, 12.9" gives 2048×2732; both are accepted; smaller iPads are scaled by the frame anyway). Portrait, dark theme, same screenshot account and demo data as above.
+2. Take the same 7 screens. On a 13" iPad in portrait Home, Sections and Notes already use the tablet layout (centred column, 3-column tiles, notes grid).
+3. Put them in `raw/en/ipad/01-home.png … 07-notes.png` and `raw/ru/ipad/…` (same names as the phone set).
+4. Render: `node docs/store-assets/render-cards.mjs en,ru ipad` → `out/app-store-ipad-13/<LANG>/NN.png` (2064×2752). Upload them under **iPad 13"** in App Store Connect (Apple scales them for smaller iPads).
+
 ## Rules
 
 - No real names, emails, card numbers or personal tasks on the screenshots.

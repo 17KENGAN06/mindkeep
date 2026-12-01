@@ -2,6 +2,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { AppIcon, type AppIconName } from './AppIcon';
 import { useTheme } from '../features/theme/useTheme';
 import { fonts } from '../config/fonts';
+import { onPrimary, primarySurface } from './premium';
 
 type Tone = 'brand' | 'danger' | 'warn' | 'neutral' | 'expense';
 
@@ -50,7 +51,7 @@ const BUTTON_RADIUS = 12;
 
 /**
  * The app's button, drawn like the site's Button (client/src/components/ui/Button.tsx).
- * Primary: flat brand fill. Secondary: panel with a hairline ring. Danger: red tint.
+ * Primary: dark surface with a mint hairline in the dark theme (premium.ts), brand fill in light. Secondary: panel with a hairline ring. Danger: red tint.
  * Ghost / link: text only. Presses shrink slightly.
  */
 export function AppButton({
@@ -63,11 +64,11 @@ export function AppButton({
   trailingIcon,
   size: buttonSize = 'regular',
 }: ButtonProps) {
-  const { colors } = useTheme();
+  const { colors, theme } = useTheme();
   const busy = disabled || loading;
   const textColor =
     variant === 'primary'
-      ? colors.onBrand
+      ? onPrimary(theme, colors.onBrand)
       : variant === 'danger'
         ? colors.danger
         : variant === 'link'
@@ -84,7 +85,7 @@ export function AppButton({
         styles.button,
         buttonSize === 'large' && styles.buttonLarge,
         buttonSize === 'small' && styles.buttonSmall,
-        variant === 'primary' && { backgroundColor: pressed ? `${colors.brand}d9` : colors.brand },
+        variant === 'primary' && primarySurface(theme, colors.brand, pressed),
         variant === 'secondary' && {
           backgroundColor: pressed ? `${colors.brand}14` : colors.panel,
           borderWidth: 1,
@@ -112,7 +113,10 @@ export function AppButton({
             <AppIcon
               name={icon}
               color={
-                variant === 'secondary' && !icon.startsWith('logo-') ? colors.brand : textColor
+                (variant === 'secondary' || (variant === 'primary' && theme === 'dark')) &&
+                !icon.startsWith('logo-')
+                  ? colors.brand
+                  : textColor
               }
               size={18}
             />
@@ -122,6 +126,7 @@ export function AppButton({
               styles.buttonText,
               buttonSize === 'large' && styles.buttonTextLarge,
               buttonSize === 'small' && styles.buttonTextSmall,
+              variant === 'primary' && theme === 'dark' && styles.buttonTextPremium,
               { color: textColor },
             ]}
             numberOfLines={1}
@@ -219,6 +224,7 @@ const styles = StyleSheet.create({
   link: { minHeight: 44, paddingVertical: 8 },
   buttonTextLarge: { fontSize: 16.5 },
   buttonText: { fontSize: 15.5, fontFamily: fonts.semibold, letterSpacing: 0.1 },
+  buttonTextPremium: { letterSpacing: 0.4 },
   chip: {
     alignItems: 'center',
     borderRadius: 999,

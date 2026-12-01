@@ -61,14 +61,14 @@ export function NotificationBell({ onOpen, appearance = 'card' }: NotificationBe
             ? styles.buttonBare
             : {
                 backgroundColor: `${colors.panel}e6`,
-                borderColor: badge > 0 ? `${colors.brand}66` : colors.line,
+                borderColor: badge > 0 ? `${colors.ink}33` : colors.line,
               },
           pressed && { transform: [{ scale: 0.95 }] },
         ]}
       >
         <AppIcon
           name="notifications-outline"
-          color={badge > 0 ? colors.brand : colors.ink}
+          color={colors.ink}
           size={20}
         />
         {badge > 0 ? (
@@ -78,10 +78,11 @@ export function NotificationBell({ onOpen, appearance = 'card' }: NotificationBe
               // Header buttons clip their content (iOS: round glass capsule, Android: the header
               // item box): keep the badge inside the button.
               appearance !== 'card' && styles.badgeInset,
-              { backgroundColor: colors.brand, borderColor: colors.bg },
+              // White like the site's header badge.
+              { backgroundColor: colors.ink, borderColor: colors.bg },
             ]}
           >
-            <Text style={[styles.badgeText, appearance !== 'card' && styles.badgeTextInset, { color: colors.onBrand }]}>
+            <Text style={[styles.badgeText, appearance !== 'card' && styles.badgeTextInset, { color: colors.bg }]}>
               {badge > 99 ? '99+' : badge}
             </Text>
           </View>
@@ -353,7 +354,11 @@ const styles = StyleSheet.create({
   },
   badgeTextInset: { fontSize: 9, includeFontPadding: false },
   backdrop: { backgroundColor: 'rgba(3,8,6,0.68)', flex: 1, justifyContent: 'flex-end' },
+  // Centred and capped on tablets; on a phone width: 100% is the same as before.
   sheet: {
+    alignSelf: 'center',
+    maxWidth: 640,
+    width: '100%',
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
     borderWidth: 1,

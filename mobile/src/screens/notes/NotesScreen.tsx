@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import { PullRefreshControl } from '../../components/PullRefreshControl';
 import { SectionScrollView } from '../../components/SectionScrollView';
+import { ResponsiveGrid } from '../../components/ResponsiveGrid';
+import { WIDE_CONTENT_MAX_WIDTH, useLayout } from '../../components/layout';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -29,6 +31,8 @@ export function NotesScreen() {
   const { colors } = useTheme();
   const language = (i18n.resolvedLanguage ?? 'en').slice(0, 2) as AppLanguage;
   const navigation = useNavigation<NativeStackNavigationProp<MoreStackParamList>>();
+  const layout = useLayout();
+  const columns = layout.isWide ? 3 : layout.isTablet ? 2 : 1;
   const [search, setSearch] = useState('');
   const [debounced, setDebounced] = useState('');
   const [sort, setSort] = useState<NonNullable<NotesQuery['sort']>>('newest');
@@ -53,6 +57,7 @@ export function NotesScreen() {
 
   return (
     <SectionScrollView
+      maxContentWidth={layout.isWide ? WIDE_CONTENT_MAX_WIDTH : undefined}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
@@ -111,21 +116,29 @@ export function NotesScreen() {
         </View>
       ) : null}
 
-      {notes.map((note) => (
-        <Pressable accessibilityRole="button"
-          key={note.id}
-          onPress={() => navigation.navigate('NoteDetail', { id: note.id })}
-          style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
-        >
-          <Text style={[styles.cardTitle, { color: colors.ink }]} numberOfLines={1}>
-            {note.title}
-          </Text>
-          <Text style={[styles.cardBody, { color: colors.muted }]} numberOfLines={3}>
-            {note.content}
-          </Text>
-          <Text style={[styles.meta, { color: colors.muted }]}>{formatDate(note.updatedAt, language)}</Text>
-        </Pressable>
-      ))}
+      {notes.length > 0 ? (
+        <ResponsiveGrid columns={columns}>
+          {notes.map((note) => (
+            <Pressable accessibilityRole="button"
+              key={note.id}
+              onPress={() => navigation.navigate('NoteDetail', { id: note.id })}
+              style={[
+                styles.card,
+                columns > 1 && styles.cardInGrid,
+                { backgroundColor: colors.panel, borderColor: colors.line },
+              ]}
+            >
+              <Text style={[styles.cardTitle, { color: colors.ink }]} numberOfLines={1}>
+                {note.title}
+              </Text>
+              <Text style={[styles.cardBody, { color: colors.muted }]} numberOfLines={3}>
+                {note.content}
+              </Text>
+              <Text style={[styles.meta, { color: colors.muted }]}>{formatDate(note.updatedAt, language)}</Text>
+            </Pressable>
+          ))}
+        </ResponsiveGrid>
+      ) : null}
     </SectionScrollView>
   );
 }
@@ -156,6 +169,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 14,
   },
+  // Cards in one grid row share the tallest card's height.
+  cardInGrid: { flexGrow: 1 },
   cardTitle: { fontSize: 16, fontFamily: fonts.bold },
   cardBody: { fontFamily: fonts.regular, fontSize: 14, marginTop: 6 },
   meta: { fontFamily: fonts.regular, fontSize: 12, marginTop: 10 },

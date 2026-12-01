@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 're
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AUTH_HEADER_HEIGHT, AuthHeader } from './AuthHeader';
 import { useTheme } from '../features/theme/useTheme';
+import { FORM_MAX_WIDTH, centeredContent, useLayout } from './layout';
 
 /** Space above the card: the floating header plus a little room. */
 const CONTENT_TOP = AUTH_HEADER_HEIGHT + 12;
@@ -12,6 +13,7 @@ const CONTENT_TOP = AUTH_HEADER_HEIGHT + 12;
 export function AuthScreenFrame({ children }: { children: ReactNode }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const layout = useLayout();
   const [raised, setRaised] = useState(false);
   // The floating header blurs this content as it scrolls underneath.
   const blurTarget = useRef<View>(null);
@@ -29,6 +31,8 @@ export function AuthScreenFrame({ children }: { children: ReactNode }) {
             contentContainerStyle={[
               styles.content,
               { paddingTop: insets.top + CONTENT_TOP, paddingBottom: insets.bottom + 24 },
+              // Tablets: the form stays a phone-sized card in the middle.
+              centeredContent(layout, FORM_MAX_WIDTH),
             ]}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}

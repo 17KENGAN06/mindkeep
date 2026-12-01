@@ -21,6 +21,7 @@ import {
   type RefreshControlProps,
   type ScrollViewProps,
 } from 'react-native';
+import { CONTENT_MAX_WIDTH, centeredContent, useLayout } from './layout';
 
 /** Space kept between a focused field and the top of the keyboard. */
 const KEYBOARD_GAP = 24;
@@ -77,6 +78,8 @@ function useAndroidKeyboardPad(
 type SectionScrollViewProps = ScrollViewProps & {
   /** Android: make room for the keyboard (default). Off for screens that handle it themselves. */
   keyboardAware?: boolean;
+  /** Tablets: the content column is centred and capped at this width (phones are untouched). */
+  maxContentWidth?: number;
 };
 
 type SectionScroll = {
@@ -104,9 +107,21 @@ export const SectionScrollContext = createContext<SectionScroll>({
  * the scroll position drives the frosted header strip drawn by the section layout.
  */
 export const SectionScrollView = forwardRef<ScrollView, SectionScrollViewProps>(function SectionScrollView(
-  { children, refreshControl, onScroll, scrollEventThrottle, keyboardAware = true, ...rest },
+  {
+    children,
+    refreshControl,
+    onScroll,
+    scrollEventThrottle,
+    keyboardAware = true,
+    maxContentWidth = CONTENT_MAX_WIDTH,
+    contentContainerStyle,
+    ...rest
+  },
   ref,
 ) {
+  const layout = useLayout();
+  const tabletColumn = centeredContent(layout, maxContentWidth);
+  const contentStyle = tabletColumn ? [contentContainerStyle, tabletColumn] : contentContainerStyle;
   const { topInset, iosGlass, reportScroll, register } = useContext(SectionScrollContext);
   const android = Platform.OS === 'android' && topInset > 0;
   const keyboardOnAndroid = Platform.OS === 'android' && keyboardAware;
@@ -142,6 +157,7 @@ export const SectionScrollView = forwardRef<ScrollView, SectionScrollViewProps>(
         }
         scrollEventThrottle={track ? (scrollEventThrottle ?? 16) : scrollEventThrottle}
         {...rest}
+        contentContainerStyle={contentStyle}
       >
         {children}
         {keyboardSpacer}
@@ -153,6 +169,7 @@ export const SectionScrollView = forwardRef<ScrollView, SectionScrollViewProps>(
     <ScrollView
       ref={setRefs}
       {...rest}
+      contentContainerStyle={contentStyle}
       refreshControl={
         isValidElement(refreshControl)
           ? cloneElement(refreshControl as ReactElement<RefreshControlProps>, {

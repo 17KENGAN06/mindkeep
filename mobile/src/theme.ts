@@ -21,7 +21,7 @@ export const palettes: Record<ThemeMode, ColorTokens> = {
     line: '#ffffff14',
     ink: '#f5f7f6',
     muted: '#8f9a9c',
-    brand: '#82f0be',
+    brand: '#8fe6c0',
     onBrand: '#07110d',
     danger: '#f87171',
     warn: '#fbbf24',

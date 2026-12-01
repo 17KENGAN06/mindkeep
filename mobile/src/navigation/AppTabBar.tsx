@@ -6,6 +6,11 @@ import { useTranslation } from 'react-i18next';
 import { AppIcon, type AppIconName } from '../components/AppIcon';
 import { fonts } from '../config/fonts';
 import { useTheme } from '../features/theme/useTheme';
+import { useLayout } from '../components/layout';
+import { addSurface, onPrimary } from '../components/premium';
+
+/** Tablets: the pill keeps a phone-like width in the middle instead of spanning the screen. */
+const TABLET_BAR_WIDTH = 460;
 
 const TAB_ICONS: Record<string, AppIconName> = {
   Today: 'home-outline',
@@ -25,9 +30,9 @@ type AppTabBarProps = BottomTabBarProps & {
   badge?: string | number;
 };
 
-/** Quick-add button: a solid brand disc, like the site's primary button (no ring or glow). */
+/** Quick-add button: dark disc in a mint ring (dark theme), a solid brand disc in light. */
 function AddButton({ onPress, label }: { onPress: () => void; label: string }) {
-  const { colors } = useTheme();
+  const { colors, theme } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -35,24 +40,25 @@ function AddButton({ onPress, label }: { onPress: () => void; label: string }) {
       onPress={onPress}
       style={({ pressed }) => [
         styles.add,
-        { backgroundColor: pressed ? `${colors.brand}d9` : colors.brand },
+        addSurface(theme, colors.brand, colors.panel, pressed),
         pressed && styles.addPressed,
       ]}
     >
-      <AppIcon name="add" color={colors.onBrand} size={26} />
+      <AppIcon name="add" color={onPrimary(theme, colors.onBrand)} size={26} />
     </Pressable>
   );
 }
 
 /**
- * Bottom bar: a floating frosted pill. The active tab is told apart by a brand icon and a
- * brand dot; the "+" in the middle opens quick add.
+ * Bottom bar: a floating frosted pill. The active tab is told apart by a white (ink) icon and
+ * label and a short brand bar under them; the "+" in the middle opens quick add.
  */
 export function AppTabBar({ state, descriptors, navigation, onAdd, badge }: AppTabBarProps) {
   const { t } = useTranslation();
   const { colors, theme } = useTheme();
   const insets = useSafeAreaInsets();
   const dark = theme === 'dark';
+  const { isTablet } = useLayout();
 
   return (
     // Transparent: the page shows around the floating pill.
@@ -61,6 +67,7 @@ export function AppTabBar({ state, descriptors, navigation, onAdd, badge }: AppT
       <View
         style={[
           styles.bar,
+          isTablet && styles.barTablet,
           { borderColor: dark ? 'rgba(255,255,255,0.08)' : colors.line, shadowColor: '#000' },
         ]}
       >
@@ -115,12 +122,12 @@ export function AppTabBar({ state, descriptors, navigation, onAdd, badge }: AppT
                   <View>
                     <AppIcon
                       name={(focused ? TAB_ICONS_ACTIVE : TAB_ICONS)[route.name] ?? 'layers-outline'}
-                      color={focused ? colors.brand : colors.muted}
+                      color={focused ? colors.ink : colors.muted}
                       size={22}
                     />
                     {showBadge ? (
-                      <View style={[styles.badge, { backgroundColor: colors.brand, borderColor: colors.panel }]}>
-                        <Text style={[styles.badgeText, { color: colors.onBrand }]}>{badge}</Text>
+                      <View style={[styles.badge, { backgroundColor: colors.ink, borderColor: colors.panel }]}>
+                        <Text style={[styles.badgeText, { color: colors.bg }]}>{badge}</Text>
                       </View>
                     ) : null}
                   </View>
@@ -160,13 +167,14 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.28,
     shadowRadius: 24,
   },
+  barTablet: { alignSelf: 'center', maxWidth: TABLET_BAR_WIDTH, width: '100%' },
   glass: { borderRadius: 29, bottom: 0, left: 0, overflow: 'hidden', position: 'absolute', right: 0, top: 0 },
   tab: { alignItems: 'center', flex: 1, justifyContent: 'center' },
   item: { alignItems: 'center', gap: 3, justifyContent: 'center', minWidth: 72, paddingTop: 6 },
   itemPressed: { opacity: 0.7, transform: [{ scale: 0.96 }] },
   label: { fontFamily: fonts.medium, fontSize: 11.5, letterSpacing: 0.2 },
   labelActive: { fontFamily: fonts.semibold },
-  dot: { borderRadius: 999, height: 4, marginTop: 2, width: 4 },
+  dot: { borderRadius: 999, height: 3, marginTop: 3, width: 16 },
   badge: {
     alignItems: 'center',
     borderRadius: 999,

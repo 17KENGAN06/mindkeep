@@ -9,10 +9,15 @@ import { mapAuthError } from '../../features/auth/mapAuthError';
 import { useAuth } from '../../features/auth/useAuth';
 import { useTheme } from '../../features/theme/useTheme';
 import { fonts } from '../../config/fonts';
+import { useLayout } from '../../components/layout';
+
+/** Tablets: the steps keep a readable column in the middle of the screen. */
+const TABLET_COLUMN = 600;
 
 export function OnboardingScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const layout = useLayout();
   const { completeOnboarding, logout } = useAuth();
   const [step, setStep] = useState(-1);
   const [picked, setPicked] = useState<AppModule[]>([]);
@@ -53,7 +58,13 @@ export function OnboardingScreen() {
   };
 
   return (
-    <SafeAreaView style={[styles.root, { backgroundColor: colors.bg }]}>
+    <SafeAreaView
+      style={[
+        styles.root,
+        { backgroundColor: colors.bg },
+        layout.isTablet && { paddingHorizontal: Math.max(24, (layout.width - TABLET_COLUMN) / 2) },
+      ]}
+    >
       <View style={styles.top}>
         <BrandMark size={40} />
         <Pressable accessibilityRole="button" onPress={() => void logout()}>

@@ -16,6 +16,7 @@ import { AppIcon } from './AppIcon';
 import { useTheme } from '../features/theme/useTheme';
 import { fonts } from '../config/fonts';
 import { isReduceMotion } from '../features/a11y/reduceMotion';
+import { centeredContent, useLayout } from './layout';
 
 type SheetModalProps = {
   visible: boolean;
@@ -35,11 +36,14 @@ type SheetModalProps = {
  * app's root provider can be 0 inside it, which pushed the header under the status bar.
  */
 export function SheetModal(props: SheetModalProps) {
+  const { isTablet } = useLayout();
+  // iPad: a page sheet over the dimmed page instead of covering the whole screen.
+  const pageSheet = Platform.OS === 'ios' && isTablet;
   return (
     <Modal
       visible={props.visible}
       animationType={isReduceMotion() ? 'fade' : 'slide'}
-      presentationStyle="fullScreen"
+      presentationStyle={pageSheet ? 'pageSheet' : 'fullScreen'}
       statusBarTranslucent
       navigationBarTranslucent
       onRequestClose={props.onClose}
@@ -55,6 +59,7 @@ function SheetBody({ title, subtitle, onClose, children, footer }: SheetModalPro
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const layout = useLayout();
   // Android fallback: never let the header sit under the status bar, even if insets read 0.
   const top = Math.max(insets.top, Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) : 0);
   const bottom = Math.max(insets.bottom, 12);
@@ -78,7 +83,11 @@ function SheetBody({ title, subtitle, onClose, children, footer }: SheetModalPro
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
           style={styles.flex}
-          contentContainerStyle={[styles.body, !footer && { paddingBottom: bottom + 20 }]}
+          contentContainerStyle={[
+            styles.body,
+            !footer && { paddingBottom: bottom + 20 },
+            centeredContent(layout),
+          ]}
           keyboardShouldPersistTaps="handled"
         >
           {subtitle ? <Text style={[styles.subtitle, { color: colors.muted }]}>{subtitle}</Text> : null}

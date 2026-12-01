@@ -16,6 +16,8 @@ import {
 } from 'react-native';
 import { PullRefreshControl } from '../components/PullRefreshControl';
 import { SectionScrollView } from '../components/SectionScrollView';
+import { SplitColumn, SplitRow } from '../components/ResponsiveGrid';
+import { WIDE_CONTENT_MAX_WIDTH, useLayout } from '../components/layout';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { MonthGrid } from '../components/MonthGrid';
@@ -89,6 +91,11 @@ export function TasksScreen() {
   const handledRequest = useRef<number | undefined>(undefined);
   const scrollRef = useRef<ScrollView>(null);
   const dayListY = useRef(0);
+  // iPad landscape: the calendar and the day's list sit side by side, so positions measured in
+  // the list column are offset by where the columns start. 0 on phones.
+  const layout = useLayout();
+  const columnY = useRef(0);
+  if (!layout.isWide) columnY.current = 0;
   const [highlightId, setHighlightId] = useState<string | null>(null);
   // A task (or just a day) to bring into view once its month has loaded and its card is laid out.
   const focusRequest = useRef<{ date: string; taskId: string | null } | null>(null);
@@ -140,7 +147,7 @@ export function TasksScreen() {
     focusTimers.current = [
       // Leave room for the header above, so the card lands in the upper part of the screen.
       setTimeout(
-        () => scrollRef.current?.scrollTo({ y: Math.max(readY() - 140, 0), animated: true }),
+        () => scrollRef.current?.scrollTo({ y: Math.max(readY() + columnY.current - 140, 0), animated: true }),
         120,
       ),
       setTimeout(() => setHighlightId(null), 4500),
@@ -428,6 +435,7 @@ export function TasksScreen() {
       >
         <SectionScrollView
           ref={scrollRef}
+          maxContentWidth={layout.isWide ? WIDE_CONTENT_MAX_WIDTH : undefined}
           // Its add form has its own keyboard handling (see above).
           keyboardAware={false}
           contentInsetAdjustmentBehavior="automatic"
@@ -450,246 +458,257 @@ export function TasksScreen() {
             <Text style={[styles.error, { color: colors.danger }]}>{t('auth.errors.generic')}</Text>
           ) : null}
 
-          <MonthGrid
-            compact
-            year={year}
-            month={month}
-            selectedDate={selectedDate}
-            days={calendarDays}
-            onMonthChange={onMonthChange}
-            onSelectDate={setSelectedDate}
-          />
-
-          <Text
-            style={[styles.dayTitle, { color: colors.ink }]}
+          <SplitRow
+            wide={layout.isWide}
             onLayout={(event) => {
-              dayListY.current = event.nativeEvent.layout.y;
+              columnY.current = event.nativeEvent.layout.y;
             }}
           >
-            {t('tasks.dayTitle', { date: formatDate(selectedDate, language) })}
-          </Text>
+            <SplitColumn wide={layout.isWide} style={styles.calendarColumn}>
+              <MonthGrid
+                compact
+                year={year}
+                month={month}
+                selectedDate={selectedDate}
+                days={calendarDays}
+                onMonthChange={onMonthChange}
+                onSelectDate={setSelectedDate}
+              />
+            </SplitColumn>
 
-          {dayTasks.length === 0 ? (
-            <Text style={[styles.empty, { color: colors.muted }]}>{t('tasks.empty')}</Text>
-          ) : (
-            dayTasks.map((task) => {
-              const splitCount = Math.max(1, task.splitCount ?? 1);
-              const splitDone = Math.min(splitCount, Math.max(0, task.splitDone ?? 0));
-              return (
-                <TaskCardShell
-                  key={task.id}
-                  appear={isNewCard(task.id)}
-                  leaving={leavingId === task.id}
-                  onLeft={() => removeTask(task)}
-                  onMeasured={(y) => {
-                    cardY.current.set(task.id, y);
-                    const request = focusRequest.current;
-                    if (request?.taskId === task.id && request.date === selectedDate) {
-                      scrollToFocus(() => y);
-                    }
-                  }}
-                  style={[
-                    styles.taskCard,
-                    { backgroundColor: colors.panel, borderColor: colors.line },
-                    task.completed && { borderColor: `${colors.brand}59` },
-                    task.important && !task.completed && { borderColor: `${colors.brand}80` },
-                    editingId === task.id && { borderColor: colors.brand },
-                    highlightId === task.id && {
-                      backgroundColor: `${colors.brand}1a`,
-                      borderColor: colors.brand,
-                    },
-                  ]}
-                >
-                  <View style={styles.taskRow}>
-                    <Pressable
-                      accessibilityRole="checkbox"
-                      accessibilityState={{ checked: task.completed, busy: busyId === task.id }}
-                      disabled={busyId === task.id}
-                      onPress={() => void onToggle(task)}
-                      style={styles.taskMain}
-                    >
-                      <TaskCheck checked={task.completed} borderColor={colors.line} />
-                      <View style={styles.taskCopy}>
-                        <Text
-                          style={[
-                            styles.taskTitle,
-                            { color: colors.ink },
-                            task.completed && { color: colors.muted, textDecorationLine: 'line-through' },
-                          ]}
-                        >
-                          {task.title}
-                        </Text>
-                        <Text style={[styles.minutes, { color: colors.muted }]}>
-                          {task.minutes} {t('today.min')}
-                        </Text>
-                      </View>
-                    </Pressable>
-                    <View style={styles.taskActions}>
-                      <Pressable
-                        disabled={busyId === task.id}
-                        onPress={() => void onImportant(task)}
-                        accessibilityRole="button"
-                        accessibilityLabel={
-                          task.important ? t('tasks.unmarkImportant') : t('tasks.markImportant')
+            <SplitColumn wide={layout.isWide}>
+              <Text
+                style={[styles.dayTitle, { color: colors.ink }]}
+                onLayout={(event) => {
+                  dayListY.current = event.nativeEvent.layout.y;
+                }}
+              >
+                {t('tasks.dayTitle', { date: formatDate(selectedDate, language) })}
+              </Text>
+
+              {dayTasks.length === 0 ? (
+                <Text style={[styles.empty, { color: colors.muted }]}>{t('tasks.empty')}</Text>
+              ) : (
+                dayTasks.map((task) => {
+                  const splitCount = Math.max(1, task.splitCount ?? 1);
+                  const splitDone = Math.min(splitCount, Math.max(0, task.splitDone ?? 0));
+                  return (
+                    <TaskCardShell
+                      key={task.id}
+                      appear={isNewCard(task.id)}
+                      leaving={leavingId === task.id}
+                      onLeft={() => removeTask(task)}
+                      onMeasured={(y) => {
+                        cardY.current.set(task.id, y);
+                        const request = focusRequest.current;
+                        if (request?.taskId === task.id && request.date === selectedDate) {
+                          scrollToFocus(() => y);
                         }
-                        accessibilityHint={t('tasks.importantHint')}
-                        style={[
-                          styles.importantBtn,
-                          task.important
-                            ? { backgroundColor: `${colors.brand}26`, borderColor: `${colors.brand}80` }
-                            : { borderColor: colors.line, backgroundColor: colors.bg },
-                        ]}
-                      >
-                        <AppIcon
-                          name={task.important ? 'flag' : 'flag-outline'}
-                          color={task.important ? colors.brand : colors.muted}
-                          size={16}
-                        />
-                        <Text
-                          style={[
-                            styles.importantLabel,
-                            { color: task.important ? colors.brand : colors.muted },
-                          ]}
+                      }}
+                      style={[
+                        styles.taskCard,
+                        { backgroundColor: colors.panel, borderColor: colors.line },
+                        task.completed && { borderColor: `${colors.brand}59` },
+                        task.important && !task.completed && { borderColor: `${colors.brand}80` },
+                        editingId === task.id && { borderColor: colors.brand },
+                        highlightId === task.id && {
+                          backgroundColor: `${colors.brand}1a`,
+                          borderColor: colors.brand,
+                        },
+                      ]}
+                    >
+                      <View style={styles.taskRow}>
+                        <Pressable
+                          accessibilityRole="checkbox"
+                          accessibilityState={{ checked: task.completed, busy: busyId === task.id }}
+                          disabled={busyId === task.id}
+                          onPress={() => void onToggle(task)}
+                          style={styles.taskMain}
                         >
-                          {t('tasks.important')}
-                        </Text>
-                      </Pressable>
-                      <AppButton
-                        variant="ghost"
-                        label={t('common.edit')}
-                        disabled={busyId === task.id}
-                        onPress={() => onStartEdit(task)}
-                      />
-                      <AppButton
-                        variant="ghost"
-                        label={t('common.delete')}
-                        disabled={busyId === task.id || deleteTask.isPending}
-                        onPress={() => onDelete(task)}
-                      />
-                    </View>
-                  </View>
-                  {splitCount > 1 ? (
-                    <View style={styles.splitRow}>
-                      {Array.from({ length: splitCount }, (_, index) => {
-                        const step = index + 1;
-                        const filled = step <= splitDone;
-                        return (
-                          <Pressable accessibilityRole="button"
-                            key={step}
+                          <TaskCheck checked={task.completed} borderColor={colors.line} />
+                          <View style={styles.taskCopy}>
+                            <Text
+                              style={[
+                                styles.taskTitle,
+                                { color: colors.ink },
+                                task.completed && { color: colors.muted, textDecorationLine: 'line-through' },
+                              ]}
+                            >
+                              {task.title}
+                            </Text>
+                            <Text style={[styles.minutes, { color: colors.muted }]}>
+                              {task.minutes} {t('today.min')}
+                            </Text>
+                          </View>
+                        </Pressable>
+                        <View style={styles.taskActions}>
+                          <Pressable
                             disabled={busyId === task.id}
-                            onPress={() => void onSetPart(task, splitDone === step ? step - 1 : step)}
+                            onPress={() => void onImportant(task)}
+                            accessibilityRole="button"
+                            accessibilityLabel={
+                              task.important ? t('tasks.unmarkImportant') : t('tasks.markImportant')
+                            }
+                            accessibilityHint={t('tasks.importantHint')}
                             style={[
-                              styles.splitChip,
-                              { backgroundColor: filled ? colors.brand : `${colors.brand}22` },
+                              styles.importantBtn,
+                              task.important
+                                ? { backgroundColor: `${colors.brand}26`, borderColor: `${colors.brand}80` }
+                                : { borderColor: colors.line, backgroundColor: colors.bg },
                             ]}
                           >
-                            <Text style={[styles.splitChipText, { color: filled ? colors.onBrand : colors.ink }]}>
-                              {step}
+                            <AppIcon
+                              name={task.important ? 'flag' : 'flag-outline'}
+                              color={task.important ? colors.brand : colors.muted}
+                              size={16}
+                            />
+                            <Text
+                              style={[
+                                styles.importantLabel,
+                                { color: task.important ? colors.brand : colors.muted },
+                              ]}
+                            >
+                              {t('tasks.important')}
                             </Text>
                           </Pressable>
-                        );
-                      })}
-                      <Text style={[styles.splitLabel, { color: colors.brand }]}>
-                        {t('tasks.splitProgress', { done: splitDone, count: splitCount })}
-                      </Text>
-                      <Pressable accessibilityRole="button" disabled={busyId === task.id} onPress={() => void onSplit(task, 1)}>
-                        <Text style={[styles.splitAction, { color: colors.muted }]}>{t('tasks.unsplit')}</Text>
-                      </Pressable>
-                    </View>
-                  ) : pickingId === task.id ? (
-                    <View style={styles.splitRow}>
-                      <Text style={[styles.splitAction, { color: colors.muted }]}>{t('tasks.splitHint')}</Text>
-                      {[2, 3, 4, 5, 6, 7, 8].map((count) => (
+                          <AppButton
+                            variant="ghost"
+                            label={t('common.edit')}
+                            disabled={busyId === task.id}
+                            onPress={() => onStartEdit(task)}
+                          />
+                          <AppButton
+                            variant="ghost"
+                            label={t('common.delete')}
+                            disabled={busyId === task.id || deleteTask.isPending}
+                            onPress={() => onDelete(task)}
+                          />
+                        </View>
+                      </View>
+                      {splitCount > 1 ? (
+                        <View style={styles.splitRow}>
+                          {Array.from({ length: splitCount }, (_, index) => {
+                            const step = index + 1;
+                            const filled = step <= splitDone;
+                            return (
+                              <Pressable accessibilityRole="button"
+                                key={step}
+                                disabled={busyId === task.id}
+                                onPress={() => void onSetPart(task, splitDone === step ? step - 1 : step)}
+                                style={[
+                                  styles.splitChip,
+                                  { backgroundColor: filled ? colors.brand : `${colors.brand}22` },
+                                ]}
+                              >
+                                <Text style={[styles.splitChipText, { color: filled ? colors.onBrand : colors.ink }]}>
+                                  {step}
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
+                          <Text style={[styles.splitLabel, { color: colors.brand }]}>
+                            {t('tasks.splitProgress', { done: splitDone, count: splitCount })}
+                          </Text>
+                          <Pressable accessibilityRole="button" disabled={busyId === task.id} onPress={() => void onSplit(task, 1)}>
+                            <Text style={[styles.splitAction, { color: colors.muted }]}>{t('tasks.unsplit')}</Text>
+                          </Pressable>
+                        </View>
+                      ) : pickingId === task.id ? (
+                        <View style={styles.splitRow}>
+                          <Text style={[styles.splitAction, { color: colors.muted }]}>{t('tasks.splitHint')}</Text>
+                          {[2, 3, 4, 5, 6, 7, 8].map((count) => (
+                            <Pressable accessibilityRole="button"
+                              key={count}
+                              disabled={busyId === task.id}
+                              onPress={() => void onSplit(task, count)}
+                              style={[styles.splitChip, { backgroundColor: `${colors.brand}22` }]}
+                            >
+                              <Text style={[styles.splitChipText, { color: colors.ink }]}>{count}</Text>
+                            </Pressable>
+                          ))}
+                        </View>
+                      ) : (
                         <Pressable accessibilityRole="button"
-                          key={count}
                           disabled={busyId === task.id}
-                          onPress={() => void onSplit(task, count)}
-                          style={[styles.splitChip, { backgroundColor: `${colors.brand}22` }]}
+                          onPress={() => setPickingId(task.id)}
+                          style={[styles.splitBtn, { borderColor: colors.line }]}
                         >
-                          <Text style={[styles.splitChipText, { color: colors.ink }]}>{count}</Text>
+                          <AppIcon name="git-branch-outline" color={colors.brand} size={16} />
+                          <Text style={[styles.splitBtnText, { color: colors.brand }]}>{t('tasks.split')}</Text>
                         </Pressable>
-                      ))}
-                    </View>
-                  ) : (
-                    <Pressable accessibilityRole="button"
-                      disabled={busyId === task.id}
-                      onPress={() => setPickingId(task.id)}
-                      style={[styles.splitBtn, { borderColor: colors.line }]}
-                    >
-                      <AppIcon name="git-branch-outline" color={colors.brand} size={16} />
-                      <Text style={[styles.splitBtnText, { color: colors.brand }]}>{t('tasks.split')}</Text>
-                    </Pressable>
-                  )}
-                </TaskCardShell>
-              );
-            })
-          )}
+                      )}
+                    </TaskCardShell>
+                  );
+                })
+              )}
 
-          <View style={[styles.form, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-            <Text style={[styles.formTitle, { color: colors.ink }]}>{t('tasks.add')}</Text>
-            <View style={styles.formActions}>
-              <View style={styles.formAction}>
+              <View style={[styles.form, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+                <Text style={[styles.formTitle, { color: colors.ink }]}>{t('tasks.add')}</Text>
+                <View style={styles.formActions}>
+                  <View style={styles.formAction}>
+                    <AppButton
+                      variant="secondary"
+                      label={t('tasks.import')}
+                      onPress={() => {
+                        setImportError(null);
+                        setImportOpen(true);
+                      }}
+                    />
+                  </View>
+                  <View style={styles.formAction}>
+                    <AppButton
+                      variant="secondary"
+                      label={t('tasks.copy')}
+                      disabled={dayTasks.length === 0}
+                      onPress={() => {
+                        setCopyError(null);
+                        setCopyOpen(true);
+                      }}
+                    />
+                  </View>
+                </View>
+                <Text style={[styles.label, { color: colors.muted }]}>{t('tasks.fields.title')}</Text>
+                <TextInput
+                  style={[
+                    styles.input,
+                    { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+                  ]}
+                  value={title}
+                  onChangeText={setTitle}
+                  onFocus={onFormFocus}
+                  onBlur={onFormBlur}
+                  placeholder={t('tasks.fields.titlePlaceholder')}
+                  placeholderTextColor={colors.muted}
+                />
+                <Text style={[styles.label, { color: colors.muted }]}>{t('tasks.fields.minutes')}</Text>
+                <TextInput
+                  keyboardType="number-pad"
+                  style={[
+                    styles.input,
+                    { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+                  ]}
+                  value={minutes}
+                  onChangeText={setMinutes}
+                  onFocus={onFormFocus}
+                  onBlur={onFormBlur}
+                />
+                {formError ? <Text style={[styles.error, { color: colors.danger }]}>{formError}</Text> : null}
                 <AppButton
-                  variant="secondary"
-                  label={t('tasks.import')}
-                  onPress={() => {
-                    setImportError(null);
-                    setImportOpen(true);
-                  }}
+                  label={t('tasks.save')}
+                  loading={createTask.isPending}
+                  onPress={() => void onSave()}
                 />
               </View>
-              <View style={styles.formAction}>
-                <AppButton
-                  variant="secondary"
-                  label={t('tasks.copy')}
-                  disabled={dayTasks.length === 0}
-                  onPress={() => {
-                    setCopyError(null);
-                    setCopyOpen(true);
-                  }}
-                />
-              </View>
-            </View>
-            <Text style={[styles.label, { color: colors.muted }]}>{t('tasks.fields.title')}</Text>
-            <TextInput
-              style={[
-                styles.input,
-                { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-              ]}
-              value={title}
-              onChangeText={setTitle}
-              onFocus={onFormFocus}
-              onBlur={onFormBlur}
-              placeholder={t('tasks.fields.titlePlaceholder')}
-              placeholderTextColor={colors.muted}
-            />
-            <Text style={[styles.label, { color: colors.muted }]}>{t('tasks.fields.minutes')}</Text>
-            <TextInput
-              keyboardType="number-pad"
-              style={[
-                styles.input,
-                { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-              ]}
-              value={minutes}
-              onChangeText={setMinutes}
-              onFocus={onFormFocus}
-              onBlur={onFormBlur}
-            />
-            {formError ? <Text style={[styles.error, { color: colors.danger }]}>{formError}</Text> : null}
-            <AppButton
-              label={t('tasks.save')}
-              loading={createTask.isPending}
-              onPress={() => void onSave()}
-            />
-          </View>
 
-          <Pressable accessibilityRole="button"
-            onPress={() => navigation.navigate('MonthPlan')}
-            style={[styles.planLink, { backgroundColor: colors.panel, borderColor: colors.line }]}
-          >
-            <AppIcon name="calendar-outline" color={colors.brand} size={18} />
-            <Text style={[styles.planLinkText, { color: colors.brand }]}>{t('tasks.planTitle')}</Text>
-          </Pressable>
+              <Pressable accessibilityRole="button"
+                onPress={() => navigation.navigate('MonthPlan')}
+                style={[styles.planLink, { backgroundColor: colors.panel, borderColor: colors.line }]}
+              >
+                <AppIcon name="calendar-outline" color={colors.brand} size={18} />
+                <Text style={[styles.planLinkText, { color: colors.brand }]}>{t('tasks.planTitle')}</Text>
+              </Pressable>
+            </SplitColumn>
+          </SplitRow>
         </SectionScrollView>
       </KeyboardAvoidingView>
 
@@ -730,6 +749,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   centered: { alignItems: 'center', flex: 1, justifyContent: 'center' },
   content: { gap: 12, padding: 20, paddingBottom: 40 },
+  calendarColumn: { flex: 0.85 },
   title: { fontSize: 24, fontFamily: fonts.display },
   subtitle: { fontFamily: fonts.regular, fontSize: 14 },
   planLink: {

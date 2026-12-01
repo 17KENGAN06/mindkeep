@@ -114,7 +114,11 @@ function PromptBody({ onDone }: { onDone: () => void }) {
 
 const styles = StyleSheet.create({
   backdrop: { backgroundColor: 'rgba(3,8,6,0.72)', flex: 1, justifyContent: 'flex-end' },
+  // Centred and capped on tablets; on a phone width: 100% is the same as before.
   sheet: {
+    alignSelf: 'center',
+    maxWidth: 640,
+    width: '100%',
     borderTopLeftRadius: 34,
     borderTopRightRadius: 34,
     borderWidth: 1,

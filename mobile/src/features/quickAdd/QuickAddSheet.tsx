@@ -34,6 +34,7 @@ import { isReduceMotion } from '../a11y/reduceMotion';
 import { useAccountToday } from '../time/useAccountToday';
 import type { MoreStackParamList } from '../../navigation/types';
 import { fonts } from '../../config/fonts';
+import { FORM_MAX_WIDTH, useLayout } from '../../components/layout';
 
 /** Where an action sends the user inside the Sections stack. */
 export type QuickAddTarget =
@@ -84,6 +85,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
   const { colors } = useTheme();
   const { user } = useAuth();
   const insets = useSafeAreaInsets();
+  const { isTablet } = useLayout();
   const { today } = useAccountToday();
   const showTasks = userHasModule(user, 'tasks');
   const showNutrition = userHasModule(user, 'nutrition');
@@ -132,10 +134,15 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
       // Edge-to-edge Android reports the keyboard without the system navigation bar under it, so
       // the sheet ended a bar's height too low; measure from the keyboard's real top edge instead.
       const fromTop = Dimensions.get('screen').height - event.endCoordinates.screenY;
+      // iPad: a floating or split keyboard, or a hardware keyboard's slim bar, covers only part of
+      // the window (or none of it): lift the sheet by what really overlaps the window.
+      const iPadOverlap = Math.max(0, Dimensions.get('window').height - event.endCoordinates.screenY);
       setKeyboard(
         Platform.OS === 'android'
           ? Math.max(event.endCoordinates.height, fromTop)
-          : event.endCoordinates.height,
+          : Platform.OS === 'ios' && Platform.isPad
+            ? iPadOverlap
+            : event.endCoordinates.height,
       );
     });
     const hide = Keyboard.addListener(hideEvent, () => {
@@ -217,6 +224,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
     <View
       style={[
         styles.backdrop,
+        isTablet && styles.backdropTablet,
         { paddingTop: top + 12, paddingBottom: keyboard > 0 ? keyboard + 16 : bottom + 12 },
       ]}
     >
@@ -224,6 +232,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
       <Animated.View
         style={[
           styles.sheet,
+          isTablet && styles.sheetTablet,
           { backgroundColor: colors.bg, borderColor: colors.line, shadowColor: '#000' },
           {
             opacity: rise,
@@ -342,6 +351,9 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
 
 const styles = StyleSheet.create({
   backdrop: { backgroundColor: 'rgba(3,8,6,0.7)', flex: 1, justifyContent: 'flex-end', paddingHorizontal: 12 },
+  // Tablets: a card in the lower middle of the screen instead of one spanning the width.
+  backdropTablet: { alignItems: 'center', paddingHorizontal: 24 },
+  sheetTablet: { maxWidth: FORM_MAX_WIDTH + 40, width: '100%' },
   sheet: {
     borderRadius: SHEET_RADIUS,
     borderWidth: 1,

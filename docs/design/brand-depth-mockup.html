@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MindKeep — brand depth mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=block" rel="stylesheet">
+<style>
+  /* Mockup only: "now" (flat mint) next to the proposed "premium" mint. Not used by the app. */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #050708; font-family: Manrope, sans-serif; color: #f5f7f6; width: 1640px; padding: 48px 56px 56px; }
+  .row { display: flex; gap: 56px; justify-content: center; }
+  .col { width: 740px; }
+  .label { font-family: Unbounded, sans-serif; font-size: 22px; letter-spacing: .18em; text-transform: uppercase; color: #8f9a9c; margin: 0 0 18px 8px; }
+  .label b { color: #82f0be; }
+  .phone { position: relative; height: 1180px; border-radius: 56px; overflow: hidden; background: #090c0e; border: 1px solid #ffffff14; padding: 28px 26px; }
+  .card { border-radius: 24px; border: 1.5px solid #ffffff14; background: #11161a; padding: 22px 22px 20px; margin-bottom: 20px; position: relative; }
+  .task { display: flex; gap: 18px; align-items: flex-start; }
+  .check { width: 52px; height: 52px; border-radius: 15px; flex: none; display: grid; place-items: center; }
+  .check svg { width: 26px; height: 26px; }
+  .ttl { font-size: 23px; font-weight: 600; color: #8f9a9c; text-decoration: line-through; margin-top: 4px; }
+  .min { font-size: 19px; color: #8f9a9c; margin-top: 8px; }
+  .acts { display: flex; gap: 14px; margin-top: 22px; align-items: center; }
+  .chip { border-radius: 14px; padding: 12px 18px; font-size: 18px; font-weight: 600; color: #8f9a9c; border: 1px solid #ffffff14; background: #0b0f12; }
+  .txt { font-size: 21px; font-weight: 500; padding: 0 16px; }
+  .split { display: inline-block; margin-top: 18px; border-radius: 14px; padding: 12px 18px; font-size: 19px; font-weight: 600; color: #82f0be; border: 1px solid #ffffff14; }
+  h3 { margin: 0 0 18px; font-size: 24px; font-weight: 700; }
+  .two { display: flex; gap: 14px; }
+  .sec { flex: 1; height: 66px; border-radius: 18px; border: 1px solid #ffffff14; background: #0d1215; display: grid; place-items: center; font-size: 22px; font-weight: 600; }
+  .lbl { font-size: 18px; color: #8f9a9c; margin: 20px 0 10px; }
+  .inp { height: 62px; border-radius: 16px; background: #05080a; border: 1px solid #ffffff10; display: flex; align-items: center; padding: 0 20px; font-size: 21px; color: #6d787a; }
+  .inp.v { color: #f5f7f6; }
+  .primary { margin-top: 20px; height: 70px; border-radius: 20px; display: grid; place-items: center; font-size: 23px; font-weight: 700; }
+  .bar { position: absolute; left: 22px; right: 22px; bottom: 30px; height: 100px; border-radius: 44px; background: #141a1e; border: 1px solid #ffffff12; display: flex; align-items: center; justify-content: space-around; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 17px; color: #8f9a9c; width: 160px; }
+  .tab.on { color: #f5f7f6; font-weight: 600; }
+  .tab .dot { width: 6px; height: 6px; border-radius: 9px; background: #82f0be; }
+  .plus { width: 80px; height: 80px; border-radius: 50%; margin-top: -34px; display: grid; place-items: center; }
+  .plus svg { width: 34px; height: 34px; }
+
+  /* ---------- NOW: flat mint, as in the app today ---------- */
+  .now .done { border-color: #82f0be59; }
+  .now .check.on { background: #82f0be; }
+  .now .primary { background: #82f0be; color: #07110d; }
+  .now .plus { background: #82f0be; }
+
+  /* ---------- PROPOSED v2: "jade glass" ----------
+     Mint stops being a big flat slab. Surfaces are deep green-tinted glass with a mint hairline and
+     a faint top edge; mint (slightly calmer jade #8fe6c0) is kept for text, ticks and one solid
+     hero, the "+". No gradients-as-decoration, no glow. Done tasks recede instead of lighting up. */
+  .new .card { box-shadow: inset 0 1px 0 rgb(255 255 255 / .045); }
+  .new .done { border-color: #ffffff12; background: #0e1316; }
+  .new .done .task, .new .done .acts, .new .done .split { opacity: .62; }
+  .new .check.on { background: #12372a; border: 1px solid rgb(143 230 192 / .45);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); }
+  .new .primary { background: linear-gradient(180deg, #173a2d 0%, #11301f 100%); color: #a9f0cf;
+    border: 1px solid rgb(143 230 192 / .38); font-weight: 650; letter-spacing: .02em;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .09), 0 1px 0 rgb(0 0 0 / .4); }
+  .new .plus { background: #8fe6c0; box-shadow: 0 0 0 1px rgb(255 255 255 / .25) inset, 0 0 0 7px #0b0f12, 0 0 0 8px rgb(143 230 192 / .18); }
+  .new .sec { background: #0d1215; box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); font-weight: 600; }
+  .new .split { color: #8fe6c0; }
+  .new .tab.on { color: #f5f7f6; }
+  .new .tab .dot { width: 18px; height: 3px; background: #8fe6c0; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="col now">
+    <p class="label">Сейчас</p>
+    <div class="phone" id="screen"></div>
+  </div>
+  <div class="col new">
+    <p class="label"><b>Вариант 2</b> · тёмное стекло</p>
+    <div class="phone"></div>
+  </div>
+</div>
+<script>
+  const tick = (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+  const plus = (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`;
+  for (const [i, el] of [...document.querySelectorAll('.phone')].entries()) {
+    const ink = i ? '#0b231a' : '#07110d';
+    const tickC = i ? '#8fe6c0' : '#07110d';
+    el.innerHTML = `
+      <div class="card done">
+        <div class="task"><div class="check on">${tick(tickC)}</div>
+          <div><div class="ttl">November review and December planning</div><div class="min">60 min</div></div></div>
+        <div class="acts"><span class="chip">⚑ Important</span><span class="txt">Edit</span><span class="txt">Delete</span></div>
+        <span class="split">⑂ Split</span>
+      </div>
+      <div class="card">
+        <h3>New task</h3>
+        <div class="two"><div class="sec">Import</div><div class="sec">Copy day</div></div>
+        <div class="lbl">Title</div><div class="inp">Read, walk, call…</div>
+        <div class="lbl">Minutes</div><div class="inp v">30</div>
+        <div class="primary">Add task</div>
+      </div>
+      <div class="bar">
+        <div class="tab">⌂<span>Home</span></div>
+        <div class="plus">${plus(ink)}</div>
+        <div class="tab on">≋<span>Sections</span><span class="dot"></span></div>
+      </div>`;
+  }
+</script>
+</body>
+</html>

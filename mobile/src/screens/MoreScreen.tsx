@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -18,6 +18,9 @@ import { useAccountToday } from '../features/time/useAccountToday';
 import { useTheme } from '../features/theme/useTheme';
 import type { MoreStackParamList } from '../navigation/types';
 import { fonts } from '../config/fonts';
+import { centeredContent, useLayout } from '../components/layout';
+
+const TILE_GAP = 10;
 
 const SITE_URLS = {
   privacy: 'https://mindkeep.cloud/privacy',
@@ -57,8 +60,8 @@ function MenuGroup({ title, items }: { title: string; items: MenuItem[] }) {
                 {item.title}
               </Text>
               {item.badge ? (
-                <View style={[styles.badge, { backgroundColor: colors.brand }]}>
-                  <Text style={[styles.badgeText, { color: colors.onBrand }]}>{item.badge}</Text>
+                <View style={[styles.badge, { backgroundColor: colors.ink }]}>
+                  <Text style={[styles.badgeText, { color: colors.bg }]}>{item.badge}</Text>
                 </View>
               ) : null}
               {item.value ? (
@@ -93,11 +96,19 @@ type Tile = {
 
 const TILE_RADIUS = 26;
 
-/** Big two-column tiles for the sections people open most (the hub's main block). */
-function TileGrid({ tiles }: { tiles: Tile[] }) {
+/**
+ * Big tiles for the sections people open most (the hub's main block): two columns on a phone,
+ * three on a tablet, four when the window is wide.
+ */
+function TileGrid({ tiles, columns }: { tiles: Tile[]; columns: number }) {
   const { colors } = useTheme();
+  const [gridWidth, setGridWidth] = useState(0);
+  // Phones keep the original flex-basis tiles; tablets get exact widths so a short last row
+  // does not stretch across the screen.
+  const tileWidth =
+    columns > 2 && gridWidth > 0 ? Math.floor((gridWidth - TILE_GAP * (columns - 1)) / columns) : undefined;
   return (
-    <View style={styles.tiles}>
+    <View style={styles.tiles} onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)}>
       {tiles.map((tile) => (
         <Pressable
           key={tile.key}
@@ -106,6 +117,7 @@ function TileGrid({ tiles }: { tiles: Tile[] }) {
           onPress={tile.onPress}
           style={({ pressed }) => [
             styles.tile,
+            tileWidth !== undefined && { flexBasis: tileWidth, flexGrow: 0, width: tileWidth },
             { backgroundColor: colors.panel },
             pressed && { transform: [{ scale: 0.97 }] },
           ]}
@@ -189,6 +201,9 @@ export function MoreScreen() {
   const open = (screen: 'TasksHome' | 'ReviewInbox' | 'Fuel' | 'Notes' | 'Rhythm' | 'Finance' | 'Statistics') =>
     navigation.navigate(screen);
 
+  const layout = useLayout();
+  const columns = layout.isWide ? 4 : layout.isTablet ? 3 : 2;
+
   const tiles: Tile[] = ([
     showTasks
       ? { key: 'tasks', icon: 'checkbox-outline', title: t('tabs.tasks'), description: t('hub.desc.tasks'), count: pendingTasks, meta: t('hub.tasksToday', { count: pendingTasks }), onPress: () => open('TasksHome') }
@@ -234,7 +249,10 @@ export function MoreScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['top']}>
-      <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+      <ScrollView
+        style={styles.root}
+        contentContainerStyle={[styles.content, centeredContent(layout, layout.isWide ? 1000 : undefined)]}
+      >
         <View>
           <Text style={[styles.eyebrow, { color: colors.brand }]}>Mindkeep</Text>
           <Text style={[styles.title, { color: colors.ink }]}>{t('tabs.sections')}</Text>
@@ -265,9 +283,22 @@ export function MoreScreen() {
           </View>
         </ProfileCard>
 
-        <TileGrid tiles={tiles} />
-        <MenuGroup title={t('more.sections.account')} items={account} />
-        <MenuGroup title={t('more.sections.help')} items={help} />
+        <TileGrid tiles={tiles} columns={columns} />
+        {layout.isTablet ? (
+          <View style={styles.groupsRow}>
+            <View style={styles.groupsCol}>
+              <MenuGroup title={t('more.sections.account')} items={account} />
+            </View>
+            <View style={styles.groupsCol}>
+              <MenuGroup title={t('more.sections.help')} items={help} />
+            </View>
+          </View>
+        ) : (
+          <>
+            <MenuGroup title={t('more.sections.account')} items={account} />
+            <MenuGroup title={t('more.sections.help')} items={help} />
+          </>
+        )}
         <MenuGroup title={t('more.sections.admin')} items={admin} />
 
         <Pressable
@@ -308,7 +339,9 @@ const styles = StyleSheet.create({
   email: { fontFamily: fonts.regular, fontSize: 13, marginTop: 2 },
   planChip: { borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
   planText: { fontSize: 13, fontFamily: fonts.bold },
-  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: TILE_GAP },
+  groupsRow: { alignItems: 'flex-start', flexDirection: 'row', gap: 16 },
+  groupsCol: { flex: 1, minWidth: 0 },
   tile: {
     borderRadius: TILE_RADIUS,
     flexBasis: '47%',

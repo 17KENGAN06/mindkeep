@@ -54,6 +54,8 @@ import { firstName } from '../utils/name';
 import { fonts } from '../config/fonts';
 import { NotificationBell, type BellTarget } from '../features/notifications/NotificationBell';
 import { GlassBackground } from '../components/GlassBackground';
+import { WIDE_CONTENT_MAX_WIDTH, centeredContent, useLayout } from '../components/layout';
+import { outlineChip } from '../components/premium';
 
 /** Sections suggested on a sparse Home, most useful day to day first. */
 const DISCOVER_ORDER: AppModule[] = ['tasks', 'habits', 'nutrition', 'review', 'notes', 'finance'];
@@ -85,7 +87,7 @@ export function TodayScreen() {
     'rhythm',
     'notes',
   );
-  const { colors } = useTheme();
+  const { colors, theme } = useTheme();
   const language = (i18n.resolvedLanguage ?? 'en').slice(0, 2) as AppLanguage;
   const { user, updateWorkspace } = useAuth();
   const openQuickAdd = useOpenQuickAdd();
@@ -98,6 +100,7 @@ export function TodayScreen() {
   const showNotes = userHasModule(user, 'notes');
   const navigation = useNavigation<BottomTabNavigationProp<AppTabParamList>>();
   const insets = useSafeAreaInsets();
+  const layout = useLayout();
   // The status-bar strip turns into frosted glass as soon as the page scrolls under it.
   const scrollY = useRef(new Animated.Value(0)).current;
   const statusGlass = scrollY.interpolate({
@@ -589,13 +592,46 @@ export function TodayScreen() {
   const starterInsteadOfFeed =
     isNewAccount && nowItems.length === 0 && starterSteps.some((step) => !step.done);
 
+  const ringsBlock = <DayRings rings={rings} stats={pulseStats} />;
+  const feed = (
+    <>
+      {starterInsteadOfFeed ? <StarterCard steps={starterSteps} /> : null}
+      {showFeed && !starterInsteadOfFeed ? (
+        <NowFeed
+          items={nowItems}
+          doneToday={todayDone}
+          doneSummary={doneSummary || null}
+          busyTaskId={busyTaskId}
+          onToggleTask={(id) => void onToggle(id)}
+          busyHabitId={busyHabitId}
+          onCheckHabit={(id) => void onCheckHabit(id)}
+          onOpenHabits={() => open('Rhythm')}
+          onOpenReview={(materialId) => open('MaterialDetail', { id: materialId })}
+          onOpenReviews={() => open('ReviewInbox')}
+          onOpenTasks={() => open('TasksHome')}
+        />
+      ) : null}
+    </>
+  );
+  const quick = <QuickActions actions={quickActions} />;
+  // A new account that already has something to do still sees its checklist, lower down.
+  const laterStarter = isNewAccount && !starterInsteadOfFeed ? <StarterCard steps={starterSteps} /> : null;
+  const overview = <OverviewTiles tiles={overviewTiles} />;
+  const discover = (
+    <DiscoverCard modules={discoverModules} onEnable={enableModule} onOpenSettings={() => open('Settings')} />
+  );
+
   return (
     // Top edge handled by hand, so the glass strip can reach under the status bar.
     <SafeAreaView edges={['left', 'right']} style={[styles.safe, { backgroundColor: colors.bg }]}>
       <BlurTargetView ref={blurTarget} style={styles.safe}>
         <Animated.ScrollView
           style={styles.scroll}
-          contentContainerStyle={[styles.content, { paddingTop: insets.top + 24 }]}
+          contentContainerStyle={[
+            styles.content,
+            { paddingTop: insets.top + 24 },
+            centeredContent(layout, layout.isWide ? WIDE_CONTENT_MAX_WIDTH : undefined),
+          ]}
           onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
             useNativeDriver: true,
           })}
@@ -633,7 +669,7 @@ export function TodayScreen() {
                   style={[
                     styles.planChip,
                     entitled
-                      ? { backgroundColor: colors.brand }
+                      ? outlineChip(theme, colors.brand)
                       : {
                           backgroundColor: `${colors.panel}e6`,
                           borderColor: colors.line,
@@ -644,7 +680,7 @@ export function TodayScreen() {
                   <Text
                     style={[
                       styles.planChipText,
-                      { color: entitled ? colors.onBrand : colors.muted },
+                      { color: entitled ? colors.brand : colors.muted },
                     ]}
                   >
                     {entitled ? t('dashboard.planPro') : t('dashboard.planFree')}
@@ -662,37 +698,30 @@ export function TodayScreen() {
             <Text style={[styles.error, { color: colors.danger }]}>{t('today.error')}</Text>
           ) : null}
 
-          <DayRings rings={rings} stats={pulseStats} />
-
-          {starterInsteadOfFeed ? <StarterCard steps={starterSteps} /> : null}
-          {showFeed && !starterInsteadOfFeed ? (
-            <NowFeed
-              items={nowItems}
-              doneToday={todayDone}
-              doneSummary={doneSummary || null}
-              busyTaskId={busyTaskId}
-              onToggleTask={(id) => void onToggle(id)}
-              busyHabitId={busyHabitId}
-              onCheckHabit={(id) => void onCheckHabit(id)}
-              onOpenHabits={() => open('Rhythm')}
-              onOpenReview={(materialId) => open('MaterialDetail', { id: materialId })}
-              onOpenReviews={() => open('ReviewInbox')}
-              onOpenTasks={() => open('TasksHome')}
-            />
-          ) : null}
-
-          <QuickActions actions={quickActions} />
-
-          {/* A new account that already has something to do still sees its checklist, lower down. */}
-          {isNewAccount && !starterInsteadOfFeed ? <StarterCard steps={starterSteps} /> : null}
-
-          <OverviewTiles tiles={overviewTiles} />
-
-          <DiscoverCard
-            modules={discoverModules}
-            onEnable={enableModule}
-            onOpenSettings={() => open('Settings')}
-          />
+          {layout.isWide ? (
+            // iPad landscape: the day's rings and shortcuts on the left, what to do now on the right.
+            <View style={styles.columns}>
+              <View style={styles.column}>
+                {ringsBlock}
+                {quick}
+                {overview}
+              </View>
+              <View style={styles.column}>
+                {feed}
+                {laterStarter}
+                {discover}
+              </View>
+            </View>
+          ) : (
+            <>
+              {ringsBlock}
+              {feed}
+              {quick}
+              {laterStarter}
+              {overview}
+              {discover}
+            </>
+          )}
         </Animated.ScrollView>
       </BlurTargetView>
       {/* Status-bar strip: once the page scrolls up under the clock and battery, it turns into
@@ -712,6 +741,8 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   content: { padding: 20, paddingBottom: 40, width: '100%' },
+  columns: { alignItems: 'flex-start', flexDirection: 'row', gap: 24 },
+  column: { flex: 1, minWidth: 0 },
   statusGlass: { left: 0, position: 'absolute', right: 0, top: 0, zIndex: 10 },
   helloRow: {
     alignItems: 'center',

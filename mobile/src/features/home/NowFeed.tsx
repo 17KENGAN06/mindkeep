@@ -145,11 +145,11 @@ export function NowFeed({
         onPress={() => onOpenReview(item.materialId)}
         style={({ pressed }) => [styles.row, pressed && { backgroundColor: `${colors.brand}0f` }]}
       >
-        <View style={[styles.dot, { backgroundColor: overdue ? `${colors.ink}73` : colors.brand }]} />
+        <View style={[styles.dot, { backgroundColor: overdue ? colors.expense : colors.brand }]} />
         <Text style={[styles.title, { color: colors.ink }]} numberOfLines={1}>
           {item.title}
         </Text>
-        <Text style={[styles.meta, { color: overdue ? colors.ink : colors.muted }]}>
+        <Text style={[styles.meta, { color: overdue ? colors.expense : colors.muted }]}>
           {overdue ? t('todayHub.now.overdue') : t('todayHub.now.today')}
         </Text>
         <AppIcon name="chevron-forward" color={colors.muted} size={15} />

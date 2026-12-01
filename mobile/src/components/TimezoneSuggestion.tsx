@@ -134,7 +134,8 @@ export function TimezoneSuggestion({ variant = 'banner' }: TimezoneSuggestionPro
 
 const styles = StyleSheet.create({
   overlay: { backgroundColor: 'rgba(0,0,0,0.55)', flex: 1, justifyContent: 'flex-end', paddingHorizontal: 16 },
-  popup: { borderRadius: 16, borderWidth: 1, gap: 10, padding: 18 },
+  // Centred and capped on tablets; on a phone width: 100% is the same as before.
+  popup: { alignSelf: 'center', borderRadius: 16, borderWidth: 1, gap: 10, maxWidth: 560, padding: 18, width: '100%' },
   title: { fontSize: 18, fontFamily: fonts.bold },
   body: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20 },
   actions: { gap: 8, marginTop: 4 },

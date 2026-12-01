@@ -1,7 +1,9 @@
 // Renders the store screenshot cards (src/card.html + src/cards.json) with headless Microsoft Edge.
-//   node docs/store-assets/render-cards.mjs [en,ru] [all|6.9|6.3|play] [cardNumbers e.g. 1,3]
+//   node docs/store-assets/render-cards.mjs [en,ru] [all|6.9|6.3|play|ipad] [cardNumbers e.g. 1,3]
 // Output: out/app-store-6.9/<LANG>/NN.png (1320×2868), out/app-store-6.3/<LANG>/NN.png (1206×2622),
-//         out/google-play/<LANG>/NN.png (1080×1920). Raw phone screenshots go in raw/<lang>/ (gitignored).
+//         out/google-play/<LANG>/NN.png (1080×1920), out/app-store-ipad-13/<LANG>/NN.png (2064×2752, only
+//         when asked for with "ipad"). Raw phone screenshots go in raw/<lang>/, iPad ones in raw/<lang>/ipad/
+//         (gitignored).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -24,8 +26,11 @@ const SIZES = {
   '6.9': { dir: 'app-store-6.9', w: 1320, h: 2868, canvas: 2868 },
   '6.3': { dir: 'app-store-6.3', w: 1206, h: 2622, canvas: 2870 },
   play: { dir: 'google-play', w: 1080, h: 1920, canvas: 2347 },
+  // iPad 13" (required once the app supports iPad). 2064/1320 zoom -> a 1320 x 1760 canvas.
+  ipad: { dir: 'app-store-ipad-13', w: 2064, h: 2752, canvas: 1760, device: 'ipad' },
 };
-const sizes = sizesArg === 'all' ? Object.keys(SIZES) : sizesArg.split(',');
+// "all" stays the phone sets; iPad cards need their own raw shots, so they are rendered on request.
+const sizes = sizesArg === 'all' ? ['6.9', '6.3', 'play'] : sizesArg.split(',');
 const cfg = JSON.parse(fs.readFileSync(path.join(here, 'src/cards.json'), 'utf8'));
 const cardNumbers = cardsArg ? cardsArg.split(',').map(Number) : cfg.cards.map((_, i) => i + 1);
 
@@ -48,7 +53,7 @@ for (const lang of langsArg.split(',')) {
     fs.mkdirSync(outDir, { recursive: true });
     for (const n of cardNumbers) {
       const out = path.join(outDir, `${String(n).padStart(2, '0')}.png`);
-      const url = `http://127.0.0.1:${port}/docs/store-assets/src/card.html?lang=${lang}&card=${n}&h=${s.canvas}&w=${s.w}`;
+      const url = `http://127.0.0.1:${port}/docs/store-assets/src/card.html?lang=${lang}&card=${n}&h=${s.canvas}&w=${s.w}${s.device ? `&device=${s.device}` : ''}`;
       await new Promise((resolve, reject) => {
         // Edge must run while our server answers, so call it asynchronously.
         import('node:child_process').then(({ execFile }) =>

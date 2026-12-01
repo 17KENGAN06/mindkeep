@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MindKeep — Home, now vs H+</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=block" rel="stylesheet">
+<style>
+  /* Mockup only: Home today (left) and in the H+ "quiet, finished" style (right). */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #050708; font-family: Manrope, sans-serif; color: #f5f7f6; width: 1640px; padding: 44px 56px 50px; }
+  .row { display: flex; gap: 56px; justify-content: center; }
+  .col { width: 740px; }
+  .label { font-family: Unbounded, sans-serif; font-size: 22px; letter-spacing: .18em; text-transform: uppercase; color: #8f9a9c; margin: 0 0 18px 8px; }
+  .label b { color: #8fe6c0; }
+  .phone { position: relative; height: 1640px; border-radius: 56px; overflow: hidden; background: #090c0e; border: 1px solid #ffffff14; padding: 34px 26px; }
+
+  .hello { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+  .logo { width: 70px; height: 70px; border-radius: 22px; background: #0f1a15; display: grid; place-items: center; }
+  .logo i { width: 34px; height: 34px; border-radius: 50%; background: #82f0be; display: block; }
+  .who { flex: 1; }
+  .phr { font-size: 19px; color: #8f9a9c; }
+  .name { font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 700; margin-top: 2px; }
+  .sub { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 19px; color: #8f9a9c; }
+  .pro { font-size: 15px; font-weight: 800; letter-spacing: .14em; padding: 6px 14px; border-radius: 99px; }
+  .bell { width: 66px; height: 66px; border-radius: 22px; display: grid; place-items: center; }
+  .bell svg { width: 28px; height: 28px; }
+
+  .card { border-radius: 30px; background: #11161a; border: 1px solid #ffffff12; padding: 26px; margin-bottom: 20px; }
+  .rings { display: flex; justify-content: space-between; padding: 26px 22px; }
+  .ring { width: 140px; text-align: center; }
+  .ring .c { width: 118px; height: 118px; margin: 0 auto; position: relative; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+  .ring svg { position: absolute; inset: 0; }
+  .ring .l { margin-top: 12px; font-size: 19px; color: #8f9a9c; }
+
+  .eyebrow { font-family: Unbounded, sans-serif; font-size: 17px; letter-spacing: .24em; font-weight: 600; margin-bottom: 18px; }
+  .inner { border-radius: 24px; border: 1px solid #ffffff12; padding: 18px 20px; background: #0b0f12; }
+  .ihead { display: flex; align-items: center; gap: 14px; }
+  .itile { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; }
+  .itile svg { width: 22px; height: 22px; }
+  .ititle { font-size: 22px; font-weight: 700; }
+  .badge { font-size: 15px; font-weight: 700; padding: 3px 11px; border-radius: 99px; background: #ffffff14; }
+  .all { margin-left: auto; font-size: 18px; color: #8f9a9c; }
+  .item { display: flex; align-items: center; gap: 18px; padding: 20px 6px 6px; font-size: 22px; }
+  .item .dot { width: 12px; height: 12px; border-radius: 9px; background: #8f9a9c; }
+  .item .od { margin-left: auto; font-size: 17px; }
+  .done { margin-top: 20px; font-size: 18px; color: #8f9a9c; padding-left: 8px; }
+
+  .chips { display: flex; gap: 14px; margin: 4px 0 26px; overflow: hidden; }
+  .chip { flex: none; display: flex; align-items: center; gap: 14px; padding: 9px 22px 9px 10px; border-radius: 99px; border: 1px solid #ffffff12; background: #0e1316; font-size: 21px; font-weight: 600; }
+  .chip .ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+  .chip .ic svg { width: 22px; height: 22px; }
+  .chip b { font-weight: 700; }
+
+  .shead { display: flex; align-items: center; gap: 18px; font-family: Unbounded, sans-serif; font-size: 17px; letter-spacing: .24em; color: #8f9a9c; margin: 0 6px 16px; }
+  .shead::after { content: ''; flex: 1; height: 1px; background: #ffffff10; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .tile { border-radius: 26px; background: #11161a; border: 1px solid #ffffff10; padding: 24px; min-height: 230px; }
+  .th { display: flex; align-items: center; gap: 14px; font-size: 21px; font-weight: 600; }
+  .big { font-family: Manrope, sans-serif; font-size: 44px; font-weight: 800; margin: 22px 0 10px; }
+  .bar { height: 7px; border-radius: 9px; background: #ffffff14; overflow: hidden; margin-bottom: 14px; }
+  .bar i { display: block; height: 100%; width: 89%; border-radius: 9px; }
+  .small { font-size: 18px; color: #8f9a9c; }
+
+  .tabbar { position: absolute; left: 22px; right: 22px; bottom: 30px; height: 100px; border-radius: 44px; background: #141a1e; border: 1px solid #ffffff12; display: flex; align-items: center; justify-content: space-around; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 17px; color: #8f9a9c; width: 160px; }
+  .tab svg { width: 30px; height: 30px; }
+  .tab.on { color: #f5f7f6; font-weight: 600; }
+  .tab .dot { width: 6px; height: 6px; border-radius: 9px; }
+  .plus { width: 80px; height: 80px; border-radius: 50%; margin-top: -34px; display: grid; place-items: center; }
+  .plus svg { width: 34px; height: 34px; }
+
+  /* ---------- NOW ---------- */
+  .now .pro { background: #82f0be; color: #07110d; }
+  .now .bell { border: 1.5px solid rgb(130 240 190 / .5); }
+  .now .itile, .now .chip .ic, .now .th .itile { background: rgb(130 240 190 / .12); }
+  .now .bar i { background: #82f0be; }
+  .now .plus { background: #82f0be; }
+  .now .tab .dot { background: #82f0be; }
+
+  /* ---------- H+ ---------- */
+  .new .card, .new .tile {
+    border-color: transparent;
+    background: linear-gradient(180deg, #13191d, #0f1417) padding-box,
+      linear-gradient(180deg, rgb(255 255 255 / .11), rgb(255 255 255 / .03) 45%, rgb(255 255 255 / .05)) border-box; }
+  .new .inner, .new .chip, .new .bell {
+    border: 1px solid transparent;
+    background: linear-gradient(180deg, #11171a, #0b1013) padding-box,
+      linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / .04)) border-box; }
+  .new .bell { border-width: 1.5px; }
+  .new .pro { color: #8fe6c0; border: 1.5px solid transparent; padding: 5px 13px;
+    background: linear-gradient(180deg, rgb(143 230 192 / .10), rgb(143 230 192 / .02)) padding-box,
+      linear-gradient(#0b0f12, #0b0f12) padding-box,
+      linear-gradient(180deg, rgb(170 245 212 / 1), rgb(143 230 192 / .3)) border-box; }
+  .new .itile, .new .chip .ic {
+    border: 1px solid transparent;
+    background: linear-gradient(180deg, rgb(143 230 192 / .10), rgb(143 230 192 / .02)) padding-box,
+      linear-gradient(#0d1316, #0d1316) padding-box,
+      linear-gradient(180deg, rgb(143 230 192 / .55), rgb(143 230 192 / .1)) border-box; }
+  .new .bar { height: 5px; }
+  .new .bar i { background: linear-gradient(90deg, rgb(143 230 192 / .55), #a9f0cf); }
+  .new .od { color: #d9b46a; }
+  .new .plus { border: 1.5px solid transparent;
+    background: linear-gradient(180deg, #1a2226, #0e1316) padding-box,
+      linear-gradient(180deg, rgb(170 245 212 / 1), rgb(143 230 192 / .3)) border-box;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 6px #141a1e, 0 0 0 7px rgb(143 230 192 / .14), 0 10px 22px -10px rgb(0 0 0 / .9); }
+  .new .tab .dot { width: 18px; height: 3px; background: #8fe6c0; }
+  .new .logo { background: #0d1513; border: 1px solid rgb(143 230 192 / .2); }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="col now"><p class="label">Сейчас</p><div class="phone"></div></div>
+  <div class="col new"><p class="label"><b>H+</b> · тихий, дороже</p><div class="phone"></div></div>
+</div>
+<script>
+  const S = (p, c, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const P = {
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+    drop: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+    cam: '<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M9 7l1.5-3h3L15 7"/>',
+    fork: '<path d="M4 4l16 16M7 3v6a3 3 0 0 0 3 3M17 3l-5 5M20 6l-5 5"/>',
+    task: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 5-6"/>',
+    wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 9h15"/>',
+    home: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', chev: '<path d="M9 6l6 6-6 6"/>',
+  };
+  const ring = (v, prem, id) => {
+    const r = 52, C = 2 * Math.PI * r, off = C * (1 - v);
+    const stroke = prem ? `url(#g${id})` : '#82f0be';
+    return `<svg viewBox="0 0 118 118"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b2f6d7"/><stop offset="1" stop-color="#5fcf9c"/></linearGradient></defs>
+      <circle cx="59" cy="59" r="${r}" fill="none" stroke="${prem ? '#ffffff0f' : '#ffffff14'}" stroke-width="${prem ? 6 : 9}"/>
+      ${v > 0 ? `<circle cx="59" cy="59" r="${r}" fill="none" stroke="${stroke}" stroke-width="${prem ? 6 : 9}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 59 59)"/>` : ''}</svg>`;
+  };
+  for (const [i, el] of [...document.querySelectorAll('.phone')].entries()) {
+    const prem = i === 1, m = prem ? '#8fe6c0' : '#82f0be';
+    const it = (p) => `<span class="itile">${S(p, m)}</span>`;
+    el.innerHTML = `
+      <div class="hello"><div class="logo"><i></i></div>
+        <div class="who"><div class="phr">Good evening,</div><div class="name">Mykyta</div>
+          <div class="sub"><span class="pro">PRO</span>Monday, November 30</div></div>
+        <div class="bell">${S(P.bell, m)}</div></div>
+      <div class="card rings">
+        ${[['5/5', 1, 'Tasks'], ['0/1', 0, 'Reviews'], ['0/0', 0, 'Habits'], ['0%', 0, 'Calories']].map(([t, v, l], k) =>
+          `<div class="ring"><div class="c">${ring(v, prem, i + '' + k)}<span>${t}</span></div><div class="l">${l}</div></div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="eyebrow" style="color:${m}">NOW</div>
+        <div class="inner">
+          <div class="ihead">${it(P.cap)}<span class="ititle">Reviews</span><span class="badge">1</span><span class="all">All ›</span></div>
+          <div class="item"><span class="dot"></span>Повторение слов 45-50<span class="od">overdue</span></div>
+        </div>
+        <div class="done">Done today: 5</div>
+      </div>
+      <div class="chips">
+        <span class="chip"><span class="ic">${S(P.drop, m)}</span>Water +1 <b style="color:${m}">0/8</b></span>
+        <span class="chip"><span class="ic">${S(P.cam, m)}</span>Food scan</span>
+        <span class="chip"><span class="ic">${S(P.fork, m)}</span>Meal</span>
+        <span class="chip"><span class="ic">${S(P.task, m)}</span>Task</span>
+      </div>
+      <div class="shead">SUMMARY</div>
+      <div class="tiles">
+        <div class="tile"><div class="th">${it(P.task)}Tasks</div><div class="big">24/27</div><div class="bar"><i></i></div><div class="small">done in the last 7 days</div></div>
+        <div class="tile"><div class="th">${it(P.cap)}Reviews</div><div class="big">19</div><div class="small">reviewed in the last 7 days</div></div>
+        <div class="tile"><div class="th">${it(P.fork)}Nutrition</div><div class="big">1650</div><div class="small">kcal a day, weekly average</div></div>
+        <div class="tile"><div class="th">${it(P.wallet)}Spending</div><div class="big">0</div><div class="small">No expenses yet</div></div>
+      </div>
+      <div class="tabbar">
+        <div class="tab on">${S(P.home, '#f5f7f6')}<span>Home</span><span class="dot"></span></div>
+        <div class="plus">${S(P.plus, prem ? '#eef3f0' : '#07110d', 2.6)}</div>
+        <div class="tab">${S(P.layers, '#8f9a9c')}<span>Sections</span></div>
+      </div>`;
+  }
+</script>
+</body>
+</html>

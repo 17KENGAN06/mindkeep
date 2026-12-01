@@ -135,8 +135,11 @@ const styles = StyleSheet.create({
   },
   value: { flex: 1, fontFamily: fonts.medium, fontSize: 15 },
   backdrop: { alignItems: 'center', backgroundColor: 'rgba(3,8,6,0.7)', flex: 1, justifyContent: 'center', padding: 16 },
+  // Centred and capped on tablets; on a phone width: 100% is the same as stretching.
   card: {
-    alignSelf: 'stretch',
+    alignSelf: 'center',
+    maxWidth: 460,
+    width: '100%',
     borderRadius: 26,
     borderWidth: 1,
     elevation: 20,

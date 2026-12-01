@@ -9,7 +9,8 @@
 <style>
   /*
    * One store screenshot card, drawn on a 1320 px wide canvas and zoomed to the window width.
-   * Query: ?lang=en&card=1&h=2868&w=1320 (w = output width in px)  (h = canvas height: 2868 App Store 6.9", 2870 for 6.3", 2347 for Play 9:16)
+   * Query: ?lang=en&card=1&h=2868&w=1320 (w = output width in px)  (h = canvas height: 2868 App Store 6.9", 2870 for 6.3", 2347 for Play 9:16, 1760 for iPad 13")
+   * &device=ipad draws an iPad frame (3:4) instead of the phone and reads the shot from ../raw/<lang>/ipad/<file>.
    * Texts and file names come from cards.json; the raw phone screenshot from ../raw/<lang>/<file>.
    * A missing screenshot shows a placeholder, so the layout can be checked before the shots exist.
    */
@@ -76,6 +77,17 @@
   .status .icons { display: flex; gap: 1.5cqw; align-items: center; }
   .status svg { display: block; height: 2.9cqw; width: auto; }
 
+  /* iPad 13": a 3:4 tablet with even, slim bezels; no Dynamic Island; a slimmer status bar. */
+  .ipad .head { padding-top: calc(var(--h) * 0.05); }
+  .ipad h1 { font-size: 92px; }
+  .ipad .sub { font-size: 42px; max-width: 1100px; }
+  .ipad .phone { height: calc(100% + 340px); aspect-ratio: 2064 / 2752; padding: 24px; border-radius: 76px; }
+  .ipad .screen { border-radius: 54px; }
+  .ipad .island { display: none; }
+  .ipad .status { height: 3.6cqw; padding: 0.4cqw 3.2cqw 0 3.6cqw; font-size: 1.75cqw; }
+  .ipad .status .icons { gap: 0.8cqw; }
+  .ipad .status svg { height: 1.35cqw; }
+
   .placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
     background: repeating-linear-gradient(45deg, #0f1518 0 40px, #11191c 40px 80px); color: #6f7d7a; font-size: 48px; text-align: center; padding: 80px; }
   .placeholder b { color: var(--accent); font-family: Unbounded, sans-serif; font-size: 60px; }
@@ -105,6 +117,8 @@
   const lang = q.get('lang') || 'en';
   const index = Number(q.get('card') || 1) - 1;
   const h = Number(q.get('h') || 2868);
+  const ipad = q.get('device') === 'ipad';
+  if (ipad) document.getElementById('card').classList.add('ipad');
   document.documentElement.style.setProperty('--h', h + 'px');
   document.body.style.zoom = String(Number(q.get('w') || window.innerWidth) / 1320);
 
@@ -150,11 +164,11 @@
   img.onerror = () => {
     const ph = document.createElement('div');
     ph.className = 'placeholder';
-    ph.innerHTML = '<b>' + String(index + 1).padStart(2, '0') + '</b><span>raw/' + lang + '/' + card.file + '</span><span>' + card.screen + '</span>';
+    ph.innerHTML = '<b>' + String(index + 1).padStart(2, '0') + '</b><span>raw/' + lang + (ipad ? '/ipad/' : '/') + card.file + '</span><span>' + card.screen + '</span>';
     screen.prepend(ph);
     document.body.dataset.ready = '1';
   };
-  img.src = '../raw/' + lang + '/' + card.file;
+  img.src = '../raw/' + lang + (ipad ? '/ipad/' : '/') + card.file;
 
   await document.fonts.ready;
   let size = 104;

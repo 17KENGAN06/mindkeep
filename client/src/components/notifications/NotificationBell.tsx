@@ -158,13 +158,10 @@ export function NotificationBell({ panelSide = 'below' }: { panelSide?: 'below' 
         aria-label={t('notifications.bellLabel', { count: badge })}
         onClick={() => setOpen((value) => !value)}
         className={`relative inline-flex h-10 w-10 items-center justify-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
-          hasOverdue
+          // Something waiting: white (ink) bell and ring, like the app's header bell.
+          hasOverdue || hasImportant || hasDue || pathname === '/notifications'
             ? 'bg-ink/[0.06] text-ink ring-1 ring-ink/20 hover:bg-ink/10'
-            : hasImportant
-              ? 'bg-brand-500/12 text-brand-500 ring-1 ring-brand-500/35 hover:bg-brand-500/20'
-              : hasDue || pathname === '/notifications'
-                ? 'bg-brand-500/15 text-brand-500 ring-1 ring-brand-500/40 hover:bg-brand-500/25'
-                : 'text-muted hover:bg-brand-50 hover:text-brand-500'
+            : 'text-muted hover:bg-brand-50 hover:text-ink'
         }`}
       >
         <Bell
@@ -173,13 +170,7 @@ export function NotificationBell({ panelSide = 'below' }: { panelSide?: 'below' 
         />
         {badge > 0 ? (
           <span
-            className={`notif-badge-ping absolute -top-0.5 -right-0.5 inline-flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none ${
-              hasOverdue
-                ? 'bg-ink text-surface'
-                : hasImportant
-                  ? 'bg-brand-500 text-on-brand'
-                  : 'bg-brand-500 text-on-brand'
-            }`}
+            className={`notif-badge-ping absolute -top-0.5 -right-0.5 inline-flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none bg-ink text-surface`}
           >
             {badge > 99 ? '99+' : badge}
           </span>

@@ -9,6 +9,7 @@ import { BlurTargetView } from 'expo-blur';
 import { fonts } from '../../config/fonts';
 import { useTheme } from '../../features/theme/useTheme';
 import { isReduceMotion } from '../../features/a11y/reduceMotion';
+import { centeredContent, useLayout } from '../../components/layout';
 
 /** Space above the hero: the floating header plus breathing room. */
 const CONTENT_TOP = AUTH_HEADER_HEIGHT + 28;
@@ -49,6 +50,7 @@ export function WelcomeScreen({ onStart, onLogin }: WelcomeScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const layout = useLayout();
   const [raised, setRaised] = useState(false);
   const blurTarget = useRef<View>(null);
 
@@ -72,6 +74,7 @@ export function WelcomeScreen({ onStart, onLogin }: WelcomeScreenProps) {
           contentContainerStyle={[
             styles.content,
             { paddingTop: insets.top + CONTENT_TOP, paddingBottom: insets.bottom + 24 },
+            centeredContent(layout, 600),
           ]}
           onScroll={(event) => setRaised(event.nativeEvent.contentOffset.y > 4)}
           scrollEventThrottle={32}

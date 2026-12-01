@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MindKeep — accent directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=block" rel="stylesheet">
+<style>
+  /* Mockup only: four directions for the accent, same scene in each tile. Not used by the app. */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #050708; font-family: Manrope, sans-serif; color: #f5f7f6; width: 1760px; padding: 44px 40px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .tile { background: #090c0e; border: 1px solid #ffffff12; border-radius: 36px; padding: 26px 22px 30px; }
+  .name { font-family: Unbounded, sans-serif; font-size: 25px; white-space: nowrap; font-weight: 700; color: var(--a); }
+  .hint { font-size: 16px; color: #8f9a9c; margin: 8px 0 22px; line-height: 1.4; min-height: 66px; }
+  .card { background: #11161a; border: 1px solid #ffffff12; border-radius: 20px; padding: 18px; margin-bottom: 16px; }
+  .task { display: flex; gap: 14px; align-items: center; }
+  .check { width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center; }
+  .check svg { width: 22px; height: 22px; }
+  .ttl { font-size: 17px; font-weight: 600; color: #8f9a9c; text-decoration: line-through; }
+  .min { font-size: 14px; color: #6f7a7c; margin-top: 4px; }
+  .acts { display: flex; gap: 10px; margin-top: 14px; }
+  .ib { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #ffffff12; display: grid; place-items: center; }
+  .ib svg { width: 18px; height: 18px; }
+  .open .ttl { color: #f5f7f6; text-decoration: none; }
+  .ring { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid #ffffff26; flex: none; }
+  .btn { height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 18px; font-weight: 700; margin-top: 6px; }
+  .barrow { display: flex; justify-content: center; margin-top: 26px; }
+  .bar { width: 100%; height: 78px; border-radius: 36px; background: #141a1e; border: 1px solid #ffffff12; display: flex; align-items: center; justify-content: space-around; }
+  .tab { font-size: 14px; color: #8f9a9c; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 90px; }
+  .tab.on { color: #f5f7f6; font-weight: 600; }
+  .tab i { display: block; width: 5px; height: 5px; border-radius: 9px; background: var(--a); }
+  .plus { width: 64px; height: 64px; border-radius: 50%; margin-top: -26px; display: grid; place-items: center; }
+  .plus svg { width: 28px; height: 28px; }
+
+  /* A — Precise mint: same flat brand, refined edges and a darker green ink. */
+  .a { --a: #82f0be; }
+  .a .check.on, .a .btn, .a .plus { background: #82f0be; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); }
+  .a .btn { color: #06301f; }
+
+  /* B — Ivory: the big action is near-white, mint only marks what is done and active. */
+  .b { --a: #8fe6c0; }
+  .b .check.on { background: #8fe6c0; }
+  .b .btn, .b .plus { background: #eef3f0; color: #0b1411; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .08); }
+
+  /* C — Jewel emerald: a deeper, richer green with white text instead of candy mint. */
+  .c { --a: #3ed598; }
+  .c .check.on, .c .btn, .c .plus { background: #179a68; box-shadow: inset 0 1px 0 rgb(255 255 255 / .18); }
+  .c .btn { color: #fff; }
+
+  /* D — Mint outline: transparent actions with a mint line, mint text; the "+" stays solid. */
+  .d { --a: #82f0be; }
+  .d .check.on { background: transparent; border: 1.5px solid #82f0be; }
+  .d .btn { background: rgb(130 240 190 / .08); border: 1.5px solid #82f0be; color: #82f0be; }
+  .d .plus { background: #82f0be; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script>
+  const dirs = [
+    ['a', 'A · Мята точнее', 'Тот же цвет, но тонкая светлая кромка, тёмно-зелёный текст и иконки вместо слов Edit/Delete.'],
+    ['b', 'B · Слоновая кость', 'Главная кнопка почти белая (как у Apple/Things), мята только у галочек и активного.'],
+    ['c', 'C · Изумруд', 'Глубже и насыщеннее: благородный изумруд с белым текстом вместо «конфетной» мяты.'],
+    ['d', 'D · Мятный контур', 'Кнопки прозрачные с мятной линией и мятным текстом, сплошной только «+».'],
+  ];
+  const svg = (p, c, w = 2.4) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const tick = '<path d="M5 12.5l4.5 4.5L19 7.5"/>', plus = '<path d="M12 5v14M5 12h14"/>';
+  const flag = '<path d="M5 21V4h11l-2 4 2 4H5"/>', edit = '<path d="M4 20h4L19 9l-4-4L4 16z"/>', bin = '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>';
+  const inkOn = { a: '#06301f', b: '#0b1411', c: '#ffffff', d: '#82f0be' };
+  const plusInk = { a: '#06301f', b: '#0b1411', c: '#ffffff', d: '#06301f' };
+  document.getElementById('grid').innerHTML = dirs.map(([k, name, hint]) => `
+    <div class="tile ${k}">
+      <div class="name">${name}</div><div class="hint">${hint}</div>
+      <div class="card">
+        <div class="task"><div class="check on">${svg(tick, inkOn[k], 2.8)}</div>
+          <div><div class="ttl">November review</div><div class="min">60 min</div></div></div>
+        <div class="acts"><div class="ib">${svg(flag, '#8f9a9c', 2)}</div><div class="ib">${svg(edit, '#8f9a9c', 2)}</div><div class="ib">${svg(bin, '#8f9a9c', 2)}</div></div>
+      </div>
+      <div class="card open">
+        <div class="task"><div class="ring"></div><div><div class="ttl">Spanish lesson</div><div class="min">45 min</div></div></div>
+      </div>
+      <div class="btn">Add task</div>
+      <div class="barrow"><div class="bar"><div class="tab">Home</div><div class="plus">${svg(plus, plusInk[k], 2.8)}</div><div class="tab on">Sections<i></i></div></div></div>
+    </div>`).join('');
+</script>
+</body>
+</html>

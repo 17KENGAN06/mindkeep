@@ -3,6 +3,7 @@ import { Animated, Easing, StyleSheet, type StyleProp, type ViewStyle } from 're
 import { AppIcon } from './AppIcon';
 import { useTheme } from '../features/theme/useTheme';
 import { isReduceMotion, useReduceMotion } from '../features/a11y/reduceMotion';
+import { checkedFill, checkedInk } from './premium';
 
 type TaskCardShellProps = {
   children: ReactNode;
@@ -120,7 +121,7 @@ type TaskCheckProps = {
 
 /** Checkbox that answers a tap: a soft spring of the box and the tick fading/scaling in. */
 export function TaskCheck({ checked, borderColor, size = 36 }: TaskCheckProps) {
-  const { colors } = useTheme();
+  const { colors, theme } = useTheme();
   const tick = useRef(new Animated.Value(checked ? 1 : 0)).current;
   const pop = useRef(new Animated.Value(1)).current;
   const first = useRef(true);
@@ -157,16 +158,16 @@ export function TaskCheck({ checked, borderColor, size = 36 }: TaskCheckProps) {
         { transform: [{ scale: pop }] },
       ]}
     >
-      {/* Reaches under the border (the box clips to its rounded edge), so a ticked box is one
-          solid colour with no light seam between the fill and the border. */}
-      <Animated.View style={[styles.fill, { backgroundColor: colors.brand, opacity: tick }]} />
+      {/* Reaches under the border (the box clips to its rounded edge), so a ticked box has no
+          seam between the fill and the border. Dark theme: a faint mint tint inside a mint ring. */}
+      <Animated.View style={[styles.fill, { backgroundColor: checkedFill(theme, colors.brand), opacity: tick }]} />
       <Animated.View
         style={{
           opacity: tick,
           transform: [{ scale: tick.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }],
         }}
       >
-        <AppIcon name="checkmark" color={colors.onBrand} size={Math.round(size * 0.5)} />
+        <AppIcon name="checkmark" color={checkedInk(theme, colors.brand, colors.onBrand)} size={Math.round(size * 0.5)} />
       </Animated.View>
     </Animated.View>
   );

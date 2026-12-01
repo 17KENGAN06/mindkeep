@@ -8,6 +8,7 @@ import { fonts } from '../../config/fonts';
 import { useTheme } from '../theme/useTheme';
 import { isReduceMotion } from '../a11y/reduceMotion';
 import { glow } from '../../utils/glow';
+import { onPrimary, primarySurface } from '../../components/premium';
 
 const DURATIONS = [15, 30, 45, 60, 90];
 const RADIUS = 20;
@@ -27,7 +28,7 @@ type TaskComposerProps = {
 /** Quick add's task form: a title, a duration picked with one tap, and the bulk tools. */
 export function TaskComposer(props: TaskComposerProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, theme } = useTheme();
   const [focused, setFocused] = useState(false);
   const appear = useRef(new Animated.Value(0)).current;
 
@@ -113,17 +114,17 @@ export function TaskComposer(props: TaskComposerProps) {
         onPress={props.onSubmit}
         style={({ pressed }) => [
           styles.submit,
-          { backgroundColor: colors.brand },
-          canSubmit ? glow(colors.brand, { y: 6, blur: 18, opacity: 0.4, spread: -4 }) : styles.submitIdle,
+          primarySurface(theme, colors.brand, pressed),
+          canSubmit ? (theme === 'light' ? glow(colors.brand, { y: 6, blur: 18, opacity: 0.4, spread: -4 }) : null) : styles.submitIdle,
           pressed && styles.submitPressed,
         ]}
       >
         {props.pending ? (
-          <ActivityIndicator color={colors.onBrand} />
+          <ActivityIndicator color={onPrimary(theme, colors.onBrand)} />
         ) : (
           <>
-            <Text style={[styles.submitText, { color: colors.onBrand }]}>{t('quickAdd.add')}</Text>
-            <AppIcon name="arrow-forward" color={colors.onBrand} size={17} />
+            <Text style={[styles.submitText, { color: onPrimary(theme, colors.onBrand) }]}>{t('quickAdd.add')}</Text>
+            <AppIcon name="arrow-forward" color={theme === 'dark' ? colors.brand : colors.onBrand} size={17} />
           </>
         )}
       </Pressable>
