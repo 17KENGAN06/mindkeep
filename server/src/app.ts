@@ -9,6 +9,7 @@ import { billingController } from '@/controllers/billing.controller.js';
 import { asyncHandler } from '@/middleware/asyncHandler.js';
 import { getAccessTokenFromRequest } from '@/utils/accessToken.js';
 import { sessionRateLimitKey } from '@/utils/rateLimitKey.js';
+import { useRailwayClientIp } from '@/utils/clientIp.js';
 import { errorHandler } from '@/middleware/errorHandler.js';
 import { notFoundHandler } from '@/middleware/notFoundHandler.js';
 import { requireSameOrigin } from '@/middleware/requireSameOrigin.js';
@@ -54,6 +55,10 @@ function sessionKey(req: Request): string | undefined {
 const app = express();
 
 app.set('trust proxy', 1);
+if (env.NODE_ENV === 'production') {
+  // Railway's proxy address was showing up as everyone's IP; use the edge's X-Real-IP instead.
+  useRailwayClientIp(app);
+}
 
 app.use(
   helmet({

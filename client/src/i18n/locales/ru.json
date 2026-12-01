@@ -784,7 +784,7 @@
       "checked": "отметил"
     },
     "auditTitle": "Журнал входов",
-    "auditHint": "Кто входил. Почта и пароли сюда не пишутся.",
+    "auditHint": "Входы и регистрации, а если что-то не удалось — причина. Пароли и полные email не хранятся.",
     "auditEmpty": "Пока нет событий",
     "auditAnonymous": "Неизвестный аккаунт",
     "auditActions": {
@@ -794,7 +794,49 @@
       "PASSWORD_CHANGED": "Сменил пароль",
       "PASSWORD_RESET": "Сбросил пароль",
       "BETA_GRANTED": "Выдал бета-доступ",
-      "BETA_REVOKED": "Снял бета-доступ"
+      "BETA_REVOKED": "Снял бета-доступ",
+      "LOGIN_CODE_SENT": "Пароль верный, код отправлен на почту",
+      "REGISTER_STARTED": "Начал регистрацию, письмо отправлено",
+      "REGISTER_COMPLETED": "Подтвердил почту, аккаунт создан",
+      "REGISTER_FAILED": "Регистрация не удалась",
+      "GOOGLE_STARTED": "Открыл вход через Google",
+      "GOOGLE_LOGIN_FAILED": "Вход через Google не удался",
+      "APPLE_LOGIN": "Вошёл через Apple",
+      "APPLE_LOGIN_FAILED": "Вход через Apple не удался"
+    },
+    "auditFilterAll": "Все",
+    "auditFilterProblems": "Только проблемы",
+    "auditReasons": {
+      "NO_ACCOUNT": "Аккаунта с таким email нет",
+      "WRONG_PASSWORD": "Неверный пароль",
+      "NO_PASSWORD": "У аккаунта нет пароля (входит через Google или Apple)",
+      "WRONG_CODE": "Неверный или просроченный код из письма",
+      "EMAIL_UNAVAILABLE": "Письмо не отправилось",
+      "EMAIL_SEND_FAILED": "Письмо не отправилось",
+      "RATE_LIMITED": "Слишком много попыток, временно заблокирован",
+      "BOT_REJECTED": "Не прошёл проверку на бота",
+      "VALIDATION_ERROR": "Форма заполнена неверно",
+      "EMAIL_TAKEN": "Email уже зарегистрирован",
+      "INVALID_EMAIL_TOKEN": "Ссылка из письма устарела или уже использована",
+      "NEW_ACCOUNT": "Новый аккаунт",
+      "REVIEW_ACCOUNT": "Аккаунт для проверки магазином",
+      "MAINTENANCE_ADMIN_ONLY": "Техработы, вход только для админа",
+      "INTERNAL_ERROR": "Ошибка сервера",
+      "INVALID_GOOGLE_CREDENTIAL": "Google не подтвердил вход",
+      "INVALID_APPLE_CREDENTIAL": "Apple не подтвердил вход",
+      "GOOGLE_EMAIL_IN_USE": "На этот email уже есть аккаунт с паролем",
+      "APPLE_EMAIL_IN_USE": "На этот email уже есть другой аккаунт",
+      "APPLE_EMAIL_MISSING": "Apple не передал email",
+      "GOOGLE_APP_UPDATE_REQUIRED": "Старая версия приложения, нужно обновить",
+      "GOOGLE_AUTH_UNAVAILABLE": "Вход через Google не настроен",
+      "APPLE_AUTH_UNAVAILABLE": "Вход через Apple не настроен"
+    },
+    "auditClients": {
+      "ios": "iPhone, сборка {{build}}",
+      "android": "Android-приложение",
+      "native": "Приложение",
+      "web": "Сайт",
+      "web-mobile": "Сайт с телефона"
     }
   },
   "auth": {

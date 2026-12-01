@@ -64,15 +64,28 @@ export type AdminAuditAction =
   | 'PASSWORD_CHANGED'
   | 'PASSWORD_RESET'
   | 'BETA_GRANTED'
-  | 'BETA_REVOKED';
+  | 'BETA_REVOKED'
+  | 'LOGIN_CODE_SENT'
+  | 'REGISTER_STARTED'
+  | 'REGISTER_COMPLETED'
+  | 'REGISTER_FAILED'
+  | 'GOOGLE_STARTED'
+  | 'GOOGLE_LOGIN_FAILED'
+  | 'APPLE_LOGIN'
+  | 'APPLE_LOGIN_FAILED';
 
 export type AdminAuditEvent = {
   id: string;
   action: AdminAuditAction;
   targetType: string | null;
   targetId: string | null;
+  /** Why it failed (WRONG_PASSWORD…) or NEW_ACCOUNT; missing on older events. */
+  reason?: string | null;
+  /** ios:<build> | android | native | web | web-mobile */
+  client?: string | null;
+  emailDomain?: string | null;
   createdAt: string;
-  actor: { id: string; name: string } | null;
+  actor: { id: string; name: string; email?: string } | null;
 };
 
 export type AdminSubscriber = {

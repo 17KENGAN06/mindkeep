@@ -22,6 +22,7 @@ import {
   useSetBetaTester,
 } from '../../features/admin/useAdmin';
 import { AppButton } from '../../components/ui';
+import { AuthLogList } from '../../features/admin/AuthLogList';
 import type { AdminUser } from '../../api/admin';
 import { useTheme } from '../../features/theme/useTheme';
 import type { AppLanguage } from '../../i18n';
@@ -219,21 +220,7 @@ export function AdminScreen() {
       {/* Audit log */}
       <Text style={[styles.section, { color: colors.ink }]}>{t('admin.auditTitle')}</Text>
       <Text style={[styles.meta, { color: colors.muted }]}>{t('admin.auditHint')}</Text>
-      {(auditQuery.data ?? []).length === 0 ? (
-        <Text style={[styles.empty, { color: colors.muted }]}>{t('admin.auditEmpty')}</Text>
-      ) : (
-        <View style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-          {(auditQuery.data ?? []).map((event) => (
-            <View key={event.id} style={styles.auditRow}>
-              <Text style={[styles.meta, styles.matchCopy, { color: colors.ink }]} numberOfLines={1}>
-                {event.actor?.name ?? t('admin.auditAnonymous')}
-                <Text style={{ color: colors.muted }}> · {t(`admin.auditActions.${event.action}`)}</Text>
-              </Text>
-              <Text style={[styles.meta, { color: colors.muted }]}>{formatDate(event.createdAt, language)}</Text>
-            </View>
-          ))}
-        </View>
-      )}
+      <AuthLogList events={auditQuery.data ?? []} />
 
       <Text style={[styles.section, { color: colors.ink }]}>{t('admin.usersTitle')}</Text>
       {users.length === 0 ? (
@@ -296,5 +283,4 @@ const styles = StyleSheet.create({
   matches: { borderRadius: 16, borderWidth: 1, gap: 10, padding: 10 },
   matchRow: { alignItems: 'center', flexDirection: 'row', gap: 10 },
   matchCopy: { flex: 1, minWidth: 0 },
-  auditRow: { alignItems: 'baseline', flexDirection: 'row', gap: 8, justifyContent: 'space-between' },
 });

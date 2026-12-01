@@ -784,7 +784,7 @@
       "checked": "odhaczył"
     },
     "auditTitle": "Dziennik logowań",
-    "auditHint": "Kto się logował. E-maile i hasła tu nie trafiają.",
+    "auditHint": "Logowania i rejestracje, a gdy coś się nie uda — powód. Hasła i pełne adresy email nie są zapisywane.",
     "auditEmpty": "Brak zdarzeń",
     "auditAnonymous": "Nieznane konto",
     "auditActions": {
@@ -794,7 +794,49 @@
       "PASSWORD_CHANGED": "Zmienił hasło",
       "PASSWORD_RESET": "Zresetował hasło",
       "BETA_GRANTED": "Przyznał dostęp beta",
-      "BETA_REVOKED": "Odebrał dostęp beta"
+      "BETA_REVOKED": "Odebrał dostęp beta",
+      "LOGIN_CODE_SENT": "Hasło poprawne, kod wysłany mailem",
+      "REGISTER_STARTED": "Rozpoczął rejestrację, mail wysłany",
+      "REGISTER_COMPLETED": "Potwierdził email, konto utworzone",
+      "REGISTER_FAILED": "Rejestracja nieudana",
+      "GOOGLE_STARTED": "Otworzył logowanie przez Google",
+      "GOOGLE_LOGIN_FAILED": "Logowanie przez Google nieudane",
+      "APPLE_LOGIN": "Zalogował się przez Apple",
+      "APPLE_LOGIN_FAILED": "Logowanie przez Apple nieudane"
+    },
+    "auditFilterAll": "Wszystko",
+    "auditFilterProblems": "Tylko problemy",
+    "auditReasons": {
+      "NO_ACCOUNT": "Brak konta z tym adresem email",
+      "WRONG_PASSWORD": "Błędne hasło",
+      "NO_PASSWORD": "Konto bez hasła (używa Google lub Apple)",
+      "WRONG_CODE": "Błędny lub wygasły kod z maila",
+      "EMAIL_UNAVAILABLE": "Nie udało się wysłać maila",
+      "EMAIL_SEND_FAILED": "Nie udało się wysłać maila",
+      "RATE_LIMITED": "Za dużo prób, tymczasowo zablokowany",
+      "BOT_REJECTED": "Nie przeszedł weryfikacji antybotowej",
+      "VALIDATION_ERROR": "Formularz wypełniony błędnie",
+      "EMAIL_TAKEN": "Email jest już zarejestrowany",
+      "INVALID_EMAIL_TOKEN": "Link z maila wygasł lub został już użyty",
+      "NEW_ACCOUNT": "Nowe konto",
+      "REVIEW_ACCOUNT": "Konto do weryfikacji w sklepie",
+      "MAINTENANCE_ADMIN_ONLY": "Prace techniczne, tylko admini",
+      "INTERNAL_ERROR": "Błąd serwera",
+      "INVALID_GOOGLE_CREDENTIAL": "Google nie potwierdził logowania",
+      "INVALID_APPLE_CREDENTIAL": "Apple nie potwierdził logowania",
+      "GOOGLE_EMAIL_IN_USE": "Ten email ma już konto z hasłem",
+      "APPLE_EMAIL_IN_USE": "Ten email ma już inne konto",
+      "APPLE_EMAIL_MISSING": "Apple nie udostępnił adresu email",
+      "GOOGLE_APP_UPDATE_REQUIRED": "Stara wersja aplikacji, potrzebna aktualizacja",
+      "GOOGLE_AUTH_UNAVAILABLE": "Logowanie przez Google nie jest skonfigurowane",
+      "APPLE_AUTH_UNAVAILABLE": "Logowanie przez Apple nie jest skonfigurowane"
+    },
+    "auditClients": {
+      "ios": "Aplikacja iPhone, build {{build}}",
+      "android": "Aplikacja Android",
+      "native": "Aplikacja",
+      "web": "Strona",
+      "web-mobile": "Strona na telefonie"
     }
   },
   "auth": {

@@ -784,7 +784,7 @@
       "checked": "ha fatto check-in"
     },
     "auditTitle": "Registro di accessi",
-    "auditHint": "Chi ha effettuato l'accesso. Email e password non vengono salvate qui.",
+    "auditHint": "Accessi e registrazioni, con il motivo se qualcosa non va. Password ed email complete non vengono salvate.",
     "auditEmpty": "Nessun evento ancora",
     "auditAnonymous": "Account sconosciuto",
     "auditActions": {
@@ -794,7 +794,49 @@
       "PASSWORD_CHANGED": "Password modificata",
       "PASSWORD_RESET": "Password reimpostata",
       "BETA_GRANTED": "Accesso beta concesso",
-      "BETA_REVOKED": "Accesso beta revocato"
+      "BETA_REVOKED": "Accesso beta revocato",
+      "LOGIN_CODE_SENT": "Password corretta, codice inviato via email",
+      "REGISTER_STARTED": "Registrazione avviata, email inviata",
+      "REGISTER_COMPLETED": "Email confermata, account creato",
+      "REGISTER_FAILED": "Registrazione non riuscita",
+      "GOOGLE_STARTED": "Ha aperto l’accesso con Google",
+      "GOOGLE_LOGIN_FAILED": "Accesso con Google non riuscito",
+      "APPLE_LOGIN": "Accesso con Apple",
+      "APPLE_LOGIN_FAILED": "Accesso con Apple non riuscito"
+    },
+    "auditFilterAll": "Tutto",
+    "auditFilterProblems": "Solo problemi",
+    "auditReasons": {
+      "NO_ACCOUNT": "Nessun account con questa email",
+      "WRONG_PASSWORD": "Password errata",
+      "NO_PASSWORD": "Account senza password (usa Google o Apple)",
+      "WRONG_CODE": "Codice dell’email errato o scaduto",
+      "EMAIL_UNAVAILABLE": "Impossibile inviare l’email",
+      "EMAIL_SEND_FAILED": "Impossibile inviare l’email",
+      "RATE_LIMITED": "Troppi tentativi, bloccato per un po’",
+      "BOT_REJECTED": "Controllo anti-bot non superato",
+      "VALIDATION_ERROR": "Modulo compilato male",
+      "EMAIL_TAKEN": "Email già registrata",
+      "INVALID_EMAIL_TOKEN": "Link dell’email scaduto o già usato",
+      "NEW_ACCOUNT": "Nuovo account",
+      "REVIEW_ACCOUNT": "Account per la revisione dello store",
+      "MAINTENANCE_ADMIN_ONLY": "Manutenzione, solo admin",
+      "INTERNAL_ERROR": "Errore del server",
+      "INVALID_GOOGLE_CREDENTIAL": "Google non ha confermato l’accesso",
+      "INVALID_APPLE_CREDENTIAL": "Apple non ha confermato l’accesso",
+      "GOOGLE_EMAIL_IN_USE": "Questa email ha già un account con password",
+      "APPLE_EMAIL_IN_USE": "Questa email ha già un altro account",
+      "APPLE_EMAIL_MISSING": "Apple non ha condiviso l’email",
+      "GOOGLE_APP_UPDATE_REQUIRED": "Versione vecchia dell’app, serve l’aggiornamento",
+      "GOOGLE_AUTH_UNAVAILABLE": "Accesso con Google non configurato",
+      "APPLE_AUTH_UNAVAILABLE": "Accesso con Apple non configurato"
+    },
+    "auditClients": {
+      "ios": "App iPhone, build {{build}}",
+      "android": "App Android",
+      "native": "App",
+      "web": "Sito",
+      "web-mobile": "Sito da telefono"
     }
   },
   "auth": {

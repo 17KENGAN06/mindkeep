@@ -20,7 +20,7 @@ import {
   googleCallbackPageHtml,
   issueGoogleSignInTicket,
 } from '@/services/googleOAuth.service.js';
-import { recordAdminAudit } from '@/services/audit.service.js';
+import { describeClient, emailDomainOf, recordAdminAudit } from '@/services/audit.service.js';
 import { AppError } from '@/utils/AppError.js';
 import { getAccessTokenFromRequest } from '@/utils/accessToken.js';
 import { verifyAccessToken } from '@/utils/jwt.js';
@@ -45,6 +45,11 @@ import type {
   VerifyEmailInput,
 } from '@/validations/auth.schemas.js';
 
+/** Google/Apple sign-in that just created the account (shown as a sign-up in the admin log). */
+function isNewAccount(createdAt: Date | string): boolean {
+  return Date.now() - new Date(createdAt).getTime() < 2 * 60 * 1000;
+}
+
 export class AuthController {
   async challenge(_req: Request, res: Response): Promise<void> {
     // One-time token: never let an HTTP cache hand out an old one.
@@ -56,6 +61,11 @@ export class AuthController {
     const input = req.body as RegisterInput;
     assertBotProtection(input);
     await authService.register(input);
+    await recordAdminAudit({
+      action: 'REGISTER_STARTED',
+      client: describeClient(req),
+      emailDomain: emailDomainOf(input.email),
+    });
     res.setHeader('Cache-Control', 'no-store');
     res.status(201).json({ pending: true });
   }
@@ -63,23 +73,29 @@ export class AuthController {
   async login(req: Request, res: Response): Promise<void> {
     const input = req.body as LoginInput;
     assertBotProtection(input);
-    try {
-      await authService.login(input);
-      res.setHeader('Cache-Control', 'no-store');
-      res.status(200).json({ pending: true });
-    } catch (error) {
-      if (error instanceof AppError && error.code === 'INVALID_CREDENTIALS') {
-        await recordAdminAudit({ action: 'LOGIN_FAILURE' });
-      }
-      throw error;
-    }
+    // Failures are logged by the auth router's error hook (auditAuthFailure).
+    const { userId, reviewAccount } = await authService.login(input);
+    await recordAdminAudit({
+      action: 'LOGIN_CODE_SENT',
+      actorUserId: userId,
+      reason: reviewAccount ? 'REVIEW_ACCOUNT' : null,
+      client: describeClient(req),
+      emailDomain: emailDomainOf(input.email),
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(200).json({ pending: true });
   }
 
   async confirmLogin(req: Request, res: Response): Promise<void> {
     const input = req.body as LoginCodeInput;
     const issue = authSessionIssueFrom(req);
     const { user, token, refreshToken } = await authService.confirmLogin(input, issue);
-    await recordAdminAudit({ action: 'LOGIN_SUCCESS', actorUserId: user.id });
+    await recordAdminAudit({
+      action: 'LOGIN_SUCCESS',
+      actorUserId: user.id,
+      client: describeClient(req),
+      emailDomain: emailDomainOf(user.email),
+    });
     sendAuthSession(req, res, 200, user, token, refreshToken);
   }
 
@@ -87,7 +103,13 @@ export class AuthController {
     const input = req.body as GoogleLoginInput;
     const issue = authSessionIssueFrom(req);
     const { user, token, refreshToken } = await authService.googleLogin(input, issue);
-    await recordAdminAudit({ action: 'GOOGLE_LOGIN', actorUserId: user.id });
+    await recordAdminAudit({
+      action: 'GOOGLE_LOGIN',
+      actorUserId: user.id,
+      reason: isNewAccount(user.createdAt) ? 'NEW_ACCOUNT' : null,
+      client: describeClient(req),
+      emailDomain: emailDomainOf(user.email),
+    });
     sendAuthSession(req, res, 200, user, token, refreshToken);
   }
 
@@ -104,6 +126,8 @@ export class AuthController {
   async googleMobileStart(req: Request, res: Response): Promise<void> {
     const { returnUrl } = req.body as GoogleMobileStartInput;
     const flow = createGoogleMobileFlow(req, returnUrl);
+    // Shows sign-ins that open Google but never come back (cancelled or broken).
+    await recordAdminAudit({ action: 'GOOGLE_STARTED', client: describeClient(req) });
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json(flow);
   }
@@ -193,6 +217,12 @@ export class AuthController {
       req.body as VerifyEmailInput,
       issue,
     );
+    await recordAdminAudit({
+      action: 'REGISTER_COMPLETED',
+      actorUserId: user.id,
+      client: describeClient(req),
+      emailDomain: emailDomainOf(user.email),
+    });
     sendAuthSession(req, res, 200, user, token, refreshToken);
   }
 
@@ -218,6 +248,13 @@ export class AuthController {
     const input = req.body as AppleLoginInput;
     const issue = authSessionIssueFrom(req);
     const { user, token, refreshToken } = await authService.appleLogin(input, issue);
+    await recordAdminAudit({
+      action: 'APPLE_LOGIN',
+      actorUserId: user.id,
+      reason: isNewAccount(user.createdAt) ? 'NEW_ACCOUNT' : null,
+      client: describeClient(req),
+      emailDomain: emailDomainOf(user.email),
+    });
     sendAuthSession(req, res, 200, user, token, refreshToken);
   }
 

@@ -189,6 +189,14 @@ enum AdminAuditAction {
   PASSWORD_RESET
   BETA_GRANTED
   BETA_REVOKED
+  LOGIN_CODE_SENT
+  REGISTER_STARTED
+  REGISTER_COMPLETED
+  REGISTER_FAILED
+  GOOGLE_STARTED
+  GOOGLE_LOGIN_FAILED
+  APPLE_LOGIN
+  APPLE_LOGIN_FAILED
 }
 
 model AdminAuditEvent {
@@ -197,6 +205,12 @@ model AdminAuditEvent {
   actorUserId String?
   targetType  String?
   targetId    String?
+  /// Why a sign-in or sign-up failed (e.g. WRONG_PASSWORD), or NEW_ACCOUNT for a first sign-in.
+  reason      String?
+  /// Where the request came from, e.g. "ios:10", "android", "web".
+  client      String?
+  /// Only the part after @ (gmail.com), never the full address.
+  emailDomain String?
   createdAt   DateTime         @default(now())
 
   actor User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)

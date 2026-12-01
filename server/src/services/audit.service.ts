@@ -7,7 +7,53 @@ type RecordAuditInput = {
   actorUserId?: string | null;
   targetType?: string | null;
   targetId?: string | null;
+  reason?: string | null;
+  client?: string | null;
+  emailDomain?: string | null;
 };
+
+type RequestLike = {
+  get(name: string): string | undefined;
+};
+
+/**
+ * Short label for where a request came from: "ios:<build>", "android", "native", "web".
+ * The iOS app's user agent is "MindKeep/<build> CFNetwork/… Darwin/…"; Android sends okhttp.
+ */
+export function describeClient(req: RequestLike): string {
+  const agent = req.get('user-agent') ?? '';
+  const iosBuild = /^MindKeep\/(\d{1,6})\b/.exec(agent)?.[1];
+  if (iosBuild) return `ios:${iosBuild}`;
+  if (/okhttp\//i.test(agent)) return 'android';
+  if (req.get('x-mindkeep-client') === 'native') return 'native';
+  if (/iPhone|iPad|Android|Mobile/i.test(agent)) return 'web-mobile';
+  return 'web';
+}
+
+/** "gmail.com" from "someone@gmail.com"; never stores the whole address. */
+export function emailDomainOf(email: unknown): string | null {
+  if (typeof email !== 'string') return null;
+  const at = email.lastIndexOf('@');
+  if (at < 0) return null;
+  const domain = email.slice(at + 1).trim().toLowerCase();
+  return domain && domain.length <= 100 ? domain : null;
+}
+
+type AuthFailureTag = { reason: string; userId?: string | null };
+const authFailureTags = new WeakMap<object, AuthFailureTag>();
+
+/**
+ * Notes why a sign-in failed without changing the response (the client still sees the same
+ * INVALID_CREDENTIALS, so nobody can probe which emails have accounts).
+ */
+export function tagAuthFailure<T extends object>(error: T, tag: AuthFailureTag): T {
+  authFailureTags.set(error, tag);
+  return error;
+}
+
+export function authFailureTag(error: unknown): AuthFailureTag | undefined {
+  return typeof error === 'object' && error !== null ? authFailureTags.get(error) : undefined;
+}
 
 /** How long audit events are kept; older ones are removed by the hourly job. */
 export const ADMIN_AUDIT_RETENTION_DAYS = 30;
@@ -36,6 +82,9 @@ export async function recordAdminAudit(input: RecordAuditInput): Promise<void> {
         actorUserId: input.actorUserId ?? null,
         targetType: input.targetType ?? null,
         targetId: input.targetId ?? null,
+        reason: input.reason?.slice(0, 64) ?? null,
+        client: input.client?.slice(0, 32) ?? null,
+        emailDomain: input.emailDomain ?? null,
       },
     });
   } catch {

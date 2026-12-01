@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { AppError } from '@/utils/AppError.js';
 
 function ipAuthLimit(limit: number, message: string) {
   return rateLimit({
@@ -8,11 +9,10 @@ function ipAuthLimit(limit: number, message: string) {
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     keyGenerator: (req) => ipKeyGenerator(req.ip ?? 'anonymous'),
-    message: {
-      error: {
-        code: 'RATE_LIMITED',
-        message,
-      },
+    // Same JSON as before, but through the error handler so the auth router can log
+    // the first refusal in the admin sign-in log.
+    handler: (_req, _res, next, options) => {
+      next(new AppError(message, { statusCode: options.statusCode, code: 'RATE_LIMITED' }));
     },
   });
 }

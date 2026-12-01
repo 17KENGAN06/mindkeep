@@ -48,6 +48,7 @@ import {
   type StorePlan,
 } from '@/services/entitlements.service.js';
 import { trialActive } from '@/config/entitlements.js';
+import { tagAuthFailure } from '@/services/audit.service.js';
 import { AppError } from '@/utils/AppError.js';
 import { hashPassword, verifyPassword } from '@/utils/password.js';
 
@@ -392,7 +393,10 @@ export class AuthService {
     }
   }
 
-  async login(input: LoginInput): Promise<{ pending: true }> {
+  /** `userId` is for the sign-in log only; the controller never sends it to the client. */
+  async login(
+    input: LoginInput,
+  ): Promise<{ pending: true; userId: string; reviewAccount: boolean }> {
     const email = input.email.toLowerCase();
 
     const user = await prisma.user.findUnique({
@@ -403,10 +407,17 @@ export class AuthService {
     const isValid = await verifyPassword(input.password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
 
     if (!user || !user.passwordHash || !isValid) {
-      throw new AppError('Invalid email or password', {
-        statusCode: 401,
-        code: 'INVALID_CREDENTIALS',
-      });
+      // Same response in every case; the reason goes only to the admin sign-in log.
+      throw tagAuthFailure(
+        new AppError('Invalid email or password', {
+          statusCode: 401,
+          code: 'INVALID_CREDENTIALS',
+        }),
+        {
+          reason: !user ? 'NO_ACCOUNT' : !user.passwordHash ? 'NO_PASSWORD' : 'WRONG_PASSWORD',
+          userId: user?.id ?? null,
+        },
+      );
     }
 
     const withRole = await ensureAdminRole(user);
@@ -418,7 +429,7 @@ export class AuthService {
     if (reviewCode) {
       await issueLoginCode(email, reviewCode);
       logger.info('Review login code issued', { userId: user.id });
-      return { pending: true };
+      return { pending: true, userId: user.id, reviewAccount: true };
     }
 
     const code = await issueLoginCode(email);
@@ -431,10 +442,13 @@ export class AuthService {
       });
     } catch (error) {
       await deleteEmailTokens(email, EmailTokenType.LOGIN_CODE);
-      throw error;
+      throw tagAuthFailure(error instanceof Error ? error : new Error(String(error)), {
+        reason: 'EMAIL_SEND_FAILED',
+        userId: user.id,
+      });
     }
 
-    return { pending: true };
+    return { pending: true, userId: user.id, reviewAccount: false };
   }
 
   async confirmLogin(

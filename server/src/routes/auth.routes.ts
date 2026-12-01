@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { authController } from '@/controllers/auth.controller.js';
 import { asyncHandler } from '@/middleware/asyncHandler.js';
+import { auditAuthFailure } from '@/middleware/authAudit.js';
 import {
   challengeRateLimit,
   deleteAccountRateLimit,
@@ -202,3 +203,6 @@ authRouter.post(
   validate(deleteAccountSchema),
   asyncHandler((req, res) => authController.deleteAccount(req, res)),
 );
+
+// Last: failed sign-ins and sign-ups go to the admin sign-in log, then on to the error handler.
+authRouter.use(auditAuthFailure);

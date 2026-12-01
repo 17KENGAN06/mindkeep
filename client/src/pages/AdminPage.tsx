@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { adminApi, type AdminUser } from '@/api/admin';
+import { AuthLogList } from '@/components/admin/AuthLogList';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Loader } from '@/components/ui/Loader';
@@ -270,25 +271,7 @@ export function AdminPage() {
           <h2 className="text-sm font-semibold text-ink">{t('admin.auditTitle')}</h2>
           <p className="mt-1 text-xs text-muted">{t('admin.auditHint')}</p>
         </div>
-        {auditEvents.length === 0 ? (
-          <div className="p-4">
-            <EmptyState title={t('admin.auditEmpty')} />
-          </div>
-        ) : (
-          <ul className="divide-y divide-line">
-            {auditEvents.map((event) => (
-              <li key={event.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
-                <div className="min-w-0">
-                  <p className="truncate text-sm text-ink">
-                    {event.actor?.name ?? t('admin.auditAnonymous')}
-                    <span className="text-muted"> · {t(`admin.auditActions.${event.action}`)}</span>
-                  </p>
-                </div>
-                <p className="text-xs text-muted">{formatDate(event.createdAt, language)}</p>
-              </li>
-            ))}
-          </ul>
-        )}
+        <AuthLogList events={auditEvents} />
       </section>
 
       <section className="overflow-hidden rounded-3xl border border-line bg-panel">

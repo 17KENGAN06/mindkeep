@@ -638,17 +638,20 @@ export class AdminService {
   }
 
   async listAuditEvents() {
-    // The admin screens show only the latest events; the hourly job keeps 30 days in the database.
+    // The admin screens show the latest events; the hourly job keeps 30 days in the database.
     return prisma.adminAuditEvent.findMany({
-      take: 20,
+      take: 100,
       orderBy: { createdAt: 'desc' },
       select: {
         id: true,
         action: true,
         targetType: true,
         targetId: true,
+        reason: true,
+        client: true,
+        emailDomain: true,
         createdAt: true,
-        actor: { select: { id: true, name: true } },
+        actor: { select: { id: true, name: true, email: true } },
       },
     });
   }
