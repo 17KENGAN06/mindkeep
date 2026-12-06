@@ -22,7 +22,7 @@ import { MealRow } from '@/features/nutrition/MealRow';
 import { StepsCheck } from '@/features/nutrition/StepsCheck';
 import { StepsProgress } from '@/features/nutrition/StepsProgress';
 import { stepsReachedByCount } from '@/features/nutrition/steps';
-import { StoreBadges } from '@/components/app/StoreBadges';
+import { APP_STORE_URL, googlePlayUrl } from '@/config/mobileApp';
 import { canTrackSteps, StepsMonthGrid } from '@/features/nutrition/StepsMonthGrid';
 import { type MealKind } from '@/features/nutrition/mealKinds';
 import { useAuth } from '@/features/auth/useAuth';
@@ -531,13 +531,30 @@ export function CaloriesPage() {
             <section id="nutrition-steps" className="scroll-mt-24 space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
               <CardTitle icon={Footprints} title={t('calories.stepsTitle')} />
 
-              <div className="flex items-start gap-3 rounded-2xl bg-brand-500/10 p-3 ring-1 ring-brand-400/30">
-                <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" aria-hidden />
-                <div className="min-w-0">
-                  <p className="text-sm text-ink">{t('calories.stepsAppOnly')}</p>
-                  <StoreBadges placement="steps" className="mt-2.5" />
-                </div>
-              </div>
+              {/* A quiet note, not an ad: plain text links instead of store badges. */}
+              <p className="flex items-start gap-2 text-xs leading-relaxed text-muted">
+                <Smartphone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" aria-hidden />
+                <span className="min-w-0">
+                  {t('calories.stepsAppOnly')}{' '}
+                  <a
+                    href={APP_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold whitespace-nowrap text-brand-500 hover:underline"
+                  >
+                    App Store
+                  </a>
+                  <span aria-hidden> · </span>
+                  <a
+                    href={googlePlayUrl('steps', language)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold whitespace-nowrap text-brand-500 hover:underline"
+                  >
+                    Google Play
+                  </a>
+                </span>
+              </p>
 
               {!stepsLocked ? (
                 <StepsProgress
