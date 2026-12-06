@@ -21,6 +21,7 @@ import { QuickAddSheet } from '../features/quickAdd/QuickAddSheet';
 import { QuickAddContext, type OpenQuickAdd } from '../features/quickAdd/quickAddContext';
 import { ReminderPrompt } from '../features/notifications/ReminderPrompt';
 import { useLocalReminderSync } from '../features/notifications/useLocalReminders';
+import { useStepAutoSync } from '../features/steps/stepSync';
 import { AppTabBar } from './AppTabBar';
 import { isOnHome, openSectionFromHome } from './openSection';
 import { MoreNavigator } from './MoreNavigator';
@@ -68,6 +69,8 @@ function AppTabs() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const unreadQuery = useUnreadNotificationsCount();
+  // Phone steps -> server when the app opens (only if the user turned automatic counting on).
+  useStepAutoSync();
   const unread = unreadQuery.data ?? 0;
   const badge = unread > 0 ? (unread > 99 ? '99+' : unread) : undefined;
   // null = closed; task = opened from a shortcut that goes straight to the task form.

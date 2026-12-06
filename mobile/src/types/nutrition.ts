@@ -66,7 +66,16 @@ export type FoodScanEstimate = {
 
 export type StepsDay = {
   date: string;
+  /** Goal met: ticked by hand, or phone + added steps reached the goal. */
   done: boolean;
+  /** The fields below come from newer servers; older responses omit them. */
+  manualDone?: boolean;
+  /** Steps counted by the phone (null when none were sent for the day). */
+  deviceCount?: number | null;
+  /** Steps added by hand (treadmill, phone left behind). */
+  extraSteps?: number;
+  total?: number;
+  goalMet?: boolean;
 };
 
 export type WeightDay = {

@@ -68,9 +68,28 @@ export const upsertWaterSchema = z.object({
   glasses: z.coerce.number().int().min(0).max(30),
 });
 
-export const upsertStepsSchema = z.object({
-  date: dateOnly,
-  done: z.boolean(),
+export const upsertStepsSchema = z
+  .object({
+    date: dateOnly,
+    done: z.boolean().optional(),
+    /** Steps added by hand for the day (absolute value, not a delta). */
+    extraSteps: z.coerce.number().int().min(0).max(200000).optional(),
+  })
+  .refine((value) => value.done !== undefined || value.extraSteps !== undefined, {
+    message: 'done or extraSteps is required',
+  });
+
+/** Steps counted by the phone, one entry per account-zone day. */
+export const syncDeviceStepsSchema = z.object({
+  days: z
+    .array(
+      z.object({
+        date: dateOnly,
+        count: z.coerce.number().int().min(0).max(200000),
+      }),
+    )
+    .min(1)
+    .max(31),
 });
 
 export const upsertWeightSchema = z.object({
@@ -125,5 +144,6 @@ export type CreateMealInput = z.infer<typeof createMealSchema>;
 export type UpdateMealInput = z.infer<typeof updateMealSchema>;
 export type UpsertWaterInput = z.infer<typeof upsertWaterSchema>;
 export type UpsertStepsInput = z.infer<typeof upsertStepsSchema>;
+export type SyncDeviceStepsInput = z.infer<typeof syncDeviceStepsSchema>;
 export type UpsertWeightInput = z.infer<typeof upsertWeightSchema>;
 export type ScanFoodInput = z.infer<typeof scanFoodSchema>;

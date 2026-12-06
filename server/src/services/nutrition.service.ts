@@ -9,6 +9,7 @@ import type {
   UpsertWaterInput,
   UpsertWeightInput,
   UpsertStepsInput,
+  SyncDeviceStepsInput,
 } from '@/validations/nutrition.schemas.js';
 import { AppError } from '@/utils/AppError.js';
 import { requireDeleted, requireOwned } from '@/utils/owned.js';
@@ -44,6 +45,26 @@ function parseDateOnly(value: string): Date {
 
 function toDateKey(date: Date): string {
   return date.toISOString().slice(0, 10);
+}
+
+type StepsRow = { date: Date; done: boolean; deviceCount: number | null; extraSteps: number };
+
+/**
+ * Steps day for clients. `done` stays the field old app builds read: it is true when the day was
+ * ticked by hand or when phone + added steps reached the goal.
+ */
+function serializeSteps(row: StepsRow, stepsGoal: number) {
+  const total = (row.deviceCount ?? 0) + row.extraSteps;
+  const goalMet = row.done || total >= stepsGoal;
+  return {
+    date: toDateKey(row.date),
+    done: goalMet,
+    manualDone: row.done,
+    deviceCount: row.deviceCount,
+    extraSteps: row.extraSteps,
+    total,
+    goalMet,
+  };
 }
 
 function roundKg(value: number): number {
@@ -238,10 +259,7 @@ export class NutritionService {
         date: toDateKey(row.date),
         glasses: row.glasses,
       })),
-      steps: stepsDays.map((row) => ({
-        date: toDateKey(row.date),
-        done: row.done,
-      })),
+      steps: stepsDays.map((row) => serializeSteps(row, settings.stepsGoal)),
       weight: weightDays.map((row) => ({
         date: toDateKey(row.date),
         kg: roundKg(row.kg),
@@ -323,12 +341,54 @@ export class NutritionService {
 
   async upsertSteps(userId: string, input: UpsertStepsInput) {
     const date = parseDateOnly(input.date);
+    const settings = await this.getSettings(userId);
+    const changes = {
+      ...(input.done !== undefined ? { done: input.done } : {}),
+      ...(input.extraSteps !== undefined ? { extraSteps: input.extraSteps } : {}),
+    };
     const row = await prisma.stepsDay.upsert({
       where: { userId_date: { userId, date } },
-      create: { userId, date, done: input.done },
-      update: { done: input.done },
+      create: { userId, date, ...changes },
+      update: changes,
     });
-    return { date: toDateKey(row.date), done: row.done };
+    return serializeSteps(row, settings.stepsGoal);
+  }
+
+  /**
+   * Phone step counts. A day's count only grows, so two phones (or a late, partial reading) never
+   * lower it; steps added by hand and the manual tick are left alone.
+   */
+  async syncDeviceSteps(userId: string, input: SyncDeviceStepsInput) {
+    const settings = await this.getSettings(userId);
+    const byDate = new Map<string, number>();
+    for (const day of input.days) {
+      byDate.set(day.date, Math.max(byDate.get(day.date) ?? 0, day.count));
+    }
+    const dates = [...byDate.keys()].map(parseDateOnly);
+    const rows = await prisma.$transaction(async (tx) => {
+      const existing = await tx.stepsDay.findMany({ where: { userId, date: { in: dates } } });
+      const known = new Map(existing.map((row) => [toDateKey(row.date), row]));
+      const saved = [];
+      for (const [key, count] of byDate) {
+        const row = known.get(key);
+        if (row && row.deviceCount !== null && row.deviceCount >= count) {
+          saved.push(row);
+          continue;
+        }
+        const date = parseDateOnly(key);
+        saved.push(
+          await tx.stepsDay.upsert({
+            where: { userId_date: { userId, date } },
+            create: { userId, date, deviceCount: count },
+            update: { deviceCount: count },
+          }),
+        );
+      }
+      return saved;
+    });
+    return rows
+      .sort((a, b) => a.date.getTime() - b.date.getTime())
+      .map((row) => serializeSteps(row, settings.stepsGoal));
   }
 
   async upsertWeight(userId: string, input: UpsertWeightInput) {

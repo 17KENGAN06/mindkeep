@@ -32,8 +32,11 @@ export const nutritionApi = {
   removeMeal: (id: string) => apiClient.delete<{ success: boolean }>(`/api/nutrition/meals/${id}`),
   setWater: (date: string, glasses: number) =>
     apiClient.put<{ water: WaterDay }>('/api/nutrition/water', { date, glasses }),
-  setSteps: (date: string, done: boolean) =>
-    apiClient.put<{ steps: StepsDay }>('/api/nutrition/steps', { date, done }),
+  setSteps: (date: string, change: { done?: boolean; extraSteps?: number }) =>
+    apiClient.put<{ steps: StepsDay }>('/api/nutrition/steps', { date, ...change }),
+  /** Phone step counts per account-zone day; the server keeps the larger count. */
+  syncDeviceSteps: (days: Array<{ date: string; count: number }>) =>
+    apiClient.put<{ steps: StepsDay[] }>('/api/nutrition/steps/device', { days }),
   setWeight: (date: string, kg: number) =>
     apiClient.put<{ weight: WeightDay }>('/api/nutrition/weight', { date, kg }),
 };

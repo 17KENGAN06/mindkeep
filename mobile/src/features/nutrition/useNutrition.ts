@@ -158,8 +158,8 @@ export function useWaterGlasses(date: string, saved: number): number {
 export function useSetSteps() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ date, done }: { date: string; done: boolean }) =>
-      nutritionApi.setSteps(date, done),
+    mutationFn: ({ date, ...change }: { date: string; done?: boolean; extraSteps?: number }) =>
+      nutritionApi.setSteps(date, change),
     onSuccess: () => {
       void invalidateNutrition(queryClient);
     },

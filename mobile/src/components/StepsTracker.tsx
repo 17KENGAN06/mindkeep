@@ -64,6 +64,8 @@ type StepsMonthGridProps = {
   month: number;
   today: string;
   doneDates: ReadonlySet<string>;
+  /** Days whose goal was reached by step count: shown done, not toggled by hand. */
+  lockedDates?: ReadonlySet<string>;
   disabled?: boolean;
   onToggle: (date: string, done: boolean) => void;
 };
@@ -74,6 +76,7 @@ export function StepsMonthGrid({
   month,
   today,
   doneDates,
+  lockedDates,
   disabled = false,
   onToggle,
 }: StepsMonthGridProps) {
@@ -99,6 +102,7 @@ export function StepsMonthGrid({
           const done = doneDates.has(cell.date);
           const isToday = cell.date === today;
           const trackable = canTrackSteps(cell.date, today);
+          const locked = lockedDates?.has(cell.date) ?? false;
           const boxStyle = done
             ? { backgroundColor: colors.brand, borderColor: colors.brand }
             : isToday && trackable
@@ -112,9 +116,9 @@ export function StepsMonthGrid({
             <View key={cell.date} style={styles.cell}>
               <Pressable
                 accessibilityRole="checkbox"
-                accessibilityState={{ checked: done, disabled: !trackable || disabled }}
+                accessibilityState={{ checked: done, disabled: !trackable || disabled || locked }}
                 accessibilityLabel={String(cell.day)}
-                disabled={!trackable || disabled}
+                disabled={!trackable || disabled || locked}
                 onPress={() => onToggle(cell.date, !done)}
                 style={[styles.day, boxStyle]}
               >

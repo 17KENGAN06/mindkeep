@@ -8,6 +8,8 @@ type StepsMonthGridProps = {
   today: string;
   startedOn: string;
   doneDates: ReadonlySet<string>;
+  /** Days whose goal was reached by step count: shown done, not toggled by hand. */
+  lockedDates?: ReadonlySet<string>;
   disabled?: boolean;
   onToggle: (date: string, done: boolean) => void;
 };
@@ -22,6 +24,7 @@ export function StepsMonthGrid({
   today,
   startedOn,
   doneDates,
+  lockedDates,
   disabled = false,
   onToggle,
 }: StepsMonthGridProps) {
@@ -63,7 +66,7 @@ export function StepsMonthGrid({
             .filter(Boolean)
             .join(' ');
 
-          if (!trackable || disabled) {
+          if (!trackable || disabled || lockedDates?.has(cell.date)) {
             return (
               <span key={cell.date} className={className}>
                 {cell.day}

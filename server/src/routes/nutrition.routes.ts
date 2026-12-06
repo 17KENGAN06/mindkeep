@@ -10,6 +10,7 @@ import {
   mealIdParamsSchema,
   nutritionPeriodQuerySchema,
   scanFoodSchema,
+  syncDeviceStepsSchema,
   updateMealSchema,
   updateNutritionSettingsSchema,
   upsertStepsSchema,
@@ -54,6 +55,12 @@ nutritionRouter.put(
   '/steps',
   validate(upsertStepsSchema),
   asyncHandler((req, res) => nutritionController.upsertSteps(req, res)),
+);
+
+nutritionRouter.put(
+  '/steps/device',
+  validate(syncDeviceStepsSchema),
+  asyncHandler((req, res) => nutritionController.syncDeviceSteps(req, res)),
 );
 
 nutritionRouter.put(

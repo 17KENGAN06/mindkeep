@@ -18,7 +18,7 @@ The Expo app is store-shaped. You still need developer accounts, screenshots fro
 - Production EAS profile: Android **AAB**, iOS store binary, `EXPO_PUBLIC_API_URL` baked in.
 - Preview profile: Android **APK** for sideload (`npm run build:apk -w mindkeep-mobile`).
 - Icons, adaptive icon, splash, encryption export `ITSAppUsesNonExemptEncryption = false`.
-- Camera and photo library permission strings only (food / receipt photos); no Face ID, location or tracking strings.
+- Camera and photo library permission strings (food / receipt photos), Motion & Fitness on iOS and Health Connect Read Steps on Android (opt-in automatic step counting); no Face ID, location or tracking strings.
 - In-app **account deletion** (Apple 5.1.1(v) and Play account-deletion policy).
 - Device list + session revoke.
 - Privacy policy text that matches deletion.

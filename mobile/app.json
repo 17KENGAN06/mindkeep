@@ -4,7 +4,7 @@
     "slug": "mindkeep",
     "owner": "17kengan06",
     "scheme": "mindkeep",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "primaryColor": "#8eefb4",
@@ -29,7 +29,7 @@
       "requireFullScreen": false,
       "bundleIdentifier": "cloud.mindkeep.app",
       "usesAppleSignIn": true,
-      "buildNumber": "17",
+      "buildNumber": "18",
       "infoPlist": {
         "CFBundleDisplayName": "MindKeep",
         "CFBundleDevelopmentRegion": "en",
@@ -85,6 +85,12 @@
             }
           ]
         }
+      ],
+      "permissions": [
+        "android.permission.health.READ_STEPS"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
       ]
     },
     "web": {
@@ -117,10 +123,17 @@
         }
       ],
       [
+        "expo-sensors",
+        {
+          "motionPermission": "MindKeep reads your step count from the iPhone motion sensor only when you turn on automatic step counting, to track your daily steps goal."
+        }
+      ],
+      "react-native-health-connect",
+      [
         "expo-build-properties",
         {
           "android": {
-            "minSdkVersion": 24,
+            "minSdkVersion": 26,
             "targetSdkVersion": 36,
             "compileSdkVersion": 36
           },

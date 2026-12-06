@@ -23,6 +23,7 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { AppTabParamList, MoreStackParamList } from '../navigation/types';
 import { StepsCheck, StepsMonthGrid, canTrackSteps } from '../components/StepsTracker';
+import { StepsAutoToggle, StepsProgress, stepsReachedByCount } from '../features/steps/StepsPanel';
 import { WaterGlasses } from '../components/WaterGlasses';
 import { WeightTrendChart } from '../components/WeightTrendChart';
 import { CalorieHelperModal } from '../features/nutrition/CalorieHelperModal';
@@ -188,6 +189,11 @@ export function FuelScreen() {
   const stepsDays = periodQuery.data?.steps ?? [];
   const stepsDoneDates = new Set(stepsDays.filter((row) => row.done).map((row) => row.date));
   const stepsDone = stepsDoneDates.has(selectedDate);
+  const stepsRow = stepsDays.find((row) => row.date === selectedDate);
+  const stepsByCount = stepsRow ? stepsReachedByCount(stepsRow, stepsGoal) : false;
+  const stepsCountDates = new Set(
+    stepsDays.filter((row) => stepsReachedByCount(row, stepsGoal)).map((row) => row.date),
+  );
   const stepsLocked = !canTrackSteps(selectedDate, today);
   const daysInMonth = new Date(year, month, 0).getDate();
   const viewingCurrentMonth = today.startsWith(`${year}-${String(month).padStart(2, '0')}-`);
@@ -297,6 +303,15 @@ export function FuelScreen() {
     setFormError(null);
     try {
       await setSteps.mutateAsync({ date, done });
+    } catch (caught) {
+      setFormError(mapAuthError(caught, t));
+    }
+  };
+
+  const onExtraStepsChange = async (date: string, extraSteps: number) => {
+    setFormError(null);
+    try {
+      await setSteps.mutateAsync({ date, extraSteps });
     } catch (caught) {
       setFormError(mapAuthError(caught, t));
     }
@@ -786,12 +801,23 @@ export function FuelScreen() {
               loading={updateSettings.isPending}
               onPress={() => void onSaveStepsGoal()}
             />
+            <StepsAutoToggle />
+            {!stepsLocked ? (
+              <StepsProgress
+                key={selectedDate}
+                goal={stepsGoal}
+                deviceCount={stepsRow?.deviceCount ?? null}
+                extraSteps={stepsRow?.extraSteps ?? 0}
+                disabled={setSteps.isPending}
+                onSetExtra={(extraSteps) => void onExtraStepsChange(selectedDate, extraSteps)}
+              />
+            ) : null}
             <StepsCheck
               done={stepsDone}
               goal={stepsGoal}
-              disabled={setSteps.isPending || stepsLocked}
+              disabled={setSteps.isPending || stepsLocked || stepsByCount}
               label={t('fuel.stepsCheck')}
-              hint={t('fuel.stepsGoal')}
+              hint={stepsByCount ? t('fuel.stepsAutoMet') : t('fuel.stepsGoal')}
               onChange={(done) => void onStepsChange(selectedDate, done)}
             />
             <View style={styles.progressRow}>
@@ -809,6 +835,7 @@ export function FuelScreen() {
               month={month}
               today={today}
               doneDates={stepsDoneDates}
+              lockedDates={stepsCountDates}
               disabled={setSteps.isPending}
               onToggle={(date, done) => void onStepsChange(date, done)}
             />

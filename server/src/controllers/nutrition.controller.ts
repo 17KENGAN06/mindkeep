@@ -9,6 +9,7 @@ import type {
   ScanFoodInput,
   UpdateMealInput,
   UpdateNutritionSettingsInput,
+  SyncDeviceStepsInput,
   UpsertStepsInput,
   UpsertWaterInput,
   UpsertWeightInput,
@@ -88,6 +89,14 @@ export class NutritionController {
     const steps = await nutritionService.upsertSteps(
       requireUserId(req),
       req.body as UpsertStepsInput,
+    );
+    res.status(200).json({ steps });
+  }
+
+  async syncDeviceSteps(req: Request, res: Response): Promise<void> {
+    const steps = await nutritionService.syncDeviceSteps(
+      requireUserId(req),
+      req.body as SyncDeviceStepsInput,
     );
     res.status(200).json({ steps });
   }

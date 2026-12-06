@@ -245,7 +245,7 @@ Collected data — for every type below: **Linked to the user: Yes**, **Used for
 | Contact Info | Name | Display name on the account |
 | Contact Info | Email Address | Account email, sign-in codes |
 | Health & Fitness | Health | Weight, calories, meals, water, body data for the calorie goal (sex, age, height, activity) |
-| Health & Fitness | Fitness | Daily steps goal and ticked days |
+| Health & Fitness | Fitness | Daily steps goal, ticked days, steps added by hand and — if the user turns on automatic counting — the daily step count read from the iPhone motion sensor (Core Motion, `NSMotionUsageDescription`; no HealthKit) |
 | Financial Info | Other Financial Info | Budget amounts and expenses the user types |
 | User Content | Photos or Videos | Food and receipt photos sent for a calorie / receipt estimate; not stored after the estimate |
 | User Content | Other User Content | Tasks, notes, study materials, habits |
@@ -269,7 +269,7 @@ Not collected: location, contacts, browsing / search history, usage data, diagno
 | Financial info | Purchase history | Yes | Required | No | App functionality (plan status) |
 | Financial info | Other financial info | Yes | Optional | No | App functionality (budget) |
 | Health and fitness | Health info | Yes | Optional | No | App functionality |
-| Health and fitness | Fitness info | Yes | Optional | No | App functionality |
+| Health and fitness | Fitness info | Yes | Optional | No | App functionality (steps goal; daily step count from Health Connect when automatic counting is on) |
 | Photos and videos | Photos | Yes | Optional | **Yes** | App functionality (calorie / receipt estimate) |
 | App activity | Other user-generated content | Yes | Optional | No | App functionality |
 
@@ -285,6 +285,7 @@ Not collected: location, messages, contacts, calendar, audio, files and docs, we
 - Ads: No ads.
 - Target audience: 18+ (or 13+ if you want teens; do **not** pick under 13 — the Families policy then applies).
 - News app: No. Government app: No. Financial features: No (a personal budget log is not a financial service). Health apps declaration: pick **Nutrition and weight management** and **Activity and fitness**; it is not a medical device.
+- **Health Connect permissions** (Policy → App content → Health Connect, needed from the build with automatic step counting): the app requests only **Read Steps** (`android.permission.health.READ_STEPS`). Use: "Show the user's daily step count next to their daily steps goal and tick the goal when it is reached. Only the total steps per day are sent to our server; nothing is written to Health Connect, no background reads." Privacy policy URL: https://mindkeep.cloud/privacy (section 2 mentions automatic step counting). `ACTIVITY_RECOGNITION` is blocked in `app.json` (the Android build does not use the motion sensor).
 - COVID-19 / contact tracing: No.
 
 ## Export compliance (Apple)
@@ -312,6 +313,8 @@ The app has no in-app purchases and does not link to any external purchase. Ever
 Account deletion: Sections → Account → Delete account (deletes all data on our servers and revokes Sign in with Apple).
 
 Camera / photo library are used only when the user adds a meal or receipt photo; the photo is sent to our server for a calorie estimate and is not stored.
+
+Motion & Fitness: only when the user turns on "Count steps automatically" (Sections → Nutrition → Steps). The app then reads the daily step count from the iPhone motion sensor and shows it against the user's steps goal; only the number of steps per day is sent to our server.
 
 Contact: contact@mindkeep.cloud
 

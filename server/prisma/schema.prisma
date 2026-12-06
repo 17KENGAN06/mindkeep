@@ -458,8 +458,13 @@ model WaterDay {
 }
 
 model StepsDay {
-  id        String   @id @default(cuid())
-  done      Boolean  @default(false)
+  id          String   @id @default(cuid())
+  /// Manual "goal done" tick. The goal also counts as met when deviceCount + extraSteps >= stepsGoal.
+  done        Boolean  @default(false)
+  /// Steps counted by the phone (iPhone motion sensor / Android Health Connect); only grows.
+  deviceCount Int?
+  /// Steps added by hand (treadmill, phone left behind); added on top of deviceCount.
+  extraSteps  Int      @default(0)
   date      DateTime
   userId    String
   createdAt DateTime @default(now())

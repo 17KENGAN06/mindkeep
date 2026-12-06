@@ -20,6 +20,9 @@ import { FoodScanMeal } from '@/features/nutrition/FoodScanMeal';
 import { MealKindPicker } from '@/features/nutrition/MealKindPicker';
 import { MealRow } from '@/features/nutrition/MealRow';
 import { StepsCheck } from '@/features/nutrition/StepsCheck';
+import { StepsProgress } from '@/features/nutrition/StepsProgress';
+import { stepsReachedByCount } from '@/features/nutrition/steps';
+import { StoreBadges } from '@/components/app/StoreBadges';
 import { canTrackSteps, StepsMonthGrid } from '@/features/nutrition/StepsMonthGrid';
 import { type MealKind } from '@/features/nutrition/mealKinds';
 import { useAuth } from '@/features/auth/useAuth';
@@ -142,7 +145,12 @@ export function CaloriesPage() {
   const eaten = dayMeals.reduce((sum, meal) => sum + meal.calories, 0);
   const glasses = water.find((row) => row.date === selectedDate)?.glasses ?? 0;
   const stepsGoal = settings.stepsGoal ?? 10000;
-  const stepsDone = stepsDays.find((row) => row.date === selectedDate)?.done ?? false;
+  const stepsRow = stepsDays.find((row) => row.date === selectedDate);
+  const stepsDone = stepsRow?.done ?? false;
+  const stepsByCount = stepsRow ? stepsReachedByCount(stepsRow, stepsGoal) : false;
+  const stepsCountDates = new Set(
+    stepsDays.filter((row) => stepsReachedByCount(row, stepsGoal)).map((row) => row.date),
+  );
   const todayKey = accountToday;
   const joinKey = user?.createdAt ? dateKeyInZone(new Date(user.createdAt), timeZone) : todayKey;
   const daysInMonth = new Date(year, month, 0).getDate();
@@ -331,6 +339,15 @@ export function CaloriesPage() {
     setFormError(null);
     try {
       await setSteps.mutateAsync({ date, done });
+    } catch {
+      setFormError(t('auth.errors.generic'));
+    }
+  };
+
+  const onExtraStepsChange = async (date: string, extraSteps: number) => {
+    setFormError(null);
+    try {
+      await setSteps.mutateAsync({ date, extraSteps });
     } catch {
       setFormError(t('auth.errors.generic'));
     }
@@ -580,12 +597,28 @@ export function CaloriesPage() {
                 />
               </form>
 
+              <div className="rounded-2xl bg-brand-500/10 px-3 py-2.5 ring-1 ring-brand-400/30">
+                <p className="text-sm text-ink">{t('calories.stepsAppOnly')}</p>
+                <StoreBadges placement="steps" className="mt-2.5" />
+              </div>
+
+              {!stepsLocked ? (
+                <StepsProgress
+                  key={selectedDate}
+                  goal={stepsGoal}
+                  deviceCount={stepsRow?.deviceCount ?? null}
+                  extraSteps={stepsRow?.extraSteps ?? 0}
+                  disabled={setSteps.isPending}
+                  onSetExtra={(extraSteps) => void onExtraStepsChange(selectedDate, extraSteps)}
+                />
+              ) : null}
+
               <StepsCheck
                 done={stepsDone}
                 goal={stepsGoal}
-                disabled={setSteps.isPending || stepsLocked}
+                disabled={setSteps.isPending || stepsLocked || stepsByCount}
                 label={t('calories.stepsCheck')}
-                hint={t('calories.stepsGoal')}
+                hint={stepsByCount ? t('calories.stepsAutoMet') : t('calories.stepsGoal')}
                 onChange={(done) => void onStepsChange(selectedDate, done)}
               />
 
@@ -606,6 +639,7 @@ export function CaloriesPage() {
                   today={todayKey}
                   startedOn={joinKey}
                   doneDates={stepsDoneDates}
+                  lockedDates={stepsCountDates}
                   disabled={setSteps.isPending}
                   onToggle={(date, done) => void onStepsChange(date, done)}
                 />
