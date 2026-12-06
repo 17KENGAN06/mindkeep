@@ -386,7 +386,7 @@
     "ai": {
       "open": "Suunnittele tekoälyllä",
       "title": "Suunnittele tekoälyllä",
-      "hint": "Sano tai kirjoita, mitä lisätään – tekoäly jakaa sen päiville. Esimerkki: ”kuntosali tiistaina ja torstaina, 90 minuuttia”.",
+      "hint": "Sano tai kirjoita, mitä lisätään – tekoäly jakaa sen päiville.",
       "previewHint": "Tarkista tehtävät: muuta nimeä tai minuutteja, poista ylimääräiset. Mitään ei tallenneta ennen lisäämistä.",
       "period": "Mihin lisätään",
       "periods": {
@@ -395,7 +395,11 @@
         "month": "Kuukausi"
       },
       "request": "Mitä suunnitellaan",
-      "placeholder": "Kuntosali kahdesti viikossa, tiistaina ja torstaina, 90 minuuttia. Lukemista joka päivä 20 minuuttia.",
+      "placeholders": {
+        "day": "Kuntosali 90 minuuttia, lukemista 20 minuuttia, klo 18:00 soitto äidille 15 minuuttia.",
+        "week": "Kuntosali tiistaina ja torstaina, 90 minuuttia. Lukemista joka päivä 20 minuuttia.",
+        "month": "Kuntosali kahdesti viikossa, tiistaina ja torstaina, 90 minuuttia. Siivous joka lauantai 2 tuntia. 15. päivä klo 18:00 hammaslääkäri."
+      },
       "voice": "Sanele",
       "stopVoice": "Lopeta sanelu",
       "listening": "Kuuntelen… puhu ja paina sitten stop.",

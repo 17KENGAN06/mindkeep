@@ -357,7 +357,7 @@ export function TaskPlannerDialog({
                       void onPlan();
                     }
                   }}
-                  placeholder={t('tasks.ai.placeholder')}
+                  placeholder={t(`tasks.ai.placeholders.${period}`)}
                   className="min-h-32 pr-14"
                 />
                 {speechSupported ? (

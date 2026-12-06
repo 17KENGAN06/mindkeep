@@ -386,7 +386,7 @@
     "ai": {
       "open": "Planifier avec l’IA",
       "title": "Planifier avec l’IA",
-      "hint": "Dites ou écrivez ce qu’il faut ajouter : l’IA le répartit sur les jours. Exemple : « salle de sport mardi et jeudi, 90 minutes ».",
+      "hint": "Dites ou écrivez ce qu’il faut ajouter : l’IA le répartit sur les jours.",
       "previewHint": "Vérifiez les tâches : modifiez le nom ou les minutes, supprimez le superflu. Rien n’est enregistré avant l’ajout.",
       "period": "Où ajouter",
       "periods": {
@@ -395,7 +395,11 @@
         "month": "Mois"
       },
       "request": "Quoi planifier",
-      "placeholder": "Salle de sport deux fois par semaine, mardi et jeudi, 90 minutes. Lecture 20 minutes chaque jour.",
+      "placeholders": {
+        "day": "Salle de sport 90 minutes, lecture 20 minutes, à 18:00 appeler maman 15 minutes.",
+        "week": "Salle de sport mardi et jeudi, 90 minutes. Lecture 20 minutes chaque jour.",
+        "month": "Salle de sport deux fois par semaine, mardi et jeudi, 90 minutes. Ménage chaque samedi 2 heures. Le 15 à 18:00, dentiste."
+      },
       "voice": "Dicter",
       "stopVoice": "Arrêter la dictée",
       "listening": "J’écoute… parlez, puis appuyez sur stop.",

@@ -386,7 +386,7 @@
     "ai": {
       "open": "Plan z AI",
       "title": "Zaplanuj z AI",
-      "hint": "Powiedz lub napisz, co dodać — AI rozłoży to na dni. Na przykład: „siłownia we wtorek i czwartek, 90 minut”.",
+      "hint": "Powiedz lub napisz, co dodać — AI rozłoży to na dni.",
       "previewHint": "Sprawdź zadania: popraw nazwę lub minuty, usuń zbędne. Nic nie zostanie zapisane, dopóki ich nie dodasz.",
       "period": "Gdzie dodać",
       "periods": {
@@ -395,7 +395,11 @@
         "month": "Miesiąc"
       },
       "request": "Co zaplanować",
-      "placeholder": "Siłownia 2 razy w tygodniu, wtorek i czwartek, 90 minut. Czytanie codziennie po 20 minut.",
+      "placeholders": {
+        "day": "Siłownia 90 minut, czytanie 20 minut, o 18:00 telefon do mamy na 15 minut.",
+        "week": "Siłownia we wtorek i czwartek po 90 minut. Czytanie codziennie po 20 minut.",
+        "month": "Siłownia 2 razy w tygodniu, wtorek i czwartek, 90 minut. Sprzątanie w każdą sobotę 2 godziny. 15-go o 18:00 dentysta."
+      },
       "voice": "Dyktuj",
       "stopVoice": "Zatrzymaj dyktowanie",
       "listening": "Słucham… mów, a potem naciśnij stop.",

@@ -386,7 +386,7 @@
     "ai": {
       "open": "Pianifica con l’IA",
       "title": "Pianifica con l’IA",
-      "hint": "Di’ o scrivi cosa aggiungere: l’IA lo distribuisce sui giorni. Esempio: «palestra martedì e giovedì, 90 minuti».",
+      "hint": "Di’ o scrivi cosa aggiungere: l’IA lo distribuisce sui giorni.",
       "previewHint": "Controlla le attività: cambia nome o minuti, elimina il superfluo. Nulla viene salvato finché non le aggiungi.",
       "period": "Dove aggiungere",
       "periods": {
@@ -395,7 +395,11 @@
         "month": "Mese"
       },
       "request": "Cosa pianificare",
-      "placeholder": "Palestra due volte a settimana, martedì e giovedì, 90 minuti. Lettura 20 minuti ogni giorno.",
+      "placeholders": {
+        "day": "Palestra 90 minuti, lettura 20 minuti, alle 18:00 chiamare la mamma per 15 minuti.",
+        "week": "Palestra martedì e giovedì, 90 minuti. Lettura 20 minuti ogni giorno.",
+        "month": "Palestra due volte a settimana, martedì e giovedì, 90 minuti. Pulizie ogni sabato 2 ore. Il 15 alle 18:00 dentista."
+      },
       "voice": "Detta",
       "stopVoice": "Interrompi dettatura",
       "listening": "In ascolto… parla, poi premi stop.",

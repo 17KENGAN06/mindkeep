@@ -386,7 +386,7 @@
     "ai": {
       "open": "Planificar con IA",
       "title": "Planificar con IA",
-      "hint": "Di o escribe qué añadir y la IA lo repartirá por días. Ejemplo: «gimnasio martes y jueves, 90 minutos».",
+      "hint": "Di o escribe qué añadir y la IA lo repartirá por días.",
       "previewHint": "Revisa las tareas: cambia el nombre o los minutos, o elimina lo que sobre. No se guarda nada hasta que las añadas.",
       "period": "Dónde añadir",
       "periods": {
@@ -395,7 +395,11 @@
         "month": "Mes"
       },
       "request": "Qué planificar",
-      "placeholder": "Gimnasio dos veces por semana, martes y jueves, 90 minutos. Leer 20 minutos cada día.",
+      "placeholders": {
+        "day": "Gimnasio 90 minutos, leer 20 minutos, a las 18:00 llamar a mamá 15 minutos.",
+        "week": "Gimnasio martes y jueves, 90 minutos. Leer 20 minutos cada día.",
+        "month": "Gimnasio dos veces por semana, martes y jueves, 90 minutos. Limpieza cada sábado 2 horas. El día 15 a las 18:00, dentista."
+      },
       "voice": "Dictar",
       "stopVoice": "Detener dictado",
       "listening": "Escuchando… habla y luego pulsa detener.",

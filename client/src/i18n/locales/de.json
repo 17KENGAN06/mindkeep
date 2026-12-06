@@ -386,7 +386,7 @@
     "ai": {
       "open": "Mit KI planen",
       "title": "Mit KI planen",
-      "hint": "Sag oder schreib, was hinzukommen soll – die KI verteilt es auf die Tage. Beispiel: „Fitnessstudio Dienstag und Donnerstag, 90 Minuten“.",
+      "hint": "Sag oder schreib, was hinzukommen soll – die KI verteilt es auf die Tage.",
       "previewHint": "Prüfe die Aufgaben: Namen oder Minuten ändern, Überflüssiges entfernen. Gespeichert wird erst beim Hinzufügen.",
       "period": "Wohin",
       "periods": {
@@ -395,7 +395,11 @@
         "month": "Monat"
       },
       "request": "Was planen",
-      "placeholder": "Fitnessstudio zweimal pro Woche, Dienstag und Donnerstag, 90 Minuten. Jeden Tag 20 Minuten lesen.",
+      "placeholders": {
+        "day": "Fitnessstudio 90 Minuten, 20 Minuten lesen, um 18:00 Mama anrufen, 15 Minuten.",
+        "week": "Fitnessstudio Dienstag und Donnerstag, 90 Minuten. Jeden Tag 20 Minuten lesen.",
+        "month": "Fitnessstudio zweimal pro Woche, Dienstag und Donnerstag, 90 Minuten. Jeden Samstag 2 Stunden putzen. Am 15. um 18:00 Zahnarzt."
+      },
       "voice": "Diktieren",
       "stopVoice": "Diktat beenden",
       "listening": "Ich höre zu… sprich und drücke dann Stopp.",

@@ -386,7 +386,7 @@
     "ai": {
       "open": "Plan with AI",
       "title": "Plan with AI",
-      "hint": "Say or type what to add — the AI spreads it over the days. Example: “gym on Tuesday and Thursday, 90 minutes”.",
+      "hint": "Say or type what to add — the AI spreads it over the days.",
       "previewHint": "Check the tasks: change a name or minutes, or remove extras. Nothing is saved until you add them.",
       "period": "Where to add",
       "periods": {
@@ -395,7 +395,11 @@
         "month": "Month"
       },
       "request": "What to plan",
-      "placeholder": "Gym twice a week on Tuesday and Thursday, 90 minutes. Reading every day for 20 minutes.",
+      "placeholders": {
+        "day": "Gym for 90 minutes, reading for 20 minutes, call mom at 18:00 for 15 minutes.",
+        "week": "Gym on Tuesday and Thursday, 90 minutes. Reading every day for 20 minutes.",
+        "month": "Gym twice a week on Tuesday and Thursday, 90 minutes. Cleaning every Saturday for 2 hours. Dentist on the 15th at 18:00."
+      },
       "voice": "Dictate",
       "stopVoice": "Stop dictation",
       "listening": "Listening… speak, then press stop.",
