@@ -15,6 +15,7 @@ import { Teaser } from './Teaser';
 import { TEASER_FRAMES, TeaserVideo } from './TeaserVideo';
 import { SyncSlide } from './SyncPost';
 import { MOOD_SLIDES, MoodSlide } from './MoodPost';
+import { COMPARE_SLIDES, CompareSlide } from './ComparePost';
 import { EVENT_IDS, EventMedia } from './Events';
 import { DISCIPLINE_FPS, DISCIPLINE_FRAMES, Discipline } from './Discipline';
 import { PERFECT_FPS, PERFECT_FRAMES, Perfectionist } from './Perfectionist';
@@ -28,6 +29,8 @@ import { BEGINNER_FPS, BEGINNER_FRAMES, Beginner } from './Beginner';
 import { PIT_FPS, PIT_FRAMES, PitStory } from './PitStory';
 import { MentorStory } from './MentorStory';
 import { IpadStory } from './IpadStory';
+import { CompareStory } from './CompareStory';
+import { FacebookCover } from './FacebookCover';
 import { FeatureGraphic, STORE_CARDS, STORE_DEVICES, STORE_LANGS, StoreCard, type StoreDevice } from './StoreCards';
 
 // The "clean" cut keeps the effects but drops the soundtrack, for adding a trending sound in-app.
@@ -44,6 +47,8 @@ export const RemotionRoot = () => (
     <Composition id="ComfortZoneClean" component={ComfortZone} durationInFrames={COMFORT_FRAMES} fps={COMFORT_FPS} width={1080} height={1920} defaultProps={{ music: false }} />
     <Composition id="Flashlight" component={Flashlight} durationInFrames={FLASH_FRAMES} fps={FLASH_FPS} width={1080} height={1920} />
     <Composition id="Surroundings" component={Surroundings} durationInFrames={SURR_FRAMES} fps={SURR_FPS} width={1080} height={1920} defaultProps={{ music: true }} />
+    <Still id="compare-story" component={CompareStory} width={1080} height={1920} />
+    <Still id="facebook-cover" component={FacebookCover} width={1640} height={856} />
     <Still id="ipad-story" component={IpadStory} width={1080} height={1920} />
     <Still id="mentor-story" component={MentorStory} width={1080} height={1920} />
     <Still id="pit-story" component={PitStory} width={1080} height={1920} defaultProps={{ still: { top: 2.85, bottom: 4.0 } }} />
@@ -165,6 +170,9 @@ export const RemotionRoot = () => (
     <Still id="Teaser" component={Teaser} width={1080} height={1920} defaultProps={{ day: 'Today', time: '2 PM' }} />
     {Array.from({ length: MOOD_SLIDES }, (_, n) => (
       <Still key={`mood-${n}`} id={`mood-post-${n + 1}`} component={MoodSlide} width={1080} height={1350} defaultProps={{ n }} />
+    ))}
+    {Array.from({ length: COMPARE_SLIDES }, (_, n) => (
+      <Still key={`compare-${n}`} id={`compare-post-${n + 1}`} component={CompareSlide} width={1080} height={1350} defaultProps={{ n }} />
     ))}
     {([1, 2, 3] as const).map((n) => (
       <Still key={n} id={`sync-post-${n}`} component={SyncSlide} width={1080} height={1350} defaultProps={{ n }} />

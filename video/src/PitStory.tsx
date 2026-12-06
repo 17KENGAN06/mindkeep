@@ -71,7 +71,7 @@ export function armOnto(shoulder: Pt, p: Pt, facing: 1 | -1, lean: number): [num
 
 type Limbs = { hB: Pt; hF: Pt; fB: Pt; fF: Pt };
 /** A pose that puts the hip at `hip` and each hand / foot exactly on its target. */
-function solve(hip: Pt, lean: number, head: number, t: Limbs, facing: 1 | -1): Pose {
+export function solve(hip: Pt, lean: number, head: number, t: Limbs, facing: 1 | -1): Pose {
   const sh = shoulderOf(hip, lean, facing);
   const leg = (p: Pt): [number, number] => {
     const [th, s] = twoBone(hip, p, facing, THIGH, SHIN, true);
@@ -81,7 +81,7 @@ function solve(hip: Pt, lean: number, head: number, t: Limbs, facing: 1 | -1): P
 }
 
 /** Figure position (x, floor) that puts the pose's hip at `hip`. */
-function placeHip(pose: Pose, hip: Pt, facing: 1 | -1) {
+export function placeHip(pose: Pose, hip: Pt, facing: 1 | -1) {
   const g = figureGeometry(0, 0, pose, facing);
   return { x: hip.x - g.hip.x, floor: hip.y - g.hip.y };
 }

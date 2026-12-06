@@ -10,13 +10,13 @@ import { MINT, MintGlow } from './Mint';
 // Mood is weather, the routine is the ground. Rest is part of the plan, but the minimum for
 // today still matters. Same look as the morning comic: midnight background, pale mint character,
 // Syne headlines, mono kickers, MINDKEEP signature.
-const { fontFamily: mono } = loadMono('normal', { weights: ['700'], subsets: ['latin'] });
+export const { fontFamily: mono } = loadMono('normal', { weights: ['700'], subsets: ['latin'] });
 
 export const MOOD_SLIDES = 8;
 const W = 1080;
 const H = 1350;
-const TEXT = '#eef2f7';
-const MUTED = '#8a97a8';
+export const TEXT = '#eef2f7';
+export const MUTED = '#8a97a8';
 
 // --------------------------------------------------------------- shared pieces
 const { WALK, HOLD_CARD } = COMIC_POSES;
@@ -74,7 +74,7 @@ function Footer({ n, hint }: { n: number; hint?: string }) {
   );
 }
 
-function Backdrop({ glowX = 760, glowY = 1000 }: { glowX?: number; glowY?: number }) {
+export function Backdrop({ glowX = 760, glowY = 1000 }: { glowX?: number; glowY?: number }) {
   return (
     <>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 45% at ${(glowX / W) * 100}% ${(glowY / H) * 100}%, rgba(64,140,110,0.18) 0%, rgba(3,5,10,0) 70%), #03050a` }} />
@@ -87,8 +87,8 @@ function Backdrop({ glowX = 760, glowY = 1000 }: { glowX?: number; glowY?: numbe
   );
 }
 
-const FLOOR_Y = 1180;
-function Floor() {
+export const FLOOR_Y = 1180;
+export function Floor() {
   return (
     <>
       <rect x={0} y={FLOOR_Y} width={W} height={H - FLOOR_Y} fill="#05070a" />
@@ -128,7 +128,7 @@ function Cloud({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   );
 }
 
-function Pill({ children, green }: { children: React.ReactNode; green?: boolean }) {
+export function Pill({ children, green }: { children: React.ReactNode; green?: boolean }) {
   return (
     <div
       style={{
@@ -152,7 +152,7 @@ function Pill({ children, green }: { children: React.ReactNode; green?: boolean 
   );
 }
 
-const glass: React.CSSProperties = {
+export const glass: React.CSSProperties = {
   borderRadius: 26,
   background: 'rgba(16,22,32,0.55)',
   border: '1px solid rgba(220,230,245,0.14)',
