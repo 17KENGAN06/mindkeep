@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
   yearRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
   yearBtn: {
     alignItems: 'center',
-    borderRadius: 12,
+    borderRadius: 20,
     borderWidth: 1,
     height: 40,
     justifyContent: 'center',

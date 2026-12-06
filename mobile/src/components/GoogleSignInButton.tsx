@@ -16,9 +16,15 @@ import { fonts } from '../config/fonts';
 type GoogleSignInButtonProps = {
   disabled?: boolean;
   onError: (message: string | null) => void;
+  /** The "or" line above the button; off when Google is the first choice on the screen. */
+  showDivider?: boolean;
 };
 
-export function GoogleSignInButton({ disabled = false, onError }: GoogleSignInButtonProps) {
+export function GoogleSignInButton({
+  disabled = false,
+  onError,
+  showDivider = true,
+}: GoogleSignInButtonProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { googleLogin } = useAuth();
@@ -43,12 +49,14 @@ export function GoogleSignInButton({ disabled = false, onError }: GoogleSignInBu
   };
 
   return (
-    <View style={styles.wrap}>
-      <View style={styles.divider} accessibilityElementsHidden>
-        <View style={[styles.line, { backgroundColor: colors.line }]} />
-        <Text style={[styles.or, { color: colors.muted }]}>{t('auth.or')}</Text>
-        <View style={[styles.line, { backgroundColor: colors.line }]} />
-      </View>
+    <View style={showDivider ? styles.wrap : styles.wrapPlain}>
+      {showDivider ? (
+        <View style={styles.divider} accessibilityElementsHidden>
+          <View style={[styles.line, { backgroundColor: colors.line }]} />
+          <Text style={[styles.or, { color: colors.muted }]}>{t('auth.or')}</Text>
+          <View style={[styles.line, { backgroundColor: colors.line }]} />
+        </View>
+      ) : null}
       <AppButton
         size="large"
         variant="secondary"
@@ -64,6 +72,7 @@ export function GoogleSignInButton({ disabled = false, onError }: GoogleSignInBu
 
 const styles = StyleSheet.create({
   wrap: { marginTop: 20 },
+  wrapPlain: { marginTop: 10 },
   divider: {
     alignItems: 'center',
     flexDirection: 'row',

@@ -83,7 +83,7 @@ function CompactLanguageMenu({
     <div ref={rootRef} className="relative shrink-0">
       <button
         type="button"
-        className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-panel px-2.5 text-sm font-semibold text-ink transition hover:border-brand-400 hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 text-sm font-semibold text-ink transition hover:border-brand-400 hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
         aria-label={t('common.language')}
         aria-haspopup="listbox"
         aria-expanded={open}

@@ -812,7 +812,8 @@
       "appleDisconnected": "Apple отключён. Входите другим способом.",
       "appleOnlyIphone": "Подключается в приложении MindKeep на iPhone.",
       "disconnectNeedsOther": "Чтобы отключить, сначала задайте пароль или подключите другой способ входа."
-    }
+    },
+    "continueWithEmail": "Продолжить с email"
   },
   "dashboard": {
     "tagline": "Задачи, повторения и цифры за сегодня — на одном экране.",

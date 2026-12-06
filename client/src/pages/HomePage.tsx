@@ -14,7 +14,7 @@ import { MobileHomeNav } from '@/components/home/MobileHomeNav';
 import { SnapReveal } from '@/components/home/SnapReveal';
 import { useSectionSnapScroll } from '@/components/home/useSectionSnapScroll';
 import { PublicHeader } from '@/components/layout/PublicHeader';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClasses } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth/useAuth';
 import { PAGE_SHELL, PAGE_SHELL_Y, HOME_SIDE_NAV_PAD } from '@/config/layout';
 import { useLocalePath } from '@/seo/useLocalePath';
@@ -127,7 +127,7 @@ export function HomePage() {
                     )}
                     <Link
                       to={localize('/guide')}
-                      className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-line px-4 text-sm font-semibold text-ink no-underline sm:w-auto"
+                      className={buttonClasses({ variant: 'secondary', className: 'w-full sm:w-auto' })}
                     >
                       {t('nav.guide')}
                     </Link>

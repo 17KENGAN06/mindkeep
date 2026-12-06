@@ -382,6 +382,38 @@
       "done": "Fait",
       "left": "Reste",
       "hint": "Appuyez sur une case et glissez sur les autres pour en cocher plusieurs à la fois. Faites glisser une tâche sur un autre jour pour la déplacer. Cliquez sur un jour pour l’ouvrir avec toutes les actions."
+    },
+    "ai": {
+      "open": "Planifier avec l’IA",
+      "title": "Planifier avec l’IA",
+      "hint": "Dites ou écrivez ce qu’il faut ajouter : l’IA le répartit sur les jours. Exemple : « salle de sport mardi et jeudi, 90 minutes ».",
+      "previewHint": "Vérifiez les tâches : modifiez le nom ou les minutes, supprimez le superflu. Rien n’est enregistré avant l’ajout.",
+      "period": "Où ajouter",
+      "periods": {
+        "day": "Jour",
+        "week": "Semaine",
+        "month": "Mois"
+      },
+      "request": "Quoi planifier",
+      "placeholder": "Salle de sport deux fois par semaine, mardi et jeudi, 90 minutes. Lecture 20 minutes chaque jour.",
+      "voice": "Dicter",
+      "stopVoice": "Arrêter la dictée",
+      "listening": "J’écoute… parlez, puis appuyez sur stop.",
+      "make": "Créer le plan",
+      "add": "Ajouter les tâches : {{count}}",
+      "back": "Retour",
+      "remove": "Supprimer",
+      "planRequired": "Le planificateur IA est inclus dans Plus et Pro.",
+      "seePlans": "Voir les offres",
+      "errors": {
+        "empty": "Décrivez ce qu’il faut planifier.",
+        "noTasks": "Aucune tâche trouvée dans le texte. Dites quoi, quand et combien de temps.",
+        "pastPeriod": "Cette période est déjà passée. Choisissez-en une plus tardive.",
+        "failed": "Impossible de créer le plan. Réessayez.",
+        "unavailable": "Le planificateur IA n’est pas disponible pour le moment.",
+        "rateLimited": "Vous avez utilisé les requêtes IA du jour. Réessayez demain.",
+        "micDenied": "L’accès au micro est bloqué dans le navigateur."
+      }
     }
   },
   "notes": {
@@ -841,7 +873,7 @@
   },
   "auth": {
     "loginTitle": "Bon retour",
-    "loginSubtitle": "E-mail et code de connexion — ou Google en une étape.",
+    "loginSubtitle": "Google en une étape, ou email avec un code de connexion.",
     "registerTitle": "Crée ton compte",
     "registerSubtitle": "Puis un court quiz : quels services garder dans l’espace.",
     "name": "Nom",
@@ -952,7 +984,8 @@
       "appleDisconnected": "Apple est déconnecté. Connectez-vous autrement.",
       "appleOnlyIphone": "Connectez-le dans l’app MindKeep sur iPhone.",
       "disconnectNeedsOther": "Pour le déconnecter, définissez d’abord un mot de passe ou connectez une autre méthode."
-    }
+    },
+    "continueWithEmail": "Continuer avec un email"
   },
   "maintenance": {
     "eyebrow": "Maintenance",

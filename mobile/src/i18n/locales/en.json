@@ -812,7 +812,8 @@
       "appleDisconnected": "Apple is disconnected. Sign in another way.",
       "appleOnlyIphone": "Connect it in the MindKeep app on iPhone.",
       "disconnectNeedsOther": "To disconnect, first set a password or connect another sign-in method."
-    }
+    },
+    "continueWithEmail": "Continue with email"
   },
   "dashboard": {
     "tagline": "Today’s tasks, reviews, and numbers — in one overview.",

@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   dailyTasksApi,
   type CreateDailyTaskPayload,
+  type PlannedTask,
   type UpdateDailyTaskPayload,
 } from '@/api/dailyTasks';
 import type { DailyTask, DailyTaskPeriodParams } from '@/types/dailyTask';
@@ -68,6 +69,17 @@ export function useBulkCreateDailyTasks() {
   return useMutation({
     mutationFn: (payload: { date: string; tasks: { title: string; minutes: number }[] }) =>
       dailyTasksApi.bulkCreate(payload),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: tasksKey });
+      touchPlanUsage(queryClient);
+    },
+  });
+}
+
+export function useBatchCreateDailyTasks() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (tasks: PlannedTask[]) => dailyTasksApi.batchCreate({ tasks }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: tasksKey });
       touchPlanUsage(queryClient);

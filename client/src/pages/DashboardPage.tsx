@@ -60,6 +60,7 @@ import { TimezoneSuggestion } from '@/components/TimezoneSuggestion';
 import { useAccountToday } from '@/features/time/useAccountToday';
 import { formatDate, lastNKeysFrom } from '@/utils/date';
 import { firstName } from '@/utils/name';
+import { buttonClasses } from '@/components/ui/Button';
 
 type WeekTab = 'tasks' | 'reviews';
 
@@ -387,7 +388,7 @@ export function DashboardPage() {
               <Link
                 key={to}
                 to={to}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-panel px-3 text-sm font-medium text-ink no-underline ring-1 ring-line transition hover:bg-brand-500/[0.08] hover:ring-brand-500/40"
+                className={buttonClasses({ variant: 'secondary', size: 'sm', className: 'gap-1.5' })}
               >
                 <Plus className="h-3.5 w-3.5 text-brand-500" aria-hidden />
                 <Icon className="h-4 w-4 text-muted" aria-hidden />
@@ -532,7 +533,7 @@ export function DashboardPage() {
               <button
                 type="submit"
                 disabled={createTask.isPending}
-                className="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold text-on-brand transition hover:brightness-110"
+                className={buttonClasses({ size: 'sm', className: 'shrink-0' })}
               >
                 {t('tasks.saveTask')}
               </button>
@@ -877,7 +878,7 @@ export function DashboardPage() {
               <p className="text-sm text-muted">{t('dashboard.modules.noFinance')}</p>
               <Link
                 to="/finance/transactions"
-                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-brand-500 no-underline ring-1 ring-line transition hover:bg-brand-500/[0.08]"
+                className={buttonClasses({ variant: 'secondary', size: 'sm', className: 'gap-1.5' })}
               >
                 <Plus className="h-4 w-4" aria-hidden />
                 {t('dashboard.quick.operation')}

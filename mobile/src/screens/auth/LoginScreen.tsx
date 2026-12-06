@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AuthScreenFrame } from '../../components/AuthScreenFrame';
+import { EmailAuthToggle } from '../../components/EmailAuthToggle';
 import { AppButton } from '../../components/ui';
 import { fonts } from '../../config/fonts';
 import { AppleSignInButton } from '../../components/AppleSignInButton';
@@ -28,6 +29,8 @@ export function LoginScreen({ onGoRegister, onGoForgot }: LoginScreenProps) {
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Apple / Google come first; the email form opens on request.
+  const [emailOpen, setEmailOpen] = useState(false);
 
   const locale = i18n.resolvedLanguage ?? i18n.language;
 
@@ -159,45 +162,57 @@ export function LoginScreen({ onGoRegister, onGoForgot }: LoginScreenProps) {
           <Text style={[styles.title, { color: colors.ink }]}>{t('auth.loginTitle')}</Text>
           <Text style={[styles.subtitle, { color: colors.muted }]}>{t('auth.loginSubtitle')}</Text>
 
-          <Text style={[styles.label, { color: colors.muted }]}>{t('auth.email')}</Text>
-          <TextInput
-            autoCapitalize="none"
-            autoComplete="email"
-            keyboardType="email-address"
-            style={[
-              styles.input,
-              { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-            ]}
-            value={email}
-            onChangeText={setEmail}
-          />
-
-          <Text style={[styles.label, { color: colors.muted }]}>{t('auth.password')}</Text>
-          <TextInput
-            autoComplete="password"
-            secureTextEntry
-            style={[
-              styles.input,
-              { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-            ]}
-            value={password}
-            onChangeText={setPassword}
-          />
-
-          {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
-
-          <AppButton
-            size="large"
-            label={t('auth.submitLogin')}
-            loading={busy}
-            onPress={() => void onSubmit()}
-          />
-
-          <GoogleSignInButton disabled={busy} onError={setError} />
           <AppleSignInButton disabled={busy} onError={setError} />
+          <GoogleSignInButton disabled={busy} onError={setError} showDivider={false} />
+
+          {error && !emailOpen ? (
+            <Text style={[styles.error, styles.errorTop, { color: colors.danger }]}>{error}</Text>
+          ) : null}
+
+          <EmailAuthToggle open={emailOpen} disabled={busy} onOpen={() => setEmailOpen(true)} />
+
+          {emailOpen ? (
+            <>
+              <Text style={[styles.label, { color: colors.muted }]}>{t('auth.email')}</Text>
+              <TextInput
+                autoCapitalize="none"
+                autoComplete="email"
+                keyboardType="email-address"
+                style={[
+                  styles.input,
+                  { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+                ]}
+                value={email}
+                onChangeText={setEmail}
+              />
+
+              <Text style={[styles.label, { color: colors.muted }]}>{t('auth.password')}</Text>
+              <TextInput
+                autoComplete="password"
+                secureTextEntry
+                style={[
+                  styles.input,
+                  { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+                ]}
+                value={password}
+                onChangeText={setPassword}
+              />
+
+              {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
+
+              <AppButton
+                size="large"
+                label={t('auth.submitLogin')}
+                loading={busy}
+                onPress={() => void onSubmit()}
+              />
+              <View style={styles.forgot}>
+                <AppButton variant="link" label={t('auth.forgotPassword')} onPress={onGoForgot} />
+              </View>
+            </>
+          ) : null}
 
           <View style={styles.links}>
-            <AppButton variant="link" label={t('auth.forgotPassword')} onPress={onGoForgot} />
             <AppButton
               variant="secondary"
               label={`${t('auth.noAccount')} ${t('auth.submitRegister')}`}
@@ -230,5 +245,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   error: { fontFamily: fonts.medium, marginBottom: 16 },
+  errorTop: { marginBottom: 0, marginTop: 14 },
+  forgot: { alignItems: 'flex-start', marginTop: 8 },
   links: { gap: 6, marginTop: 16 },
 });

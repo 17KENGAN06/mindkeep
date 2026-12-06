@@ -800,7 +800,7 @@ const styles = StyleSheet.create({
   },
   importantBtn: {
     alignItems: 'center',
-    borderRadius: 12,
+    borderRadius: 999,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 6,
@@ -834,7 +834,7 @@ const styles = StyleSheet.create({
   splitBtn: {
     alignItems: 'center',
     alignSelf: 'flex-start',
-    borderRadius: 12,
+    borderRadius: 999,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 6,

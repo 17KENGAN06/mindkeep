@@ -812,7 +812,8 @@
       "appleDisconnected": "Apple est déconnecté. Connectez-vous autrement.",
       "appleOnlyIphone": "Connectez-le dans l’app MindKeep sur iPhone.",
       "disconnectNeedsOther": "Pour le déconnecter, définissez d’abord un mot de passe ou connectez une autre méthode."
-    }
+    },
+    "continueWithEmail": "Continuer avec un email"
   },
   "dashboard": {
     "tagline": "Tâches, révisions et chiffres du jour — sur un seul écran.",

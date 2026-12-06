@@ -79,7 +79,7 @@ export function AppleSignInButton({ disabled = false, onError }: AppleSignInButt
             ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
             : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
         }
-        cornerRadius={14}
+        cornerRadius={28}
         style={styles.button}
         onPress={() => void onPress()}
       />
@@ -90,5 +90,6 @@ export function AppleSignInButton({ disabled = false, onError }: AppleSignInButt
 const styles = StyleSheet.create({
   wrap: { marginTop: 10 },
   disabled: { opacity: 0.6 },
-  button: { height: 48, width: '100%' },
+  // Same height and pill shape as the large AppButton (Google) under it.
+  button: { height: 56, width: '100%' },
 });

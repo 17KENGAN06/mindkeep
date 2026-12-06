@@ -63,6 +63,42 @@ export const copyDailyTasksSchema = z.object({
     .transform((dates) => [...new Set(dates)]),
 });
 
+const dateKeySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+function dayNumber(key: string): number {
+  const [y, m, d] = key.split('-').map(Number);
+  return Date.UTC(y!, m! - 1, d!) / 86_400_000;
+}
+
+/** AI planner preview: free text plus the period the user is looking at (at most 6 weeks). */
+export const taskPlannerSchema = z
+  .object({
+    text: z.string().trim().min(1).max(1000),
+    from: dateKeySchema,
+    to: dateKeySchema,
+  })
+  .refine((value) => value.from <= value.to && dayNumber(value.to) - dayNumber(value.from) <= 42, {
+    message: 'Pick a period of up to 6 weeks',
+    path: ['to'],
+  });
+
+/** Save several tasks at once, each on its own day (AI planner preview). */
+export const batchCreateDailyTasksSchema = z.object({
+  tasks: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(200),
+        minutes: z.coerce.number().int().min(1).max(24 * 60),
+        date: dateKeySchema,
+        note: z.string().trim().max(500).optional().default(''),
+      }),
+    )
+    .min(1)
+    .max(100),
+});
+
+export type TaskPlannerInput = z.infer<typeof taskPlannerSchema>;
+export type BatchCreateDailyTasksInput = z.infer<typeof batchCreateDailyTasksSchema>;
 export type DailyTaskPeriodQuery = z.infer<typeof dailyTaskPeriodQuerySchema>;
 export type CreateDailyTaskInput = z.infer<typeof createDailyTaskSchema>;
 export type UpdateDailyTaskInput = z.infer<typeof updateDailyTaskSchema>;

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { dailyTasksApi } from '@/api/dailyTasks';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
 import type { DailyTask } from '@/types/dailyTask';
+import { buttonClasses } from '@/components/ui/Button';
 
 const tasksKey = ['daily-tasks'] as const;
 const COUNTDOWN_MS = 1000;
@@ -223,7 +224,7 @@ export function TaskDemoPlayer({ today, onFocusDay }: TaskDemoPlayerProps) {
         <button
           type="button"
           disabled={busy}
-          className="inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm font-semibold text-muted ring-1 ring-line transition hover:text-ink disabled:opacity-50"
+          className={buttonClasses({ variant: 'secondary', size: 'sm' })}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
@@ -289,7 +290,7 @@ export function TaskDemoPlayer({ today, onFocusDay }: TaskDemoPlayerProps) {
             <button
               type="button"
               disabled={!from || !to || busy}
-              className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand-500 text-sm font-semibold text-on-brand shadow-sm transition hover:brightness-110 disabled:opacity-50"
+              className={buttonClasses({ className: 'mt-4 w-full' })}
               onClick={() => void run()}
             >
               <Play className="h-4 w-4" aria-hidden />

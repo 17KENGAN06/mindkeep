@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLocalePath } from '@/seo/useLocalePath';
 import { useTranslation } from 'react-i18next';
+import { buttonClasses } from '@/components/ui/Button';
 
 type PlansCtaProps = {
   className?: string;
@@ -14,7 +15,7 @@ export function PlansCta({ className = '' }: PlansCtaProps) {
   return (
     <Link
       to={localize('/plans')}
-      className={`inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-brand-500 px-3 text-sm font-semibold text-on-brand no-underline shadow-[0_10px_22px_-14px_rgba(53,111,88,0.95)] transition hover:bg-brand-400 focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:outline-none xl:px-3.5 ${className}`}
+      className={buttonClasses({ className: `shrink-0 !px-4 ${className}` })}
     >
       <span className="xl:hidden">{t('nav.plansShort')}</span>
       <span className="hidden xl:inline">{t('nav.plans')}</span>

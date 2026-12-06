@@ -36,6 +36,20 @@ export type UpdateDailyTaskPayload = {
   date?: string;
 };
 
+/** One task the AI planner proposes (not saved yet). */
+export type PlannedTask = {
+  title: string;
+  minutes: number;
+  date: string;
+  note: string;
+};
+
+export type TaskPlannerResponse = {
+  tasks: PlannedTask[];
+  /** The whole period is already in the past: nothing to plan. */
+  pastPeriod: boolean;
+};
+
 export const dailyTasksApi = {
   getPeriod: (params: DailyTaskPeriodParams) =>
     apiClient.get<DailyTaskPeriodResponse>(`/api/tasks?${periodQuery(params)}`),
@@ -45,6 +59,12 @@ export const dailyTasksApi = {
     apiClient.post<{ task: DailyTask }>('/api/tasks', payload),
   bulkCreate: (payload: { date: string; tasks: { title: string; minutes: number }[] }) =>
     apiClient.post<{ created: number }>('/api/tasks/bulk', payload),
+  /** Several tasks, each on its own day (saved from the AI planner preview). */
+  batchCreate: (payload: { tasks: PlannedTask[] }) =>
+    apiClient.post<{ created: number }>('/api/tasks/batch', payload),
+  /** AI planner preview: turns free text into tasks for the days from–to. Saves nothing. */
+  aiPlan: (payload: { text: string; from: string; to: string }) =>
+    apiClient.post<TaskPlannerResponse>('/api/tasks/ai-plan', payload),
   copyDay: (payload: { from: string; to: string[] }) =>
     apiClient.post<{ created: number }>('/api/tasks/copy', payload),
   update: (id: string, payload: UpdateDailyTaskPayload) =>

@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   labelActive: { fontFamily: fonts.bold },
   pill: {
     alignItems: 'center',
-    borderRadius: 14,
+    borderRadius: 999,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 6,

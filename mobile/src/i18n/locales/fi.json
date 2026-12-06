@@ -812,7 +812,8 @@
       "appleDisconnected": "Apple on irrotettu. Kirjaudu muulla tavalla.",
       "appleOnlyIphone": "Yhdistä se MindKeep-sovelluksessa iPhonella.",
       "disconnectNeedsOther": "Aseta ensin salasana tai yhdistä toinen kirjautumistapa, jotta voit irrottaa tämän."
-    }
+    },
+    "continueWithEmail": "Jatka sähköpostilla"
   },
   "dashboard": {
     "tagline": "Tämän päivän tehtävät, kertaukset ja luvut — yhdellä näytöllä.",

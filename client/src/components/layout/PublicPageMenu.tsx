@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useLocalePath } from '@/seo/useLocalePath';
 import { useTranslation } from 'react-i18next';
+import { buttonClasses } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth/useAuth';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 
@@ -28,7 +29,7 @@ export function PublicDesktopNav() {
         <Link
           key={link.to}
           to={localize(link.to)}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2.5 text-sm font-medium whitespace-nowrap text-muted no-underline transition hover:bg-brand-50 hover:text-ink"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 py-2.5 text-sm font-medium whitespace-nowrap text-muted no-underline transition hover:bg-brand-50 hover:text-ink"
         >
           {t(link.labelKey)}
         </Link>
@@ -49,7 +50,12 @@ export function PublicPageLinks({ onNavigate }: PublicPageLinksProps) {
   const row =
     'flex min-h-12 w-full items-center rounded-2xl px-4 text-left text-sm font-semibold no-underline transition';
   const quiet = `${row} bg-brand-50/40 text-ink ring-1 ring-line/70 active:bg-brand-50`;
-  const accent = `${row} justify-center bg-brand-500 text-on-brand`;
+  // Calls to action look like every other button (pill); the page list stays as rows.
+  const accent = buttonClasses({ className: 'w-full !min-h-12 !px-3 !text-sm text-center leading-tight' });
+  const secondary = buttonClasses({
+    variant: 'secondary',
+    className: 'w-full !min-h-12 !px-3 !text-sm text-center leading-tight',
+  });
 
   const pages = PAGE_LINKS.filter((link) => !link.match(pathname) && link.to !== '/plans');
   const plans = PAGE_LINKS.find((link) => link.to === '/plans' && !link.match(pathname));
@@ -72,7 +78,7 @@ export function PublicPageLinks({ onNavigate }: PublicPageLinksProps) {
         </Link>
       ) : (
         <div className="mt-1 grid grid-cols-2 gap-2">
-          <Link to="/login" className={`${quiet} justify-center`} onClick={onNavigate}>
+          <Link to="/login" className={secondary} onClick={onNavigate}>
             {t('nav.login')}
           </Link>
           <Link to="/register" className={accent} onClick={onNavigate}>
@@ -100,7 +106,7 @@ export function PublicMenu({ className = '' }: PublicMenuProps) {
     <div className={className}>
       <button
         type="button"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line/80 bg-panel text-ink transition hover:border-brand-400 hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line/80 bg-panel text-ink transition hover:border-brand-400 hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
@@ -129,7 +135,7 @@ export function PublicMenu({ className = '' }: PublicMenuProps) {
                   </h2>
                   <button
                     type="button"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-brand-50/50 text-ink transition active:bg-brand-50"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-brand-50/50 text-ink transition active:bg-brand-50"
                     aria-label={t('nav.closeMenu')}
                     onClick={close}
                   >

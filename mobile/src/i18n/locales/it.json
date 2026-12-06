@@ -812,7 +812,8 @@
       "appleDisconnected": "Apple è scollegato. Accedi in un altro modo.",
       "appleOnlyIphone": "Collegalo nell’app MindKeep su iPhone.",
       "disconnectNeedsOther": "Per scollegarlo, imposta prima una password o collega un altro metodo di accesso."
-    }
+    },
+    "continueWithEmail": "Continua con email"
   },
   "dashboard": {
     "tagline": "Compiti, ripassi e numeri di oggi — in una schermata.",

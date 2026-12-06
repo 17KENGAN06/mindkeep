@@ -5,6 +5,7 @@ import { BrandMark } from '@/components/brand/BrandMark';
 import { env } from '@/config/env';
 import { googlePlayUrl } from '@/config/mobileApp';
 import { useLocalePath } from '@/seo/useLocalePath';
+import { buttonClasses } from '@/components/ui/Button';
 
 const DISMISSED_KEY = 'lr_app_banner';
 const QUIET_DAYS = 30;
@@ -61,7 +62,7 @@ export function AndroidAppBanner() {
         href={googlePlayUrl('banner', lang)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-brand-500 px-4 text-sm font-semibold text-on-brand no-underline"
+        className={buttonClasses({ className: 'shrink-0 !px-4' })}
       >
         {t('app.bannerCta')}
       </a>

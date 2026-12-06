@@ -382,6 +382,38 @@
       "done": "Tehty",
       "left": "Jäljellä",
       "hint": "Paina ruutua ja vedä muiden yli merkitäksesi useita kerralla. Siirrä tehtävä toiseen päivään vetämällä se sen päälle. Avaa päivä kaikkine toimintoineen klikkaamalla sitä."
+    },
+    "ai": {
+      "open": "Suunnittele tekoälyllä",
+      "title": "Suunnittele tekoälyllä",
+      "hint": "Sano tai kirjoita, mitä lisätään – tekoäly jakaa sen päiville. Esimerkki: ”kuntosali tiistaina ja torstaina, 90 minuuttia”.",
+      "previewHint": "Tarkista tehtävät: muuta nimeä tai minuutteja, poista ylimääräiset. Mitään ei tallenneta ennen lisäämistä.",
+      "period": "Mihin lisätään",
+      "periods": {
+        "day": "Päivä",
+        "week": "Viikko",
+        "month": "Kuukausi"
+      },
+      "request": "Mitä suunnitellaan",
+      "placeholder": "Kuntosali kahdesti viikossa, tiistaina ja torstaina, 90 minuuttia. Lukemista joka päivä 20 minuuttia.",
+      "voice": "Sanele",
+      "stopVoice": "Lopeta sanelu",
+      "listening": "Kuuntelen… puhu ja paina sitten stop.",
+      "make": "Tee suunnitelma",
+      "add": "Lisää tehtävät: {{count}}",
+      "back": "Takaisin",
+      "remove": "Poista",
+      "planRequired": "Tekoälysuunnittelija sisältyy Plus- ja Pro-tilauksiin.",
+      "seePlans": "Katso tilaukset",
+      "errors": {
+        "empty": "Kuvaile, mitä suunnitellaan.",
+        "noTasks": "Tekstistä ei löytynyt tehtäviä. Kerro mitä, milloin ja kuinka kauan.",
+        "pastPeriod": "Tämä jakso on jo ohi. Valitse myöhempi.",
+        "failed": "Suunnitelman tekeminen epäonnistui. Yritä uudelleen.",
+        "unavailable": "Tekoälysuunnittelija ei ole nyt käytettävissä.",
+        "rateLimited": "Päivän tekoälypyynnöt on käytetty. Yritä huomenna uudelleen.",
+        "micDenied": "Mikrofonin käyttö on estetty selaimessa."
+      }
     }
   },
   "notes": {
@@ -841,7 +873,7 @@
   },
   "auth": {
     "loginTitle": "Tervetuloa takaisin",
-    "loginSubtitle": "Sähköposti ja kirjautumiskoodi — tai Google yhdellä askeleella.",
+    "loginSubtitle": "Google yhdellä askeleella tai sähköposti ja kirjautumiskoodi.",
     "registerTitle": "Luo tili",
     "registerSubtitle": "Sitten lyhyt kysely: mitkä palvelut jäävät tilaan.",
     "name": "Nimi",
@@ -952,7 +984,8 @@
       "appleDisconnected": "Apple on irrotettu. Kirjaudu muulla tavalla.",
       "appleOnlyIphone": "Yhdistä se MindKeep-sovelluksessa iPhonella.",
       "disconnectNeedsOther": "Aseta ensin salasana tai yhdistä toinen kirjautumistapa, jotta voit irrottaa tämän."
-    }
+    },
+    "continueWithEmail": "Jatka sähköpostilla"
   },
   "maintenance": {
     "eyebrow": "Huoltokatko",

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AuthScreenFrame } from '../../components/AuthScreenFrame';
+import { EmailAuthToggle } from '../../components/EmailAuthToggle';
 import { AppButton } from '../../components/ui';
 import { USER_NAME_MAX } from '../../utils/name';
 import { fonts } from '../../config/fonts';
@@ -30,6 +31,8 @@ export function RegisterScreen({ onGoLogin }: RegisterScreenProps) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
+  // Apple / Google come first; the email form opens on request.
+  const [emailOpen, setEmailOpen] = useState(false);
 
   const onSubmit = async () => {
     setError(null);
@@ -97,70 +100,82 @@ export function RegisterScreen({ onGoLogin }: RegisterScreenProps) {
         </>
       ) : (
         <>
-          <Text style={[styles.label, { color: colors.muted }]}>{t('auth.name')}</Text>
-          <TextInput
-            autoComplete="name"
-            maxLength={USER_NAME_MAX}
-            style={[
-              styles.input,
-              { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-            ]}
-            value={name}
-            onChangeText={setName}
-          />
-
-          <Text style={[styles.label, { color: colors.muted }]}>{t('auth.email')}</Text>
-          <TextInput
-            autoCapitalize="none"
-            autoComplete="email"
-            keyboardType="email-address"
-            style={[
-              styles.input,
-              { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-            ]}
-            value={email}
-            onChangeText={setEmail}
-          />
-
-          <Text style={[styles.label, { color: colors.muted }]}>{t('auth.password')}</Text>
-          <TextInput
-            autoComplete="new-password"
-            secureTextEntry
-            style={[
-              styles.input,
-              { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-            ]}
-            value={password}
-            onChangeText={setPassword}
-          />
-          <Text style={[styles.hint, { color: colors.muted }]}>{t('auth.passwordHint')}</Text>
-
-          <Text style={[styles.label, { color: colors.muted }]}>{t('auth.confirmPassword')}</Text>
-          <TextInput
-            autoComplete="new-password"
-            secureTextEntry
-            style={[
-              styles.input,
-              { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-            ]}
-            value={confirmPassword}
-            onChangeText={setConfirmPassword}
-          />
-          <Text style={[styles.hint, { color: colors.muted }]}>
-            {t('auth.timezoneDetected', { timezone: detectDeviceTimezone() })}
-          </Text>
-
-          {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
-
-          <AppButton
-            size="large"
-            label={t('auth.submitRegister')}
-            loading={busy}
-            onPress={() => void onSubmit()}
-          />
-
-          <GoogleSignInButton disabled={busy} onError={setError} />
           <AppleSignInButton disabled={busy} onError={setError} />
+          <GoogleSignInButton disabled={busy} onError={setError} showDivider={false} />
+
+          {error && !emailOpen ? (
+            <Text style={[styles.error, styles.errorTop, { color: colors.danger }]}>{error}</Text>
+          ) : null}
+
+          <EmailAuthToggle open={emailOpen} disabled={busy} onOpen={() => setEmailOpen(true)} />
+
+          {emailOpen ? (
+            <>
+              <Text style={[styles.label, { color: colors.muted }]}>{t('auth.name')}</Text>
+              <TextInput
+                autoComplete="name"
+                maxLength={USER_NAME_MAX}
+                style={[
+                  styles.input,
+                  { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+                ]}
+                value={name}
+                onChangeText={setName}
+              />
+
+              <Text style={[styles.label, { color: colors.muted }]}>{t('auth.email')}</Text>
+              <TextInput
+                autoCapitalize="none"
+                autoComplete="email"
+                keyboardType="email-address"
+                style={[
+                  styles.input,
+                  { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+                ]}
+                value={email}
+                onChangeText={setEmail}
+              />
+
+              <Text style={[styles.label, { color: colors.muted }]}>{t('auth.password')}</Text>
+              <TextInput
+                autoComplete="new-password"
+                secureTextEntry
+                style={[
+                  styles.input,
+                  { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+                ]}
+                value={password}
+                onChangeText={setPassword}
+              />
+              <Text style={[styles.hint, { color: colors.muted }]}>{t('auth.passwordHint')}</Text>
+
+              <Text style={[styles.label, { color: colors.muted }]}>
+                {t('auth.confirmPassword')}
+              </Text>
+              <TextInput
+                autoComplete="new-password"
+                secureTextEntry
+                style={[
+                  styles.input,
+                  { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+                ]}
+                value={confirmPassword}
+                onChangeText={setConfirmPassword}
+              />
+              <Text style={[styles.hint, { color: colors.muted }]}>
+                {t('auth.timezoneDetected', { timezone: detectDeviceTimezone() })}
+              </Text>
+
+              {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
+
+              <AppButton
+                size="large"
+                label={t('auth.submitRegister')}
+                loading={busy}
+                onPress={() => void onSubmit()}
+              />
+            </>
+          ) : null}
 
           <View style={styles.links}>
             <AppButton
@@ -196,6 +211,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   error: { fontFamily: fonts.medium, marginBottom: 16 },
+  errorTop: { marginBottom: 0, marginTop: 14 },
   links: { gap: 6, marginTop: 16 },
   pending: { fontFamily: fonts.bold, fontSize: 18, marginTop: 12 },
 });

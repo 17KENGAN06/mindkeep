@@ -812,7 +812,8 @@
       "appleDisconnected": "Apple ist getrennt. Melde dich auf andere Weise an.",
       "appleOnlyIphone": "Verbinde es in der MindKeep-App auf dem iPhone.",
       "disconnectNeedsOther": "Lege zum Trennen zuerst ein Passwort fest oder verbinde eine andere Anmeldemethode."
-    }
+    },
+    "continueWithEmail": "Mit E-Mail fortfahren"
   },
   "dashboard": {
     "tagline": "Aufgaben, Wiederholungen und Zahlen von heute — auf einem Blick.",

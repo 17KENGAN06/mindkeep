@@ -376,7 +376,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
           {today < monday || today > sunday ? (
             <button
               type="button"
-              className="ml-1 rounded-xl px-3 py-2 text-sm font-medium text-brand-500 transition hover:bg-brand-500/10"
+              className="ml-1 rounded-full px-3 py-2 text-sm font-medium text-brand-500 transition hover:bg-brand-500/10"
               onClick={() => onAnchorChange(today)}
             >
               {t('tasks.board.thisWeek')}
@@ -684,7 +684,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
           <button
             type="button"
             onClick={() => onAnchorChange(shiftDateKey(monday, 7))}
-            className="inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold text-brand-500 ring-1 ring-line transition hover:bg-brand-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-brand-500 ring-1 ring-line transition hover:bg-brand-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
           >
             {t('tasks.board.nextWeek')}
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />

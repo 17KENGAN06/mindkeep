@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Flag, Pencil, Split, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { DailyTask } from '@/types/dailyTask';
+import { buttonClasses } from '@/components/ui/Button';
 
 const SPLIT_CHOICES = [2, 3, 4, 5, 6, 7, 8] as const;
 
@@ -294,7 +295,7 @@ export function DailyTaskList({
                   type="button"
                   disabled={busy}
                   onClick={() => setPickingId(task.id)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-50 px-3 text-sm font-semibold text-brand-500 ring-1 ring-line transition hover:bg-brand-100"
+                  className={buttonClasses({ variant: 'secondary', size: 'sm', className: 'gap-1.5' })}
                 >
                   <Split className="h-3.5 w-3.5" aria-hidden />
                   {t('tasks.split')}

@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
   // 44 px like iPhone's header buttons; lowered so it sits in the middle of the taller glass strip.
   button: {
     alignItems: 'center',
-    borderRadius: 15,
+    borderRadius: 22,
     borderWidth: 1,
     height: 44,
     justifyContent: 'center',

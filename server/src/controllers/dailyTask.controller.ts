@@ -1,12 +1,15 @@
 import type { Request, Response } from 'express';
 import { resolveAppLocale } from '@/services/emailCopy.js';
 import { dailyTaskService } from '@/services/dailyTask.service.js';
+import { taskPlannerService } from '@/services/taskPlanner.service.js';
 import { AppError } from '@/utils/AppError.js';
 import type {
+  BatchCreateDailyTasksInput,
   BulkCreateDailyTasksInput,
   CopyDailyTasksInput,
   CreateDailyTaskInput,
   DailyTaskPeriodQuery,
+  TaskPlannerInput,
   UpdateDailyTaskInput,
 } from '@/validations/dailyTask.schemas.js';
 
@@ -49,6 +52,23 @@ export class DailyTaskController {
       req.body as BulkCreateDailyTasksInput,
     );
     res.status(201).json(result);
+  }
+
+  async batchCreate(req: Request, res: Response): Promise<void> {
+    const result = await dailyTaskService.batchCreate(
+      requireUserId(req),
+      req.body as BatchCreateDailyTasksInput,
+    );
+    res.status(201).json(result);
+  }
+
+  async aiPlan(req: Request, res: Response): Promise<void> {
+    const result = await taskPlannerService.plan(
+      requireUserId(req),
+      req.body as TaskPlannerInput,
+      req.header('x-app-language') ?? req.header('accept-language'),
+    );
+    res.status(200).json(result);
   }
 
   async copyDay(req: Request, res: Response): Promise<void> {

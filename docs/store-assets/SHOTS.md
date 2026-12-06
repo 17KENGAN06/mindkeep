@@ -67,3 +67,15 @@ App Store Connect refuses an iPad-capable build without iPad screenshots, and th
 - No real names, emails, card numbers or personal tasks on the screenshots.
 - Headlines must describe what the app really does (Apple 2.3.7 / Play metadata policy): the photo scan is Pro-only, the card says so.
 - Change texts in `src/cards.json`, never inside the PNGs.
+
+## Event-style set (2026-12, no app screenshots)
+
+8 illustrated cards in the style of the in-app event art (dark stage, light cone, glass objects, mirror floor, the mint figure), each showing one real feature. Code: `video/src/StoreCards.tsx` (headlines in `STORE_CARDS`, words inside the art in `ART_TEXT`; languages en, ru, uk).
+Render from `video/`: `node scripts/render-store-cards.mjs [filter]` (filter e.g. `iphone-uk`, `play-ru-03`). Output, sorted for upload:
+
+- `video/out/store-upload/app-store/<en-US|ru|uk>/iphone-6.9/01-08.png` (1320×2868) → App Store Connect, iPhone 6.9"
+- `video/out/store-upload/app-store/<en-US|ru|uk>/iphone-6.3/01-08.png` (1206×2622) → App Store Connect, "iPhone with Dynamic Island (medium display)" tab, 6.1–6.3" (the 6.9" card scaled down)
+- `video/out/store-upload/app-store/<en-US|ru|uk>/ipad-13/01-08.png` (2064×2752) → App Store Connect, iPad 13"
+- `video/out/store-upload/google-play/<en-US|ru-RU|uk>/phone/01-08.png` (1080×1920) → Play Console, phone screenshots
+- `video/out/store-upload/google-play/<en-US|ru-RU|uk>/tablet/01-08.png` (2560×1440, landscape, `StoreCardWide`) → Play Console, 7" and 10" tablet screenshots (same files for both)
+- `video/out/store-upload/google-play/<en-US|ru-RU|uk>/feature-graphic.png` (1024×500) → Play Console, feature graphic (`FeatureGraphic` in the same file; render with filter `store-feature`)

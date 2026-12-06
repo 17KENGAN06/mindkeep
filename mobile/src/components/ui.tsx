@@ -46,12 +46,12 @@ type ButtonProps = {
   size?: 'small' | 'regular' | 'large';
 };
 
-/** Same as the site's Button: rounded-xl (12 px). */
-const BUTTON_RADIUS = 12;
+/** Same as the site's Button: a full pill. */
+const BUTTON_RADIUS = 999;
 
 /**
  * The app's button, drawn like the site's Button (client/src/components/ui/Button.tsx).
- * Primary: dark surface with a mint hairline in the dark theme (premium.ts), brand fill in light. Secondary: panel with a hairline ring. Danger: red tint.
+ * Pill shape. Primary: solid brand fill (premium.ts). Secondary: transparent with a hairline ring. Danger: red tint.
  * Ghost / link: text only. Presses shrink slightly.
  */
 export function AppButton({
@@ -87,7 +87,7 @@ export function AppButton({
         buttonSize === 'small' && styles.buttonSmall,
         variant === 'primary' && primarySurface(theme, colors.brand, pressed),
         variant === 'secondary' && {
-          backgroundColor: pressed ? `${colors.brand}14` : colors.panel,
+          backgroundColor: pressed ? `${colors.brand}14` : 'transparent',
           borderWidth: 1,
           borderColor: pressed ? colors.brand : colors.line,
         },
@@ -113,8 +113,7 @@ export function AppButton({
             <AppIcon
               name={icon}
               color={
-                (variant === 'secondary' || (variant === 'primary' && theme === 'dark')) &&
-                !icon.startsWith('logo-')
+                variant === 'secondary' && !icon.startsWith('logo-')
                   ? colors.brand
                   : textColor
               }
@@ -126,7 +125,6 @@ export function AppButton({
               styles.buttonText,
               buttonSize === 'large' && styles.buttonTextLarge,
               buttonSize === 'small' && styles.buttonTextSmall,
-              variant === 'primary' && theme === 'dark' && styles.buttonTextPremium,
               { color: textColor },
             ]}
             numberOfLines={1}
@@ -224,7 +222,6 @@ const styles = StyleSheet.create({
   link: { minHeight: 44, paddingVertical: 8 },
   buttonTextLarge: { fontSize: 16.5 },
   buttonText: { fontSize: 15.5, fontFamily: fonts.semibold, letterSpacing: 0.1 },
-  buttonTextPremium: { letterSpacing: 0.4 },
   chip: {
     alignItems: 'center',
     borderRadius: 999,

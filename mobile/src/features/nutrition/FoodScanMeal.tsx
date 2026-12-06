@@ -393,7 +393,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 8 },
   sourceBtn: {
     alignItems: 'center',
-    borderRadius: 16,
+    borderRadius: 999,
     borderWidth: 1,
     flex: 1,
     flexDirection: 'row',

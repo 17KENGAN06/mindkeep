@@ -382,6 +382,38 @@
       "done": "Erledigt",
       "left": "Offen",
       "hint": "Drück auf ein Kästchen und zieh über die anderen, um mehrere auf einmal abzuhaken. Zieh eine Aufgabe auf einen anderen Tag, um sie zu verschieben. Klick auf einen Tag, um ihn mit allen Aktionen zu öffnen."
+    },
+    "ai": {
+      "open": "Mit KI planen",
+      "title": "Mit KI planen",
+      "hint": "Sag oder schreib, was hinzukommen soll – die KI verteilt es auf die Tage. Beispiel: „Fitnessstudio Dienstag und Donnerstag, 90 Minuten“.",
+      "previewHint": "Prüfe die Aufgaben: Namen oder Minuten ändern, Überflüssiges entfernen. Gespeichert wird erst beim Hinzufügen.",
+      "period": "Wohin",
+      "periods": {
+        "day": "Tag",
+        "week": "Woche",
+        "month": "Monat"
+      },
+      "request": "Was planen",
+      "placeholder": "Fitnessstudio zweimal pro Woche, Dienstag und Donnerstag, 90 Minuten. Jeden Tag 20 Minuten lesen.",
+      "voice": "Diktieren",
+      "stopVoice": "Diktat beenden",
+      "listening": "Ich höre zu… sprich und drücke dann Stopp.",
+      "make": "Plan erstellen",
+      "add": "Aufgaben hinzufügen: {{count}}",
+      "back": "Zurück",
+      "remove": "Entfernen",
+      "planRequired": "Der KI-Planer ist in Plus und Pro enthalten.",
+      "seePlans": "Tarife ansehen",
+      "errors": {
+        "empty": "Beschreibe, was du planen möchtest.",
+        "noTasks": "Im Text wurden keine Aufgaben gefunden. Sag, was, wann und wie lange.",
+        "pastPeriod": "Dieser Zeitraum ist schon vorbei. Wähle einen späteren.",
+        "failed": "Der Plan konnte nicht erstellt werden. Bitte versuche es erneut.",
+        "unavailable": "Der KI-Planer ist gerade nicht verfügbar.",
+        "rateLimited": "Die KI-Anfragen für heute sind aufgebraucht. Versuche es morgen wieder.",
+        "micDenied": "Der Mikrofonzugriff ist im Browser blockiert."
+      }
     }
   },
   "notes": {
@@ -841,7 +873,7 @@
   },
   "auth": {
     "loginTitle": "Willkommen zurück",
-    "loginSubtitle": "E-Mail und Login-Code — oder Google in einem Schritt.",
+    "loginSubtitle": "Google mit einem Schritt oder E-Mail mit Anmeldecode.",
     "registerTitle": "Konto erstellen",
     "registerSubtitle": "Danach ein kurzes Quiz: welche Dienste im Arbeitsbereich bleiben.",
     "name": "Name",
@@ -952,7 +984,8 @@
       "appleDisconnected": "Apple ist getrennt. Melde dich auf andere Weise an.",
       "appleOnlyIphone": "Verbinde es in der MindKeep-App auf dem iPhone.",
       "disconnectNeedsOther": "Lege zum Trennen zuerst ein Passwort fest oder verbinde eine andere Anmeldemethode."
-    }
+    },
+    "continueWithEmail": "Mit E-Mail fortfahren"
   },
   "maintenance": {
     "eyebrow": "Wartung",

@@ -812,7 +812,8 @@
       "appleDisconnected": "Apple jest odłączone. Zaloguj się w inny sposób.",
       "appleOnlyIphone": "Połącz je w aplikacji MindKeep na iPhonie.",
       "disconnectNeedsOther": "Aby odłączyć, najpierw ustaw hasło lub połącz inną metodę logowania."
-    }
+    },
+    "continueWithEmail": "Kontynuuj z emailem"
   },
   "dashboard": {
     "tagline": "Zadania, powtórki i liczby na dziś — na jednym ekranie.",

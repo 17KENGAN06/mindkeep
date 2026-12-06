@@ -15,6 +15,7 @@ import { PAGE_SHELL, PAGE_SHELL_Y } from '@/config/layout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { articleFaq } from '@/seo/meta';
 import { useLocalePath } from '@/seo/useLocalePath';
+import { buttonClasses } from '@/components/ui/Button';
 
 function formatDate(iso: string, locale: string) {
   try {
@@ -160,7 +161,7 @@ export function BlogArticlePage() {
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Link
                     to="/register"
-                    className="inline-flex min-h-11 items-center rounded-xl bg-brand-500 px-5 text-sm font-semibold text-on-brand no-underline transition hover:bg-brand-400"
+                    className={buttonClasses()}
                   >
                     {t('blog.ctaButton')}
                   </Link>

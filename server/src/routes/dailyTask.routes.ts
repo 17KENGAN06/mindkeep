@@ -2,14 +2,17 @@ import { Router } from 'express';
 import { dailyTaskController } from '@/controllers/dailyTask.controller.js';
 import { asyncHandler } from '@/middleware/asyncHandler.js';
 import { requireAuth } from '@/middleware/auth.middleware.js';
+import { taskPlannerRateLimit } from '@/middleware/taskPlannerRateLimit.js';
 import { validate } from '@/middleware/validate.js';
 import {
+  batchCreateDailyTasksSchema,
   bulkCreateDailyTasksSchema,
   copyDailyTasksSchema,
   createDailyTaskSchema,
   dailyTaskDayQuerySchema,
   dailyTaskIdParamsSchema,
   dailyTaskPeriodQuerySchema,
+  taskPlannerSchema,
   updateDailyTaskSchema,
 } from '@/validations/dailyTask.schemas.js';
 
@@ -39,6 +42,19 @@ dailyTaskRouter.post(
   '/bulk',
   validate(bulkCreateDailyTasksSchema),
   asyncHandler((req, res) => dailyTaskController.bulkCreate(req, res)),
+);
+
+dailyTaskRouter.post(
+  '/batch',
+  validate(batchCreateDailyTasksSchema),
+  asyncHandler((req, res) => dailyTaskController.batchCreate(req, res)),
+);
+
+dailyTaskRouter.post(
+  '/ai-plan',
+  taskPlannerRateLimit,
+  validate(taskPlannerSchema),
+  asyncHandler((req, res) => dailyTaskController.aiPlan(req, res)),
 );
 
 dailyTaskRouter.post(

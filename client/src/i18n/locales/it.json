@@ -382,6 +382,38 @@
       "done": "Fatte",
       "left": "Restano",
       "hint": "Premi su una casella e trascina sulle altre per spuntarne diverse insieme. Trascina un’attività su un altro giorno per spostarla. Fai clic su un giorno per aprirlo con tutte le azioni."
+    },
+    "ai": {
+      "open": "Pianifica con l’IA",
+      "title": "Pianifica con l’IA",
+      "hint": "Di’ o scrivi cosa aggiungere: l’IA lo distribuisce sui giorni. Esempio: «palestra martedì e giovedì, 90 minuti».",
+      "previewHint": "Controlla le attività: cambia nome o minuti, elimina il superfluo. Nulla viene salvato finché non le aggiungi.",
+      "period": "Dove aggiungere",
+      "periods": {
+        "day": "Giorno",
+        "week": "Settimana",
+        "month": "Mese"
+      },
+      "request": "Cosa pianificare",
+      "placeholder": "Palestra due volte a settimana, martedì e giovedì, 90 minuti. Lettura 20 minuti ogni giorno.",
+      "voice": "Detta",
+      "stopVoice": "Interrompi dettatura",
+      "listening": "In ascolto… parla, poi premi stop.",
+      "make": "Crea piano",
+      "add": "Aggiungi attività: {{count}}",
+      "back": "Indietro",
+      "remove": "Rimuovi",
+      "planRequired": "Il pianificatore IA è incluso in Plus e Pro.",
+      "seePlans": "Vedi i piani",
+      "errors": {
+        "empty": "Descrivi cosa pianificare.",
+        "noTasks": "Nessuna attività trovata nel testo. Di’ cosa, quando e per quanto tempo.",
+        "pastPeriod": "Questo periodo è già passato. Scegline uno successivo.",
+        "failed": "Impossibile creare il piano. Riprova.",
+        "unavailable": "Il pianificatore IA non è disponibile al momento.",
+        "rateLimited": "Hai usato le richieste IA di oggi. Riprova domani.",
+        "micDenied": "L’accesso al microfono è bloccato nel browser."
+      }
     }
   },
   "notes": {
@@ -841,7 +873,7 @@
   },
   "auth": {
     "loginTitle": "Bentornato",
-    "loginSubtitle": "Email e codice di accesso — oppure Google in un passo.",
+    "loginSubtitle": "Google in un passaggio, oppure email con un codice di accesso.",
     "registerTitle": "Crea il tuo account",
     "registerSubtitle": "Poi un quiz breve: quali servizi lasciare nello spazio.",
     "name": "Nome",
@@ -952,7 +984,8 @@
       "appleDisconnected": "Apple è scollegato. Accedi in un altro modo.",
       "appleOnlyIphone": "Collegalo nell’app MindKeep su iPhone.",
       "disconnectNeedsOther": "Per scollegarlo, imposta prima una password o collega un altro metodo di accesso."
-    }
+    },
+    "continueWithEmail": "Continua con email"
   },
   "maintenance": {
     "eyebrow": "Manutenzione",

@@ -382,6 +382,38 @@
       "done": "Zrobione",
       "left": "Zostało",
       "hint": "Przytrzymaj pole i przeciągnij po pozostałych, aby zaznaczyć kilka naraz. Przeciągnij zadanie na inny dzień, aby je przenieść. Kliknij dzień, aby otworzyć go ze wszystkimi akcjami."
+    },
+    "ai": {
+      "open": "Plan z AI",
+      "title": "Zaplanuj z AI",
+      "hint": "Powiedz lub napisz, co dodać — AI rozłoży to na dni. Na przykład: „siłownia we wtorek i czwartek, 90 minut”.",
+      "previewHint": "Sprawdź zadania: popraw nazwę lub minuty, usuń zbędne. Nic nie zostanie zapisane, dopóki ich nie dodasz.",
+      "period": "Gdzie dodać",
+      "periods": {
+        "day": "Dzień",
+        "week": "Tydzień",
+        "month": "Miesiąc"
+      },
+      "request": "Co zaplanować",
+      "placeholder": "Siłownia 2 razy w tygodniu, wtorek i czwartek, 90 minut. Czytanie codziennie po 20 minut.",
+      "voice": "Dyktuj",
+      "stopVoice": "Zatrzymaj dyktowanie",
+      "listening": "Słucham… mów, a potem naciśnij stop.",
+      "make": "Ułóż plan",
+      "add": "Dodaj zadania: {{count}}",
+      "back": "Wstecz",
+      "remove": "Usuń",
+      "planRequired": "Planer AI jest dostępny w Plus i Pro.",
+      "seePlans": "Zobacz plany",
+      "errors": {
+        "empty": "Opisz, co zaplanować.",
+        "noTasks": "W tekście nie znaleziono zadań. Powiedz co, kiedy i jak długo.",
+        "pastPeriod": "Ten okres już minął. Wybierz późniejszy.",
+        "failed": "Nie udało się ułożyć planu. Spróbuj ponownie.",
+        "unavailable": "Planer AI jest teraz niedostępny.",
+        "rateLimited": "Dzisiejsze zapytania do AI się skończyły. Spróbuj jutro.",
+        "micDenied": "Dostęp do mikrofonu jest zablokowany w przeglądarce."
+      }
     }
   },
   "notes": {
@@ -841,7 +873,7 @@
   },
   "auth": {
     "loginTitle": "Witamy z powrotem",
-    "loginSubtitle": "E-mail i kod logowania — albo Google w jednym kroku.",
+    "loginSubtitle": "Google w jednym kroku albo email z kodem logowania.",
     "registerTitle": "Utwórz konto",
     "registerSubtitle": "Potem krótki quiz: które usługi zostawić w przestrzeni.",
     "name": "Imię",
@@ -952,7 +984,8 @@
       "appleDisconnected": "Apple jest odłączone. Zaloguj się w inny sposób.",
       "appleOnlyIphone": "Połącz je w aplikacji MindKeep na iPhonie.",
       "disconnectNeedsOther": "Aby odłączyć, najpierw ustaw hasło lub połącz inną metodę logowania."
-    }
+    },
+    "continueWithEmail": "Kontynuuj z emailem"
   },
   "maintenance": {
     "eyebrow": "Konserwacja",

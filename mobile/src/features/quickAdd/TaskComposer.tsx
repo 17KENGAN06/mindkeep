@@ -124,7 +124,7 @@ export function TaskComposer(props: TaskComposerProps) {
         ) : (
           <>
             <Text style={[styles.submitText, { color: onPrimary(theme, colors.onBrand) }]}>{t('quickAdd.add')}</Text>
-            <AppIcon name="arrow-forward" color={theme === 'dark' ? colors.brand : colors.onBrand} size={17} />
+            <AppIcon name="arrow-forward" color={onPrimary(theme, colors.onBrand)} size={17} />
           </>
         )}
       </Pressable>
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
   durationActive: { fontFamily: fonts.bold },
   submit: {
     alignItems: 'center',
-    borderRadius: 14,
+    borderRadius: 999,
     flexDirection: 'row',
     gap: 8,
     justifyContent: 'center',

@@ -231,7 +231,7 @@ export function FinanceScanReceipt({
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-0 w-full items-center justify-center gap-1 overflow-hidden rounded-xl bg-surface px-1.5 py-2 text-[13px] font-semibold leading-none text-ink ring-1 ring-line whitespace-nowrap touch-manipulation hover:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 min-w-0 w-full items-center justify-center gap-1 overflow-hidden rounded-full bg-surface px-1.5 py-2 text-[13px] font-semibold leading-none text-ink ring-1 ring-line whitespace-nowrap touch-manipulation hover:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={analyzing}
             aria-busy={analyzing}
             onClick={() => {
@@ -250,7 +250,7 @@ export function FinanceScanReceipt({
           </button>
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-0 w-full items-center justify-center gap-1 overflow-hidden rounded-xl bg-surface px-1.5 py-2 text-[13px] font-semibold leading-none text-ink ring-1 ring-line whitespace-nowrap touch-manipulation hover:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 min-w-0 w-full items-center justify-center gap-1 overflow-hidden rounded-full bg-surface px-1.5 py-2 text-[13px] font-semibold leading-none text-ink ring-1 ring-line whitespace-nowrap touch-manipulation hover:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={analyzing}
             onClick={() => {
               setError(null);
@@ -272,7 +272,7 @@ export function FinanceScanReceipt({
               setPreparing(true);
             }}
           >
-            <Images className="mr-2 h-4 w-4 shrink-0" aria-hidden />
+            <Images className="h-4 w-4 shrink-0" aria-hidden />
             {t('finance.scan.button')}
           </Button>
         )
@@ -283,7 +283,7 @@ export function FinanceScanReceipt({
           className="w-full"
           onClick={onNeedPro}
         >
-          <Camera className="mr-2 h-4 w-4 shrink-0" aria-hidden />
+          <Camera className="h-4 w-4 shrink-0" aria-hidden />
           {t('finance.scan.button')}
           <span className="ml-2">
             <Badge tone="neutral">Pro</Badge>

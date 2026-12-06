@@ -382,6 +382,38 @@
       "done": "Done",
       "left": "Left",
       "hint": "Press on a box and drag across the others to tick several at once. Drag a task onto another day to move it. Click a day to open it with all actions."
+    },
+    "ai": {
+      "open": "Plan with AI",
+      "title": "Plan with AI",
+      "hint": "Say or type what to add — the AI spreads it over the days. Example: “gym on Tuesday and Thursday, 90 minutes”.",
+      "previewHint": "Check the tasks: change a name or minutes, or remove extras. Nothing is saved until you add them.",
+      "period": "Where to add",
+      "periods": {
+        "day": "Day",
+        "week": "Week",
+        "month": "Month"
+      },
+      "request": "What to plan",
+      "placeholder": "Gym twice a week on Tuesday and Thursday, 90 minutes. Reading every day for 20 minutes.",
+      "voice": "Dictate",
+      "stopVoice": "Stop dictation",
+      "listening": "Listening… speak, then press stop.",
+      "make": "Make a plan",
+      "add": "Add tasks: {{count}}",
+      "back": "Back",
+      "remove": "Remove",
+      "planRequired": "The AI planner is included in Plus and Pro.",
+      "seePlans": "See plans",
+      "errors": {
+        "empty": "Describe what to plan.",
+        "noTasks": "No tasks found in the text. Try to say what, when and for how long.",
+        "pastPeriod": "This period is already over. Pick a later one.",
+        "failed": "Could not make a plan. Please try again.",
+        "unavailable": "The AI planner is not available right now.",
+        "rateLimited": "You have used today's AI requests. Try again tomorrow.",
+        "micDenied": "Microphone access is blocked in the browser."
+      }
     }
   },
   "notes": {
@@ -841,7 +873,7 @@
   },
   "auth": {
     "loginTitle": "Welcome back",
-    "loginSubtitle": "Email and a login code, or Google in one step.",
+    "loginSubtitle": "Google in one step, or email with a login code.",
     "registerTitle": "Create your account",
     "registerSubtitle": "Then a short quiz: which services you want in the workspace.",
     "name": "Name",
@@ -952,7 +984,8 @@
       "appleDisconnected": "Apple is disconnected. Sign in another way.",
       "appleOnlyIphone": "Connect it in the MindKeep app on iPhone.",
       "disconnectNeedsOther": "To disconnect, first set a password or connect another sign-in method."
-    }
+    },
+    "continueWithEmail": "Continue with email"
   },
   "maintenance": {
     "eyebrow": "Maintenance",

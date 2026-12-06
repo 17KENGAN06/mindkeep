@@ -20,6 +20,7 @@ import { featureSlugs, isFeatureSlug, type FeatureSlug } from '@/content/feature
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { listFaq } from '@/seo/meta';
 import { useLocalePath } from '@/seo/useLocalePath';
+import { buttonClasses } from '@/components/ui/Button';
 
 const ICONS: Record<FeatureSlug, LucideIcon> = {
   'spaced-repetition': GraduationCap,
@@ -63,14 +64,14 @@ export function FeaturePage() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/register"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-500 px-5 text-sm font-semibold text-on-brand no-underline transition hover:bg-brand-400"
+              className={buttonClasses()}
             >
               {t('landing.start')}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
               to={localize('/plans')}
-              className="inline-flex min-h-11 items-center rounded-xl px-5 text-sm font-semibold text-ink no-underline ring-1 ring-line transition hover:ring-brand-400"
+              className={buttonClasses({ variant: 'secondary' })}
             >
               {t('landing.plans')}
             </Link>

@@ -845,7 +845,7 @@ const styles = StyleSheet.create({
   monthTitle: { fontSize: 18, fontFamily: fonts.bold },
   navBtn: {
     alignItems: 'center',
-    borderRadius: 12,
+    borderRadius: 20,
     borderWidth: 1,
     height: 40,
     justifyContent: 'center',

@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BotGuard } from '@/components/auth/BotGuard';
+import { EmailAuthSection } from '@/components/auth/EmailAuthSection';
+import { env } from '@/config/env';
 import { GoogleSignIn } from '@/components/auth/GoogleSignIn';
 import { Button } from '@/components/ui/Button';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
@@ -27,6 +29,7 @@ export function RegisterPage() {
   const { googleLogin, register: registerUser } = useAuth();
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
+  const [googleError, setGoogleError] = useState<string | null>(null);
   const [botToken, setBotToken] = useState<string | null>(null);
   const [humanChecked, setHumanChecked] = useState(false);
   const [botError, setBotError] = useState<string | undefined>();
@@ -83,13 +86,13 @@ export function RegisterPage() {
   });
 
   const handleGoogleCredential = async (credential: string) => {
-    setFormError(null);
+    setGoogleError(null);
     setIsGoogleLoading(true);
     try {
       await googleLogin({ credential, timezone: defaultTimezone });
       void navigate('/dashboard');
     } catch (error) {
-      setFormError(mapAuthError(error, t));
+      setGoogleError(mapAuthError(error, t));
     } finally {
       setIsGoogleLoading(false);
     }
@@ -119,70 +122,81 @@ export function RegisterPage() {
         <TrialNote className="mt-3" />
       </div>
 
-      <form className="relative space-y-4" onSubmit={onSubmit} noValidate>
-        <Input
-          label={t('auth.name')}
-          autoComplete="name"
-          maxLength={USER_NAME_MAX}
-          error={errors.name?.message}
-          {...register('name')}
+      <div className="space-y-3">
+        <GoogleSignIn
+          showDivider={false}
+          onCredential={(credential) => void handleGoogleCredential(credential)}
+          onError={() => setGoogleError(t('auth.errors.googleUnavailable'))}
+          disabled={isGoogleLoading}
         />
-        <Input
-          label={t('auth.email')}
-          type="email"
-          autoComplete="email"
-          error={errors.email?.message}
-          {...register('email')}
-        />
-        <Input
-          label={t('auth.password')}
-          type="password"
-          autoComplete="new-password"
-          hint={t('auth.passwordHint')}
-          error={errors.password?.message}
-          {...register('password')}
-        />
-        <Input
-          label={t('auth.confirmPassword')}
-          type="password"
-          autoComplete="new-password"
-          error={errors.confirmPassword?.message}
-          {...register('confirmPassword')}
-        />
-        <Input
-          label={t('auth.timezone')}
-          error={errors.timezone?.message}
-          {...register('timezone')}
-        />
+        <ErrorMessage message={googleError ?? undefined} />
+      </div>
 
-        <input
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden
-          className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
-          {...register('website')}
-        />
+      <EmailAuthSection defaultOpen={!env.googleClientId}>
+        <form className="relative space-y-4" onSubmit={onSubmit} noValidate>
+          <Input
+            label={t('auth.name')}
+            autoComplete="name"
+            maxLength={USER_NAME_MAX}
+            error={errors.name?.message}
+            {...register('name')}
+          />
+          <Input
+            label={t('auth.email')}
+            type="email"
+            autoComplete="email"
+            error={errors.email?.message}
+            {...register('email')}
+          />
+          <Input
+            label={t('auth.password')}
+            type="password"
+            autoComplete="new-password"
+            hint={t('auth.passwordHint')}
+            error={errors.password?.message}
+            {...register('password')}
+          />
+          <Input
+            label={t('auth.confirmPassword')}
+            type="password"
+            autoComplete="new-password"
+            error={errors.confirmPassword?.message}
+            {...register('confirmPassword')}
+          />
+          <Input
+            label={t('auth.timezone')}
+            error={errors.timezone?.message}
+            {...register('timezone')}
+          />
 
-        <BotGuard
-          onReady={setBotToken}
-          humanChecked={humanChecked}
-          onHumanCheckedChange={setHumanChecked}
-          error={botError}
-        />
+          <input
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden
+            className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+            {...register('website')}
+          />
 
-        <ErrorMessage message={formError ?? undefined} />
+          <BotGuard
+            onReady={setBotToken}
+            humanChecked={humanChecked}
+            onHumanCheckedChange={setHumanChecked}
+            error={botError}
+          />
 
-        <Button type="submit" className="w-full" isLoading={isSubmitting} disabled={!challengeReady}>
-          {t('auth.submitRegister')}
-        </Button>
-      </form>
+          <ErrorMessage message={formError ?? undefined} />
 
-      <GoogleSignIn
-        onCredential={(credential) => void handleGoogleCredential(credential)}
-        onError={() => setFormError(t('auth.errors.googleUnavailable'))}
-        disabled={isGoogleLoading}
-      />
+          <Button
+            type="submit"
+            className="w-full"
+            isLoading={isSubmitting}
+            disabled={!challengeReady}
+          >
+            {t('auth.submitRegister')}
+          </Button>
+        </form>
+      </EmailAuthSection>
 
       <p className="text-sm text-muted">
         {t('auth.hasAccount')}{' '}

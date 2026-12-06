@@ -122,7 +122,7 @@ export function MobileNav({ entries, isAdmin, user, onLogout }: MobileNavProps) 
     <div className="min-[1200px]:hidden">
       <button
         type="button"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line/80 bg-panel text-ink transition hover:border-brand-400 hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line/80 bg-panel text-ink transition hover:border-brand-400 hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}

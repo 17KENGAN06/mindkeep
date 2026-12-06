@@ -1,5 +1,6 @@
 import { prisma } from '@/config/prisma.js';
 import type {
+  BatchCreateDailyTasksInput,
   BulkCreateDailyTasksInput,
   CopyDailyTasksInput,
   CreateDailyTaskInput,
@@ -239,6 +240,29 @@ export class DailyTaskService {
         minutes: task.minutes,
         date,
         note: '',
+      })),
+    });
+    return { created: result.count };
+  }
+
+  /** Tasks on different days in one go (AI planner). Free-plan monthly caps are checked per month. */
+  async batchCreate(userId: string, input: BatchCreateDailyTasksInput) {
+    const byMonth = new Map<string, number>();
+    for (const task of input.tasks) {
+      const key = task.date.slice(0, 7);
+      byMonth.set(key, (byMonth.get(key) ?? 0) + 1);
+    }
+    for (const [monthKey, add] of byMonth) {
+      await assertCreateCount(userId, 'tasks', add, { dateKey: `${monthKey}-01` });
+    }
+
+    const result = await prisma.dailyTask.createMany({
+      data: input.tasks.map((task) => ({
+        userId,
+        title: task.title,
+        minutes: task.minutes,
+        date: parseDateOnly(task.date),
+        note: task.note ?? '',
       })),
     });
     return { created: result.count };

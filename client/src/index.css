@@ -1170,40 +1170,25 @@ form.rounded-3xl.bg-panel {
 }
 
 /*
-  Primary button ("quiet premium", same as the app's AppButton in mobile/src/components/premium.ts):
-  dark theme = dark surface, faint mint glow from the top, mint hairline brighter along the top,
-  ivory label. Light theme keeps the solid brand fill.
+  Primary button: solid brand fill and a thin brand ring a few pixels outside the edge (outline with
+  offset, so the gap shows whatever is behind it), the same as the app's AppButton
+  (mobile/src/components/premium.ts). Dark theme: mint with dark text. Light theme: green with white text.
 */
 @layer components {
   .mk-primary {
-    background-color: var(--app-brand-500);
     color: var(--app-on-brand);
+    background-color: var(--app-brand-500);
+    outline: 1px solid rgba(143, 230, 192, 0.55);
+    outline-offset: 3px;
   }
   .mk-primary:hover {
     background-color: var(--app-brand-400);
+    outline-color: rgba(143, 230, 192, 0.85);
   }
-
-  html:not([data-theme='light']) .mk-primary {
-    color: #eef3f0;
-    letter-spacing: 0.02em;
-    background:
-      radial-gradient(120% 90% at 50% 0%, rgb(143 230 192 / 0.1), transparent 70%),
-      linear-gradient(180deg, #151f1a 0%, #0e1512 100%);
-    box-shadow:
-      inset 0 0 0 1px rgb(143 230 192 / 0.42),
-      inset 0 1px 0 rgb(190 250 222 / 0.28),
-      0 1px 0 rgb(0 0 0 / 0.4);
+  html[data-theme='light'] .mk-primary {
+    outline-color: rgba(11, 122, 85, 0.45);
   }
-  html:not([data-theme='light']) .mk-primary:hover {
-    background:
-      radial-gradient(120% 90% at 50% 0%, rgb(143 230 192 / 0.18), transparent 70%),
-      linear-gradient(180deg, #18241f 0%, #111a16 100%);
-    box-shadow:
-      inset 0 0 0 1px rgb(143 230 192 / 0.75),
-      inset 0 1px 0 rgb(190 250 222 / 0.32),
-      0 1px 0 rgb(0 0 0 / 0.4);
-  }
-  html:not([data-theme='light']) .mk-primary svg {
-    color: var(--app-accent);
+  html[data-theme='light'] .mk-primary:hover {
+    outline-color: rgba(11, 122, 85, 0.75);
   }
 }

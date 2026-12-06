@@ -323,13 +323,13 @@ function Section({
 const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
-    borderRadius: 16,
+    borderRadius: 23,
     borderWidth: 1,
     height: 46,
     justifyContent: 'center',
     width: 46,
   },
-  buttonHeader: { borderRadius: 15, height: 44, marginTop: ANDROID_HEADER_DROP, width: 44 },
+  buttonHeader: { borderRadius: 22, height: 44, marginTop: ANDROID_HEADER_DROP, width: 44 },
   buttonBare: { borderWidth: 0, height: 36, width: 36 },
   badge: {
     alignItems: 'center',

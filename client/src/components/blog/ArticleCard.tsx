@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { blogArticles, type BlogArticleMeta } from '@/content/blog/articles';
 import { useLocalePath } from '@/seo/useLocalePath';
+import { buttonClasses } from '@/components/ui/Button';
 
 function formatDate(iso: string, locale: string) {
   try {
@@ -69,7 +70,7 @@ export function BlogPreview({ animated = false }: BlogPreviewProps) {
         </div>
         <Link
           to={localize('/blog')}
-          className={`${reveal('snap-reveal-d2 snap-reveal-right snap-pop')} inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-semibold text-on-brand no-underline`}
+          className={`${reveal('snap-reveal-d2 snap-reveal-right snap-pop')} ${buttonClasses()}`}
         >
           {t('blog.viewAll')}
         </Link>

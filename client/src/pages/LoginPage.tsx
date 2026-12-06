@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BotGuard } from '@/components/auth/BotGuard';
+import { EmailAuthSection } from '@/components/auth/EmailAuthSection';
 import { GoogleSignIn } from '@/components/auth/GoogleSignIn';
 import { Button } from '@/components/ui/Button';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
@@ -18,6 +19,7 @@ export function LoginPage() {
   const { googleLogin, login, confirmLogin } = useAuth();
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
+  const [googleError, setGoogleError] = useState<string | null>(null);
   const [botToken, setBotToken] = useState<string | null>(null);
   const [humanChecked, setHumanChecked] = useState(false);
   const [botError, setBotError] = useState<string | undefined>();
@@ -106,14 +108,14 @@ export function LoginPage() {
   };
 
   const handleGoogleCredential = async (credential: string) => {
-    setFormError(null);
+    setGoogleError(null);
     setIsGoogleLoading(true);
     try {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Helsinki';
       await googleLogin({ credential, timezone });
       void navigate('/dashboard');
     } catch (error) {
-      setFormError(mapAuthError(error, t));
+      setGoogleError(mapAuthError(error, t));
     } finally {
       setIsGoogleLoading(false);
     }
@@ -145,7 +147,12 @@ export function LoginPage() {
             onChange={(event) => setLoginCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
           />
           <ErrorMessage message={formError ?? undefined} />
-          <Button type="submit" className="w-full" isLoading={codeBusy} disabled={loginCode.length !== 6}>
+          <Button
+            type="submit"
+            className="w-full"
+            isLoading={codeBusy}
+            disabled={loginCode.length !== 6}
+          >
             {t('auth.submitLoginCode')}
           </Button>
         </form>
@@ -188,58 +195,71 @@ export function LoginPage() {
         </p>
       </div>
 
-      <form className="relative space-y-4" onSubmit={onSubmit} noValidate>
-        <Input
-          label={t('auth.email')}
-          type="email"
-          autoComplete="email"
-          error={errors.email?.message}
-          {...register('email')}
+      <div className="space-y-3">
+        <GoogleSignIn
+          showDivider={false}
+          onCredential={(credential) => void handleGoogleCredential(credential)}
+          onError={() => setGoogleError(t('auth.errors.googleUnavailable'))}
+          disabled={isGoogleLoading}
         />
-        <Input
-          label={t('auth.password')}
-          type="password"
-          autoComplete="current-password"
-          error={errors.password?.message}
-          {...register('password')}
-        />
+        <ErrorMessage message={googleError ?? undefined} />
+      </div>
 
-        <input
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden
-          className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
-          {...register('website')}
-        />
+      <EmailAuthSection defaultOpen={maintenance || !env.googleClientId}>
+        <div className="space-y-4">
+          <form className="relative space-y-4" onSubmit={onSubmit} noValidate>
+            <Input
+              label={t('auth.email')}
+              type="email"
+              autoComplete="email"
+              error={errors.email?.message}
+              {...register('email')}
+            />
+            <Input
+              label={t('auth.password')}
+              type="password"
+              autoComplete="current-password"
+              error={errors.password?.message}
+              {...register('password')}
+            />
 
-        <BotGuard
-          onReady={setBotToken}
-          humanChecked={humanChecked}
-          onHumanCheckedChange={setHumanChecked}
-          error={botError}
-        />
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+              {...register('website')}
+            />
 
-        <ErrorMessage message={formError ?? undefined} />
+            <BotGuard
+              onReady={setBotToken}
+              humanChecked={humanChecked}
+              onHumanCheckedChange={setHumanChecked}
+              error={botError}
+            />
 
-        <Button type="submit" className="w-full" isLoading={isSubmitting} disabled={!challengeReady}>
-          {maintenance ? t('maintenance.submitLogin') : t('auth.submitLogin')}
-        </Button>
-      </form>
+            <ErrorMessage message={formError ?? undefined} />
 
-      {maintenance ? null : (
-        <p className="text-sm text-muted">
-          <Link to="/forgot-password" className="font-medium text-brand-700">
-            {t('auth.forgotPassword')}
-          </Link>
-        </p>
-      )}
+            <Button
+              type="submit"
+              className="w-full"
+              isLoading={isSubmitting}
+              disabled={!challengeReady}
+            >
+              {maintenance ? t('maintenance.submitLogin') : t('auth.submitLogin')}
+            </Button>
+          </form>
 
-      <GoogleSignIn
-        onCredential={(credential) => void handleGoogleCredential(credential)}
-        onError={() => setFormError(t('auth.errors.googleUnavailable'))}
-        disabled={isGoogleLoading}
-      />
+          {maintenance ? null : (
+            <p className="text-sm text-muted">
+              <Link to="/forgot-password" className="font-medium text-brand-700">
+                {t('auth.forgotPassword')}
+              </Link>
+            </p>
+          )}
+        </div>
+      </EmailAuthSection>
 
       {maintenance ? (
         <p className="text-sm text-muted">

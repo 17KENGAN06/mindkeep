@@ -21,6 +21,7 @@ import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { useDailyTasksPeriod, useUpdateDailyTask } from '@/features/tasks/useDailyTasks';
 import type { AppLanguage } from '@/i18n';
 import type { DailyTask } from '@/types/dailyTask';
+import { buttonClasses } from '@/components/ui/Button';
 import {
   formatDayMonth,
   formatMonthTitle,
@@ -254,7 +255,7 @@ export function TaskDayBoard({
               {date === today ? null : (
                 <button
                   type="button"
-                  className="ml-1 rounded-xl px-3 py-2 text-sm font-medium text-brand-500 transition hover:bg-brand-500/10"
+                  className="ml-1 rounded-full px-3 py-2 text-sm font-medium text-brand-500 transition hover:bg-brand-500/10"
                   onClick={() => onDateChange(today)}
                 >
                   {t('tasks.day.today')}
@@ -544,7 +545,7 @@ export function TaskDayBoard({
             <button
               type="submit"
               disabled={isCreating || !title.trim()}
-              className="inline-flex h-9 shrink-0 items-center rounded-xl bg-brand-500 px-4 text-sm font-semibold text-on-brand transition hover:brightness-110 disabled:opacity-40"
+              className={buttonClasses({ size: 'sm', className: 'shrink-0' })}
             >
               {t('tasks.saveTask')}
             </button>

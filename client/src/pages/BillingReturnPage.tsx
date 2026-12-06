@@ -6,6 +6,7 @@ import { PublicHeader } from '@/components/layout/PublicHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { PAGE_SHELL, PAGE_SHELL_Y } from '@/config/layout';
 import { useAuth } from '@/features/auth/useAuth';
+import { buttonClasses } from '@/components/ui/Button';
 
 const APP_DEEP_LINK = 'mindkeep://';
 
@@ -45,13 +46,13 @@ export function BillingReturnPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href={APP_DEEP_LINK}
-              className="inline-flex min-h-11 items-center justify-center rounded-2xl bg-brand-500 px-5 text-sm font-semibold text-on-brand no-underline"
+              className={buttonClasses()}
             >
               {t('billing.openApp')}
             </a>
             <Link
               to={isAuthenticated ? '/account' : '/login'}
-              className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-line px-5 text-sm font-semibold text-ink no-underline"
+              className={buttonClasses({ variant: 'secondary' })}
             >
               {t('billing.stayOnSite')}
             </Link>
