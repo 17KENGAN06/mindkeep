@@ -1,0 +1,30 @@
+{
+  "name": "mindkeep-video",
+  "private": true,
+  "version": "0.0.0",
+  "description": "MindKeep reels rendered with Remotion. Not part of the app workspaces.",
+  "scripts": {
+    "studio": "remotion studio",
+    "sounds": "node scripts/make-sfx.mjs && node scripts/make-music.mjs && node scripts/make-music.mjs memory && node scripts/make-music.mjs money && node scripts/make-music.mjs trip && node scripts/make-music.mjs water && node scripts/make-music.mjs launch && node scripts/make-music.mjs ad && node scripts/make-music.mjs nutrition",
+    "render": "remotion render Dopamine out/_work/01-dopamine-raw.mp4 && node scripts/master-audio.mjs out/_work/01-dopamine-raw.mp4 out/reels/01-dopamine.mp4",
+    "render:money": "remotion render Money out/_work/03-money-raw.mp4 && node scripts/master-audio.mjs out/_work/03-money-raw.mp4 out/reels/03-money.mp4",
+    "render:trip": "remotion render Trip out/_work/04-trip-raw.mp4 && node scripts/master-audio.mjs out/_work/04-trip-raw.mp4 out/reels/04-trip.mp4",
+    "render:water": "remotion render Water out/_work/05-water-raw.mp4 && node scripts/master-audio.mjs out/_work/05-water-raw.mp4 out/reels/05-water.mp4",
+    "render:launch": "remotion render Launch out/_work/06-launch-raw.mp4 && node scripts/master-audio.mjs out/_work/06-launch-raw.mp4 out/reels/06-launch.mp4",
+    "render:memory": "remotion render Memory out/_work/02-memory-raw.mp4 && node scripts/master-audio.mjs out/_work/02-memory-raw.mp4 out/reels/02-memory.mp4",
+    "render:ad": "remotion render Ad out/_work/07-launch-ad-raw.mp4 && node scripts/master-audio.mjs out/_work/07-launch-ad-raw.mp4 out/reels/07-launch-ad.mp4",
+    "render:nutrition": "remotion render Nutrition out/_work/08-nutrition-raw.mp4 && node scripts/master-audio.mjs out/_work/08-nutrition-raw.mp4 out/reels/08-nutrition.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.545",
+    "@remotion/google-fonts": "^4.0.545",
+    "lucide-react": "^1.77.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "5.9"
+  }
+}
