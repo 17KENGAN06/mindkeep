@@ -24,6 +24,10 @@ import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { AppTabParamList, MoreStackParamList } from '../navigation/types';
 import { StepsCheck, StepsMonthGrid, canTrackSteps } from '../components/StepsTracker';
 import { StepsAutoToggle, StepsProgress, stepsReachedByCount } from '../features/steps/StepsPanel';
+import { DaySummary, type DaySummaryItem } from '../features/nutrition/DaySummary';
+import { NutritionGoalsSheet, type GoalsPatch } from '../features/nutrition/NutritionGoalsSheet';
+import { AppIcon, type AppIconName } from '../components/AppIcon';
+import { WIDE_CONTENT_MAX_WIDTH, centeredContent, useLayout } from '../components/layout';
 import { WaterGlasses } from '../components/WaterGlasses';
 import { WeightTrendChart } from '../components/WeightTrendChart';
 import { CalorieHelperModal } from '../features/nutrition/CalorieHelperModal';
@@ -115,10 +119,9 @@ export function FuelScreen() {
   });
   const [title, setTitle] = useState('');
   const [kcal, setKcal] = useState('');
-  const [calorieGoalInput, setCalorieGoalInput] = useState('');
-  const [waterGoalInput, setWaterGoalInput] = useState('');
-  const [stepsGoalInput, setStepsGoalInput] = useState('');
-  const [weightGoalInput, setWeightGoalInput] = useState('');
+  const [goalsOpen, setGoalsOpen] = useState(false);
+  const [goalsError, setGoalsError] = useState<string | null>(null);
+  const [stepsMonthOpen, setStepsMonthOpen] = useState(false);
   const [weightInput, setWeightInput] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   // Meal form errors sit right above its button (formError renders at the very end of the screen).
@@ -129,6 +132,16 @@ export function FuelScreen() {
   // "Sources" under the title jumps to the sources card at the end of the screen.
   const scrollRef = useRef<ScrollView>(null);
   const sourcesY = useRef(0);
+  // Card positions for the day summary tiles (tap a tile → scroll to its card).
+  const cardY = useRef<Record<string, number>>({});
+  const scrollToCard = (key: string) => {
+    const y =
+      key === 'steps' && cardY.current.water !== undefined
+        ? cardY.current.water + (cardY.current.stepsOffset ?? 0)
+        : cardY.current[key];
+    if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: true });
+  };
+  const layout = useLayout();
   const [macroDraft, setMacroDraft] = useState<MacroDraft>(emptyMacroDraft);
   const [mealKind, setMealKind] = useState<MealKind | null>(() => (pro ? suggestMealKind() : null));
 
@@ -140,21 +153,6 @@ export function FuelScreen() {
   const setWater = useSetWater();
   const setSteps = useSetSteps();
   const setWeight = useSetWeight();
-
-  // Fields follow the saved values only when those change (or the day does), so a background
-  // refetch — a water tap, returning to the screen — never wipes what is being typed.
-  const savedSettings = periodQuery.data?.settings;
-  const savedCalorieGoal = savedSettings?.calorieGoal;
-  const savedWaterGoal = savedSettings?.waterGoal;
-  const savedStepsGoal = savedSettings ? (savedSettings.stepsGoal ?? 10000) : undefined;
-  const savedWeightGoal = savedSettings?.weightGoal;
-  useEffect(() => {
-    if (savedCalorieGoal === undefined) return;
-    setCalorieGoalInput(String(savedCalorieGoal));
-    setWaterGoalInput(String(savedWaterGoal));
-    setStepsGoalInput(String(savedStepsGoal));
-    setWeightGoalInput(savedWeightGoal == null ? '' : formatKg(savedWeightGoal));
-  }, [savedCalorieGoal, savedWaterGoal, savedStepsGoal, savedWeightGoal]);
 
   const loggedKg = periodQuery.data?.weight?.find((row) => row.date === selectedDate)?.kg ?? null;
   useEffect(() => {
@@ -210,6 +208,49 @@ export function FuelScreen() {
   const remaining = calorieGoal - eaten;
   const caloriePercent = clampPercent((eaten / Math.max(calorieGoal, 1)) * 100);
   const waterPercent = clampPercent((glasses / Math.max(waterGoal, 1)) * 100);
+  const stepsTotal = (stepsRow?.deviceCount ?? 0) + (stepsRow?.extraSteps ?? 0);
+  const formatCount = (value: number) => value.toLocaleString(language);
+  const summaryItems: DaySummaryItem[] = [
+    {
+      key: 'calories',
+      icon: 'flame-outline',
+      label: t('fuel.caloriesTitle'),
+      value: formatCount(eaten),
+      sub: `/ ${formatCount(calorieGoal)} ${t('fuel.kcal')}`,
+      percent: caloriePercent,
+      over: overeating,
+      onPress: () => scrollToCard('calories'),
+    },
+    {
+      key: 'water',
+      icon: 'water-outline',
+      label: t('fuel.waterTitle'),
+      value: String(glasses),
+      sub: `/ ${waterGoal} ${t('fuel.glasses')}`,
+      percent: waterPercent,
+      done: glasses >= waterGoal,
+      onPress: () => scrollToCard('water'),
+    },
+    {
+      key: 'steps',
+      icon: 'footsteps-outline',
+      label: t('fuel.stepsTitle'),
+      value: formatCount(stepsTotal),
+      sub: `/ ${formatCount(stepsGoal)}`,
+      percent: stepsDone ? 100 : clampPercent((stepsTotal / Math.max(stepsGoal, 1)) * 100),
+      done: stepsDone,
+      onPress: () => scrollToCard('steps'),
+    },
+    {
+      key: 'weight',
+      icon: 'scale-outline',
+      label: t('fuel.weightTitle'),
+      value: dayWeight == null ? '—' : formatKg(dayWeight),
+      sub: weightGoal == null ? t('fuel.kg') : `${t('fuel.kg')} → ${formatKg(weightGoal)}`,
+      percent: null,
+      onPress: () => scrollToCard('weight'),
+    },
+  ];
 
   const calendarDays: CalendarDaySummary[] = useMemo(() => {
     const fromApi = periodQuery.data?.days;
@@ -257,46 +298,19 @@ export function FuelScreen() {
     }
   };
 
-  const onSaveCalorieGoal = async () => {
-    setFormError(null);
-    const next = Number(calorieGoalInput);
-    if (!Number.isFinite(next) || next < 500) {
-      setFormError(t('fuel.errors.calorieGoal'));
-      return;
-    }
+  const onSaveGoals = async (patch: GoalsPatch) => {
+    setGoalsError(null);
     try {
-      await updateSettings.mutateAsync({ calorieGoal: Math.round(next) });
+      await updateSettings.mutateAsync(patch);
+      setGoalsOpen(false);
     } catch (caught) {
-      setFormError(mapAuthError(caught, t));
+      setGoalsError(mapAuthError(caught, t));
     }
   };
 
-  const onSaveWaterGoal = async () => {
-    setFormError(null);
-    const next = Number(waterGoalInput);
-    if (!Number.isFinite(next) || next < 1) {
-      setFormError(t('fuel.errors.waterGoal'));
-      return;
-    }
-    try {
-      await updateSettings.mutateAsync({ waterGoal: Math.round(next) });
-    } catch (caught) {
-      setFormError(mapAuthError(caught, t));
-    }
-  };
-
-  const onSaveStepsGoal = async () => {
-    setFormError(null);
-    const next = Number(stepsGoalInput);
-    if (!Number.isFinite(next) || next < 1000 || next > 100000) {
-      setFormError(t('fuel.errors.stepsGoal'));
-      return;
-    }
-    try {
-      await updateSettings.mutateAsync({ stepsGoal: Math.round(next) });
-    } catch (caught) {
-      setFormError(mapAuthError(caught, t));
-    }
+  const openGoals = () => {
+    setGoalsError(null);
+    setGoalsOpen(true);
   };
 
   const onStepsChange = async (date: string, done: boolean) => {
@@ -399,8 +413,6 @@ export function FuelScreen() {
     setFormError(null);
     try {
       await updateSettings.mutateAsync({ calorieGoal: calories, weightGoal: targetWeightKg });
-      setCalorieGoalInput(String(calories));
-      setWeightGoalInput(formatKg(targetWeightKg));
       setHelperOpen(false);
     } catch (caught) {
       setFormError(mapAuthError(caught, t));
@@ -426,20 +438,6 @@ export function FuelScreen() {
         },
       },
     ]);
-  };
-
-  const onSaveWeightGoal = async () => {
-    setFormError(null);
-    const next = parseKg(weightGoalInput);
-    if (next == null) {
-      setFormError(t('fuel.errors.weightGoal'));
-      return;
-    }
-    try {
-      await updateSettings.mutateAsync({ weightGoal: next });
-    } catch (caught) {
-      setFormError(mapAuthError(caught, t));
-    }
   };
 
   const onSaveWeight = async () => {
@@ -481,7 +479,10 @@ export function FuelScreen() {
         <SectionScrollView
           ref={scrollRef}
           contentInsetAdjustmentBehavior="automatic"
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[
+            styles.content,
+            centeredContent(layout, layout.isWide ? WIDE_CONTENT_MAX_WIDTH : undefined),
+          ]}
           keyboardShouldPersistTaps="handled"
           refreshControl={
             <PullRefreshControl
@@ -521,10 +522,24 @@ export function FuelScreen() {
               {t('fuel.dayTitle', { date: formatDate(selectedDate, language) })}
             </Text>
             {overeating ? <Badge tone="danger" label={t('fuel.overeating')} /> : null}
+            <Pressable
+              accessibilityRole="button"
+              hitSlop={8}
+              onPress={openGoals}
+              style={[styles.goalsButton, { borderColor: colors.line, backgroundColor: colors.panel }]}
+            >
+              <AppIcon name="create-outline" size={15} color={colors.brand} />
+              <Text style={[styles.goalsButtonText, { color: colors.ink }]}>{t('fuel.goalsOpen')}</Text>
+            </Pressable>
           </View>
 
-          <View style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-            <Text style={[styles.cardTitle, { color: colors.ink }]}>{t('fuel.caloriesTitle')}</Text>
+          <DaySummary items={summaryItems} wide={layout.isTablet} />
+
+          <View
+            onLayout={(event) => (cardY.current.calories = event.nativeEvent.layout.y)}
+            style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
+          >
+            <CardHeader icon="flame-outline" title={t('fuel.caloriesTitle')} />
             <View style={styles.stats}>
               <Stat label={t('fuel.statEaten')} value={`${eaten} ${t('fuel.kcal')}`} />
               <Stat label={t('fuel.statGoal')} value={`${calorieGoal} ${t('fuel.kcal')}`} />
@@ -724,141 +739,98 @@ export function FuelScreen() {
               ))
             )}
 
-            <Text style={[styles.label, { color: colors.muted }]}>{t('fuel.calorieGoal')}</Text>
-            <TextInput
-              keyboardType="number-pad"
-              style={[
-                styles.input,
-                { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-              ]}
-              value={calorieGoalInput}
-              onChangeText={setCalorieGoalInput}
-            />
-            <AppButton
-              label={t('common.save')}
-              loading={updateSettings.isPending}
-              onPress={() => void onSaveCalorieGoal()}
-            />
-            <AppButton
-              variant="secondary"
-              label={t('fuel.helper.open')}
-              onPress={() => setHelperOpen(true)}
-            />
-            <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.helper.openHint')}</Text>
           </View>
 
-          <View style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-            <Text style={[styles.cardTitle, { color: colors.ink }]}>{t('fuel.waterTitle')}</Text>
-            <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.waterHint')}</Text>
-            <Text style={[styles.label, { color: colors.muted }]}>{t('fuel.waterGoal')}</Text>
-            <TextInput
-              keyboardType="number-pad"
-              style={[
-                styles.input,
-                { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-              ]}
-              value={waterGoalInput}
-              onChangeText={setWaterGoalInput}
-            />
-            <AppButton
-              label={t('common.save')}
-              loading={updateSettings.isPending}
-              onPress={() => void onSaveWaterGoal()}
-            />
-
-            <View style={styles.progressRow}>
-              <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.waterProgress')}</Text>
-              <Text style={[styles.progressValue, { color: colors.ink }]}>
-                {glasses} / {waterGoal} {t('fuel.glasses')}
-              </Text>
-            </View>
-            <View style={[styles.barTrack, { backgroundColor: colors.line }]}>
-              <View style={[styles.barFill, { backgroundColor: colors.brand, width: `${waterPercent}%` }]} />
-            </View>
-
-            <WaterGlasses
-              glasses={glasses}
-              goal={waterGoal}
-              // Not blocked while saving: taps show at once and are queued (useSetWater).
-              onChange={(next) => void onWaterChange(next)}
-            />
-
-            <View style={[styles.divider, { backgroundColor: colors.line }]} />
-            <Text style={[styles.cardTitle, { color: colors.ink }]}>{t('fuel.stepsTitle')}</Text>
-            <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.stepsHint')}</Text>
-            <Text style={[styles.label, { color: colors.muted }]}>{t('fuel.stepsGoal')}</Text>
-            <TextInput
-              keyboardType="number-pad"
-              style={[
-                styles.input,
-                { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-              ]}
-              value={stepsGoalInput}
-              onChangeText={setStepsGoalInput}
-            />
-            <AppButton
-              label={t('common.save')}
-              loading={updateSettings.isPending}
-              onPress={() => void onSaveStepsGoal()}
-            />
-            <StepsAutoToggle />
-            {!stepsLocked ? (
-              <StepsProgress
-                key={selectedDate}
-                goal={stepsGoal}
-                deviceCount={stepsRow?.deviceCount ?? null}
-                extraSteps={stepsRow?.extraSteps ?? 0}
-                disabled={setSteps.isPending}
-                onSetExtra={(extraSteps) => void onExtraStepsChange(selectedDate, extraSteps)}
+          <View
+            onLayout={(event) => (cardY.current.water = event.nativeEvent.layout.y)}
+            style={[styles.pair, layout.isWide && styles.pairWide]}
+          >
+            <View style={[styles.card, layout.isWide && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+              <CardHeader icon="water-outline" title={t('fuel.waterTitle')} />
+              <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.waterHint')}</Text>
+              <View style={styles.progressRow}>
+                <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.waterProgress')}</Text>
+                <Text style={[styles.progressValue, { color: colors.ink }]}>
+                  {glasses} / {waterGoal} {t('fuel.glasses')}
+                </Text>
+              </View>
+              <View style={[styles.barTrack, { backgroundColor: colors.line }]}>
+                <View style={[styles.barFill, { backgroundColor: colors.brand, width: `${waterPercent}%` }]} />
+              </View>
+              <WaterGlasses
+                glasses={glasses}
+                goal={waterGoal}
+                // Not blocked while saving: taps show at once and are queued (useSetWater).
+                onChange={(next) => void onWaterChange(next)}
               />
-            ) : null}
-            <StepsCheck
-              done={stepsDone}
-              goal={stepsGoal}
-              disabled={setSteps.isPending || stepsLocked || stepsByCount}
-              label={t('fuel.stepsCheck')}
-              hint={stepsByCount ? t('fuel.stepsAutoMet') : t('fuel.stepsGoal')}
-              onChange={(done) => void onStepsChange(selectedDate, done)}
-            />
-            <View style={styles.progressRow}>
-              <Text style={[styles.muted, { color: colors.muted }]}>
-                {viewingCurrentMonth
-                  ? t('fuel.stepsDayOfMonth', { day: Number(today.slice(8, 10)), days: daysInMonth })
-                  : t('fuel.stepsMonthLength', { days: daysInMonth })}
-              </Text>
-              <Text style={[styles.progressValue, { color: colors.ink }]}>
-                {t('fuel.stepsMarked', { count: stepsDoneDates.size })}
-              </Text>
             </View>
-            <StepsMonthGrid
-              year={year}
-              month={month}
-              today={today}
-              doneDates={stepsDoneDates}
-              lockedDates={stepsCountDates}
-              disabled={setSteps.isPending}
-              onToggle={(date, done) => void onStepsChange(date, done)}
-            />
+
+            <View
+              // y inside the pair (0 when side by side); scrollToCard adds the pair's own top.
+              onLayout={(event) => (cardY.current.stepsOffset = event.nativeEvent.layout.y)}
+              style={[styles.card, layout.isWide && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}
+            >
+              <CardHeader icon="footsteps-outline" title={t('fuel.stepsTitle')} />
+              <StepsAutoToggle />
+              {!stepsLocked ? (
+                <StepsProgress
+                  key={selectedDate}
+                  goal={stepsGoal}
+                  deviceCount={stepsRow?.deviceCount ?? null}
+                  extraSteps={stepsRow?.extraSteps ?? 0}
+                  disabled={setSteps.isPending}
+                  onSetExtra={(extraSteps) => void onExtraStepsChange(selectedDate, extraSteps)}
+                />
+              ) : null}
+              <StepsCheck
+                done={stepsDone}
+                goal={stepsGoal}
+                disabled={setSteps.isPending || stepsLocked || stepsByCount}
+                label={t('fuel.stepsCheck')}
+                hint={stepsByCount ? t('fuel.stepsAutoMet') : t('fuel.stepsGoal')}
+                onChange={(done) => void onStepsChange(selectedDate, done)}
+              />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ expanded: stepsMonthOpen }}
+                onPress={() => setStepsMonthOpen((open) => !open)}
+                style={[styles.monthToggle, { borderColor: colors.line }]}
+              >
+                <View style={styles.monthToggleCopy}>
+                  <Text style={[styles.progressValue, { color: colors.ink }]}>
+                    {t('fuel.stepsMarked', { count: stepsDoneDates.size })}
+                  </Text>
+                  <Text style={[styles.muted, { color: colors.muted }]}>
+                    {viewingCurrentMonth
+                      ? t('fuel.stepsDayOfMonth', { day: Number(today.slice(8, 10)), days: daysInMonth })
+                      : t('fuel.stepsMonthLength', { days: daysInMonth })}
+                  </Text>
+                </View>
+                <Text style={[styles.monthToggleLabel, { color: colors.brand }]}>
+                  {stepsMonthOpen ? t('fuel.stepsMonthHide') : t('fuel.stepsMonthShow')}
+                </Text>
+                <AppIcon name={stepsMonthOpen ? 'chevron-up' : 'chevron-down'} size={16} color={colors.brand} />
+              </Pressable>
+              {stepsMonthOpen ? (
+                <StepsMonthGrid
+                  year={year}
+                  month={month}
+                  today={today}
+                  doneDates={stepsDoneDates}
+                  lockedDates={stepsCountDates}
+                  disabled={setSteps.isPending}
+                  onToggle={(date, done) => void onStepsChange(date, done)}
+                />
+              ) : null}
+            </View>
           </View>
 
-          <View style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-            <Text style={[styles.cardTitle, { color: colors.ink }]}>{t('fuel.weightTitle')}</Text>
+          <View
+            onLayout={(event) => (cardY.current.weight = event.nativeEvent.layout.y)}
+            style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
+          >
+            <CardHeader icon="scale-outline" title={t('fuel.weightTitle')} />
             <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.weightGuide')}</Text>
-            <Text style={[styles.label, { color: colors.muted }]}>{t('fuel.weightGoal')}</Text>
-            <TextInput
-              keyboardType="decimal-pad"
-              style={[
-                styles.input,
-                { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-              ]}
-              value={weightGoalInput}
-              onChangeText={setWeightGoalInput}
-            />
-            <AppButton
-              label={t('common.save')}
-              loading={updateSettings.isPending}
-              onPress={() => void onSaveWeightGoal()}
-            />
 
             <View style={styles.stats}>
               <Stat
@@ -928,6 +900,19 @@ export function FuelScreen() {
         </SectionScrollView>
       </KeyboardAvoidingView>
 
+      <NutritionGoalsSheet
+        visible={goalsOpen}
+        settings={settings}
+        saving={updateSettings.isPending}
+        error={goalsError}
+        onClose={() => setGoalsOpen(false)}
+        onSave={(patch) => void onSaveGoals(patch)}
+        onOpenHelper={() => {
+          setGoalsOpen(false);
+          setHelperOpen(true);
+        }}
+      />
+
       <CalorieHelperModal
         visible={helperOpen}
         settings={settings}
@@ -937,6 +922,18 @@ export function FuelScreen() {
         onApply={(calories, targetWeightKg) => void onApplyHelper(calories, targetWeightKg)}
       />
     </SafeAreaView>
+  );
+}
+
+function CardHeader({ icon, title }: { icon: AppIconName; title: string }) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.cardHeader}>
+      <View style={[styles.cardIcon, { backgroundColor: `${colors.brand}1f` }]}>
+        <AppIcon name={icon} size={17} color={colors.brand} />
+      </View>
+      <Text style={[styles.cardTitle, { color: colors.ink }]}>{title}</Text>
+    </View>
   );
 }
 
@@ -967,7 +964,31 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: 14,
   },
-  cardTitle: { fontSize: 16, fontFamily: fonts.bold },
+  cardTitle: { flex: 1, fontSize: 16, fontFamily: fonts.bold },
+  cardHeader: { alignItems: 'center', flexDirection: 'row', gap: 10 },
+  cardIcon: { alignItems: 'center', borderRadius: 10, height: 30, justifyContent: 'center', width: 30 },
+  goalsButton: {
+    alignItems: 'center',
+    borderRadius: 999,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 6,
+    minHeight: 34,
+    paddingHorizontal: 12,
+  },
+  goalsButtonText: { fontFamily: fonts.semibold, fontSize: 13 },
+  pair: { gap: 12 },
+  pairWide: { alignItems: 'flex-start', flexDirection: 'row' },
+  pairCard: { flex: 1 },
+  monthToggle: {
+    alignItems: 'center',
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    gap: 8,
+    paddingTop: 10,
+  },
+  monthToggleCopy: { flex: 1, gap: 2 },
+  monthToggleLabel: { fontFamily: fonts.semibold, fontSize: 13 },
   sectionTitle: { fontSize: 15, fontFamily: fonts.bold, marginTop: 4 },
   label: { fontSize: 13, fontFamily: fonts.semibold },
   muted: { fontFamily: fonts.regular, fontSize: 13 },

@@ -1204,7 +1204,14 @@
         "activityGuidelines": "Empfehlungen zur körperlichen Aktivität",
         "steps": "Tägliche Schritte und Gesundheit"
       }
-    }
+    },
+    "goalsOpen": "Ziele",
+    "goalsTitle": "Tagesziele",
+    "goalsSubtitle": "Einmal festlegen — jederzeit änderbar.",
+    "goalsSave": "Ziele speichern",
+    "goalsWeightOptional": "Das Gewichtsziel kann leer bleiben.",
+    "stepsMonthShow": "Monat zeigen",
+    "stepsMonthHide": "Monat ausblenden"
   },
   "dashboard": {
     "welcome": "Hallo, {{name}}",

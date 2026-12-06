@@ -1204,7 +1204,14 @@
         "activityGuidelines": "Рекомендации по физической активности",
         "steps": "Шаги в день и здоровье"
       }
-    }
+    },
+    "goalsOpen": "Цели",
+    "goalsTitle": "Цели на день",
+    "goalsSubtitle": "Задайте один раз — поменять можно в любой момент.",
+    "goalsSave": "Сохранить цели",
+    "goalsWeightOptional": "Цель по весу можно оставить пустой.",
+    "stepsMonthShow": "Показать месяц",
+    "stepsMonthHide": "Скрыть месяц"
   },
   "dashboard": {
     "welcome": "Привет, {{name}}",

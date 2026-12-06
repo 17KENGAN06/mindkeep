@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,9 @@ import { useAuth } from '../../features/auth/useAuth';
 import { useTheme } from '../../features/theme/useTheme';
 import { fonts } from '../../config/fonts';
 import { useLayout } from '../../components/layout';
+import { AppIcon } from '../../components/AppIcon';
+import { getStepSourceStatus, requestStepAccess } from '../../features/steps/stepSource';
+import { setStepAutoEnabled } from '../../features/steps/stepSync';
 
 /** Tablets: the steps keep a readable column in the middle of the screen. */
 const TABLET_COLUMN = 600;
@@ -22,6 +25,12 @@ export function OnboardingScreen() {
   const [step, setStep] = useState(-1);
   const [picked, setPicked] = useState<AppModule[]>([]);
   const [macros, setMacros] = useState(false);
+  // Automatic step counting is offered only where this phone can count steps.
+  const [stepsAuto, setStepsAuto] = useState(false);
+  const [stepsAvailable, setStepsAvailable] = useState(false);
+  useEffect(() => {
+    void getStepSourceStatus().then((status) => setStepsAvailable(status === 'available'));
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const total = APP_MODULES.length;
@@ -33,7 +42,10 @@ export function OnboardingScreen() {
   const choose = (want: boolean) => {
     if (!module) return;
     setError(null);
-    if (module === 'nutrition' && !want) setMacros(false);
+    if (module === 'nutrition' && !want) {
+      setMacros(false);
+      setStepsAuto(false);
+    }
     setPicked((current) => {
       const next = current.filter((item) => item !== module);
       return want ? [...next, module] : next;
@@ -49,6 +61,11 @@ export function OnboardingScreen() {
     setBusy(true);
     setError(null);
     try {
+      // The system prompt shows here, right after the user chose it — not later out of the blue.
+      if (stepsAuto && picked.includes('nutrition')) {
+        const access = await requestStepAccess();
+        if (access === 'granted') await setStepAutoEnabled(true);
+      }
       await completeOnboarding(picked, picked.includes('nutrition') ? macros : undefined);
     } catch (caught) {
       setError(mapAuthError(caught, t));
@@ -136,6 +153,35 @@ export function OnboardingScreen() {
               </View>
             </Pressable>
           ) : null}
+          {module === 'nutrition' && stepsAvailable ? (
+            <Pressable
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: stepsAuto }}
+              onPress={() => setStepsAuto((value) => !value)}
+              style={[styles.sub, { borderColor: stepsAuto ? colors.brand : colors.line }]}
+            >
+              <View
+                style={[
+                  styles.subCheck,
+                  styles.subCheckIcon,
+                  {
+                    borderColor: stepsAuto ? colors.brand : colors.line,
+                    backgroundColor: stepsAuto ? colors.brand : 'transparent',
+                  },
+                ]}
+              >
+                {stepsAuto ? <AppIcon name="checkmark" size={14} color={colors.onBrand} /> : null}
+              </View>
+              <View style={styles.subCopy}>
+                <Text style={[styles.subTitle, { color: colors.ink }]}>
+                  {t('onboarding.nutritionSteps.title')}
+                </Text>
+                <Text style={[styles.subText, { color: colors.muted }]}>
+                  {t('onboarding.nutritionSteps.text')}
+                </Text>
+              </View>
+            </Pressable>
+          ) : null}
           <View style={styles.actions}>
             <AppButton size="large" label={t('onboarding.wantThis')} onPress={() => choose(true)} />
             <AppButton
@@ -211,6 +257,7 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   subCheck: { borderRadius: 6, borderWidth: 1, height: 20, marginTop: 2, width: 20 },
+  subCheckIcon: { alignItems: 'center', justifyContent: 'center' },
   subCopy: { flex: 1 },
   subTitle: { fontSize: 15, fontFamily: fonts.bold },
   subText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, marginTop: 4 },

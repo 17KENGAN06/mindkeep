@@ -1204,7 +1204,14 @@
         "activityGuidelines": "Zalecenia dotyczące aktywności fizycznej",
         "steps": "Kroki dziennie a zdrowie"
       }
-    }
+    },
+    "goalsOpen": "Cele",
+    "goalsTitle": "Cele na dzień",
+    "goalsSubtitle": "Ustaw raz — zmienisz w każdej chwili.",
+    "goalsSave": "Zapisz cele",
+    "goalsWeightOptional": "Cel wagi może zostać pusty.",
+    "stepsMonthShow": "Pokaż miesiąc",
+    "stepsMonthHide": "Ukryj miesiąc"
   },
   "dashboard": {
     "welcome": "Cześć, {{name}}",

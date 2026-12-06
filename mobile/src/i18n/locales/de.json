@@ -414,7 +414,21 @@
         "activityGuidelines": "Empfehlungen zur körperlichen Aktivität",
         "steps": "Tägliche Schritte und Gesundheit"
       }
-    }
+    },
+    "goalsOpen": "Ziele",
+    "goalsTitle": "Tagesziele",
+    "goalsSubtitle": "Einmal festlegen — jederzeit änderbar.",
+    "goalsSave": "Ziele speichern",
+    "goalsWeightOptional": "Das Gewichtsziel kann leer bleiben.",
+    "stepsMonthShow": "Monat zeigen",
+    "stepsMonthHide": "Monat ausblenden",
+    "stepsNewBadge": "Neu",
+    "stepsPromoTitle": "Schritte zählen sich selbst",
+    "stepsPromoText": "Dein Handy zählt die Schritte, und das Ziel wird automatisch abgehakt, sobald du es erreichst. Ohne Handy gelaufen, etwa auf dem Laufband? Füge diese Schritte hinzu — sie kommen obendrauf.",
+    "stepsPromoEnable": "Einschalten",
+    "stepsPromoLater": "Nicht jetzt",
+    "stepsAutoOn": "Schritte werden automatisch gezählt",
+    "stepsPrivacy": "An unseren Server geht nur die Schrittzahl pro Tag."
   },
   "tasks": {
     "title": "Aufgaben",
@@ -1176,6 +1190,10 @@
     "nutritionMacros": {
       "title": "Auch Eiweiß, Fett und Kohlenhydrate zählen",
       "text": "Fügt drei Grammfelder neben den Kalorien hinzu. Pro füllt sie aus dem Essensfoto. Später in den Einstellungen änderbar."
+    },
+    "nutritionSteps": {
+      "title": "Schritte automatisch zählen",
+      "text": "Dein Handy zählt die Schritte und hakt das Ziel ab. Schritte ohne Handy kannst du von Hand hinzufügen."
     }
   },
   "settings": {

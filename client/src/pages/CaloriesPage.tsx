@@ -1,4 +1,4 @@
-import { Calculator } from 'lucide-react';
+import { ChevronDown, Droplet, Flame, Footprints, Scale, Smartphone, Target, type LucideIcon } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError } from '@/api/client';
@@ -37,7 +37,10 @@ import {
 } from '@/features/nutrition/useNutrition';
 import type { CalendarDaySummary } from '@/types/calendar';
 import { useAccountToday, useTodayRollover } from '@/features/time/useAccountToday';
-import { dateKeyInZone } from '@/utils/date';
+import { dateKeyInZone, formatDateLong } from '@/utils/date';
+import { DaySummary, type DaySummaryItem } from '@/features/nutrition/DaySummary';
+import { NutritionGoalsDialog, type GoalsPatch } from '@/features/nutrition/NutritionGoalsDialog';
+import type { AppLanguage } from '@/i18n';
 
 function formatKg(value: number): string {
   return (Math.round(value * 10) / 10).toFixed(1);
@@ -54,7 +57,8 @@ function yearMonthKey(year: number, month: number) {
 }
 
 export function CaloriesPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = ((i18n.resolvedLanguage ?? i18n.language).split('-')[0] ?? 'en') as AppLanguage;
   const { user } = useAuth();
   const pro = isProAccount(user);
   const { today: accountToday, timeZone, year: accountYear, month: accountMonth } = useAccountToday();
@@ -71,10 +75,9 @@ export function CaloriesPage() {
   const [title, setTitle] = useState('');
   const [kcal, setKcal] = useState('');
   const [mealKind, setMealKind] = useState<MealKind | null>(null);
-  const [calorieGoalInput, setCalorieGoalInput] = useState('');
-  const [waterGoalInput, setWaterGoalInput] = useState('');
-  const [stepsGoalInput, setStepsGoalInput] = useState('');
-  const [weightGoalInput, setWeightGoalInput] = useState('');
+  const [goalsOpen, setGoalsOpen] = useState(false);
+  const [goalsError, setGoalsError] = useState<string | null>(null);
+  const [stepsMonthOpen, setStepsMonthOpen] = useState(false);
   const [weightInput, setWeightInput] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -95,20 +98,6 @@ export function CaloriesPage() {
     if (y !== year || m !== month) {
       setSelectedDate(`${year}-${String(month).padStart(2, '0')}-01`);
     }
-  }
-
-  // Re-seed the goal inputs whenever fresh period data arrives.
-  const [goalsSeededFrom, setGoalsSeededFrom] = useState<typeof periodQuery.data>(undefined);
-  if (periodQuery.data && periodQuery.data !== goalsSeededFrom) {
-    setGoalsSeededFrom(periodQuery.data);
-    setCalorieGoalInput(String(periodQuery.data.settings.calorieGoal));
-    setWaterGoalInput(String(periodQuery.data.settings.waterGoal));
-    setStepsGoalInput(String(periodQuery.data.settings.stepsGoal ?? 10000));
-    setWeightGoalInput(
-      periodQuery.data.settings.weightGoal == null
-        ? ''
-        : formatKg(periodQuery.data.settings.weightGoal),
-    );
   }
 
   // Re-seed the weight input from the logged value when the data or the selected day changes.
@@ -166,6 +155,53 @@ export function CaloriesPage() {
   const caloriePercent = Math.min(100, Math.round((eaten / Math.max(settings.calorieGoal, 1)) * 100));
   const waterPercent = Math.min(100, Math.round((glasses / Math.max(settings.waterGoal, 1)) * 100));
 
+  const stepsTotal = (stepsRow?.deviceCount ?? 0) + (stepsRow?.extraSteps ?? 0);
+  const formatCount = (value: number) => value.toLocaleString(language);
+  const summaryItems: DaySummaryItem[] = [
+    {
+      key: 'calories',
+      icon: Flame,
+      label: t('calories.caloriesTitle'),
+      value: formatCount(eaten),
+      sub: `/ ${formatCount(settings.calorieGoal)} ${t('calories.kcal')}`,
+      percent: caloriePercent,
+      over: overeating,
+      target: 'nutrition-calories',
+    },
+    {
+      key: 'water',
+      icon: Droplet,
+      label: t('calories.waterTitle'),
+      value: String(glasses),
+      sub: `/ ${settings.waterGoal} ${t('calories.glasses')}`,
+      percent: waterPercent,
+      done: glasses >= settings.waterGoal,
+      target: 'nutrition-water',
+    },
+    {
+      key: 'steps',
+      icon: Footprints,
+      label: t('calories.stepsTitle'),
+      value: formatCount(stepsTotal),
+      sub: `/ ${formatCount(stepsGoal)}`,
+      percent: stepsDone ? 100 : Math.min(100, Math.round((stepsTotal / Math.max(stepsGoal, 1)) * 100)),
+      done: stepsDone,
+      target: 'nutrition-steps',
+    },
+    {
+      key: 'weight',
+      icon: Scale,
+      label: t('calories.weightTitle'),
+      value: dayWeight == null ? '—' : formatKg(dayWeight),
+      sub:
+        settings.weightGoal == null
+          ? t('calories.kg')
+          : `${t('calories.kg')} → ${formatKg(settings.weightGoal)}`,
+      percent: null,
+      target: 'nutrition-weight',
+    },
+  ];
+
   const calendarDays: CalendarDaySummary[] = days.map((day) => {
     const marked = day.mealCount > 0 || day.weightKg != null;
     return {
@@ -178,49 +214,19 @@ export function CaloriesPage() {
     };
   });
 
-  const onSaveCalorieGoal = async (event: FormEvent) => {
-    event.preventDefault();
-    setFormError(null);
-    const calorieGoal = Number(calorieGoalInput);
-    if (!Number.isFinite(calorieGoal) || calorieGoal < 500) {
-      setFormError(t('calories.errors.calorieGoal'));
-      return;
-    }
+  const onSaveGoals = async (patch: GoalsPatch) => {
+    setGoalsError(null);
     try {
-      await updateSettings.mutateAsync({ calorieGoal });
+      await updateSettings.mutateAsync(patch);
+      setGoalsOpen(false);
     } catch {
-      setFormError(t('auth.errors.generic'));
+      setGoalsError(t('auth.errors.generic'));
     }
   };
 
-  const onSaveWaterGoal = async (event: FormEvent) => {
-    event.preventDefault();
-    setFormError(null);
-    const waterGoal = Number(waterGoalInput);
-    if (!Number.isFinite(waterGoal) || waterGoal < 1) {
-      setFormError(t('calories.errors.waterGoal'));
-      return;
-    }
-    try {
-      await updateSettings.mutateAsync({ waterGoal });
-    } catch {
-      setFormError(t('auth.errors.generic'));
-    }
-  };
-
-  const onSaveStepsGoal = async (event: FormEvent) => {
-    event.preventDefault();
-    setFormError(null);
-    const next = Number(stepsGoalInput);
-    if (!Number.isFinite(next) || next < 1000 || next > 100000) {
-      setFormError(t('calories.errors.stepsGoal'));
-      return;
-    }
-    try {
-      await updateSettings.mutateAsync({ stepsGoal: Math.round(next) });
-    } catch {
-      setFormError(t('auth.errors.generic'));
-    }
+  const openGoals = () => {
+    setGoalsError(null);
+    setGoalsOpen(true);
   };
 
   const onAddMeal = async (event: FormEvent) => {
@@ -276,8 +282,6 @@ export function CaloriesPage() {
     setFormError(null);
     try {
       await updateSettings.mutateAsync({ calorieGoal: calories, weightGoal: targetWeightKg });
-      setCalorieGoalInput(String(calories));
-      setWeightGoalInput(formatKg(targetWeightKg));
       setHelperOpen(false);
     } catch {
       setFormError(t('auth.errors.generic'));
@@ -293,21 +297,6 @@ export function CaloriesPage() {
       setFormError(t('auth.errors.generic'));
     } finally {
       setBusyId(null);
-    }
-  };
-
-  const onSaveWeightGoal = async (event: FormEvent) => {
-    event.preventDefault();
-    setFormError(null);
-    const weightGoal = parseKg(weightGoalInput);
-    if (weightGoal == null) {
-      setFormError(t('calories.errors.weightGoal'));
-      return;
-    }
-    try {
-      await updateSettings.mutateAsync({ weightGoal });
-    } catch {
-      setFormError(t('auth.errors.generic'));
     }
   };
 
@@ -384,45 +373,27 @@ export function CaloriesPage() {
         onSelectDate={setSelectedDate}
       />
 
-      <section className="space-y-3">
+      <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold text-ink">
-            {t('calories.dayTitle', { date: selectedDate })}
-          </h2>
-          {overeating ? <Badge tone="danger">{t('calories.overeating')}</Badge> : null}
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <h2 className="text-lg font-semibold text-ink">
+              {t('calories.dayTitle', { date: formatDateLong(selectedDate, language) })}
+            </h2>
+            {overeating ? <Badge tone="danger">{t('calories.overeating')}</Badge> : null}
+          </div>
+          <Button type="button" variant="secondary" size="sm" onClick={openGoals}>
+            <Target className="h-4 w-4 text-brand-500" aria-hidden />
+            {t('calories.goalsOpen')}
+          </Button>
         </div>
 
-        <div className="grid gap-4 xl:grid-cols-2">
-          <section className="space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
-            <h3 className="text-base font-semibold text-ink">{t('calories.caloriesTitle')}</h3>
+        <DaySummary items={summaryItems} />
 
-            <form className="flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={(event) => void onSaveCalorieGoal(event)}>
-              <Input
-                label={t('calories.calorieGoal')}
-                type="number"
-                min="500"
-                max="10000"
-                value={calorieGoalInput}
-                onChange={(event) => setCalorieGoalInput(event.target.value)}
-              />
-              <Button type="submit" isLoading={updateSettings.isPending} className="w-full sm:w-auto">
-                {t('calories.saveGoals')}
-              </Button>
-            </form>
+        <div className="grid items-start gap-4 xl:grid-cols-2">
+          <section id="nutrition-calories" className="scroll-mt-24 space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+            <CardTitle icon={Flame} title={t('calories.caloriesTitle')} />
 
-            <div>
-              <button
-                type="button"
-                className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-brand-700 ring-1 ring-line/70 transition touch-manipulation hover:bg-brand-50 hover:ring-brand-400"
-                onClick={() => setHelperOpen(true)}
-              >
-                <Calculator className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                {t('calories.helper.open')}
-              </button>
-              <p className="mt-2 text-xs text-muted">{t('calories.helper.openHint')}</p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {[
                 { label: t('calories.statEaten'), value: `${eaten} ${t('calories.kcal')}` },
                 { label: t('calories.statGoal'), value: `${settings.calorieGoal} ${t('calories.kcal')}` },
@@ -431,8 +402,8 @@ export function CaloriesPage() {
                   value: `${Math.abs(remaining)} ${t('calories.kcal')}`,
                 },
               ].map((card) => (
-                <div key={card.label} className="rounded-2xl bg-brand-50/40 p-3 ring-1 ring-line">
-                  <p className="text-[11px] font-medium tracking-wide text-muted uppercase">{card.label}</p>
+                <div key={card.label} className="min-w-0 rounded-2xl bg-brand-50/40 p-3 ring-1 ring-line">
+                  <p className="truncate text-[11px] font-medium tracking-wide text-muted uppercase">{card.label}</p>
                   <p className="mt-1 text-sm font-semibold text-ink sm:text-base">{card.value}</p>
                 </div>
               ))}
@@ -478,7 +449,7 @@ export function CaloriesPage() {
               )}
             </div>
 
-            <div>
+            <div className="border-t border-line pt-4">
               <h4 className="text-sm font-semibold text-ink">{t('calories.addMeal')}</h4>
               <div className="mt-3">
                 <FoodScanMeal date={selectedDate} macrosEnabled={macrosEnabled} />
@@ -534,72 +505,38 @@ export function CaloriesPage() {
             </ul>
           </section>
 
-          <section className="space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
-            <div>
-              <h3 className="text-base font-semibold text-ink">{t('calories.waterTitle')}</h3>
-              <p className="mt-1 text-sm text-muted">{t('calories.waterHint')}</p>
-            </div>
-
-            <form className="flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={(event) => void onSaveWaterGoal(event)}>
-              <Input
-                label={t('calories.waterGoal')}
-                type="number"
-                min="1"
-                max="20"
-                value={waterGoalInput}
-                onChange={(event) => setWaterGoalInput(event.target.value)}
-              />
-              <Button type="submit" isLoading={updateSettings.isPending} className="w-full sm:w-auto">
-                {t('calories.saveGoals')}
-              </Button>
-            </form>
-
-            <div>
-              <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="text-muted">{t('calories.waterProgress')}</span>
-                <span className="font-semibold text-ink">
-                  {glasses} / {settings.waterGoal} {t('calories.glasses')}
-                </span>
-              </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-line/70">
-                <div className="h-full rounded-full bg-brand-500" style={{ width: `${waterPercent}%` }} />
-              </div>
-            </div>
-
-            <WaterGlasses
-              glasses={glasses}
-              goal={settings.waterGoal}
-              disabled={setWater.isPending}
-              onChange={(next) => void onWaterChange(next)}
-            />
-
-            <div className="space-y-3 border-t border-line pt-4">
+          {/* Tablets: water and steps side by side; desktop: stacked next to calories. */}
+          <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-1">
+            <section id="nutrition-water" className="scroll-mt-24 space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+              <CardTitle icon={Droplet} title={t('calories.waterTitle')} hint={t('calories.waterHint')} />
               <div>
-                <h3 className="text-base font-semibold text-ink">{t('calories.stepsTitle')}</h3>
-                <p className="mt-1 text-sm text-muted">{t('calories.stepsHint')}</p>
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="text-muted">{t('calories.waterProgress')}</span>
+                  <span className="font-semibold text-ink">
+                    {glasses} / {settings.waterGoal} {t('calories.glasses')}
+                  </span>
+                </div>
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-line/70">
+                  <div className="h-full rounded-full bg-brand-500" style={{ width: `${waterPercent}%` }} />
+                </div>
               </div>
+              <WaterGlasses
+                glasses={glasses}
+                goal={settings.waterGoal}
+                disabled={setWater.isPending}
+                onChange={(next) => void onWaterChange(next)}
+              />
+            </section>
 
-              <form onSubmit={(event) => void onSaveStepsGoal(event)}>
-                <Input
-                  id="steps-goal"
-                  label={t('calories.stepsGoal')}
-                  type="number"
-                  min="1000"
-                  max="100000"
-                  step="500"
-                  value={stepsGoalInput}
-                  onChange={(event) => setStepsGoalInput(event.target.value)}
-                  action={
-                    <Button type="submit" isLoading={updateSettings.isPending} className="w-full sm:!w-44">
-                      {t('calories.saveGoals')}
-                    </Button>
-                  }
-                />
-              </form>
+            <section id="nutrition-steps" className="scroll-mt-24 space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+              <CardTitle icon={Footprints} title={t('calories.stepsTitle')} />
 
-              <div className="rounded-2xl bg-brand-500/10 px-3 py-2.5 ring-1 ring-brand-400/30">
-                <p className="text-sm text-ink">{t('calories.stepsAppOnly')}</p>
-                <StoreBadges placement="steps" className="mt-2.5" />
+              <div className="flex items-start gap-3 rounded-2xl bg-brand-500/10 p-3 ring-1 ring-brand-400/30">
+                <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" aria-hidden />
+                <div className="min-w-0">
+                  <p className="text-sm text-ink">{t('calories.stepsAppOnly')}</p>
+                  <StoreBadges placement="steps" className="mt-2.5" />
+                </div>
               </div>
 
               {!stepsLocked ? (
@@ -622,54 +559,53 @@ export function CaloriesPage() {
                 onChange={(done) => void onStepsChange(selectedDate, done)}
               />
 
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-muted">
-                    {viewingCurrentMonth
-                      ? t('calories.stepsDayOfMonth', { day: todayDay, days: daysInMonth })
-                      : t('calories.stepsMonthLength', { days: daysInMonth })}
+              <div className="border-t border-line pt-3">
+                <button
+                  type="button"
+                  aria-expanded={stepsMonthOpen}
+                  aria-controls="steps-month"
+                  className="flex w-full items-center gap-3 rounded-xl text-left touch-manipulation"
+                  onClick={() => setStepsMonthOpen((value) => !value)}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold tabular-nums text-ink">
+                      {t('calories.stepsMarked', { count: stepsMonthDone })}
+                    </span>
+                    <span className="block text-xs text-muted">
+                      {viewingCurrentMonth
+                        ? t('calories.stepsDayOfMonth', { day: todayDay, days: daysInMonth })
+                        : t('calories.stepsMonthLength', { days: daysInMonth })}
+                    </span>
                   </span>
-                  <span className="font-semibold tabular-nums text-ink">
-                    {t('calories.stepsMarked', { count: stepsMonthDone })}
+                  <span className="text-sm font-semibold text-brand-500">
+                    {stepsMonthOpen ? t('calories.stepsMonthHide') : t('calories.stepsMonthShow')}
                   </span>
-                </div>
-                <StepsMonthGrid
-                  year={year}
-                  month={month}
-                  today={todayKey}
-                  startedOn={joinKey}
-                  doneDates={stepsDoneDates}
-                  lockedDates={stepsCountDates}
-                  disabled={setSteps.isPending}
-                  onToggle={(date, done) => void onStepsChange(date, done)}
-                />
+                  <ChevronDown
+                    className={`h-4 w-4 text-brand-500 transition ${stepsMonthOpen ? 'rotate-180' : ''}`}
+                    aria-hidden
+                  />
+                </button>
+                {stepsMonthOpen ? (
+                  <div id="steps-month" className="mt-3">
+                    <StepsMonthGrid
+                      year={year}
+                      month={month}
+                      today={todayKey}
+                      startedOn={joinKey}
+                      doneDates={stepsDoneDates}
+                      lockedDates={stepsCountDates}
+                      disabled={setSteps.isPending}
+                      onToggle={(date, done) => void onStepsChange(date, done)}
+                    />
+                  </div>
+                ) : null}
               </div>
-            </div>
-          </section>
+            </section>
+          </div>
         </div>
 
-        <section className="space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
-          <div>
-            <h3 className="text-base font-semibold text-ink">{t('calories.weightTitle')}</h3>
-            <p className="mt-1 max-w-xl text-sm text-muted">{t('calories.weightGuide')}</p>
-          </div>
-
-          <form className="max-w-xl" onSubmit={(event) => void onSaveWeightGoal(event)}>
-            <Input
-              label={t('calories.weightGoal')}
-              type="text"
-              inputMode="decimal"
-              autoComplete="off"
-              value={weightGoalInput}
-              onChange={(event) => setWeightGoalInput(event.target.value)}
-              hint={t('calories.weightDecimalHint')}
-              action={
-                <Button type="submit" isLoading={updateSettings.isPending} className="w-full sm:!w-44">
-                  {t('calories.saveGoals')}
-                </Button>
-              }
-            />
-          </form>
+        <section id="nutrition-weight" className="scroll-mt-24 space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+          <CardTitle icon={Scale} title={t('calories.weightTitle')} hint={t('calories.weightGuide')} />
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
@@ -702,8 +638,8 @@ export function CaloriesPage() {
                 };
               })(),
             ].map((card) => (
-              <div key={card.label} className="rounded-2xl bg-brand-50/40 p-3 ring-1 ring-line">
-                <p className="text-[11px] font-medium tracking-wide text-muted uppercase">{card.label}</p>
+              <div key={card.label} className="min-w-0 rounded-2xl bg-brand-50/40 p-3 ring-1 ring-line">
+                <p className="truncate text-[11px] font-medium tracking-wide text-muted uppercase">{card.label}</p>
                 <p className="mt-1 text-sm font-semibold text-ink sm:text-base">{card.value}</p>
               </div>
             ))}
@@ -742,6 +678,19 @@ export function CaloriesPage() {
 
       <NutritionSourcesSection />
 
+      <NutritionGoalsDialog
+        open={goalsOpen}
+        settings={settings}
+        saving={updateSettings.isPending}
+        error={goalsError}
+        onClose={() => setGoalsOpen(false)}
+        onSave={(patch) => void onSaveGoals(patch)}
+        onOpenHelper={() => {
+          setGoalsOpen(false);
+          setHelperOpen(true);
+        }}
+      />
+
       <CalorieHelperDialog
         open={helperOpen}
         settings={settings}
@@ -750,6 +699,20 @@ export function CaloriesPage() {
         onClose={() => setHelperOpen(false)}
         onApply={(calories, targetWeightKg) => void onApplyHelper(calories, targetWeightKg)}
       />
+    </div>
+  );
+}
+
+function CardTitle({ icon: Icon, title, hint }: { icon: LucideIcon; title: string; hint?: string }) {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-500/12 text-brand-500">
+        <Icon className="h-[18px] w-[18px]" aria-hidden />
+      </span>
+      <div className="min-w-0">
+        <h3 className="text-base font-semibold text-ink">{title}</h3>
+        {hint ? <p className="mt-0.5 text-sm text-muted">{hint}</p> : null}
+      </div>
     </div>
   );
 }

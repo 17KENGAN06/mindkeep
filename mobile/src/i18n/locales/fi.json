@@ -414,7 +414,21 @@
         "activityGuidelines": "Liikuntasuositukset",
         "steps": "Päivän askeleet ja terveys"
       }
-    }
+    },
+    "goalsOpen": "Tavoitteet",
+    "goalsTitle": "Päivän tavoitteet",
+    "goalsSubtitle": "Aseta kerran — voit muuttaa milloin tahansa.",
+    "goalsSave": "Tallenna tavoitteet",
+    "goalsWeightOptional": "Painotavoitteen voi jättää tyhjäksi.",
+    "stepsMonthShow": "Näytä kuukausi",
+    "stepsMonthHide": "Piilota kuukausi",
+    "stepsNewBadge": "Uutta",
+    "stepsPromoTitle": "Askeleet lasketaan itsestään",
+    "stepsPromoText": "Puhelin laskee askeleesi, ja tavoite merkitään itsestään, kun saavutat sen. Kävelitkö ilman puhelinta, vaikka juoksumatolla? Lisää ne askeleet, niin ne lasketaan mukaan.",
+    "stepsPromoEnable": "Ota käyttöön",
+    "stepsPromoLater": "Ei nyt",
+    "stepsAutoOn": "Askeleet lasketaan automaattisesti",
+    "stepsPrivacy": "Palvelimelle lähetetään vain päivän askelmäärä."
   },
   "tasks": {
     "title": "Tehtävät",
@@ -1176,6 +1190,10 @@
     "nutritionMacros": {
       "title": "Laske myös proteiinit, rasvat ja hiilihydraatit",
       "text": "Lisää kolme grammakenttää kalorien viereen. Pro täyttää ne ruoka-kuvasta. Voit vaihtaa tämän myöhemmin asetuksissa."
+    },
+    "nutritionSteps": {
+      "title": "Laske askeleet automaattisesti",
+      "text": "Puhelin laskee askeleet ja merkitsee tavoitteen. Ilman puhelinta otetut askeleet voi lisätä käsin."
     }
   },
   "settings": {

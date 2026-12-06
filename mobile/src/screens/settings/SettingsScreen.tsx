@@ -20,6 +20,7 @@ import {
   useUpdateNutritionSettings,
 } from '../../features/nutrition/useNutrition';
 import { ReminderSettingsCard } from '../../features/notifications/ReminderSettingsCard';
+import { StepsAutoSetting } from '../../features/steps/StepsPanel';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
 import { useTheme } from '../../features/theme/useTheme';
 import { fonts } from '../../config/fonts';
@@ -140,6 +141,9 @@ export function SettingsScreen() {
             </View>
           </Pressable>
         ) : null}
+
+        {/* Per phone and instant (no Save): the switch asks for step access when turned on. */}
+        {nutritionEnabled ? <StepsAutoSetting /> : null}
 
         <AppButton label={t('common.save')} loading={busy} onPress={() => void onSave()} />
         {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}

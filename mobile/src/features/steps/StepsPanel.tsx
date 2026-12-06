@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -23,10 +24,10 @@ export function stepsReachedByCount(
 
 type Notice = 'denied' | 'unavailable' | 'needsProvider' | null;
 
-/** "Count steps automatically" switch for this phone (opt-in; asks for access when turned on). */
-export function StepsAutoToggle() {
-  const { t } = useTranslation();
-  const { colors } = useTheme();
+const PROMO_HIDDEN_KEY = 'mindkeep.steps.promoHidden';
+
+/** Shared state for the automatic-counting switch: source check, access prompt, notices. */
+function useStepAuto() {
   const { enabled, loaded } = useStepAutoEnabled();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
@@ -42,7 +43,7 @@ export function StepsAutoToggle() {
     };
   }, []);
 
-  const onToggle = async (next: boolean) => {
+  const toggle = async (next: boolean) => {
     setNotice(null);
     if (!next) {
       await setStepAutoEnabled(false);
@@ -58,54 +59,151 @@ export function StepsAutoToggle() {
     }
   };
 
-  const unavailable = source === 'unavailable';
-  const shownNotice: Notice = notice ?? (unavailable ? 'unavailable' : null);
-  const noticeText =
-    shownNotice === 'denied'
+  return { enabled, loaded, busy, notice, source, toggle };
+}
+
+function StepAutoNotice({ notice }: { notice: Notice }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  if (!notice) return null;
+  const text =
+    notice === 'denied'
       ? t('fuel.stepsAutoDenied')
-      : shownNotice === 'needsProvider'
+      : notice === 'needsProvider'
         ? t('fuel.stepsAutoNeedsHealthConnect')
-        : shownNotice === 'unavailable'
-          ? t('fuel.stepsAutoUnavailable')
-          : null;
+        : t('fuel.stepsAutoUnavailable');
+  return (
+    <View style={styles.noticeRow}>
+      <AppIcon name="information-circle-outline" size={16} color={colors.muted} />
+      <View style={styles.noticeCopy}>
+        <Text style={[styles.small, styles.noticeText, { color: colors.ink }]}>{text}</Text>
+        {notice !== 'unavailable' ? (
+          <Pressable
+            accessibilityRole="button"
+            hitSlop={8}
+            onPress={() => (notice === 'needsProvider' ? void Linking.openURL(HEALTH_CONNECT_STORE) : openStepSettings())}
+          >
+            <Text style={[styles.link, { color: colors.brand }]}>{t('fuel.stepsOpenSettings')}</Text>
+          </Pressable>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+function sourceHint(t: (key: string) => string): string {
+  return Platform.OS === 'ios' ? t('fuel.stepsAutoHintIos') : t('fuel.stepsAutoHintAndroid');
+}
+
+/**
+ * Automatic counting inside the steps card:
+ * - off and not dismissed: a "New" card that says what it does, with Turn on / Not now;
+ * - otherwise: one compact row with a switch.
+ * Hidden on phones that cannot count steps (and in Expo Go on Android).
+ */
+export function StepsAutoToggle() {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const { enabled, loaded, busy, notice, source, toggle } = useStepAuto();
+  const [promoHidden, setPromoHidden] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    void AsyncStorage.getItem(PROMO_HIDDEN_KEY)
+      .then((value) => setPromoHidden(value === '1'))
+      .catch(() => setPromoHidden(false));
+  }, []);
+
+  const hidePromo = () => {
+    setPromoHidden(true);
+    void AsyncStorage.setItem(PROMO_HIDDEN_KEY, '1').catch(() => undefined);
+  };
+
+  if (!loaded || source === null || promoHidden === null) return null;
+  if (source === 'unavailable' && !enabled) return null;
+
+  if (!enabled && !promoHidden) {
+    return (
+      <View style={[styles.promo, { backgroundColor: `${colors.brand}14`, borderColor: `${colors.brand}55` }]}>
+        <View style={styles.promoHead}>
+          <View style={[styles.promoIcon, { backgroundColor: colors.brand }]}>
+            <AppIcon name="footsteps-outline" size={18} color={colors.onBrand} />
+          </View>
+          <View style={styles.promoCopy}>
+            <View style={[styles.badge, { backgroundColor: `${colors.brand}26` }]}>
+              <Text style={[styles.badgeText, { color: colors.brand }]}>{t('fuel.stepsNewBadge')}</Text>
+            </View>
+            <Text style={[styles.promoTitle, { color: colors.ink }]}>{t('fuel.stepsPromoTitle')}</Text>
+          </View>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('fuel.stepsPromoLater')} hitSlop={10} onPress={hidePromo}>
+            <AppIcon name="close" size={18} color={colors.muted} />
+          </Pressable>
+        </View>
+        <Text style={[styles.promoText, { color: colors.ink }]}>{t('fuel.stepsPromoText')}</Text>
+        <Text style={[styles.small, { color: colors.muted }]}>
+          {sourceHint(t)} {t('fuel.stepsPrivacy')}
+        </Text>
+        <View style={styles.promoActions}>
+          <AppButton label={t('fuel.stepsPromoEnable')} loading={busy} onPress={() => void toggle(true)} />
+          <AppButton variant="ghost" label={t('fuel.stepsPromoLater')} onPress={hidePromo} />
+        </View>
+        <StepAutoNotice notice={notice} />
+      </View>
+    );
+  }
 
   return (
-    <View style={[styles.autoBox, { backgroundColor: `${colors.brand}14`, borderColor: `${colors.brand}40` }]}>
+    <View style={styles.compact}>
       <View style={styles.autoRow}>
+        <View style={[styles.dot, { backgroundColor: enabled ? colors.brand : colors.line }]} />
+        <Text style={[styles.compactTitle, { color: colors.ink }]}>
+          {enabled ? t('fuel.stepsAutoOn') : t('fuel.stepsAutoTitle')}
+        </Text>
+        <Switch
+          accessibilityLabel={t('fuel.stepsAutoTitle')}
+          disabled={busy}
+          value={enabled}
+          onValueChange={(next) => void toggle(next)}
+          trackColor={{ false: colors.line, true: `${colors.brand}aa` }}
+          thumbColor={enabled ? colors.brand : colors.muted}
+        />
+      </View>
+      <StepAutoNotice notice={notice} />
+    </View>
+  );
+}
+
+/** Settings → sections, under Nutrition: the same switch with the full explanation. */
+export function StepsAutoSetting() {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const { enabled, loaded, busy, notice, source, toggle } = useStepAuto();
+  const unavailable = source === 'unavailable';
+  return (
+    <View style={[styles.setting, { backgroundColor: colors.panel, borderColor: enabled ? colors.brand : colors.line }]}>
+      <View style={styles.autoRow}>
+        <View style={[styles.promoIcon, { backgroundColor: `${colors.brand}1f` }]}>
+          <AppIcon name="footsteps-outline" size={18} color={colors.brand} />
+        </View>
         <View style={styles.autoCopy}>
           <Text style={[styles.autoTitle, { color: colors.ink }]}>{t('fuel.stepsAutoTitle')}</Text>
-          <Text style={[styles.small, { color: colors.muted }]}>
-            {Platform.OS === 'ios' ? t('fuel.stepsAutoHintIos') : t('fuel.stepsAutoHintAndroid')}
-          </Text>
+          <Text style={[styles.small, { color: colors.muted }]}>{t('fuel.stepsPromoText')}</Text>
         </View>
         <Switch
           accessibilityLabel={t('fuel.stepsAutoTitle')}
           disabled={!loaded || busy || (unavailable && !enabled)}
           value={enabled}
-          onValueChange={(next) => void onToggle(next)}
+          onValueChange={(next) => void toggle(next)}
           trackColor={{ false: colors.line, true: `${colors.brand}aa` }}
           thumbColor={enabled ? colors.brand : colors.muted}
         />
       </View>
-      {noticeText ? (
-        <View style={styles.noticeRow}>
-          <Text style={[styles.small, styles.noticeText, { color: colors.ink }]}>{noticeText}</Text>
-          {shownNotice === 'denied' || shownNotice === 'needsProvider' ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() =>
-                shownNotice === 'needsProvider' ? void Linking.openURL(HEALTH_CONNECT_STORE) : openStepSettings()
-              }
-            >
-              <Text style={[styles.link, { color: colors.brand }]}>{t('fuel.stepsOpenSettings')}</Text>
-            </Pressable>
-          ) : null}
-        </View>
-      ) : null}
+      <Text style={[styles.small, { color: colors.muted }]}>
+        {sourceHint(t)} {t('fuel.stepsPrivacy')}
+      </Text>
+      <StepAutoNotice notice={notice ?? (unavailable ? 'unavailable' : null)} />
     </View>
   );
 }
-
 type StepsProgressProps = {
   goal: number;
   deviceCount: number | null;
@@ -186,11 +284,24 @@ export function StepsProgress({ goal, deviceCount, extraSteps, disabled = false,
 }
 
 const styles = StyleSheet.create({
-  autoBox: { borderRadius: 16, borderWidth: 1, gap: 8, padding: 12 },
   autoRow: { alignItems: 'center', flexDirection: 'row', gap: 12 },
   autoCopy: { flex: 1, gap: 2, minWidth: 0 },
   autoTitle: { fontFamily: fonts.semibold, fontSize: 14 },
-  noticeRow: { gap: 4 },
+  promo: { borderRadius: 18, borderWidth: 1, gap: 10, padding: 14 },
+  promoHead: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  promoIcon: { alignItems: 'center', borderRadius: 12, height: 36, justifyContent: 'center', width: 36 },
+  promoCopy: { alignItems: 'flex-start', flex: 1, gap: 4 },
+  badge: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
+  badgeText: { fontFamily: fonts.bold, fontSize: 10, letterSpacing: 0.6, textTransform: 'uppercase' },
+  promoTitle: { fontFamily: fonts.bold, fontSize: 16 },
+  promoText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20 },
+  promoActions: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  compact: { gap: 6 },
+  dot: { borderRadius: 999, height: 8, width: 8 },
+  compactTitle: { flex: 1, fontFamily: fonts.semibold, fontSize: 14 },
+  setting: { borderRadius: 16, borderWidth: 1, gap: 8, padding: 14 },
+  noticeRow: { alignItems: 'flex-start', flexDirection: 'row', gap: 8 },
+  noticeCopy: { flex: 1, gap: 4 },
   noticeText: { fontFamily: fonts.medium },
   small: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17 },
   link: { fontFamily: fonts.semibold, fontSize: 13 },

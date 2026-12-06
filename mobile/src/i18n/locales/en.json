@@ -414,7 +414,21 @@
         "activityGuidelines": "Physical activity recommendations",
         "steps": "Daily steps and health"
       }
-    }
+    },
+    "goalsOpen": "Goals",
+    "goalsTitle": "Daily goals",
+    "goalsSubtitle": "Set them once — change them any time.",
+    "goalsSave": "Save goals",
+    "goalsWeightOptional": "The weight goal can stay empty.",
+    "stepsMonthShow": "Show month",
+    "stepsMonthHide": "Hide month",
+    "stepsNewBadge": "New",
+    "stepsPromoTitle": "Steps count themselves",
+    "stepsPromoText": "Your phone counts your steps, and the goal is ticked by itself once you reach it. Walked without your phone, say on a treadmill? Add those steps and they go on top.",
+    "stepsPromoEnable": "Turn on",
+    "stepsPromoLater": "Not now",
+    "stepsAutoOn": "Steps are counted automatically",
+    "stepsPrivacy": "Only the number of steps per day is sent to our server."
   },
   "tasks": {
     "title": "Tasks",
@@ -1150,6 +1164,10 @@
     "nutritionMacros": {
       "title": "Also count protein, fat and carbs",
       "text": "Adds three gram fields next to calories. Pro fills them in from a food photo. You can switch this later in Settings."
+    },
+    "nutritionSteps": {
+      "title": "Count steps automatically",
+      "text": "Your phone counts steps and ticks the goal. Steps without your phone can be added by hand."
     },
     "modules": {
       "tasks": {

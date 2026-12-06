@@ -1204,7 +1204,14 @@
         "activityGuidelines": "Recomendaciones de actividad física",
         "steps": "Pasos diarios y salud"
       }
-    }
+    },
+    "goalsOpen": "Metas",
+    "goalsTitle": "Metas del día",
+    "goalsSubtitle": "Fíjalas una vez y cámbialas cuando quieras.",
+    "goalsSave": "Guardar metas",
+    "goalsWeightOptional": "La meta de peso puede quedar vacía.",
+    "stepsMonthShow": "Ver el mes",
+    "stepsMonthHide": "Ocultar el mes"
   },
   "dashboard": {
     "welcome": "Hola, {{name}}",

@@ -1204,7 +1204,14 @@
         "activityGuidelines": "Physical activity recommendations",
         "steps": "Daily steps and health"
       }
-    }
+    },
+    "goalsOpen": "Goals",
+    "goalsTitle": "Daily goals",
+    "goalsSubtitle": "Set them once — change them any time.",
+    "goalsSave": "Save goals",
+    "goalsWeightOptional": "The weight goal can stay empty.",
+    "stepsMonthShow": "Show month",
+    "stepsMonthHide": "Hide month"
   },
   "dashboard": {
     "welcome": "Hello, {{name}}",

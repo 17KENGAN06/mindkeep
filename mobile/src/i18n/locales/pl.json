@@ -414,7 +414,21 @@
         "activityGuidelines": "Zalecenia dotyczące aktywności fizycznej",
         "steps": "Kroki dziennie a zdrowie"
       }
-    }
+    },
+    "goalsOpen": "Cele",
+    "goalsTitle": "Cele na dzień",
+    "goalsSubtitle": "Ustaw raz — zmienisz w każdej chwili.",
+    "goalsSave": "Zapisz cele",
+    "goalsWeightOptional": "Cel wagi może zostać pusty.",
+    "stepsMonthShow": "Pokaż miesiąc",
+    "stepsMonthHide": "Ukryj miesiąc",
+    "stepsNewBadge": "Nowość",
+    "stepsPromoTitle": "Kroki liczą się same",
+    "stepsPromoText": "Telefon liczy kroki, a cel zaznacza się sam, gdy go osiągniesz. Chodziłeś bez telefonu, np. na bieżni? Dodaj te kroki — doliczą się do sumy.",
+    "stepsPromoEnable": "Włącz",
+    "stepsPromoLater": "Nie teraz",
+    "stepsAutoOn": "Kroki liczą się automatycznie",
+    "stepsPrivacy": "Na serwer trafia tylko liczba kroków na dzień."
   },
   "tasks": {
     "title": "Zadania",
@@ -1176,6 +1190,10 @@
     "nutritionMacros": {
       "title": "Liczyć też białko, tłuszcz i węglowodany",
       "text": "Doda trzy pola w gramach obok kalorii. Na Pro uzupełnia je zdjęcie jedzenia. Możesz to zmienić później w ustawieniach."
+    },
+    "nutritionSteps": {
+      "title": "Licz kroki automatycznie",
+      "text": "Telefon liczy kroki i zaznacza cel. Kroki bez telefonu możesz dodać ręcznie."
     }
   },
   "settings": {

@@ -1204,7 +1204,14 @@
         "activityGuidelines": "Recommandations sur l’activité physique",
         "steps": "Pas quotidiens et santé"
       }
-    }
+    },
+    "goalsOpen": "Objectifs",
+    "goalsTitle": "Objectifs du jour",
+    "goalsSubtitle": "Fixez-les une fois, modifiez-les quand vous voulez.",
+    "goalsSave": "Enregistrer les objectifs",
+    "goalsWeightOptional": "L’objectif de poids peut rester vide.",
+    "stepsMonthShow": "Afficher le mois",
+    "stepsMonthHide": "Masquer le mois"
   },
   "dashboard": {
     "welcome": "Bonjour, {{name}}",

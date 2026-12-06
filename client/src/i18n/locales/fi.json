@@ -1204,7 +1204,14 @@
         "activityGuidelines": "Liikuntasuositukset",
         "steps": "Päivän askeleet ja terveys"
       }
-    }
+    },
+    "goalsOpen": "Tavoitteet",
+    "goalsTitle": "Päivän tavoitteet",
+    "goalsSubtitle": "Aseta kerran — voit muuttaa milloin tahansa.",
+    "goalsSave": "Tallenna tavoitteet",
+    "goalsWeightOptional": "Painotavoitteen voi jättää tyhjäksi.",
+    "stepsMonthShow": "Näytä kuukausi",
+    "stepsMonthHide": "Piilota kuukausi"
   },
   "dashboard": {
     "welcome": "Hei, {{name}}",

@@ -414,7 +414,21 @@
         "activityGuidelines": "Raccomandazioni sull’attività fisica",
         "steps": "Passi giornalieri e salute"
       }
-    }
+    },
+    "goalsOpen": "Obiettivi",
+    "goalsTitle": "Obiettivi del giorno",
+    "goalsSubtitle": "Impostali una volta e cambiali quando vuoi.",
+    "goalsSave": "Salva obiettivi",
+    "goalsWeightOptional": "L’obiettivo di peso può restare vuoto.",
+    "stepsMonthShow": "Mostra il mese",
+    "stepsMonthHide": "Nascondi il mese",
+    "stepsNewBadge": "Novità",
+    "stepsPromoTitle": "I passi si contano da soli",
+    "stepsPromoText": "Il telefono conta i passi e l’obiettivo si spunta da solo quando lo raggiungi. Hai camminato senza telefono, per esempio sul tapis roulant? Aggiungi quei passi: si sommano al totale.",
+    "stepsPromoEnable": "Attiva",
+    "stepsPromoLater": "Non ora",
+    "stepsAutoOn": "I passi vengono contati automaticamente",
+    "stepsPrivacy": "Al nostro server arriva solo il numero di passi al giorno."
   },
   "tasks": {
     "title": "Attività",
@@ -1176,6 +1190,10 @@
     "nutritionMacros": {
       "title": "Contare anche proteine, grassi e carboidrati",
       "text": "Aggiunge tre campi in grammi accanto alle calorie. Pro li compila dalla foto. Puoi cambiarlo dopo nelle impostazioni."
+    },
+    "nutritionSteps": {
+      "title": "Conta i passi automaticamente",
+      "text": "Il telefono conta i passi e spunta l’obiettivo. I passi senza telefono si aggiungono a mano."
     }
   },
   "settings": {
