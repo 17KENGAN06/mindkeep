@@ -35,22 +35,22 @@ export function DaySummary({ items }: { items: DaySummaryItem[] }) {
               event.preventDefault();
               card.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className={`group block min-w-0 rounded-2xl p-3 no-underline ring-1 transition touch-manipulation hover:-translate-y-0.5 hover:ring-brand-400 sm:p-4 ${
+            className={`group block min-w-0 rounded-2xl px-3 py-2.5 no-underline ring-1 transition touch-manipulation hover:ring-brand-400 ${
               item.done ? 'bg-brand-500/10 ring-brand-400/50' : 'bg-panel ring-line'
             }`}
           >
             <span className="flex items-center gap-2">
               <span
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${
                   item.over ? 'bg-red-500/10 text-red-500' : 'bg-brand-500/12 text-brand-500'
                 }`}
               >
-                <Icon className="h-4 w-4" aria-hidden />
+                <Icon className="h-3.5 w-3.5" aria-hidden />
               </span>
               <span className="truncate text-xs font-semibold text-muted">{item.label}</span>
             </span>
             <span
-              className={`mt-2.5 block truncate text-xl font-semibold tabular-nums sm:text-2xl ${
+              className={`mt-1.5 block truncate text-lg leading-tight font-semibold tabular-nums ${
                 item.over ? 'text-red-500' : 'text-ink'
               }`}
             >
@@ -58,9 +58,9 @@ export function DaySummary({ items }: { items: DaySummaryItem[] }) {
             </span>
             <span className="block truncate text-xs text-muted">{item.sub}</span>
             {item.percent == null ? (
-              <span className="mt-2.5 block h-1.5" aria-hidden />
+              <span className="mt-2 block h-1" aria-hidden />
             ) : (
-              <span className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-line/60" aria-hidden>
+              <span className="mt-2 block h-1 overflow-hidden rounded-full bg-line/60" aria-hidden>
                 <span
                   className={`block h-full rounded-full ${item.over ? 'bg-red-500' : 'bg-brand-500'}`}
                   style={{ width: `${item.percent}%` }}

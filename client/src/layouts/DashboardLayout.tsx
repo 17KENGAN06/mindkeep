@@ -35,13 +35,16 @@ export function DashboardLayout() {
           </div>
         </header>
 
-        <TrialBanner />
+        {/* Content column: on wide monitors pages stay readable instead of stretching edge to edge. */}
+        <div className="mx-auto flex w-full max-w-[1180px] min-w-0 flex-col gap-6">
+          <TrialBanner />
 
-        <Reveal key={location.pathname} trigger="mount" className="min-w-0 overflow-visible">
-          <Outlet />
-        </Reveal>
+          <Reveal key={location.pathname} trigger="mount" className="min-w-0 overflow-visible">
+            <Outlet />
+          </Reveal>
+        </div>
 
-        <div className="mt-auto pt-4">
+        <div className="mx-auto mt-auto w-full max-w-[1180px] pt-4">
           <SiteFooter embedded compact />
         </div>
       </div>

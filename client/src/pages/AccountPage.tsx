@@ -266,14 +266,14 @@ function BillingSection() {
             </p>
             {showSubscribe ? (
               <>
-                <p className="font-display mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+                <p className="font-display mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
                   {t('billing.freeLabel')}
                 </p>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{t('plans.accountLead')}</p>
               </>
             ) : (
               <>
-                <p className="font-display mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+                <p className="font-display mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
                   {status ? planName : '…'}
                 </p>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{planCaption}</p>

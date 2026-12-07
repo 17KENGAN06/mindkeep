@@ -27,21 +27,21 @@ export function StatisticsPage() {
       </section>
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl bg-panel p-4 shadow-sm ring-1 ring-line">
-          <p className="text-xs text-muted uppercase">{t('dashboard.stats.activeMaterials')}</p>
-          <p className="mt-2 text-3xl font-semibold text-ink">{stats.activeMaterials}</p>
+        <div className="rounded-2xl bg-panel px-4 py-3 shadow-sm ring-1 ring-line">
+          <p className="truncate text-[11px] font-medium tracking-wide text-muted uppercase">{t('dashboard.stats.activeMaterials')}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">{stats.activeMaterials}</p>
         </div>
-        <div className="rounded-2xl bg-panel p-4 shadow-sm ring-1 ring-line">
-          <p className="text-xs text-muted uppercase">{t('dashboard.stats.todayReminders')}</p>
-          <p className="mt-2 text-3xl font-semibold text-ink">{stats.todayReminders}</p>
+        <div className="rounded-2xl bg-panel px-4 py-3 shadow-sm ring-1 ring-line">
+          <p className="truncate text-[11px] font-medium tracking-wide text-muted uppercase">{t('dashboard.stats.todayReminders')}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">{stats.todayReminders}</p>
         </div>
-        <div className="rounded-2xl bg-panel p-4 shadow-sm ring-1 ring-line">
-          <p className="text-xs text-muted uppercase">{t('dashboard.stats.overdueReminders')}</p>
-          <p className="mt-2 text-3xl font-semibold text-ink">{stats.overdueReminders}</p>
+        <div className="rounded-2xl bg-panel px-4 py-3 shadow-sm ring-1 ring-line">
+          <p className="truncate text-[11px] font-medium tracking-wide text-muted uppercase">{t('dashboard.stats.overdueReminders')}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">{stats.overdueReminders}</p>
         </div>
-        <div className="rounded-2xl bg-panel p-4 shadow-sm ring-1 ring-line">
-          <p className="text-xs text-muted uppercase">{t('dashboard.stats.completedReviews')}</p>
-          <p className="mt-2 text-3xl font-semibold text-ink">{stats.completedReviews}</p>
+        <div className="rounded-2xl bg-panel px-4 py-3 shadow-sm ring-1 ring-line">
+          <p className="truncate text-[11px] font-medium tracking-wide text-muted uppercase">{t('dashboard.stats.completedReviews')}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">{stats.completedReviews}</p>
         </div>
       </section>
 

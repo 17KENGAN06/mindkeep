@@ -576,10 +576,10 @@ export function DashboardPage() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-3xl font-semibold tabular-nums text-ink">
+            <span className="text-2xl font-semibold tabular-nums text-ink">
               {weekDone}
               {weekTabId === 'tasks' ? (
-                <span className="text-lg font-medium text-muted"> / {weekPlanned}</span>
+                <span className="text-base font-medium text-muted"> / {weekPlanned}</span>
               ) : null}
             </span>
             <span className="text-sm text-muted">{t('dashboard.legendDone')}</span>
