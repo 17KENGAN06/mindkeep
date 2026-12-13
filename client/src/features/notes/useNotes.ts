@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { notesApi, type NotePayload, type NotesQuery } from '@/api/notes';
+import { noteFoldersApi, notesApi, type NotePayload, type NotesQuery } from '@/api/notes';
 import { touchPlanUsage } from '@/features/billing/planLimit';
 
 export function useNotes(params: NotesQuery = {}) {
@@ -29,6 +29,7 @@ export function useCreateNote() {
     mutationFn: (payload: NotePayload) => notesApi.create(payload),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['notes'] });
+      void queryClient.invalidateQueries({ queryKey: ['note-folders'] });
       touchPlanUsage(queryClient);
     },
   });
@@ -42,6 +43,7 @@ export function useUpdateNote() {
     onSuccess: (_data, variables) => {
       void queryClient.invalidateQueries({ queryKey: ['notes'] });
       void queryClient.invalidateQueries({ queryKey: ['notes', variables.id] });
+      void queryClient.invalidateQueries({ queryKey: ['note-folders'] });
     },
   });
 }
@@ -52,7 +54,39 @@ export function useDeleteNote() {
     mutationFn: (id: string) => notesApi.remove(id),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['notes'] });
+      void queryClient.invalidateQueries({ queryKey: ['note-folders'] });
       touchPlanUsage(queryClient);
     },
   });
+}
+
+/** The user's note folders, A–Z, with note counts. */
+export function useNoteFolders() {
+  return useQuery({
+    queryKey: ['note-folders'],
+    queryFn: async () => (await noteFoldersApi.list()).folders,
+  });
+}
+
+function useFolderMutation<T>(fn: (input: T) => Promise<unknown>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['note-folders'] });
+      void queryClient.invalidateQueries({ queryKey: ['notes'] });
+    },
+  });
+}
+
+export function useCreateNoteFolder() {
+  return useFolderMutation((name: string) => noteFoldersApi.create(name));
+}
+
+export function useRenameNoteFolder() {
+  return useFolderMutation(({ id, name }: { id: string; name: string }) => noteFoldersApi.rename(id, name));
+}
+
+export function useDeleteNoteFolder() {
+  return useFolderMutation((id: string) => noteFoldersApi.remove(id));
 }

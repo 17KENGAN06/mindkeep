@@ -11,6 +11,7 @@ import { mapAuthError } from '../auth/mapAuthError';
 import { ensureAiScanConsent } from '../scan/aiScanConsent';
 import { useTheme } from '../theme/useTheme';
 import { compressMealPhoto, MealPhotoError, type PickedPhoto } from './compressMealPhoto';
+import { LiveFoodCamera } from './LiveFoodCamera';
 import { macroDraftFrom, parseMacroDraft, type MacroDraft } from './macros';
 import { MealKindPicker } from './MealKindPicker';
 import { suggestMealKind, type MealKind } from './mealKinds';
@@ -91,7 +92,7 @@ export function FoodScanMeal({ date, canScan, macrosEnabled = false, onNeedPro, 
     setPreparing(false);
   };
 
-  const addAssets = (assets: ImagePicker.ImagePickerAsset[]) => {
+  const addAssets = (assets: PickedPhoto[]) => {
     if (assets.length === 0) return;
     setError(null);
     setPhotos((current) => {
@@ -104,16 +105,6 @@ export function FoodScanMeal({ date, canScan, macrosEnabled = false, onNeedPro, 
       }));
       return [...current, ...added];
     });
-  };
-
-  const pickFromCamera = async () => {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) {
-      setError(t('fuel.scan.cameraDenied'));
-      return;
-    }
-    const result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 1 });
-    if (!result.canceled) addAssets(result.assets);
   };
 
   const pickFromGallery = async () => {
@@ -274,17 +265,10 @@ export function FoodScanMeal({ date, canScan, macrosEnabled = false, onNeedPro, 
           </>
         }
       >
-        <Text style={[styles.label, { color: colors.ink }]}>{t('fuel.scan.prepareLabel')}</Text>
-        <Text style={[styles.hint, { color: colors.muted }]}>{t('fuel.scan.prepareOptional')}</Text>
-        <TextInput
-          multiline
-          maxLength={240}
-          value={note}
-          onChangeText={setNote}
-          placeholder={t('fuel.scan.preparePlaceholder')}
-          placeholderTextColor={colors.muted}
-          style={[inputStyle, styles.textarea]}
-        />
+        {/* Live camera in a rounded frame, the MindKeep sheet around it; one tap adds the photo. */}
+        {photos.length < MAX_PHOTOS ? (
+          <LiveFoodCamera disabled={analyzing} onCapture={(photo) => addAssets([photo])} />
+        ) : null}
 
         <Text style={[styles.label, { color: colors.ink }]}>{t('fuel.scan.preparePhotos')}</Text>
         <Text style={[styles.hint, { color: colors.muted }]}>{t('fuel.scan.preparePhotosHint')}</Text>
@@ -308,7 +292,6 @@ export function FoodScanMeal({ date, canScan, macrosEnabled = false, onNeedPro, 
         ) : null}
         {photos.length < MAX_PHOTOS ? (
           <View style={styles.row}>
-            {sourceButton('camera-outline', t('fuel.scan.prepareCamera'), () => void pickFromCamera())}
             {sourceButton('images-outline', t('fuel.scan.prepareGallery'), () => void pickFromGallery())}
           </View>
         ) : (
@@ -316,6 +299,19 @@ export function FoodScanMeal({ date, canScan, macrosEnabled = false, onNeedPro, 
             {t('fuel.scan.prepareCount', { count: photos.length })}
           </Text>
         )}
+
+        <Text style={[styles.label, { color: colors.ink }]}>{t('fuel.scan.prepareLabel')}</Text>
+        <Text style={[styles.hint, { color: colors.muted }]}>{t('fuel.scan.prepareOptional')}</Text>
+        <TextInput
+          multiline
+          maxLength={240}
+          value={note}
+          onChangeText={setNote}
+          placeholder={t('fuel.scan.preparePlaceholder')}
+          placeholderTextColor={colors.muted}
+          style={[inputStyle, styles.textarea]}
+        />
+
         {analyzing ? (
           <View style={styles.analyzing}>
             <ActivityIndicator color={colors.brand} />

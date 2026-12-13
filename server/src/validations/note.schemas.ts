@@ -6,6 +6,9 @@ const MAX_URL = 2000;
 
 const noteKind = z.enum(['page', 'snippet']);
 
+/** A folder id, or null for "no folder". */
+const folderId = z.string().cuid('Invalid folder id').nullable().optional();
+
 function emptyToNull(value: string | null | undefined): string | null | undefined {
   if (value === undefined) return undefined;
   if (value === null) return null;
@@ -36,6 +39,7 @@ export const createNoteSchema = z
     title: z.string().max(MAX_TITLE).optional().default(''),
     content: z.string().max(MAX_CONTENT),
     sourceUrl: optionalSourceUrl,
+    folderId,
   })
   .superRefine((data, ctx) => {
     if (!data.content.trim()) {
@@ -52,6 +56,7 @@ export const createNoteSchema = z
       title: snippet ? '' : data.title.trim(),
       content: data.content.replace(/^\uFEFF/, ''),
       sourceUrl: snippet ? null : (emptyToNull(data.sourceUrl) ?? null),
+      folderId: data.folderId ?? null,
     };
   });
 
@@ -64,6 +69,7 @@ export const updateNoteSchema = z
       .refine((value) => value.trim().length > 0, 'Note is required')
       .optional(),
     sourceUrl: optionalSourceUrl,
+    folderId,
   })
   .refine((value) => Object.keys(value).length > 0, {
     message: 'At least one field is required',
@@ -81,6 +87,8 @@ export const listNotesQuerySchema = z.object({
   search: z.string().trim().max(200).optional(),
   sort: z.enum(['newest', 'oldest']).optional().default('newest'),
   kind: noteKind.optional(),
+  /** A folder id, or "none" for notes outside any folder. */
+  folder: z.union([z.string().cuid(), z.literal('none')]).optional(),
 });
 
 export type CreateNoteInput = z.infer<typeof createNoteSchema>;

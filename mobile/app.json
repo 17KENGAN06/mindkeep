@@ -123,6 +123,14 @@
         }
       ],
       [
+        "expo-camera",
+        {
+          "cameraPermission": "MindKeep uses the camera only when you take a photo of a meal or a receipt to estimate it.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
         "expo-sensors",
         {
           "motionPermission": "MindKeep reads your step count from the iPhone motion sensor only when you turn on automatic step counting, to track your daily steps goal."

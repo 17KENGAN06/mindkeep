@@ -209,6 +209,11 @@
       }
     },
     "scan": {
+      "remove": "Retirer",
+      "combine": "Regrouper en une opération",
+      "combined": "Achats du ticket",
+      "total": "Total : {{total}}",
+      "purchases": "Achats : {{count}}",
       "button": "Scanner un ticket",
       "buttonShort": "Scan",
       "gallery": "Photos",
@@ -421,6 +426,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Dossier",
+      "all": "Tous les dossiers",
+      "none": "Sans dossier",
+      "add": "Nouveau dossier",
+      "namePlaceholder": "Par exemple, « Juste des pensées »",
+      "create": "Créer",
+      "rename": "Renommer",
+      "delete": "Supprimer le dossier",
+      "deleteConfirm": "Supprimer le dossier « {{name}} » ? Les notes restent, simplement sans dossier.",
+      "exists": "Un dossier portant ce nom existe déjà",
+      "limit": "Limite de dossiers atteinte",
+      "empty": "Ce dossier est encore vide",
+      "count": "{{count}}"
+    },
     "title": "Notes",
     "subtitle": "Des notes avec titre et contenu — ou une pensée sans description.",
     "create": "+ Nouvelle note",

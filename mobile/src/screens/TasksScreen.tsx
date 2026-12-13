@@ -427,6 +427,78 @@ export function TasksScreen() {
     );
   }
 
+  // The add form and the month-plan link: under the day list on phones, under the calendar on
+  // wide windows, so both columns are filled and start level.
+  const addForm = (
+    <>
+        <View style={[styles.form, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+          <Text style={[styles.formTitle, { color: colors.ink }]}>{t('tasks.add')}</Text>
+          <View style={styles.formActions}>
+            <View style={styles.formAction}>
+              <AppButton
+                variant="secondary"
+                label={t('tasks.import')}
+                onPress={() => {
+                  setImportError(null);
+                  setImportOpen(true);
+                }}
+              />
+            </View>
+            <View style={styles.formAction}>
+              <AppButton
+                variant="secondary"
+                label={t('tasks.copy')}
+                disabled={dayTasks.length === 0}
+                onPress={() => {
+                  setCopyError(null);
+                  setCopyOpen(true);
+                }}
+              />
+            </View>
+          </View>
+          <Text style={[styles.label, { color: colors.muted }]}>{t('tasks.fields.title')}</Text>
+          <TextInput
+            style={[
+              styles.input,
+              { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+            ]}
+            value={title}
+            onChangeText={setTitle}
+            onFocus={onFormFocus}
+            onBlur={onFormBlur}
+            placeholder={t('tasks.fields.titlePlaceholder')}
+            placeholderTextColor={colors.muted}
+          />
+          <Text style={[styles.label, { color: colors.muted }]}>{t('tasks.fields.minutes')}</Text>
+          <TextInput
+            keyboardType="number-pad"
+            style={[
+              styles.input,
+              { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
+            ]}
+            value={minutes}
+            onChangeText={setMinutes}
+            onFocus={onFormFocus}
+            onBlur={onFormBlur}
+          />
+          {formError ? <Text style={[styles.error, { color: colors.danger }]}>{formError}</Text> : null}
+          <AppButton
+            label={t('tasks.save')}
+            loading={createTask.isPending}
+            onPress={() => void onSave()}
+          />
+        </View>
+  
+        <Pressable accessibilityRole="button"
+          onPress={() => navigation.navigate('MonthPlan')}
+          style={[styles.planLink, { backgroundColor: colors.panel, borderColor: colors.line }]}
+        >
+          <AppIcon name="calendar-outline" color={colors.brand} size={18} />
+          <Text style={[styles.planLinkText, { color: colors.brand }]}>{t('tasks.planTitle')}</Text>
+        </Pressable>
+    </>
+  );
+
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['left', 'right']}>
       <KeyboardAvoidingView
@@ -474,6 +546,7 @@ export function TasksScreen() {
                 onMonthChange={onMonthChange}
                 onSelectDate={setSelectedDate}
               />
+              {layout.isWide ? addForm : null}
             </SplitColumn>
 
             <SplitColumn wide={layout.isWide}>
@@ -642,71 +715,7 @@ export function TasksScreen() {
                 })
               )}
 
-              <View style={[styles.form, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-                <Text style={[styles.formTitle, { color: colors.ink }]}>{t('tasks.add')}</Text>
-                <View style={styles.formActions}>
-                  <View style={styles.formAction}>
-                    <AppButton
-                      variant="secondary"
-                      label={t('tasks.import')}
-                      onPress={() => {
-                        setImportError(null);
-                        setImportOpen(true);
-                      }}
-                    />
-                  </View>
-                  <View style={styles.formAction}>
-                    <AppButton
-                      variant="secondary"
-                      label={t('tasks.copy')}
-                      disabled={dayTasks.length === 0}
-                      onPress={() => {
-                        setCopyError(null);
-                        setCopyOpen(true);
-                      }}
-                    />
-                  </View>
-                </View>
-                <Text style={[styles.label, { color: colors.muted }]}>{t('tasks.fields.title')}</Text>
-                <TextInput
-                  style={[
-                    styles.input,
-                    { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-                  ]}
-                  value={title}
-                  onChangeText={setTitle}
-                  onFocus={onFormFocus}
-                  onBlur={onFormBlur}
-                  placeholder={t('tasks.fields.titlePlaceholder')}
-                  placeholderTextColor={colors.muted}
-                />
-                <Text style={[styles.label, { color: colors.muted }]}>{t('tasks.fields.minutes')}</Text>
-                <TextInput
-                  keyboardType="number-pad"
-                  style={[
-                    styles.input,
-                    { backgroundColor: colors.bg, borderColor: colors.line, color: colors.ink },
-                  ]}
-                  value={minutes}
-                  onChangeText={setMinutes}
-                  onFocus={onFormFocus}
-                  onBlur={onFormBlur}
-                />
-                {formError ? <Text style={[styles.error, { color: colors.danger }]}>{formError}</Text> : null}
-                <AppButton
-                  label={t('tasks.save')}
-                  loading={createTask.isPending}
-                  onPress={() => void onSave()}
-                />
-              </View>
-
-              <Pressable accessibilityRole="button"
-                onPress={() => navigation.navigate('MonthPlan')}
-                style={[styles.planLink, { backgroundColor: colors.panel, borderColor: colors.line }]}
-              >
-                <AppIcon name="calendar-outline" color={colors.brand} size={18} />
-                <Text style={[styles.planLinkText, { color: colors.brand }]}>{t('tasks.planTitle')}</Text>
-              </Pressable>
+              {layout.isWide ? null : addForm}
             </SplitColumn>
           </SplitRow>
         </SectionScrollView>

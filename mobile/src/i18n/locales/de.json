@@ -346,6 +346,11 @@
     "stepsAutoNeedsHealthConnect": "Installiere oder aktualisiere Health Connect, um Schritte zu zählen.",
     "stepsOpenSettings": "Einstellungen öffnen",
     "scan": {
+      "liveAim": "Richte die Kamera auf deinen Teller",
+      "liveShutter": "Foto aufnehmen",
+      "liveAllow": "Kamera erlauben",
+      "liveAllowHint": "Die Kamera läuft direkt hier, das Foto geht sofort in die Schätzung.",
+      "liveSettings": "Einstellungen öffnen",
       "button": "Essen scannen",
       "buttonShort": "Scan",
       "hint": "Du kannst einfach schreiben, was du gegessen hast, und Kalorien schätzen — ein Foto ist optional. Oder beides. Bis zu 3 Fotos verschiedener Teller — die Kalorien werden zu einer Mahlzeit addiert.",
@@ -511,6 +516,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Ordner",
+      "all": "Alle Ordner",
+      "none": "Ohne Ordner",
+      "add": "Neuer Ordner",
+      "namePlaceholder": "Zum Beispiel „Einfach Gedanken“",
+      "create": "Erstellen",
+      "rename": "Umbenennen",
+      "delete": "Ordner löschen",
+      "deleteConfirm": "Ordner „{{name}}“ löschen? Die Notizen bleiben erhalten, nur ohne Ordner.",
+      "exists": "Ein Ordner mit diesem Namen existiert bereits",
+      "limit": "Ordnerlimit erreicht",
+      "empty": "Dieser Ordner ist noch leer",
+      "count": "{{count}}"
+    },
     "title": "Notizen",
     "subtitle": "Bewahre Ideen, Lektionen und Dinge, die sich zu merken lohnen.",
     "menuHint": "Notizen erstellen, suchen und bearbeiten.",
@@ -555,6 +575,11 @@
       "placeholder": "Ein Gedanke, eine Idee, eine Zeile zum Merken…",
       "save": "Gedanken speichern",
       "saved": "Gedanke gespeichert"
+    },
+    "kind": {
+      "all": "Alle",
+      "snippet": "Gedanken",
+      "page": "Notizen"
     }
   },
   "notifications": {
@@ -694,6 +719,11 @@
       "invalid": "Gib einen gültigen Budgetbetrag ein"
     },
     "scan": {
+      "remove": "Entfernen",
+      "combine": "Zu einer Buchung zusammenfassen",
+      "combined": "Einkäufe laut Beleg",
+      "total": "Summe: {{total}}",
+      "purchases": "Einkäufe: {{count}}",
       "button": "Beleg scannen",
       "buttonShort": "Scan",
       "gallery": "Fotos",

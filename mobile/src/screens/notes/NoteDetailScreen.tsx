@@ -13,7 +13,8 @@ import { useTranslation } from 'react-i18next';
 import { InlineQueryError, QueryErrorView } from '../../components/QueryState';
 import { SourceLink } from '../../components/SourceLink';
 import { AppButton } from '../../components/ui';
-import { useDeleteNote, useNote } from '../../features/notes/useNotes';
+import { useDeleteNote, useNote, useUpdateNote } from '../../features/notes/useNotes';
+import { NoteFolderPicker } from '../../features/notes/NoteFolderBar';
 import { usePullToRefresh } from '../../features/sync/usePullToRefresh';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
 import { useTheme } from '../../features/theme/useTheme';
@@ -32,6 +33,7 @@ export function NoteDetailScreen() {
   const noteQuery = useNote(route.params.id);
   const pull = usePullToRefresh(noteQuery);
   const deleteNote = useDeleteNote();
+  const updateNote = useUpdateNote();
 
   const confirmDelete = () => {
     const note = noteQuery.data;
@@ -84,6 +86,12 @@ export function NoteDetailScreen() {
       </Text>
       <Text style={[styles.body, { color: colors.ink }]}>{note.content}</Text>
       {note.sourceUrl ? <SourceLink href={note.sourceUrl} /> : null}
+      {/* Move the note (or thought) to another folder in one tap. */}
+      <NoteFolderPicker
+        value={note.folderId ?? null}
+        disabled={updateNote.isPending}
+        onChange={(folderId) => updateNote.mutate({ id: note.id, payload: { folderId } })}
+      />
 
       <View style={styles.actions}>
         <AppButton

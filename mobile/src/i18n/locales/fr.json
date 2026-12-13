@@ -346,6 +346,11 @@
     "stepsAutoNeedsHealthConnect": "Pour compter les pas, installez ou mettez à jour Health Connect.",
     "stepsOpenSettings": "Ouvrir les réglages",
     "scan": {
+      "liveAim": "Pointez la caméra vers votre assiette",
+      "liveShutter": "Prendre une photo",
+      "liveAllow": "Autoriser la caméra",
+      "liveAllowHint": "La caméra fonctionne ici même ; la photo part directement dans l’estimation.",
+      "liveSettings": "Ouvrir les réglages",
       "button": "Scanner le plat",
       "buttonShort": "Scan",
       "hint": "Vous pouvez simplement écrire ce que vous avez mangé et estimer les calories — la photo est facultative. Ou les deux. Jusqu’à 3 photos d’assiettes différentes — les calories sont additionnées en un repas.",
@@ -511,6 +516,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Dossier",
+      "all": "Tous les dossiers",
+      "none": "Sans dossier",
+      "add": "Nouveau dossier",
+      "namePlaceholder": "Par exemple, « Juste des pensées »",
+      "create": "Créer",
+      "rename": "Renommer",
+      "delete": "Supprimer le dossier",
+      "deleteConfirm": "Supprimer le dossier « {{name}} » ? Les notes restent, simplement sans dossier.",
+      "exists": "Un dossier portant ce nom existe déjà",
+      "limit": "Limite de dossiers atteinte",
+      "empty": "Ce dossier est encore vide",
+      "count": "{{count}}"
+    },
     "title": "Notes",
     "subtitle": "Garde idées, leçons et choses qui valent d'être retenues.",
     "menuHint": "Crée, recherche et modifie tes notes.",
@@ -555,6 +575,11 @@
       "placeholder": "Une pensée, une idée, une ligne à garder…",
       "save": "Enregistrer la pensée",
       "saved": "Pensée enregistrée"
+    },
+    "kind": {
+      "all": "Toutes",
+      "snippet": "Pensées",
+      "page": "Notes"
     }
   },
   "notifications": {
@@ -694,6 +719,11 @@
       "invalid": "Saisissez un montant de budget valide"
     },
     "scan": {
+      "remove": "Retirer",
+      "combine": "Regrouper en une opération",
+      "combined": "Achats du ticket",
+      "total": "Total : {{total}}",
+      "purchases": "Achats : {{count}}",
       "button": "Scanner un ticket",
       "buttonShort": "Scan",
       "gallery": "Photos",

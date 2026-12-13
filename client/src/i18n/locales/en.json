@@ -209,6 +209,11 @@
       }
     },
     "scan": {
+      "remove": "Remove",
+      "combine": "Combine into one operation",
+      "combined": "Receipt purchases",
+      "total": "Total: {{total}}",
+      "purchases": "Purchases: {{count}}",
       "button": "Scan receipt",
       "buttonShort": "Scan",
       "gallery": "Photos",
@@ -421,6 +426,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Folder",
+      "all": "All folders",
+      "none": "No folder",
+      "add": "New folder",
+      "namePlaceholder": "For example, “Just thoughts”",
+      "create": "Create",
+      "rename": "Rename",
+      "delete": "Delete folder",
+      "deleteConfirm": "Delete the folder “{{name}}”? Its notes stay, just without a folder.",
+      "exists": "A folder with this name already exists",
+      "limit": "Folder limit reached",
+      "empty": "This folder is empty for now",
+      "count": "{{count}}"
+    },
     "title": "Notes",
     "subtitle": "Titled notes with a body — or a single thought with no extra description.",
     "create": "+ New note",

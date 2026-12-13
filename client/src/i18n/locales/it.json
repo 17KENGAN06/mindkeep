@@ -209,6 +209,11 @@
       }
     },
     "scan": {
+      "remove": "Rimuovi",
+      "combine": "Unisci in un'operazione",
+      "combined": "Acquisti dello scontrino",
+      "total": "Totale: {{total}}",
+      "purchases": "Acquisti: {{count}}",
       "button": "Scansiona scontrino",
       "buttonShort": "Scan",
       "gallery": "Foto",
@@ -421,6 +426,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Cartella",
+      "all": "Tutte le cartelle",
+      "none": "Senza cartella",
+      "add": "Nuova cartella",
+      "namePlaceholder": "Per esempio, «Solo pensieri»",
+      "create": "Crea",
+      "rename": "Rinomina",
+      "delete": "Elimina cartella",
+      "deleteConfirm": "Eliminare la cartella «{{name}}»? Le note restano, solo senza cartella.",
+      "exists": "Esiste già una cartella con questo nome",
+      "limit": "Limite di cartelle raggiunto",
+      "empty": "Questa cartella è ancora vuota",
+      "count": "{{count}}"
+    },
     "title": "Note",
     "subtitle": "Note complete con titolo — oppure un pensiero senza descrizione.",
     "create": "+ Nuova nota",

@@ -346,6 +346,11 @@
     "stepsAutoNeedsHealthConnect": "Asenna tai päivitä Health Connect askelten laskemiseksi.",
     "stepsOpenSettings": "Avaa asetukset",
     "scan": {
+      "liveAim": "Suuntaa kamera lautaseen",
+      "liveShutter": "Ota kuva",
+      "liveAllow": "Salli kamera",
+      "liveAllowHint": "Kamera toimii suoraan tässä, ja kuva menee heti arvioon.",
+      "liveSettings": "Avaa asetukset",
       "button": "Skannaa ruoka",
       "buttonShort": "Skan",
       "hint": "Voit kirjoittaa, mitä söit, ja arvioida kalorit — kuva on vapaaehtoinen. Tai molemmat. Enintään 3 kuvaa eri lautasilta — kalorit lasketaan yhteen ateriaksi.",
@@ -511,6 +516,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Kansio",
+      "all": "Kaikki kansiot",
+      "none": "Ei kansiota",
+      "add": "Uusi kansio",
+      "namePlaceholder": "Esimerkiksi ”Pelkkiä ajatuksia”",
+      "create": "Luo",
+      "rename": "Nimeä uudelleen",
+      "delete": "Poista kansio",
+      "deleteConfirm": "Poistetaanko kansio ”{{name}}”? Muistiinpanot säilyvät ilman kansiota.",
+      "exists": "Samanniminen kansio on jo olemassa",
+      "limit": "Kansioiden enimmäismäärä täynnä",
+      "empty": "Tämä kansio on vielä tyhjä",
+      "count": "{{count}}"
+    },
     "title": "Muistiinpanot",
     "subtitle": "Tallenna ideat, opit ja asiat, joihin haluat palata.",
     "menuHint": "Luo, hae ja muokkaa muistiinpanoja.",
@@ -555,6 +575,11 @@
       "placeholder": "Ajatus, idea, rivi muistiin…",
       "save": "Tallenna ajatus",
       "saved": "Ajatus tallennettu"
+    },
+    "kind": {
+      "all": "Kaikki",
+      "snippet": "Ajatukset",
+      "page": "Muistiinpanot"
     }
   },
   "notifications": {
@@ -694,6 +719,11 @@
       "invalid": "Anna kelvollinen budjettisumma"
     },
     "scan": {
+      "remove": "Poista",
+      "combine": "Yhdistä yhdeksi tapahtumaksi",
+      "combined": "Kuitin ostokset",
+      "total": "Yhteensä: {{total}}",
+      "purchases": "Ostoksia: {{count}}",
       "button": "Skannaa kuitti",
       "buttonShort": "Skannaa",
       "gallery": "Kuvat",

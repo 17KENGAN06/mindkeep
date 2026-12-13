@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FileText, Quote } from 'lucide-react';
 import { NoteCard } from '@/components/notes/NoteCard';
 import { SnippetComposer } from '@/components/notes/SnippetComposer';
+import { NoteFolderBar } from '@/components/notes/NoteFolderBar';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
@@ -21,10 +22,16 @@ type KindFilter = (typeof KIND_FILTERS)[number];
 
 export function NotesPage() {
   const { t } = useTranslation();
+  const [searchParams] = useSearchParams();
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<NonNullable<NotesQuery['sort']>>('newest');
   const [kindFilter, setKindFilter] = useState<KindFilter>('all');
-  const [composerOpen, setComposerOpen] = useState(false);
+  // '' = all notes, 'none' = outside folders, otherwise a folder id (?folder= keeps it on return).
+  const [folder, setFolder] = useState(() => searchParams.get('folder') ?? '');
+  const folderId = folder && folder !== 'none' ? folder : null;
+  const newPageLink = folderId ? `/notes/new?folder=${folderId}` : '/notes/new';
+  // The dashboard's "Thought" shortcut links here with ?compose=thought: open the composer.
+  const [composerOpen, setComposerOpen] = useState(() => searchParams.get('compose') === 'thought');
   const [composerError, setComposerError] = useState<string | undefined>();
   const createNote = useCreateNote();
 
@@ -33,8 +40,9 @@ export function NotesPage() {
       search: search.trim() || undefined,
       sort,
       kind: kindFilter === 'all' ? undefined : kindFilter,
+      folder: folder || undefined,
     }),
-    [search, sort, kindFilter],
+    [search, sort, kindFilter, folder],
   );
 
   const { data: notes, isLoading, isError } = useNotes(query);
@@ -56,7 +64,7 @@ export function NotesPage() {
           <PlanRemain feature="notes" />
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:shrink-0">
-          <Link to="/notes/new" className="sm:shrink-0">
+          <Link to={newPageLink} className="sm:shrink-0">
             <Button className="w-full sm:w-auto">{t('notes.createPage')}</Button>
           </Link>
           <Button
@@ -89,6 +97,7 @@ export function NotesPage() {
               try {
                 await createNote.mutateAsync({
                   kind: 'snippet',
+                  folderId,
                   title: '',
                   content,
                   sourceUrl: null,
@@ -103,6 +112,7 @@ export function NotesPage() {
       ) : null}
 
       <section className="space-y-3 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line">
+        <NoteFolderBar value={folder} onChange={setFolder} />
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)]">
           <Input
             label={t('notes.search')}
@@ -177,12 +187,12 @@ export function NotesPage() {
                 {t('notes.createSnippet')}
               </Button>
             ) : emptyByFilter && kindFilter === 'page' ? (
-              <Link to="/notes/new">
+              <Link to={newPageLink}>
                 <Button>{t('notes.createPage')}</Button>
               </Link>
             ) : (
               <div className="flex flex-col gap-2 sm:flex-row">
-                <Link to="/notes/new">
+                <Link to={newPageLink}>
                   <Button>{t('notes.createPage')}</Button>
                 </Link>
                 <Button type="button" variant="secondary" onClick={openComposer}>

@@ -346,6 +346,11 @@
     "stepsAutoNeedsHealthConnect": "Para contar pasos, instala o actualiza Health Connect.",
     "stepsOpenSettings": "Abrir ajustes",
     "scan": {
+      "liveAim": "Apunta la cámara a tu plato",
+      "liveShutter": "Hacer foto",
+      "liveAllow": "Permitir cámara",
+      "liveAllowHint": "La cámara funciona aquí mismo; la foto va directa a la estimación.",
+      "liveSettings": "Abrir ajustes",
       "button": "Escanear comida",
       "buttonShort": "Scan",
       "hint": "Puedes escribir qué comiste y estimar calorías — la foto es opcional. O ambas. Hasta 3 fotos de platos distintos — las calorías se suman en una comida.",
@@ -511,6 +516,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Carpeta",
+      "all": "Todas las carpetas",
+      "none": "Sin carpeta",
+      "add": "Nueva carpeta",
+      "namePlaceholder": "Por ejemplo, «Solo pensamientos»",
+      "create": "Crear",
+      "rename": "Renombrar",
+      "delete": "Eliminar carpeta",
+      "deleteConfirm": "¿Eliminar la carpeta «{{name}}»? Las notas se quedan, solo que sin carpeta.",
+      "exists": "Ya existe una carpeta con este nombre",
+      "limit": "Has alcanzado el límite de carpetas",
+      "empty": "Esta carpeta aún está vacía",
+      "count": "{{count}}"
+    },
     "title": "Notas",
     "subtitle": "Guarda ideas, lecciones y cosas que merecen recordarse.",
     "menuHint": "Crea, busca y edita tus notas.",
@@ -555,6 +575,11 @@
       "placeholder": "Una idea, un pensamiento, una línea para guardar…",
       "save": "Guardar idea",
       "saved": "Idea guardada"
+    },
+    "kind": {
+      "all": "Todas",
+      "snippet": "Pensamientos",
+      "page": "Notas"
     }
   },
   "notifications": {
@@ -694,6 +719,11 @@
       "invalid": "Introduce un importe de presupuesto válido"
     },
     "scan": {
+      "remove": "Quitar",
+      "combine": "Unir en una operación",
+      "combined": "Compras del ticket",
+      "total": "Total: {{total}}",
+      "purchases": "Compras: {{count}}",
       "button": "Escanear ticket",
       "buttonShort": "Scan",
       "gallery": "Fotos",

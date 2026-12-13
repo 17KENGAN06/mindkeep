@@ -8,6 +8,7 @@ import {
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   StatusBar,
   StyleSheet,
   Text,
@@ -219,12 +220,18 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
     actions.push({ key: 'expense', icon: 'wallet-outline', title: t('quickAdd.expense'), onPress: () => go({ screen: 'Finance' }) });
   }
 
+  // While typing, the card sits at the top of the screen: the keyboard can never cover it, even
+  // where its height is not reported (Android Modal windows, iPad floating keyboards). Without a
+  // form it stays at the bottom, by the "+" that opened it.
+  const typing = taskOpen || thoughtOpen;
+
   return (
     // A floating card: kept off the screen edges and above the system bar / keyboard.
     <View
       style={[
         styles.backdrop,
         isTablet && styles.backdropTablet,
+        typing && styles.backdropTyping,
         { paddingTop: top + 12, paddingBottom: keyboard > 0 ? keyboard + 16 : bottom + 12 },
       ]}
     >
@@ -275,6 +282,14 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
           </Pressable>
         </View>
 
+        {/* A short screen with the keyboard up: the form scrolls inside the card. */}
+        <ScrollView
+          style={styles.body}
+          contentContainerStyle={styles.bodyContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
         {/* The task form takes the tiles' place, so the card never grows past the keyboard. */}
         {taskOpen || thoughtOpen ? null : (
           <View style={styles.grid}>
@@ -344,6 +359,7 @@ function QuickAddBody({ visible, startWithTask = false, onClose, onOpen }: Quick
 
         {message ? <QuickAddToast text={message} tone="ok" /> : null}
         {error ? <QuickAddToast text={error} tone="error" /> : null}
+        </ScrollView>
       </Animated.View>
     </View>
   );
@@ -353,8 +369,13 @@ const styles = StyleSheet.create({
   backdrop: { backgroundColor: 'rgba(3,8,6,0.7)', flex: 1, justifyContent: 'flex-end', paddingHorizontal: 12 },
   // Tablets: a card in the lower middle of the screen instead of one spanning the width.
   backdropTablet: { alignItems: 'center', paddingHorizontal: 24 },
+  backdropTyping: { justifyContent: 'flex-start' },
   sheetTablet: { maxWidth: FORM_MAX_WIDTH + 40, width: '100%' },
+  // The card never grows past the space between the top bar and the keyboard; the body scrolls.
+  body: { flexGrow: 0, flexShrink: 1 },
+  bodyContent: { gap: 16 },
   sheet: {
+    flexShrink: 1,
     borderRadius: SHEET_RADIUS,
     borderWidth: 1,
     elevation: 24,

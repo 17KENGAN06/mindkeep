@@ -32,7 +32,8 @@ export type MoreStackParamList = {
   // Everything else
   Rhythm: undefined;
   Notes: undefined;
-  NoteCreate: undefined;
+  /** Opened from a folder on the notes screen: the new note goes there unless changed. */
+  NoteCreate: { folderId?: string } | undefined;
   NoteDetail: { id: string };
   NoteEdit: { id: string };
   Notifications: undefined;

@@ -138,6 +138,38 @@ export function FinanceScanReceipt({
   const patchRow = (index: number, patch: Partial<ReviewRow>) =>
     setReview((rows) => rows?.map((row, rowIndex) => (rowIndex === index ? { ...row, ...patch } : row)) ?? null);
 
+  const removeRow = (index: number) =>
+    setReview((rows) => rows?.filter((_row, rowIndex) => rowIndex !== index) ?? null);
+
+  // Several purchases on one receipt: their sum per currency, and an option to keep one entry.
+  const amountOf = (row: ReviewRow) => Number(row.amount.replace(/\s/g, '').replace(',', '.'));
+  const totals = (review ?? []).reduce<Record<string, number>>((sum, row) => {
+    const value = amountOf(row);
+    if (Number.isFinite(value) && value > 0) sum[row.currency] = (sum[row.currency] ?? 0) + value;
+    return sum;
+  }, {});
+  const totalLabel = Object.entries(totals)
+    .map(([code, value]) => `${Math.round(value * 100) / 100} ${code}`)
+    .join(' + ');
+  const canCombine =
+    review !== null &&
+    review.length > 1 &&
+    Object.keys(totals).length === 1 &&
+    review.every((row) => row.type === review[0]!.type);
+  const combine = () => {
+    if (!review || !canCombine) return;
+    const first = review[0]!;
+    const names = review.map((row) => row.comment.trim()).filter(Boolean).join(', ');
+    setReview([
+      {
+        ...first,
+        amount: String(Math.round(Object.values(totals)[0]! * 100) / 100),
+        comment: (names || t('finance.scan.combined')).slice(0, 500),
+        categoryId: batchCategory,
+      },
+    ]);
+  };
+
   const onConfirm = async () => {
     if (!review || review.length === 0) return;
     // Accept "1 234,50" as well as "1234.50".
@@ -273,9 +305,38 @@ export function FinanceScanReceipt({
           )}
         </View>
 
+        {review && review.length > 0 ? (
+          <View style={[styles.summary, { borderColor: colors.line }]}>
+            <Text style={[styles.summaryText, { color: colors.ink }]}>
+              {t('finance.scan.purchases', { count: review.length })}
+              {totalLabel ? ` · ${t('finance.scan.total', { total: totalLabel })}` : ''}
+            </Text>
+            {canCombine ? (
+              <Pressable accessibilityRole="button" hitSlop={6} disabled={saving} onPress={combine}>
+                <Text style={[styles.summaryAction, { color: colors.brand }]}>{t('finance.scan.combine')}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+
         {review?.map((row, index) => (
           <View key={`${row.date}-${index}`} style={[styles.item, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-            <Text style={[styles.label, { color: colors.ink }]}>{t('finance.scan.item')}</Text>
+            <View style={styles.itemHead}>
+              <Text style={[styles.label, styles.flex, { color: colors.ink }]}>{t('finance.scan.item')}</Text>
+              {review.length > 1 ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('finance.scan.remove')}
+                  hitSlop={8}
+                  disabled={saving}
+                  onPress={() => removeRow(index)}
+                  style={styles.remove}
+                >
+                  <AppIcon name="trash-outline" color={colors.muted} size={16} />
+                  <Text style={[styles.removeText, { color: colors.muted }]}>{t('finance.scan.remove')}</Text>
+                </Pressable>
+              ) : null}
+            </View>
             <TextInput
               multiline
               maxLength={500}
@@ -365,6 +426,12 @@ const styles = StyleSheet.create({
   pair: { flexDirection: 'row', gap: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   item: { borderRadius: 18, borderWidth: 1, gap: 8, padding: 12 },
+  itemHead: { alignItems: 'center', flexDirection: 'row', gap: 8 },
+  remove: { alignItems: 'center', flexDirection: 'row', gap: 4, minHeight: 32 },
+  removeText: { fontFamily: fonts.medium, fontSize: 13 },
+  summary: { borderBottomWidth: StyleSheet.hairlineWidth, gap: 6, paddingBottom: 10 },
+  summaryText: { fontFamily: fonts.bold, fontSize: 15 },
+  summaryAction: { fontFamily: fonts.semibold, fontSize: 14 },
   input: { borderRadius: 12, borderWidth: 1, fontFamily: fonts.regular, fontSize: 16, minHeight: 46, paddingHorizontal: 12, paddingVertical: 10 },
   comment: { minHeight: 64, textAlignVertical: 'top' },
 });

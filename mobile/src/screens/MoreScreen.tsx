@@ -18,7 +18,8 @@ import { useAccountToday } from '../features/time/useAccountToday';
 import { useTheme } from '../features/theme/useTheme';
 import type { MoreStackParamList } from '../navigation/types';
 import { fonts } from '../config/fonts';
-import { centeredContent, useLayout } from '../components/layout';
+import { WIDE_CONTENT_MAX_WIDTH, centeredContent, useLayout } from '../components/layout';
+import { SplitColumn, SplitRow } from '../components/ResponsiveGrid';
 
 const TILE_GAP = 10;
 
@@ -100,13 +101,13 @@ const TILE_RADIUS = 26;
  * Big tiles for the sections people open most (the hub's main block): two columns on a phone,
  * three on a tablet, four when the window is wide.
  */
-function TileGrid({ tiles, columns }: { tiles: Tile[]; columns: number }) {
+function TileGrid({ tiles, columns, exact = false }: { tiles: Tile[]; columns: number; exact?: boolean }) {
   const { colors } = useTheme();
   const [gridWidth, setGridWidth] = useState(0);
   // Phones keep the original flex-basis tiles; tablets get exact widths so a short last row
   // does not stretch across the screen.
   const tileWidth =
-    columns > 2 && gridWidth > 0 ? Math.floor((gridWidth - TILE_GAP * (columns - 1)) / columns) : undefined;
+    (exact || columns > 2) && gridWidth > 0 ? Math.floor((gridWidth - TILE_GAP * (columns - 1)) / columns) : undefined;
   return (
     <View style={styles.tiles} onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)}>
       {tiles.map((tile) => (
@@ -202,7 +203,9 @@ export function MoreScreen() {
     navigation.navigate(screen);
 
   const layout = useLayout();
-  const columns = layout.isWide ? 4 : layout.isTablet ? 3 : 2;
+  // Tablets: the tiles take the right column next to the profile and menus, from the top down,
+  // so the page is no longer one long stack.
+  const columns = layout.isWide ? 3 : 2;
 
   const tiles: Tile[] = ([
     showTasks
@@ -251,11 +254,16 @@ export function MoreScreen() {
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['top']}>
       <ScrollView
         style={styles.root}
-        contentContainerStyle={[styles.content, centeredContent(layout, layout.isWide ? 1000 : undefined)]}
+        contentContainerStyle={[
+          styles.content,
+          centeredContent(layout, layout.isWide ? WIDE_CONTENT_MAX_WIDTH : 1000),
+        ]}
       >
         <View>
           <Text style={[styles.eyebrow, { color: colors.brand }]}>Mindkeep</Text>
           <Text style={[styles.title, { color: colors.ink }]}>{t('tabs.sections')}</Text>
+        <SplitRow wide={layout.isTablet}>
+        <SplitColumn wide={layout.isTablet} style={[styles.sideColumn, layout.isWide && styles.sideColumnWide]}>
         </View>
 
         <ProfileCard onPress={() => navigation.navigate('Account')}>
@@ -283,22 +291,9 @@ export function MoreScreen() {
           </View>
         </ProfileCard>
 
-        <TileGrid tiles={tiles} columns={columns} />
-        {layout.isTablet ? (
-          <View style={styles.groupsRow}>
-            <View style={styles.groupsCol}>
-              <MenuGroup title={t('more.sections.account')} items={account} />
-            </View>
-            <View style={styles.groupsCol}>
-              <MenuGroup title={t('more.sections.help')} items={help} />
-            </View>
-          </View>
-        ) : (
-          <>
-            <MenuGroup title={t('more.sections.account')} items={account} />
-            <MenuGroup title={t('more.sections.help')} items={help} />
-          </>
-        )}
+        {layout.isTablet ? null : <TileGrid tiles={tiles} columns={columns} />}
+        <MenuGroup title={t('more.sections.account')} items={account} />
+        <MenuGroup title={t('more.sections.help')} items={help} />
         <MenuGroup title={t('more.sections.admin')} items={admin} />
 
         <Pressable
@@ -311,6 +306,13 @@ export function MoreScreen() {
           ]}
         >
           <AppIcon name="log-out-outline" color={colors.muted} size={18} />
+        </SplitColumn>
+        {layout.isTablet ? (
+          <View style={styles.tilesColumn}>
+            <TileGrid tiles={tiles} columns={columns} exact />
+          </View>
+        ) : null}
+        </SplitRow>
           <Text style={[styles.logoutText, { color: colors.ink }]}>{t('common.logout')}</Text>
         </Pressable>
       </ScrollView>
@@ -340,8 +342,10 @@ const styles = StyleSheet.create({
   planChip: { borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
   planText: { fontSize: 13, fontFamily: fonts.bold },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: TILE_GAP },
-  groupsRow: { alignItems: 'flex-start', flexDirection: 'row', gap: 16 },
-  groupsCol: { flex: 1, minWidth: 0 },
+  // Tablets: profile and menus on the left, the section tiles beside them from the top.
+  sideColumn: { flex: 0, gap: 24, width: 320 },
+  sideColumnWide: { width: 360 },
+  tilesColumn: { flex: 1, minWidth: 0 },
   tile: {
     borderRadius: TILE_RADIUS,
     flexBasis: '47%',

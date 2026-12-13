@@ -346,6 +346,11 @@
     "stepsAutoNeedsHealthConnect": "Aby liczyć kroki, zainstaluj lub zaktualizuj Health Connect.",
     "stepsOpenSettings": "Otwórz ustawienia",
     "scan": {
+      "liveAim": "Skieruj aparat na talerz",
+      "liveShutter": "Zrób zdjęcie",
+      "liveAllow": "Zezwól na aparat",
+      "liveAllowHint": "Aparat działa tutaj; zdjęcie od razu trafia do oszacowania.",
+      "liveSettings": "Otwórz ustawienia",
       "button": "Skanuj jedzenie",
       "buttonShort": "Skan",
       "hint": "Możesz po prostu napisać, co zjadłeś, i oszacować kalorie — zdjęcie jest opcjonalne. Albo jedno i drugie. Do 3 zdjęć różnych talerzy — kalorie zsumują się w jeden posiłek.",
@@ -511,6 +516,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Folder",
+      "all": "Wszystkie foldery",
+      "none": "Bez folderu",
+      "add": "Nowy folder",
+      "namePlaceholder": "Na przykład „Po prostu myśli”",
+      "create": "Utwórz",
+      "rename": "Zmień nazwę",
+      "delete": "Usuń folder",
+      "deleteConfirm": "Usunąć folder „{{name}}”? Notatki zostaną, tylko bez folderu.",
+      "exists": "Folder o tej nazwie już istnieje",
+      "limit": "Osiągnięto limit folderów",
+      "empty": "Ten folder jest jeszcze pusty",
+      "count": "{{count}}"
+    },
     "title": "Notatki",
     "subtitle": "Zachowuj pomysły, lekcje i rzeczy warte zapamiętania.",
     "menuHint": "Twórz, szukaj i edytuj notatki.",
@@ -555,6 +575,11 @@
       "placeholder": "Myśl, pomysł, zdanie do zapamiętania…",
       "save": "Zapisz myśl",
       "saved": "Myśl zapisana"
+    },
+    "kind": {
+      "all": "Wszystkie",
+      "snippet": "Myśli",
+      "page": "Notatki"
     }
   },
   "notifications": {
@@ -694,6 +719,11 @@
       "invalid": "Podaj poprawną kwotę budżetu"
     },
     "scan": {
+      "remove": "Usuń",
+      "combine": "Połącz w jedną operację",
+      "combined": "Zakupy z paragonu",
+      "total": "Razem: {{total}}",
+      "purchases": "Zakupy: {{count}}",
       "button": "Skanuj paragon",
       "buttonShort": "Skan",
       "gallery": "Foto",

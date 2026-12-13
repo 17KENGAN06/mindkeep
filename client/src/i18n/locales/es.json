@@ -209,6 +209,11 @@
       }
     },
     "scan": {
+      "remove": "Quitar",
+      "combine": "Unir en una operación",
+      "combined": "Compras del ticket",
+      "total": "Total: {{total}}",
+      "purchases": "Compras: {{count}}",
       "button": "Escanear ticket",
       "buttonShort": "Scan",
       "gallery": "Fotos",
@@ -421,6 +426,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Carpeta",
+      "all": "Todas las carpetas",
+      "none": "Sin carpeta",
+      "add": "Nueva carpeta",
+      "namePlaceholder": "Por ejemplo, «Solo pensamientos»",
+      "create": "Crear",
+      "rename": "Renombrar",
+      "delete": "Eliminar carpeta",
+      "deleteConfirm": "¿Eliminar la carpeta «{{name}}»? Las notas se quedan, solo que sin carpeta.",
+      "exists": "Ya existe una carpeta con este nombre",
+      "limit": "Has alcanzado el límite de carpetas",
+      "empty": "Esta carpeta aún está vacía",
+      "count": "{{count}}"
+    },
     "title": "Notas",
     "subtitle": "Notas con título y cuerpo — o un pensamiento sin descripción.",
     "create": "+ Nueva nota",

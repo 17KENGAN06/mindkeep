@@ -11,7 +11,16 @@ import { useCreateNote } from './useNotes';
  * A thought in one step, like on the site: just the text, no title, no link.
  * Saved as a "snippet" note.
  */
-export function ThoughtComposer({ autoFocus = false, onSaved }: { autoFocus?: boolean; onSaved?: () => void }) {
+export function ThoughtComposer({
+  autoFocus = false,
+  onSaved,
+  folderId = null,
+}: {
+  autoFocus?: boolean;
+  onSaved?: () => void;
+  /** The folder open on the notes screen: the thought is saved into it. */
+  folderId?: string | null;
+}) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const createNote = useCreateNote();
@@ -24,7 +33,7 @@ export function ThoughtComposer({ autoFocus = false, onSaved }: { autoFocus?: bo
     if (!content || createNote.isPending) return;
     setError(null);
     try {
-      await createNote.mutateAsync({ kind: 'snippet', title: '', content, sourceUrl: null });
+      await createNote.mutateAsync({ kind: 'snippet', title: '', content, sourceUrl: null, folderId });
       setText('');
       setSaved(true);
       onSaved?.();

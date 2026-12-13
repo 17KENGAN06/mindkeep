@@ -209,6 +209,11 @@
       }
     },
     "scan": {
+      "remove": "Poista",
+      "combine": "Yhdistä yhdeksi tapahtumaksi",
+      "combined": "Kuitin ostokset",
+      "total": "Yhteensä: {{total}}",
+      "purchases": "Ostoksia: {{count}}",
       "button": "Skannaa kuitti",
       "buttonShort": "Skannaa",
       "gallery": "Kuvat",
@@ -421,6 +426,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Kansio",
+      "all": "Kaikki kansiot",
+      "none": "Ei kansiota",
+      "add": "Uusi kansio",
+      "namePlaceholder": "Esimerkiksi ”Pelkkiä ajatuksia”",
+      "create": "Luo",
+      "rename": "Nimeä uudelleen",
+      "delete": "Poista kansio",
+      "deleteConfirm": "Poistetaanko kansio ”{{name}}”? Muistiinpanot säilyvät ilman kansiota.",
+      "exists": "Samanniminen kansio on jo olemassa",
+      "limit": "Kansioiden enimmäismäärä täynnä",
+      "empty": "Tämä kansio on vielä tyhjä",
+      "count": "{{count}}"
+    },
     "title": "Muistiinpanot",
     "subtitle": "Muistiinpano otsikolla ja sisällöllä — tai lyhyt ajatus ilman kuvausta.",
     "create": "+ Uusi muistiinpano",

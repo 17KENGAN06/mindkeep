@@ -1,4 +1,4 @@
-import { Banknote, Camera, Images, LoaderCircle, WalletCards, X } from 'lucide-react';
+import { Banknote, Camera, Images, LoaderCircle, Trash2, WalletCards, X } from 'lucide-react';
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -196,6 +196,37 @@ export function FinanceScanReceipt({
     setReview(
       (rows) => rows?.map((item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)) ?? null,
     );
+  };
+
+  const removeRow = (index: number) => {
+    setReview((rows) => rows?.filter((_item, itemIndex) => itemIndex !== index) ?? null);
+  };
+
+  // Several purchases on one receipt: their sum per currency, and an option to keep one entry.
+  const totals = (review ?? []).reduce<Record<string, number>>((sum, row) => {
+    if (Number.isFinite(row.amount) && row.amount > 0) sum[row.currency] = (sum[row.currency] ?? 0) + row.amount;
+    return sum;
+  }, {});
+  const totalLabel = Object.entries(totals)
+    .map(([code, value]) => `${Math.round(value * 100) / 100} ${code}`)
+    .join(' + ');
+  const canCombine =
+    review !== null &&
+    review.length > 1 &&
+    Object.keys(totals).length === 1 &&
+    review.every((row) => row.type === review[0]!.type);
+  const combine = () => {
+    if (!review || !canCombine) return;
+    const first = review[0]!;
+    const names = review.map((row) => row.comment.trim()).filter(Boolean).join(', ');
+    setReview([
+      {
+        ...first,
+        amount: Math.round(Object.values(totals)[0]! * 100) / 100,
+        comment: (names || t('finance.scan.combined')).slice(0, 500),
+        categoryId: batchCategory,
+      },
+    ]);
   };
 
   const hint = automation
@@ -423,9 +454,41 @@ export function FinanceScanReceipt({
                 }}
               />
 
+              {review.length > 0 ? (
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span className="font-semibold text-ink">
+                    {t('finance.scan.purchases', { count: review.length })}
+                    {totalLabel ? ` · ${t('finance.scan.total', { total: totalLabel })}` : ''}
+                  </span>
+                  {canCombine ? (
+                    <button
+                      type="button"
+                      className="font-semibold text-brand-500 hover:underline disabled:opacity-50"
+                      disabled={isSaving}
+                      onClick={combine}
+                    >
+                      {t('finance.scan.combine')}
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+
               <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
                 {review.map((row, index) => (
                     <li key={`${row.date}-${index}`} className="min-w-0 space-y-3 px-3 py-3">
+                      {review.length > 1 ? (
+                        <div className="flex justify-end">
+                          <button
+                            type="button"
+                            className="inline-flex items-center gap-1 text-sm text-muted transition hover:text-ink disabled:opacity-50"
+                            disabled={isSaving}
+                            onClick={() => removeRow(index)}
+                          >
+                            <Trash2 className="h-4 w-4" aria-hidden />
+                            {t('finance.scan.remove')}
+                          </button>
+                        </div>
+                      ) : null}
                       <Textarea
                         label={t('finance.scan.item')}
                         value={row.comment}

@@ -17,6 +17,7 @@ import { AppButton } from '../../components/ui';
 import { mapAuthError } from '../../features/auth/mapAuthError';
 import { useUnsavedChangesGuard } from '../../features/forms/useUnsavedChangesGuard';
 import { useCreateNote, useNote, useUpdateNote } from '../../features/notes/useNotes';
+import { NoteFolderPicker } from '../../features/notes/NoteFolderBar';
 import { useTheme } from '../../features/theme/useTheme';
 import type { MoreStackParamList } from '../../navigation/types';
 import { fonts } from '../../config/fonts';
@@ -51,6 +52,10 @@ export function NoteEditorScreen() {
   const [content, setContent] = useState('');
   const [sourceUrl, setSourceUrl] = useState('');
   const [error, setError] = useState<string | null>(null);
+  // New notes only; an existing note is moved from its own page.
+  const [folderId, setFolderId] = useState<string | null>(
+    isEdit ? null : ((route.params as { folderId?: string } | undefined)?.folderId ?? null),
+  );
   // What the form started from: the loaded note (edit) or blank (create). Null until loaded.
   const [initial, setInitial] = useState<NoteDraft | null>(isEdit ? null : EMPTY_DRAFT);
 
@@ -112,7 +117,7 @@ export function NoteEditorScreen() {
         navigation.navigate('NoteDetail', { id });
         return;
       }
-      const result = await createNote.mutateAsync(payload);
+      const result = await createNote.mutateAsync({ ...payload, folderId });
       guard.allowLeave();
       navigation.replace('NoteDetail', { id: result.note.id });
     } catch (caught) {
@@ -194,6 +199,10 @@ export function NoteEditorScreen() {
           placeholder={t('notes.placeholders.sourceUrl')}
           placeholderTextColor={colors.muted}
         />
+
+        {isEdit ? null : (
+          <NoteFolderPicker value={folderId} onChange={setFolderId} disabled={createNote.isPending} />
+        )}
 
         {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null}
 

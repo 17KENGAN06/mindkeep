@@ -209,6 +209,11 @@
       }
     },
     "scan": {
+      "remove": "Entfernen",
+      "combine": "Zu einer Buchung zusammenfassen",
+      "combined": "Einkäufe laut Beleg",
+      "total": "Summe: {{total}}",
+      "purchases": "Einkäufe: {{count}}",
       "button": "Beleg scannen",
       "buttonShort": "Scan",
       "gallery": "Fotos",
@@ -421,6 +426,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Ordner",
+      "all": "Alle Ordner",
+      "none": "Ohne Ordner",
+      "add": "Neuer Ordner",
+      "namePlaceholder": "Zum Beispiel „Einfach Gedanken“",
+      "create": "Erstellen",
+      "rename": "Umbenennen",
+      "delete": "Ordner löschen",
+      "deleteConfirm": "Ordner „{{name}}“ löschen? Die Notizen bleiben erhalten, nur ohne Ordner.",
+      "exists": "Ein Ordner mit diesem Namen existiert bereits",
+      "limit": "Ordnerlimit erreicht",
+      "empty": "Dieser Ordner ist noch leer",
+      "count": "{{count}}"
+    },
     "title": "Notizen",
     "subtitle": "Ausführliche Notizen mit Titel — oder ein kurzer Gedanke ohne Beschreibung.",
     "create": "+ Neue Notiz",

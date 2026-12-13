@@ -6,6 +6,7 @@ import type {
 } from '@/validations/note.schemas.js';
 import { requireDeleted, requireOwned } from '@/utils/owned.js';
 import { assertCreateLimit, freeVisibleIds, idIn } from '@/services/entitlements.service.js';
+import { noteFolderService } from '@/services/noteFolder.service.js';
 
 export class NoteService {
   async list(userId: string, query: ListNotesQuery) {
@@ -25,6 +26,7 @@ export class NoteService {
             }
           : {}),
         ...(query.kind ? { kind: query.kind } : {}),
+        ...(query.folder ? { folderId: query.folder === 'none' ? null : query.folder } : {}),
       },
       orderBy: { createdAt: query.sort === 'oldest' ? 'asc' : 'desc' },
     });
@@ -42,12 +44,14 @@ export class NoteService {
 
   async create(userId: string, input: CreateNoteInput) {
     await assertCreateLimit(userId, 'notes');
+    if (input.folderId) await noteFolderService.requireOwnedFolder(userId, input.folderId);
     return prisma.note.create({
       data: {
         kind: input.kind,
         title: input.title,
         content: input.content,
         sourceUrl: input.sourceUrl,
+        folderId: input.folderId,
         userId,
       },
     });
@@ -56,6 +60,7 @@ export class NoteService {
   async update(userId: string, id: string, input: UpdateNoteInput) {
     const existing = await this.getById(userId, id);
     const snippet = existing.kind === 'snippet';
+    if (input.folderId) await noteFolderService.requireOwnedFolder(userId, input.folderId);
 
     return prisma.note.update({
       where: { id },
@@ -63,6 +68,7 @@ export class NoteService {
         ...(snippet || input.title === undefined ? {} : { title: input.title }),
         ...(input.content !== undefined ? { content: input.content } : {}),
         ...(snippet ? {} : input.sourceUrl !== undefined ? { sourceUrl: input.sourceUrl } : {}),
+        ...(input.folderId !== undefined ? { folderId: input.folderId } : {}),
       },
     });
   }

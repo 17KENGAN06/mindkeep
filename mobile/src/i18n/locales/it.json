@@ -346,6 +346,11 @@
     "stepsAutoNeedsHealthConnect": "Per contare i passi, installa o aggiorna Health Connect.",
     "stepsOpenSettings": "Apri impostazioni",
     "scan": {
+      "liveAim": "Inquadra il tuo piatto",
+      "liveShutter": "Scatta foto",
+      "liveAllow": "Consenti fotocamera",
+      "liveAllowHint": "La fotocamera funziona qui; la foto va subito nella stima.",
+      "liveSettings": "Apri impostazioni",
       "button": "Scansiona il cibo",
       "buttonShort": "Scan",
       "hint": "Puoi scrivere cosa hai mangiato e stimare le calorie — la foto è facoltativa. Oppure entrambi. Fino a 3 foto di piatti diversi — le calorie si sommano in un pasto.",
@@ -511,6 +516,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Cartella",
+      "all": "Tutte le cartelle",
+      "none": "Senza cartella",
+      "add": "Nuova cartella",
+      "namePlaceholder": "Per esempio, «Solo pensieri»",
+      "create": "Crea",
+      "rename": "Rinomina",
+      "delete": "Elimina cartella",
+      "deleteConfirm": "Eliminare la cartella «{{name}}»? Le note restano, solo senza cartella.",
+      "exists": "Esiste già una cartella con questo nome",
+      "limit": "Limite di cartelle raggiunto",
+      "empty": "Questa cartella è ancora vuota",
+      "count": "{{count}}"
+    },
     "title": "Note",
     "subtitle": "Conserva idee, lezioni e cose che vale la pena ricordare.",
     "menuHint": "Crea, cerca e modifica le tue note.",
@@ -555,6 +575,11 @@
       "placeholder": "Un pensiero, un’idea, una riga da tenere…",
       "save": "Salva pensiero",
       "saved": "Pensiero salvato"
+    },
+    "kind": {
+      "all": "Tutte",
+      "snippet": "Pensieri",
+      "page": "Note"
     }
   },
   "notifications": {
@@ -694,6 +719,11 @@
       "invalid": "Inserisci un importo di budget valido"
     },
     "scan": {
+      "remove": "Rimuovi",
+      "combine": "Unisci in un'operazione",
+      "combined": "Acquisti dello scontrino",
+      "total": "Totale: {{total}}",
+      "purchases": "Acquisti: {{count}}",
       "button": "Scansiona scontrino",
       "buttonShort": "Scan",
       "gallery": "Foto",

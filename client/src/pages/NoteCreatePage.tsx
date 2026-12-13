@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { NoteForm } from '@/components/notes/NoteForm';
+import { NoteFolderSelect } from '@/components/notes/NoteFolderSelect';
 import { Button } from '@/components/ui/Button';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { useCreateNote } from '@/features/notes/useNotes';
@@ -11,6 +12,9 @@ export function NoteCreatePage() {
   const navigate = useNavigate();
   const createNote = useCreateNote();
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
+  // Opened from a folder on the notes page: the new note goes there unless changed.
+  const [searchParams] = useSearchParams();
+  const [folderId, setFolderId] = useState<string | null>(() => searchParams.get('folder'));
 
   const goBack = () => {
     void navigate('/notes');
@@ -28,7 +32,8 @@ export function NoteCreatePage() {
         </Button>
       </section>
 
-      <section className="mx-auto w-full max-w-4xl rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+      <section className="mx-auto w-full max-w-4xl space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+        <NoteFolderSelect value={folderId} onChange={setFolderId} disabled={createNote.isPending} />
         <NoteForm
           submitLabel={t('notes.save')}
           cancelLabel={t('common.cancel')}
@@ -39,7 +44,7 @@ export function NoteCreatePage() {
             if (createNote.isPending) return;
             setErrorMessage(undefined);
             try {
-              const result = await createNote.mutateAsync({ ...payload, kind: 'page' });
+              const result = await createNote.mutateAsync({ ...payload, kind: 'page', folderId });
               void navigate(`/notes/${result.note.id}`);
             } catch (error) {
               setErrorMessage(mutationErrorMessage(error, t));

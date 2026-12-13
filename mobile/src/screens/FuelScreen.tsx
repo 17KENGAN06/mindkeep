@@ -27,7 +27,7 @@ import { StepsAutoToggle, StepsProgress, stepsReachedByCount } from '../features
 import { DaySummary, type DaySummaryItem } from '../features/nutrition/DaySummary';
 import { NutritionGoalsSheet, type GoalsPatch } from '../features/nutrition/NutritionGoalsSheet';
 import { AppIcon, type AppIconName } from '../components/AppIcon';
-import { WIDE_CONTENT_MAX_WIDTH, centeredContent, useLayout } from '../components/layout';
+import { WIDE_CONTENT_MAX_WIDTH, useLayout } from '../components/layout';
 import { WaterGlasses } from '../components/WaterGlasses';
 import { WeightTrendChart } from '../components/WeightTrendChart';
 import { CalorieHelperModal } from '../features/nutrition/CalorieHelperModal';
@@ -142,6 +142,8 @@ export function FuelScreen() {
     if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: true });
   };
   const layout = useLayout();
+  // Wide windows and tablets in landscape: full-width section, water and steps side by side.
+  const roomy = layout.isWide || (layout.isTablet && layout.landscape);
   const [macroDraft, setMacroDraft] = useState<MacroDraft>(emptyMacroDraft);
   const [mealKind, setMealKind] = useState<MealKind | null>(() => (pro ? suggestMealKind() : null));
 
@@ -479,10 +481,10 @@ export function FuelScreen() {
         <SectionScrollView
           ref={scrollRef}
           contentInsetAdjustmentBehavior="automatic"
-          contentContainerStyle={[
-            styles.content,
-            centeredContent(layout, layout.isWide ? WIDE_CONTENT_MAX_WIDTH : undefined),
-          ]}
+          // Landscape: the section uses the full width (SectionScrollView applies the cap; a
+          // centeredContent here was overridden by its default 760 column).
+          maxContentWidth={roomy ? WIDE_CONTENT_MAX_WIDTH : undefined}
+          contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
           refreshControl={
             <PullRefreshControl
@@ -743,9 +745,9 @@ export function FuelScreen() {
 
           <View
             onLayout={(event) => (cardY.current.water = event.nativeEvent.layout.y)}
-            style={[styles.pair, layout.isWide && styles.pairWide]}
+            style={[styles.pair, roomy && styles.pairWide]}
           >
-            <View style={[styles.card, layout.isWide && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+            <View style={[styles.card, roomy && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}>
               <CardHeader icon="water-outline" title={t('fuel.waterTitle')} />
               <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.waterHint')}</Text>
               <View style={styles.progressRow}>
@@ -768,7 +770,7 @@ export function FuelScreen() {
             <View
               // y inside the pair (0 when side by side); scrollToCard adds the pair's own top.
               onLayout={(event) => (cardY.current.stepsOffset = event.nativeEvent.layout.y)}
-              style={[styles.card, layout.isWide && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}
+              style={[styles.card, roomy && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}
             >
               <CardHeader icon="footsteps-outline" title={t('fuel.stepsTitle')} />
               <StepsAutoToggle />

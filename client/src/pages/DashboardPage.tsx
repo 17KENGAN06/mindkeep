@@ -12,6 +12,7 @@
   Flag,
   Flame,
   NotebookPen,
+  Quote,
   Plus,
   GraduationCap,
   Repeat,
@@ -373,10 +374,12 @@ export function DashboardPage() {
               </p>
             ) : null}
           </div>
-          <div className="hidden flex-wrap items-center gap-2 lg:flex">
+          {/* Quick shortcuts from tablet width up (they were desktop-only). */}
+          <div className="hidden flex-wrap items-center gap-2 sm:flex">
             {(
               [
                 showTasks ? { to: '/tasks', label: t('dashboard.quick.task'), Icon: CalendarCheck } : null,
+                { to: '/notes?compose=thought', label: t('notes.createSnippet'), Icon: Quote },
                 { to: '/notes/new', label: t('dashboard.quick.note'), Icon: NotebookPen },
                 showNutrition ? { to: '/nutrition', label: t('dashboard.quick.meal'), Icon: Utensils } : null,
                 showReview ? { to: '/materials/new', label: t('dashboard.quick.material'), Icon: BookOpen } : null,

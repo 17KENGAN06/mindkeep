@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Loader } from '@/components/ui/Loader';
-import { useDeleteNote, useNote } from '@/features/notes/useNotes';
+import { useDeleteNote, useNote, useUpdateNote } from '@/features/notes/useNotes';
+import { NoteFolderSelect } from '@/components/notes/NoteFolderSelect';
 import type { AppLanguage } from '@/i18n';
 import { SourceLink } from '@/components/ui/SourceLink';
 import { isSnippetNote } from '@/types/note';
@@ -18,6 +19,7 @@ export function NoteDetailPage() {
   const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
   const { data: note, isLoading, isError } = useNote(id);
   const deleteNote = useDeleteNote();
+  const updateNote = useUpdateNote();
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   if (isLoading) return <Loader />;
@@ -48,6 +50,14 @@ export function NoteDetailPage() {
             <h1 className="mt-3 text-2xl font-semibold text-ink">{note.title}</h1>
           )}
           <p className="mt-1 text-sm text-muted">{formatDate(note.createdAt, language)}</p>
+          {/* Move the note (or thought) to another folder in one step. */}
+          <div className="mt-3 max-w-xs">
+            <NoteFolderSelect
+              value={note.folderId ?? null}
+              disabled={updateNote.isPending}
+              onChange={(folderId) => updateNote.mutate({ id: note.id, payload: { folderId } })}
+            />
+          </div>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
           <Link to={`/notes/${note.id}/edit`} className="sm:shrink-0">

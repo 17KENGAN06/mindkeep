@@ -17,11 +17,12 @@ import { useTranslation } from 'react-i18next';
 import { AppButton, ChoiceChip } from '../../components/ui';
 import { useNotes } from '../../features/notes/useNotes';
 import { ThoughtComposer } from '../../features/notes/ThoughtComposer';
+import { NoteFolderBar, type FolderFilter } from '../../features/notes/NoteFolderBar';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
 import { useTheme } from '../../features/theme/useTheme';
 import type { AppLanguage } from '../../i18n';
 import type { MoreStackParamList } from '../../navigation/types';
-import type { NotesQuery } from '../../types/note';
+import type { NoteKind, NotesQuery } from '../../types/note';
 import { formatDate } from '../../utils/date';
 import { fonts } from '../../config/fonts';
 
@@ -36,6 +37,11 @@ export function NotesScreen() {
   const [search, setSearch] = useState('');
   const [debounced, setDebounced] = useState('');
   const [sort, setSort] = useState<NonNullable<NotesQuery['sort']>>('newest');
+  // Like the site: all notes, only thoughts, or only pages.
+  const [kind, setKind] = useState<'all' | NoteKind>('all');
+  // '' = all notes, 'none' = outside folders, otherwise a folder id.
+  const [folder, setFolder] = useState<FolderFilter>('');
+  const folderId = folder && folder !== 'none' ? folder : null;
 
   useEffect(() => {
     const timer = setTimeout(() => setDebounced(search.trim()), 300);
@@ -46,8 +52,10 @@ export function NotesScreen() {
     () => ({
       search: debounced || undefined,
       sort,
+      kind: kind === 'all' ? undefined : kind,
+      folder: folder || undefined,
     }),
-    [debounced, sort],
+    [debounced, sort, kind, folder],
   );
 
   const notesQuery = useNotes(query);
@@ -70,8 +78,9 @@ export function NotesScreen() {
       }
     >
       <Text style={[styles.subtitle, { color: colors.muted }]}>{t('notes.subtitle')}</Text>
-      <ThoughtComposer />
-      <AppButton variant="secondary" label={t('notes.create')} onPress={() => navigation.navigate('NoteCreate')} />
+      <NoteFolderBar value={folder} onChange={setFolder} />
+      <ThoughtComposer folderId={folderId} />
+      <AppButton variant="secondary" label={t('notes.create')} onPress={() => navigation.navigate('NoteCreate', folderId ? { folderId } : undefined)} />
 
       <TextInput
         style={[
@@ -84,6 +93,17 @@ export function NotesScreen() {
         placeholderTextColor={colors.muted}
         autoCapitalize="none"
       />
+
+      <View style={styles.sortRow}>
+        {(['all', 'snippet', 'page'] as const).map((option) => (
+          <ChoiceChip
+            key={option}
+            label={t(`notes.kind.${option}`)}
+            selected={kind === option}
+            onPress={() => setKind(option)}
+          />
+        ))}
+      </View>
 
       <View style={styles.sortRow}>
         {(['newest', 'oldest'] as const).map((option) => {
@@ -128,10 +148,19 @@ export function NotesScreen() {
                 { backgroundColor: colors.panel, borderColor: colors.line },
               ]}
             >
-              <Text style={[styles.cardTitle, { color: colors.ink }]} numberOfLines={1}>
-                {note.title}
-              </Text>
-              <Text style={[styles.cardBody, { color: colors.muted }]} numberOfLines={3}>
+              {/* A thought has no title: its text is the card. */}
+              {note.title ? (
+                <Text style={[styles.cardTitle, { color: colors.ink }]} numberOfLines={1}>
+                  {note.title}
+                </Text>
+              ) : null}
+              <Text
+                style={[
+                  styles.cardBody,
+                  note.title ? { color: colors.muted } : [styles.thoughtBody, { color: colors.ink }],
+                ]}
+                numberOfLines={note.title ? 3 : 5}
+              >
                 {note.content}
               </Text>
               <Text style={[styles.meta, { color: colors.muted }]}>{formatDate(note.updatedAt, language)}</Text>
@@ -173,5 +202,6 @@ const styles = StyleSheet.create({
   cardInGrid: { flexGrow: 1 },
   cardTitle: { fontSize: 16, fontFamily: fonts.bold },
   cardBody: { fontFamily: fonts.regular, fontSize: 14, marginTop: 6 },
+  thoughtBody: { fontSize: 15, lineHeight: 21, marginTop: 0 },
   meta: { fontFamily: fonts.regular, fontSize: 12, marginTop: 10 },
 });

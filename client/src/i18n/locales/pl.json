@@ -209,6 +209,11 @@
       }
     },
     "scan": {
+      "remove": "Usuń",
+      "combine": "Połącz w jedną operację",
+      "combined": "Zakupy z paragonu",
+      "total": "Razem: {{total}}",
+      "purchases": "Zakupy: {{count}}",
       "button": "Skanuj paragon",
       "buttonShort": "Skan",
       "gallery": "Foto",
@@ -421,6 +426,21 @@
     }
   },
   "notes": {
+    "folders": {
+      "label": "Folder",
+      "all": "Wszystkie foldery",
+      "none": "Bez folderu",
+      "add": "Nowy folder",
+      "namePlaceholder": "Na przykład „Po prostu myśli”",
+      "create": "Utwórz",
+      "rename": "Zmień nazwę",
+      "delete": "Usuń folder",
+      "deleteConfirm": "Usunąć folder „{{name}}”? Notatki zostaną, tylko bez folderu.",
+      "exists": "Folder o tej nazwie już istnieje",
+      "limit": "Osiągnięto limit folderów",
+      "empty": "Ten folder jest jeszcze pusty",
+      "count": "{{count}}"
+    },
     "title": "Notatki",
     "subtitle": "Pełne notatki z tytułem — albo krótka myśl bez opisu.",
     "create": "+ Nowa notatka",
