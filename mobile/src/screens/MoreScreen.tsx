@@ -262,10 +262,10 @@ export function MoreScreen() {
         <View>
           <Text style={[styles.eyebrow, { color: colors.brand }]}>Mindkeep</Text>
           <Text style={[styles.title, { color: colors.ink }]}>{t('tabs.sections')}</Text>
-        <SplitRow wide={layout.isTablet}>
-        <SplitColumn wide={layout.isTablet} style={[styles.sideColumn, layout.isWide && styles.sideColumnWide]}>
         </View>
 
+        <SplitRow wide={layout.isTablet}>
+        <SplitColumn wide={layout.isTablet} style={[styles.sideColumn, layout.isWide && styles.sideColumnWide]}>
         <ProfileCard onPress={() => navigation.navigate('Account')}>
           <View style={[styles.avatar, { backgroundColor: `${colors.brand}1f`, borderColor: `${colors.brand}55` }]}>
             {user?.name?.trim() ? (
@@ -306,6 +306,8 @@ export function MoreScreen() {
           ]}
         >
           <AppIcon name="log-out-outline" color={colors.muted} size={18} />
+          <Text style={[styles.logoutText, { color: colors.ink }]}>{t('common.logout')}</Text>
+        </Pressable>
         </SplitColumn>
         {layout.isTablet ? (
           <View style={styles.tilesColumn}>
@@ -313,8 +315,6 @@ export function MoreScreen() {
           </View>
         ) : null}
         </SplitRow>
-          <Text style={[styles.logoutText, { color: colors.ink }]}>{t('common.logout')}</Text>
-        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );

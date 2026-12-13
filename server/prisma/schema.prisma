@@ -130,8 +130,8 @@ model User {
   budgetOperations   BudgetOperation[]
   dailyTasks         DailyTask[]
   notes              Note[]
-  nutritionSettings  NutritionSettings?
   noteFolders        NoteFolder[]
+  nutritionSettings  NutritionSettings?
   meals              Meal[]
   waterDays          WaterDay[]
   weightDays         WeightDay[]
@@ -374,9 +374,9 @@ model Note {
   content   String
   sourceUrl String?
   userId    String
-  createdAt DateTime @default(now())
   /** Optional folder ("Just thoughts", "Project ideas"). Deleting a folder keeps its notes. */
   folderId  String?
+  createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   user   User        @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -384,7 +384,6 @@ model Note {
 
   @@index([userId])
   @@index([userId, createdAt])
-}
   @@index([userId, folderId])
 }
 
@@ -401,6 +400,7 @@ model NoteFolder {
 
   @@unique([userId, name])
   @@index([userId])
+}
 
 model DailyTask {
   id          String    @id @default(cuid())
