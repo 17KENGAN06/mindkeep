@@ -756,7 +756,7 @@
     "empty": "Ei käyttäjiä vielä",
     "loadError": "Admin-tietojen lataus epäonnistui.",
     "subscribersTitle": "Maksavat tilaajat",
-    "subscribersHint": "Tilit, joilla on aktiivinen Stripe-tilaus.",
+    "subscribersHint": "Maksulliset Plus ja Pro sivustolta, App Storesta ja Google Playsta. Testiostot (sandbox, tarkastustili, tiimi) on merkitty ja listattu viimeisinä.",
     "subscribersEmpty": "Ei vielä maksavia tilaajia",
     "betaTitle": "Beta-testaajat",
     "betaHint": "Hae käyttäjää nimellä tai sähköpostilla. Hän saa täyden Pro-oikeuden, ja Tilillä näkyy Beta-testi — ei Admin.",
@@ -862,6 +862,11 @@
     },
     "auditFilterAll": "Kaikki",
     "auditFilterProblems": "Vain ongelmat",
+    "auditFilters": { "users": "Oikeat käyttäjät", "test": "Tarkastus ja tiimi", "problems": "Ongelmat", "all": "Kaikki" },
+    "audience": { "review": "Kaupan tarkastus", "team": "Tiimi" },
+    "testTag": "Testi",
+    "sourceColumn": "Missä",
+    "sources": { "stripe": "Sivusto", "app_store": "App Store", "play_store": "Google Play" },
     "auditReasons": {
       "NO_ACCOUNT": "Tällä sähköpostilla ei ole tiliä",
       "WRONG_PASSWORD": "Väärä salasana",
@@ -1054,6 +1059,8 @@
     "dayTitle": "{{date}}",
     "progress": "Kalorit tänään",
     "kcal": "kcal",
+    "weekAverage": "Päivän keskiarvo",
+    "weekOnGoal": "Tavoitteen sisällä",
     "overeating": "Ylitys",
     "addMeal": "Lisää ateria",
     "mealTitle": "Ateria",
@@ -1550,7 +1557,7 @@
       "admin": "Admin · Mindkeep",
       "adminUser": "Käyttäjän aktiivisuus · Mindkeep",
       "fallback": "Mindkeep",
-      "blog": "Blogi · Mindkeep",
+      "blog": "Blogi: muisti, keskittyminen, ravinto ja raha · Mindkeep",
       "guide": "Käyttöohje · Mindkeep",
       "privacy": "Tietosuojaseloste · Mindkeep",
       "contact": "Yhteystiedot · Mindkeep",
@@ -1567,7 +1574,7 @@
       "refund": "Tilaus ja palautukset · Mindkeep",
       "plans": "Paketit · Mindkeep",
       "deleteAccount": "Tilin poistaminen · Mindkeep",
-      "app": "MindKeep-sovellus iPhonelle ja Androidille: suunnittelu, tavat ja budjetti · Mindkeep"
+      "app": "iPhone- ja Android-sovellus: suunnittelu ja tavat · Mindkeep"
     },
     "descriptions": {
       "home": "Päiväsuunnittelija, tehtävälista ja tapaseuranta, kertaus päivinä 3, 7 ja 30, kalorit, vesi ja budjetti. Verkossa, iPhonessa ja Androidissa. Aloita ilmaiseksi.",
@@ -1598,6 +1605,8 @@
     "lineCompact": "Mindkeep on WEISEZAHOYn omaisuutta © {{year}}",
     "tiktok": "TikTok",
     "tiktokHandle": "@mindkeep.cloud",
+    "youtube": "YouTube",
+    "youtubeHandle": "@mindkeepcloud",
     "paymentsLabel": "Maksut",
     "paymentsVia": "Korttimaksu Stripen kautta.",
     "paymentsAria": "Hyväksytyt kortit: Visa, Mastercard ja American Express. Maksut käsittelee Stripe.",
@@ -2122,6 +2131,17 @@
     "finishBody": "Voit myöhemmin kytkeä palvelut päälle tai pois kohdassa Lisää → Asetukset.",
     "finish": "Työtilaan",
     "needOne": "Valitse vähintään yksi palvelu jatkaaksesi.",
+    "pickBody": "Valitse, mitä käytät. Muut eivät näy valikossa, ja voit ottaa ne käyttöön myöhemmin asetuksista.",
+    "selectAll": "Valitse kaikki",
+    "start": "Aloita · {{count}}",
+    "short": {
+      "tasks": "Päivän, viikon ja kuukauden suunnitelma",
+      "review": "Kertaus päivinä 3, 7 ja 30",
+      "notes": "Ideat, luonnokset, listat",
+      "habits": "Merkitse joka päivä",
+      "finance": "Tulot ja menot missä valuutassa tahansa",
+      "nutrition": "Kalorit, vesi, askeleet ja paino"
+    },
     "modules": {
       "tasks": {
         "title": "Päivän tehtävät",
@@ -2277,7 +2297,7 @@
       {
         "title": "4. Paid plans",
         "body": [
-          "Paid plans are sold as subscriptions through Stripe Checkout on the website. There is no trial.",
+          "Paid plans are sold as subscriptions through Stripe Checkout on the website. Yearly plans start with 7 free days for customers who never had a Mindkeep subscription. A card is required. The yearly price is charged when the free days end unless you cancel in Account before then. Monthly plans have no trial.",
           "Maksettu käyttöoikeus avautuu heti onnistuneen maksun jälkeen. Maksamalla pyydät aloittamaan digitaalisen palvelun heti. Mindkeepillä ei ole 14 päivän rahat takaisin -ikkunaa.",
           "Tason vaihto alkaa maksetun jakson jälkeen. Peruminen pysäyttää vain seuraavan veloituksen. Käyttämättömiä päiviä ei palauteta. Tiedot tilaus- ja palautuskäytännössä."
         ]
@@ -2368,7 +2388,7 @@
       {
         "title": "1. Mistä maksat",
         "body": [
-          "Maksu euroina sivustolla Stripen kautta. Kokeilujaksoa ei ole.",
+          "Maksu euroina sivustolla Stripen kautta. Vuositilaukset alkavat 7 ilmaisella päivällä niille, joilla ei ole koskaan ollut Mindkeep-tilausta: kortti tarvitaan, ja vuosihinta veloitetaan ilmaisten päivien lopussa, ellet peru ennen sitä. Kuukausitilauksissa ei ole kokeilua.",
           "Kuukausi tai vuosi näkyy /plans-sivulla ennen maksua. Sama taso toimii sitten sivustolla ja sovelluksessa."
         ]
       },
@@ -2800,9 +2820,32 @@
     }
   },
   "trial": {
-    "note": "Jokainen uusi tili saa Plusin ilmaiseksi 14 päiväksi. Korttia ei tarvita. Sen jälkeen jatkat Free-tasolla ja kaikki tiedot säilyvät.",
-    "until": "Plus on ilmainen {{date}} asti. Sen jälkeen jatkat Free-tasolla ja kaikki tiedot säilyvät.",
-    "keep": "Pidä Plus",
-    "badge": "14 päivää Plusia ilmaiseksi"
+    "note": "Vuositilaukset Plus ja Pro alkavat uusille tilaajille {{days}} ilmaisella päivällä. Kortti tarvitaan. Peru ennen ilmaisten päivien loppua, niin mitään ei veloiteta.",
+    "badge": "{{days}} päivää ilmaiseksi",
+    "line": "{{days}} päivää ilmaiseksi, sitten {{price}}",
+    "cta": "Aloita {{days}} päivän ilmainen kokeilu",
+    "ack": "Ymmärrän, että {{days}} ilmaisen päivän jälkeen vuosihinta veloitetaan automaattisesti, ellen peru ennen sitä Tilissä, eikä maksettua jaksoa palauteta."
+  },
+  "trialOffer": {
+    "close": "Sulje",
+    "title": "Kokeile Plusia ilmaiseksi {{days}} päivää",
+    "titleLimit": "Free-raja tuli vastaan",
+    "lead": "Aloita vuosi-Plus {{days}} ilmaisella päivällä. Ei rajoja, ja tietosi pysyvät ennallaan.",
+    "perks": [
+      "Ei rajoja tehtäviin, muistiinpanoihin, tapoihin ja materiaaleihin",
+      "Koko ateria- ja painohistoria",
+      "Enemmän kirjautuneita laitteita"
+    ],
+    "today": "Tänään",
+    "todayBody": "Plus avautuu heti. Tänään ei veloiteta mitään; aloittamiseen tarvitaan kortti.",
+    "cancel": "Ennen päivää {{days}}",
+    "cancelBody": "Peru yhdellä klikkauksella Tilissä, niin et maksa mitään. Palaat Freehen ja tietosi säilyvät.",
+    "end": "Päivä {{days}}",
+    "endBody": "{{price}} veloitetaan, sitten kerran vuodessa, kunnes perut.",
+    "later": "Ei nyt",
+    "fine": "Uusille tilaajille. Ilmainen {{days}} päivää, sitten {{price}}, uusiutuu vuosittain, kunnes perut Tilissä. Maksettuja jaksoja ei palauteta.",
+    "sidebarTitle": "Kokeile Plusia ilman rajoja",
+    "sidebarCta": "Näin kokeilu toimii",
+    "accountLine": "Plus ilmaiseksi {{days}} päivää"
   }
 }

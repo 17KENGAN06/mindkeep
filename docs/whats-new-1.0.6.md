@@ -1,5 +1,7 @@
 # What's New 1.0.6 (App Store and Google Play)
 
+> **Historical (1.0.6).** The automatic 14-day Plus ended on 2026-12-07; do not reuse the first line. See docs/release-1.0.9.md.
+
 ## English
 - Plus is free for 14 days for every account. No card is needed. Afterwards the account stays on Free with all its data.
 - Higher Free limits: 300 tasks per month, 7 habits, 100 notes, 100 study materials, 30 days of meal history.

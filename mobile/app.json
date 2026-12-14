@@ -4,7 +4,7 @@
     "slug": "mindkeep",
     "owner": "17kengan06",
     "scheme": "mindkeep",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "primaryColor": "#8eefb4",
@@ -29,7 +29,7 @@
       "requireFullScreen": false,
       "bundleIdentifier": "cloud.mindkeep.app",
       "usesAppleSignIn": true,
-      "buildNumber": "19",
+      "buildNumber": "23",
       "infoPlist": {
         "CFBundleDisplayName": "MindKeep",
         "CFBundleDevelopmentRegion": "en",
@@ -63,7 +63,7 @@
     },
     "android": {
       "package": "cloud.mindkeep.app",
-      "versionCode": 16,
+      "versionCode": 21,
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#090c0e",
@@ -143,7 +143,10 @@
           "android": {
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "compileSdkVersion": 36
+            "compileSdkVersion": 36,
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class androidx.health.connect.** { *; }\n-keep class dev.matinzd.healthconnect.** { *; }"
           },
           "ios": {
             "deploymentTarget": "16.4"

@@ -80,7 +80,7 @@ function SheetBody({ title, subtitle, onClose, children, footer }: SheetModalPro
           <AppIcon name="close" color={colors.ink} size={22} />
         </Pressable>
       </View>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <ScrollView
           style={styles.flex}
           contentContainerStyle={[

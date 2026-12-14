@@ -34,6 +34,7 @@ export function HomePricing() {
       <SnapReveal delay={0.1} className="mt-6 lg:mt-8">
         <PlanCards
           currentPlan={isAuthenticated ? current : null}
+          trial={!isAuthenticated || current === 'FREE'}
           actions={{
             free: (
               <Link to={isAuthenticated ? '/dashboard' : '/register'} className="block">

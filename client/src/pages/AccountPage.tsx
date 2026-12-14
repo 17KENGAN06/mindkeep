@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/Input';
 import { mapAuthError } from '@/features/auth/mapAuthError';
 import { useAuth } from '@/features/auth/useAuth';
 import { SignInMethods } from '@/features/auth/SignInMethods';
+import { TrialAccountLine } from '@/components/billing/TrialOfferDialog';
 import type { AuthDevice } from '@/types/auth';
 
 export function AccountPage() {
@@ -270,6 +271,7 @@ function BillingSection() {
                   {t('billing.freeLabel')}
                 </p>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{t('plans.accountLead')}</p>
+                <TrialAccountLine />
               </>
             ) : (
               <>

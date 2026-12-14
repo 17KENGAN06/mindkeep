@@ -783,6 +783,7 @@
     "timezoneDetected": "Strefa czasowa z tego telefonu: {{timezone}}",
     "or": "lub",
     "continueWithGoogle": "Kontynuuj z Google",
+    "continueWithApple": "Kontynuuj z Apple",
     "googleProcessing": "Logowanie przez Google",
     "errors": {
       "required": "To pole jest wymagane",
@@ -1191,6 +1192,17 @@
     "finishBody": "Później włączysz lub wyłączysz usługi w Więcej → Ustawienia.",
     "finish": "Do przestrzeni",
     "needOne": "Wybierz przynajmniej jedną usługę, aby kontynuować.",
+    "pickBody": "Zaznacz, z czego będziesz korzystać. Reszta nie pojawi się w menu, a włączysz ją później w Ustawieniach.",
+    "selectAll": "Zaznacz wszystko",
+    "start": "Zaczynamy · {{count}}",
+    "short": {
+      "tasks": "Plan na dzień, tydzień i miesiąc",
+      "review": "Powtórki w 3., 7. i 30. dniu",
+      "notes": "Pomysły, szkice, listy",
+      "habits": "Odhaczane codziennie",
+      "finance": "Przychody i wydatki w dowolnej walucie",
+      "nutrition": "Kalorie, woda, kroki i waga"
+    },
     "modules": {
       "tasks": {
         "title": "Zadania dnia",
@@ -1576,9 +1588,10 @@
     "allow": "Zezwól"
   },
   "trial": {
-    "note": "Każde nowe konto dostaje Plus za darmo na 14 dni. Bez karty. Potem zostajesz na Free i zachowujesz wszystko.",
-    "until": "Plus jest darmowy do {{date}}. Potem zostajesz na Free i zachowujesz wszystkie dane.",
-    "keep": "Zachowaj Plus",
-    "badge": "14 dni Plus za darmo"
+    "badge": "{{days}} dni za darmo",
+    "price": "{{days}} dni za darmo, potem {{price}}",
+    "cta": "Zacznij {{days}} dni za darmo",
+    "terms": "Za darmo przez {{days}} dni, potem {{price}}. W darmowe dni nic nie jest pobierane. Potem subskrypcja odnawia się automatycznie, jeśli nie anulujesz jej co najmniej 24 godziny przed końcem darmowych dni. Anuluj w Ustawieniach → Twoje imię → Subskrypcje.",
+    "termsPlay": "Za darmo przez {{days}} dni, potem {{price}}. W darmowe dni nic nie jest pobierane. Potem subskrypcja odnawia się automatycznie, jeśli nie anulujesz jej przed końcem darmowych dni. Anuluj w Sklepie Play → Profil → Płatności i subskrypcje."
   }
 }

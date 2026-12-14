@@ -19,12 +19,15 @@ export function PublicHeader({
   const { localize } = useLocalePath();
   return (
     <header className="relative z-50 flex items-center justify-between gap-2 sm:gap-3">
-      <BrandLockup to={localize('/')} size={size} className={brandClassName ?? 'min-w-0 max-w-[42%] sm:max-w-none'} />
+      <BrandLockup to={localize('/')} size={size} className={brandClassName ?? 'min-w-0 shrink'} />
       <div className="flex shrink-0 items-center gap-1 sm:gap-1.5 md:gap-2">
         <PublicDesktopNav />
         <PlansCta />
         <ThemeToggle />
-        <LanguageSwitcher />
+        {/* On phones the language comes from the browser; the picker lives in the menu so the logo fits. */}
+        <div className="hidden sm:block">
+          <LanguageSwitcher />
+        </div>
         <PublicMenu className={menuClassName} />
       </div>
     </header>

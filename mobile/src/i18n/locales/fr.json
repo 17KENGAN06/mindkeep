@@ -783,6 +783,7 @@
     "timezoneDetected": "Fuseau horaire de ce téléphone : {{timezone}}",
     "or": "ou",
     "continueWithGoogle": "Continuer avec Google",
+    "continueWithApple": "Continuer avec Apple",
     "googleProcessing": "Connexion avec Google",
     "errors": {
       "required": "Ce champ est obligatoire",
@@ -1191,6 +1192,17 @@
     "finishBody": "Tu pourras tout activer ou désactiver plus tard dans Plus → Réglages.",
     "finish": "Aller à l’espace",
     "needOne": "Choisis au moins un service pour continuer.",
+    "pickBody": "Coche ce que tu vas utiliser. Le reste n’apparaît pas dans le menu et peut être activé plus tard dans les Réglages.",
+    "selectAll": "Tout sélectionner",
+    "start": "Commencer · {{count}}",
+    "short": {
+      "tasks": "Plan du jour, de la semaine et du mois",
+      "review": "Révisions aux jours 3, 7 et 30",
+      "notes": "Idées, brouillons, listes",
+      "habits": "À cocher chaque jour",
+      "finance": "Revenus et dépenses dans toute devise",
+      "nutrition": "Calories, eau, pas et poids"
+    },
     "modules": {
       "tasks": {
         "title": "Tâches du jour",
@@ -1576,9 +1588,10 @@
     "allow": "Autoriser"
   },
   "trial": {
-    "note": "Chaque nouveau compte reçoit Plus gratuitement pendant 14 jours. Sans carte. Ensuite vous restez sur Free et gardez tout.",
-    "until": "Plus est gratuit jusqu’au {{date}}. Ensuite vous restez sur Free et gardez toutes vos données.",
-    "keep": "Garder Plus",
-    "badge": "14 jours de Plus offerts"
+    "badge": "{{days}} jours gratuits",
+    "price": "{{days}} jours gratuits, puis {{price}}",
+    "cta": "Essayer {{days}} jours gratuitement",
+    "terms": "Gratuit pendant {{days}} jours, puis {{price}}. Rien n’est débité pendant les jours gratuits. Ensuite l’abonnement se renouvelle automatiquement, sauf si tu le résilies au moins 24 heures avant la fin des jours gratuits. Résilie-le dans Réglages → ton nom → Abonnements.",
+    "termsPlay": "Gratuit pendant {{days}} jours, puis {{price}}. Rien n’est débité pendant les jours gratuits. Ensuite l’abonnement se renouvelle automatiquement, sauf si tu le résilies avant la fin des jours gratuits. Résilie-le dans le Play Store → Profil → Paiements et abonnements."
   }
 }

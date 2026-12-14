@@ -783,6 +783,7 @@
     "timezoneDetected": "Puhelimen aikavyöhyke: {{timezone}}",
     "or": "tai",
     "continueWithGoogle": "Jatka Googlella",
+    "continueWithApple": "Jatka Applella",
     "googleProcessing": "Kirjaudutaan Googlella",
     "errors": {
       "required": "Pakollinen kenttä",
@@ -1191,6 +1192,17 @@
     "finishBody": "Voit myöhemmin kytkeä palvelut päälle tai pois kohdassa Lisää → Asetukset.",
     "finish": "Työtilaan",
     "needOne": "Valitse vähintään yksi palvelu jatkaaksesi.",
+    "pickBody": "Valitse, mitä käytät. Muut eivät näy valikossa, ja voit ottaa ne käyttöön myöhemmin asetuksista.",
+    "selectAll": "Valitse kaikki",
+    "start": "Aloita · {{count}}",
+    "short": {
+      "tasks": "Päivän, viikon ja kuukauden suunnitelma",
+      "review": "Kertaus päivinä 3, 7 ja 30",
+      "notes": "Ideat, luonnokset, listat",
+      "habits": "Merkitse joka päivä",
+      "finance": "Tulot ja menot missä valuutassa tahansa",
+      "nutrition": "Kalorit, vesi, askeleet ja paino"
+    },
     "modules": {
       "tasks": {
         "title": "Päivän tehtävät",
@@ -1576,9 +1588,10 @@
     "allow": "Salli"
   },
   "trial": {
-    "note": "Jokainen uusi tili saa Plusin ilmaiseksi 14 päiväksi. Korttia ei tarvita. Sen jälkeen jatkat Free-tasolla ja kaikki tiedot säilyvät.",
-    "until": "Plus on ilmainen {{date}} asti. Sen jälkeen jatkat Free-tasolla ja kaikki tiedot säilyvät.",
-    "keep": "Pidä Plus",
-    "badge": "14 päivää Plusia ilmaiseksi"
+    "badge": "{{days}} päivää ilmaiseksi",
+    "price": "{{days}} päivää ilmaiseksi, sitten {{price}}",
+    "cta": "Aloita {{days}} päivän ilmainen kokeilu",
+    "terms": "Ilmainen {{days}} päivää, sitten {{price}}. Ilmaisina päivinä ei veloiteta mitään. Sen jälkeen tilaus uusiutuu automaattisesti, ellet peru sitä viimeistään 24 tuntia ennen ilmaisten päivien loppua. Peru kohdassa Asetukset → nimesi → Tilaukset.",
+    "termsPlay": "Ilmainen {{days}} päivää, sitten {{price}}. Ilmaisina päivinä ei veloiteta mitään. Sen jälkeen tilaus uusiutuu automaattisesti, ellet peru sitä ennen ilmaisten päivien loppua. Peru Play Kaupassa → Profiili → Maksut ja tilaukset."
   }
 }

@@ -93,12 +93,19 @@ export type AdminAuditEvent = {
   emailDomain?: string | null;
   createdAt: string;
   actor: { id: string; name: string; email?: string } | null;
+  /** review = store review account, team = admins and beta testers, user = real people. Older APIs omit it. */
+  audience?: 'review' | 'team' | 'user';
 };
 
 export type AdminSubscriber = {
   id: string;
   name: string;
   email: string;
+  /** Older APIs omit plan/source/test (they listed Stripe Pro only). */
+  plan?: 'PLUS' | 'PRO';
+  source?: 'stripe' | 'app_store' | 'play_store';
+  /** Sandbox store purchase, the review account or the team: not real money. */
+  test?: boolean;
   planInterval: 'MONTH' | 'YEAR' | null;
   planExpiresAt: string | null;
   cancelAtPeriodEnd: boolean;

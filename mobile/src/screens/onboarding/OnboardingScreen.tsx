@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -10,20 +10,29 @@ import { useAuth } from '../../features/auth/useAuth';
 import { useTheme } from '../../features/theme/useTheme';
 import { fonts } from '../../config/fonts';
 import { useLayout } from '../../components/layout';
-import { AppIcon } from '../../components/AppIcon';
+import { AppIcon, type AppIconName } from '../../components/AppIcon';
 import { getStepSourceStatus, requestStepAccess } from '../../features/steps/stepSource';
 import { setStepAutoEnabled } from '../../features/steps/stepSync';
 
-/** Tablets: the steps keep a readable column in the middle of the screen. */
+/** Tablets: the list keeps a readable column in the middle of the screen. */
 const TABLET_COLUMN = 600;
 
+const MODULE_ICONS: Record<AppModule, AppIconName> = {
+  tasks: 'checkbox-outline',
+  review: 'school-outline',
+  notes: 'document-text-outline',
+  habits: 'repeat-outline',
+  finance: 'wallet-outline',
+  nutrition: 'restaurant-outline',
+};
+
+/** One screen, same as the website: tick the sections you want, then start. Tasks are ticked to begin with. */
 export function OnboardingScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const layout = useLayout();
   const { completeOnboarding, logout } = useAuth();
-  const [step, setStep] = useState(-1);
-  const [picked, setPicked] = useState<AppModule[]>([]);
+  const [picked, setPicked] = useState<AppModule[]>(['tasks']);
   const [macros, setMacros] = useState(false);
   // Automatic step counting is offered only where this phone can count steps.
   const [stepsAuto, setStepsAuto] = useState(false);
@@ -33,24 +42,20 @@ export function OnboardingScreen() {
   }, []);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const total = APP_MODULES.length;
-  const intro = step < 0;
-  const asking = step >= 0 && step < total;
-  const module = asking ? APP_MODULES[step] : null;
-  const selected = useMemo(() => new Set(picked), [picked]);
+  const nutrition = picked.includes('nutrition');
+  const allPicked = picked.length === APP_MODULES.length;
 
-  const choose = (want: boolean) => {
-    if (!module) return;
+  const toggle = (module: AppModule) => {
     setError(null);
-    if (module === 'nutrition' && !want) {
+    if (module === 'nutrition' && picked.includes(module)) {
       setMacros(false);
       setStepsAuto(false);
     }
-    setPicked((current) => {
-      const next = current.filter((item) => item !== module);
-      return want ? [...next, module] : next;
-    });
-    setStep((value) => value + 1);
+    setPicked((current) =>
+      current.includes(module)
+        ? current.filter((item) => item !== module)
+        : APP_MODULES.filter((item) => item === module || current.includes(item)),
+    );
   };
 
   const onFinish = async () => {
@@ -62,17 +67,39 @@ export function OnboardingScreen() {
     setError(null);
     try {
       // The system prompt shows here, right after the user chose it — not later out of the blue.
-      if (stepsAuto && picked.includes('nutrition')) {
+      if (stepsAuto && nutrition) {
         const access = await requestStepAccess();
         if (access === 'granted') await setStepAutoEnabled(true);
       }
-      await completeOnboarding(picked, picked.includes('nutrition') ? macros : undefined);
+      await completeOnboarding(picked, nutrition ? macros : undefined);
     } catch (caught) {
       setError(mapAuthError(caught, t));
     } finally {
       setBusy(false);
     }
   };
+
+  const option = (checked: boolean, onPress: () => void, title: string, text: string) => (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      onPress={onPress}
+      style={[styles.sub, { borderColor: checked ? colors.brand : colors.line }]}
+    >
+      <View
+        style={[
+          styles.subCheck,
+          { borderColor: checked ? colors.brand : colors.line, backgroundColor: checked ? colors.brand : 'transparent' },
+        ]}
+      >
+        {checked ? <AppIcon name="checkmark" size={14} color={colors.onBrand} /> : null}
+      </View>
+      <View style={styles.subCopy}>
+        <Text style={[styles.subTitle, { color: colors.ink }]}>{title}</Text>
+        <Text style={[styles.subText, { color: colors.muted }]}>{text}</Text>
+      </View>
+    </Pressable>
+  );
 
   return (
     <SafeAreaView
@@ -83,182 +110,142 @@ export function OnboardingScreen() {
       ]}
     >
       <View style={styles.top}>
-        <BrandMark size={40} />
-        <Pressable accessibilityRole="button" onPress={() => void logout()}>
+        <BrandMark size={36} />
+        <Pressable accessibilityRole="button" hitSlop={10} onPress={() => void logout()}>
           <Text style={[styles.logout, { color: colors.muted }]}>{t('common.logout')}</Text>
         </Pressable>
       </View>
-      <View style={styles.dots}>
-        {APP_MODULES.map((item, index) => (
-          <View
-            key={item}
-            style={[
-              styles.dot,
-              { backgroundColor: !intro && index <= step ? colors.brand : colors.line },
-            ]}
-          />
-        ))}
-      </View>
-      <Text style={[styles.progress, { color: colors.muted }]}>
-        {intro
-          ? t('onboarding.introProgress')
-          : t('onboarding.progress', { current: Math.min(step + 1, total), total })}
-      </Text>
 
-      <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
-      {intro ? (
-        <View>
-          <Text style={[styles.eyebrow, { color: colors.brand }]}>{t('onboarding.eyebrow')}</Text>
-          <Text style={[styles.title, { color: colors.ink }]}>{t('onboarding.introTitle')}</Text>
-          <Text style={[styles.text, { color: colors.muted }]}>{t('onboarding.introBody')}</Text>
-          <AppButton
-            size="large"
-            label={t('onboarding.introStart')}
-            trailingIcon="arrow-forward"
-            onPress={() => setStep(0)}
-          />
-        </View>
-      ) : asking && module ? (
-        <View>
-          <Text style={[styles.eyebrow, { color: colors.brand }]}>{t('onboarding.eyebrow')}</Text>
-          <Text style={[styles.title, { color: colors.ink }]}>
-            {t(`onboarding.modules.${module}.title`)}
-          </Text>
-          <Text style={[styles.text, { color: colors.muted }]}>
-            {t(`onboarding.modules.${module}.text`)}
-          </Text>
-          {module === 'nutrition' ? (
-            <Pressable
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: macros }}
-              onPress={() => setMacros((value) => !value)}
-              style={[styles.sub, { borderColor: macros ? colors.brand : colors.line }]}
-            >
-              <View
-                style={[
-                  styles.subCheck,
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.body}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={[styles.eyebrow, { color: colors.brand }]}>{t('onboarding.eyebrow')}</Text>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
+          {t('onboarding.introTitle')}
+        </Text>
+        <Text style={[styles.text, { color: colors.muted }]}>{t('onboarding.pickBody')}</Text>
+
+        <View style={styles.list}>
+          {APP_MODULES.map((module) => {
+            const on = picked.includes(module);
+            return (
+              <Pressable
+                key={module}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: on }}
+                accessibilityLabel={`${t(`onboarding.modules.${module}.title`)}, ${t(`onboarding.short.${module}`)}`}
+                onPress={() => toggle(module)}
+                style={({ pressed }) => [
+                  styles.tile,
                   {
-                    borderColor: macros ? colors.brand : colors.line,
-                    backgroundColor: macros ? colors.brand : 'transparent',
+                    backgroundColor: on ? `${colors.brand}14` : colors.panel,
+                    borderColor: on ? colors.brand : colors.line,
                   },
-                ]}
-              />
-              <View style={styles.subCopy}>
-                <Text style={[styles.subTitle, { color: colors.ink }]}>
-                  {t('onboarding.nutritionMacros.title')}
-                </Text>
-                <Text style={[styles.subText, { color: colors.muted }]}>
-                  {t('onboarding.nutritionMacros.text')}
-                </Text>
-              </View>
-            </Pressable>
-          ) : null}
-          {module === 'nutrition' && stepsAvailable ? (
-            <Pressable
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: stepsAuto }}
-              onPress={() => setStepsAuto((value) => !value)}
-              style={[styles.sub, { borderColor: stepsAuto ? colors.brand : colors.line }]}
-            >
-              <View
-                style={[
-                  styles.subCheck,
-                  styles.subCheckIcon,
-                  {
-                    borderColor: stepsAuto ? colors.brand : colors.line,
-                    backgroundColor: stepsAuto ? colors.brand : 'transparent',
-                  },
+                  pressed && styles.pressed,
                 ]}
               >
-                {stepsAuto ? <AppIcon name="checkmark" size={14} color={colors.onBrand} /> : null}
-              </View>
-              <View style={styles.subCopy}>
-                <Text style={[styles.subTitle, { color: colors.ink }]}>
-                  {t('onboarding.nutritionSteps.title')}
-                </Text>
-                <Text style={[styles.subText, { color: colors.muted }]}>
-                  {t('onboarding.nutritionSteps.text')}
-                </Text>
-              </View>
-            </Pressable>
-          ) : null}
-          <View style={styles.actions}>
-            <AppButton size="large" label={t('onboarding.wantThis')} onPress={() => choose(true)} />
-            <AppButton
-              size="large"
-              variant="secondary"
-              label={t('onboarding.skipThis')}
-              onPress={() => choose(false)}
-            />
-            <AppButton
-              variant="link"
-              icon="chevron-back"
-              label={t('common.back')}
-              onPress={() => setStep((value) => value - 1)}
-            />
-          </View>
+                <View style={[styles.icon, { backgroundColor: on ? colors.brand : `${colors.brand}1f` }]}>
+                  <AppIcon name={MODULE_ICONS[module]} size={22} color={on ? colors.onBrand : colors.brand} />
+                </View>
+                <View style={styles.tileCopy}>
+                  <Text style={[styles.tileTitle, { color: colors.ink }]}>
+                    {t(`onboarding.modules.${module}.title`)}
+                  </Text>
+                  <Text style={[styles.tileText, { color: colors.muted }]}>{t(`onboarding.short.${module}`)}</Text>
+                </View>
+                <View
+                  style={[
+                    styles.check,
+                    { borderColor: on ? colors.brand : colors.line, backgroundColor: on ? colors.brand : 'transparent' },
+                  ]}
+                >
+                  {on ? <AppIcon name="checkmark" size={15} color={colors.onBrand} /> : null}
+                </View>
+              </Pressable>
+            );
+          })}
         </View>
-      ) : (
-        <View>
-          <Text style={[styles.title, { color: colors.ink }]}>{t('onboarding.finishTitle')}</Text>
-          <Text style={[styles.text, { color: colors.muted }]}>{t('onboarding.finishBody')}</Text>
-          {picked.length === 0 ? (
-            <Text style={[styles.error, { color: colors.danger }]}>{t('onboarding.needOne')}</Text>
-          ) : (
-            APP_MODULES.filter((item) => selected.has(item)).map((item) => (
-              <Text key={item} style={[styles.pick, { color: colors.ink, backgroundColor: colors.panel }]}>
-                {t(`onboarding.modules.${item}.title`)}
-              </Text>
-            ))
-          )}
-          {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
-          <View style={styles.actions}>
-            <AppButton
-              size="large"
-              label={t('onboarding.finish')}
-              loading={busy}
-              disabled={picked.length === 0}
-              onPress={() => void onFinish()}
-            />
-            <AppButton
-              variant="link"
-              icon="chevron-back"
-              label={t('common.back')}
-              onPress={() => setStep(total - 1)}
-            />
+
+        {nutrition ? (
+          <View style={styles.subs}>
+            {option(
+              macros,
+              () => setMacros((value) => !value),
+              t('onboarding.nutritionMacros.title'),
+              t('onboarding.nutritionMacros.text'),
+            )}
+            {stepsAvailable
+              ? option(
+                  stepsAuto,
+                  () => setStepsAuto((value) => !value),
+                  t('onboarding.nutritionSteps.title'),
+                  t('onboarding.nutritionSteps.text'),
+                )
+              : null}
           </View>
-        </View>
-      )}
+        ) : null}
+
+        {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
       </ScrollView>
+
+      <View style={[styles.footer, { borderTopColor: colors.line }]}>
+        <AppButton
+          size="large"
+          label={t('onboarding.start', { count: picked.length })}
+          trailingIcon="arrow-forward"
+          loading={busy}
+          disabled={picked.length === 0}
+          onPress={() => void onFinish()}
+        />
+        {allPicked ? null : (
+          <AppButton
+            variant="link"
+            label={t('onboarding.selectAll')}
+            onPress={() => {
+              setError(null);
+              setPicked([...APP_MODULES]);
+            }}
+          />
+        )}
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, padding: 24 },
+  root: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   logout: { fontSize: 14, fontFamily: fonts.semibold },
-  dots: { flexDirection: 'row', gap: 6, marginTop: 24 },
-  dot: { flex: 1, height: 6, borderRadius: 99 },
-  progress: { marginTop: 12, fontFamily: fonts.regular, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' },
-  body: { flexGrow: 1, paddingTop: 28, paddingBottom: 32 },
+  scroll: { flex: 1 },
+  body: { paddingTop: 24, paddingBottom: 20 },
   eyebrow: { fontSize: 12, fontFamily: fonts.bold, letterSpacing: 1.4, textTransform: 'uppercase' },
-  title: { fontSize: 28, fontFamily: fonts.display, marginTop: 16 },
-  text: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, marginTop: 12, marginBottom: 28 },
-  actions: { gap: 12 },
-  error: { marginBottom: 16, fontFamily: fonts.regular, fontSize: 14 },
-  pick: { borderRadius: 14, marginBottom: 8, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, fontFamily: fonts.semibold },
-  sub: {
-    borderRadius: 16,
-    borderWidth: 1,
+  title: { fontSize: 28, fontFamily: fonts.display, marginTop: 10 },
+  text: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22, marginTop: 8, marginBottom: 20 },
+  list: { gap: 10 },
+  tile: {
+    alignItems: 'center',
+    borderRadius: 18,
+    borderWidth: 1.5,
     flexDirection: 'row',
     gap: 12,
-    marginBottom: 24,
-    padding: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
   },
-  subCheck: { borderRadius: 6, borderWidth: 1, height: 20, marginTop: 2, width: 20 },
-  subCheckIcon: { alignItems: 'center', justifyContent: 'center' },
+  pressed: { transform: [{ scale: 0.985 }] },
+  icon: { alignItems: 'center', borderRadius: 13, height: 44, justifyContent: 'center', width: 44 },
+  tileCopy: { flex: 1 },
+  tileTitle: { fontSize: 15.5, fontFamily: fonts.bold },
+  tileText: { fontSize: 13, fontFamily: fonts.regular, lineHeight: 18, marginTop: 2 },
+  check: { alignItems: 'center', borderRadius: 99, borderWidth: 1.5, height: 26, justifyContent: 'center', width: 26 },
+  subs: { gap: 10, marginTop: 14 },
+  sub: { borderRadius: 16, borderWidth: 1, flexDirection: 'row', gap: 12, padding: 14 },
+  subCheck: { alignItems: 'center', borderRadius: 6, borderWidth: 1, height: 20, justifyContent: 'center', marginTop: 2, width: 20 },
   subCopy: { flex: 1 },
   subTitle: { fontSize: 15, fontFamily: fonts.bold },
   subText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, marginTop: 4 },
+  error: { marginTop: 14, fontFamily: fonts.regular, fontSize: 14 },
+  footer: { borderTopWidth: StyleSheet.hairlineWidth, gap: 4, paddingBottom: 8, paddingTop: 12 },
 });

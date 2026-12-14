@@ -1,5 +1,8 @@
 # MindKeep — free trial plan (prepared 2026-11-28, to implement in the next session)
 
+> **Status 2026-12-07:** implemented in code (Stripe yearly trial, Plans screen intro offer, texts). Store offers still to be turned on by hand, see docs/release-1.0.9.md.
+
+
 ## Recommendation
 
 - **Trial length: 7 days free.**

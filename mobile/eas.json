@@ -40,6 +40,13 @@
         "ascAppId": "6821462960",
         "appleTeamId": "Z39XJLQ5SJ"
       }
+    },
+    "release": {
+      "android": {
+        "track": "production",
+        "releaseStatus": "completed",
+        "changesNotSentForReview": false
+      }
     }
   }
 }

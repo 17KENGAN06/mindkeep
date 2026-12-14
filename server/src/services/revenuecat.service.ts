@@ -3,6 +3,7 @@ import { PlanInterval, StoreKind, UserPlan } from '@prisma/client';
 import { env } from '@/config/env.js';
 import { logger } from '@/config/logger.js';
 import { prisma } from '@/config/prisma.js';
+import { notifyAdminsOfPurchase } from '@/services/adminAlerts.service.js';
 import { AppError } from '@/utils/AppError.js';
 
 /**
@@ -38,6 +39,8 @@ type RevenueCatSubscription = {
   unsubscribe_detected_at?: string | null;
   refunded_at?: string | null;
   is_sandbox?: boolean | null;
+  /** normal | trial | intro */
+  period_type?: string | null;
 };
 
 export type StoreSubscriptionData = {
@@ -155,11 +158,31 @@ export async function syncStoreSubscription(userId: string): Promise<StoreSubscr
     return null;
   }
 
-  await prisma.storeSubscription.upsert({
-    where: { userId },
-    create: { userId, ...best },
-    update: best,
+  // A new row (or another product) = a new purchase. The conditional writes make sure that
+  // the webhook and the app's own sync arriving together tell the admins only once.
+  const created = await prisma.storeSubscription.createMany({
+    data: [{ userId, ...best }],
+    skipDuplicates: true,
   });
+  let newPurchase = created.count === 1;
+  if (!newPurchase) {
+    const switched = await prisma.storeSubscription.updateMany({
+      where: { userId, productId: { not: best.productId } },
+      data: best,
+    });
+    newPurchase = switched.count === 1;
+    await prisma.storeSubscription.update({ where: { userId }, data: best });
+  }
+  // Sandbox purchases are TestFlight / App Review / license testers, not real money.
+  if (newPurchase && !best.sandbox) {
+    await notifyAdminsOfPurchase({
+      userId,
+      plan: best.plan,
+      interval: best.interval,
+      source: best.store === 'APP_STORE' ? 'app_store' : 'play_store',
+      trial: subscriptions?.[best.productId]?.period_type === 'trial',
+    });
+  }
   return best;
 }
 

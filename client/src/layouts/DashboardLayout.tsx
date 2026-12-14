@@ -6,7 +6,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { Reveal } from '@/components/motion/Reveal';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { PlansCta } from '@/components/layout/PlansCta';
-import { TrialBanner } from '@/components/billing/TrialNote';
+import { TrialOfferHost } from '@/components/billing/TrialOfferDialog';
 import { PAGE_SHELL_Y } from '@/config/layout';
 import { dashboardNav } from '@/config/dashboardNav';
 import { useAuth } from '@/features/auth/useAuth';
@@ -37,12 +37,11 @@ export function DashboardLayout() {
 
         {/* Content column: on wide monitors pages stay readable instead of stretching edge to edge. */}
         <div className="mx-auto flex w-full max-w-[1180px] min-w-0 flex-col gap-6">
-          <TrialBanner />
-
           <Reveal key={location.pathname} trigger="mount" className="min-w-0 overflow-visible">
             <Outlet />
           </Reveal>
         </div>
+        <TrialOfferHost />
 
         <div className="mx-auto mt-auto w-full max-w-[1180px] pt-4">
           <SiteFooter embedded compact />

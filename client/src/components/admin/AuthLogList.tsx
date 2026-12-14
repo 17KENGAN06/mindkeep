@@ -18,6 +18,25 @@ const HALFWAY: ReadonlySet<AdminAuditAction> = new Set([
   'GOOGLE_STARTED',
 ]);
 
+type LogFilter = 'users' | 'test' | 'problems' | 'all';
+const FILTERS: LogFilter[] = ['users', 'test', 'problems', 'all'];
+
+const isTest = (event: AdminAuditEvent) => event.audience === 'review' || event.audience === 'team';
+
+function matches(event: AdminAuditEvent, filter: LogFilter): boolean {
+  switch (filter) {
+    // Real people, finished steps only: the halfway steps (code emailed, Google opened) are noise here.
+    case 'users':
+      return !isTest(event) && !HALFWAY.has(event.action);
+    case 'test':
+      return isTest(event);
+    case 'problems':
+      return FAILED.has(event.action);
+    default:
+      return true;
+  }
+}
+
 function toneClass(action: AdminAuditAction): string {
   if (FAILED.has(action)) return 'bg-red-500';
   if (HALFWAY.has(action)) return 'bg-amber-500';
@@ -28,9 +47,9 @@ function toneClass(action: AdminAuditAction): string {
 export function AuthLogList({ events }: { events: AdminAuditEvent[] }) {
   const { t, i18n } = useTranslation();
   const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
-  const [problemsOnly, setProblemsOnly] = useState(false);
+  const [filter, setFilter] = useState<LogFilter>('users');
 
-  const shown = problemsOnly ? events.filter((event) => FAILED.has(event.action)) : events;
+  const shown = events.filter((event) => matches(event, filter));
 
   const clientLabel = (client: string | null | undefined): string | null => {
     if (!client) return null;
@@ -47,20 +66,19 @@ export function AuthLogList({ events }: { events: AdminAuditEvent[] }) {
 
   return (
     <>
-      <div className="flex gap-2 border-b border-line px-4 py-2">
-        {[false, true].map((value) => (
+      <div className="flex flex-wrap gap-2 border-b border-line px-4 py-2">
+        {FILTERS.map((value) => (
           <button
-            key={String(value)}
+            key={value}
             type="button"
-            onClick={() => setProblemsOnly(value)}
-            aria-pressed={problemsOnly === value}
+            onClick={() => setFilter(value)}
+            aria-pressed={filter === value}
             className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-              problemsOnly === value
-                ? 'border-ink bg-ink text-panel'
-                : 'border-line text-muted hover:text-ink'
+              filter === value ? 'border-ink bg-ink text-panel' : 'border-line text-muted hover:text-ink'
             }`}
           >
-            {value ? t('admin.auditFilterProblems') : t('admin.auditFilterAll')}
+            {t(`admin.auditFilters.${value}`)}
+            <span className="ml-1.5 opacity-60">{events.filter((event) => matches(event, value)).length}</span>
           </button>
         ))}
       </div>
@@ -92,6 +110,11 @@ export function AuthLogList({ events }: { events: AdminAuditEvent[] }) {
                         <span className="text-muted"> ({event.actor.email})</span>
                       ) : null}
                       <span className="text-muted"> · {t(`admin.auditActions.${event.action}`)}</span>
+                      {isTest(event) ? (
+                        <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-600 uppercase">
+                          {t(`admin.audience.${event.audience}`)}
+                        </span>
+                      ) : null}
                     </p>
                     {details.length > 0 ? (
                       <p

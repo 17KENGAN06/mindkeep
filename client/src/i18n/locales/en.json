@@ -756,7 +756,7 @@
     "empty": "No users yet",
     "loadError": "Could not load admin data.",
     "subscribersTitle": "Paid subscribers",
-    "subscribersHint": "Accounts with an active Stripe subscription.",
+    "subscribersHint": "Paid Plus and Pro from the website, App Store and Google Play. Test purchases (sandbox, review account, team) are marked and listed last.",
     "subscribersEmpty": "No paid subscribers yet",
     "betaTitle": "Beta testers",
     "betaHint": "Search any user by name or email. They get full Pro access without paying, and Account will show Beta test instead of Admin.",
@@ -862,6 +862,11 @@
     },
     "auditFilterAll": "All",
     "auditFilterProblems": "Problems only",
+    "auditFilters": { "users": "Real users", "test": "Review & team", "problems": "Problems", "all": "All" },
+    "audience": { "review": "Store review", "team": "Team" },
+    "testTag": "Test",
+    "sourceColumn": "Where",
+    "sources": { "stripe": "Website", "app_store": "App Store", "play_store": "Google Play" },
     "auditReasons": {
       "NO_ACCOUNT": "No account with this email",
       "WRONG_PASSWORD": "Wrong password",
@@ -1054,6 +1059,8 @@
     "dayTitle": "{{date}}",
     "progress": "Calories today",
     "kcal": "kcal",
+    "weekAverage": "Daily average",
+    "weekOnGoal": "Within goal",
     "overeating": "Overeating",
     "addMeal": "Add a meal",
     "mealTitle": "Meal",
@@ -1550,7 +1557,7 @@
       "admin": "Admin · Mindkeep",
       "adminUser": "User activity · Mindkeep",
       "fallback": "Mindkeep",
-      "blog": "Blog · Mindkeep",
+      "blog": "Blog: tips on memory, focus, food and money · Mindkeep",
       "guide": "How to use · Mindkeep",
       "privacy": "Privacy policy · Mindkeep",
       "terms": "Terms of service · Mindkeep",
@@ -1567,7 +1574,7 @@
       "settings": "Settings · Mindkeep",
       "billingReturn": "Back to MindKeep · Mindkeep",
       "deleteAccount": "Delete account · Mindkeep",
-      "app": "MindKeep app for iPhone and Android: planner, habits and budget · Mindkeep"
+      "app": "iPhone and Android app: planner, habits and budget · Mindkeep"
     },
     "descriptions": {
       "home": "Daily planner, to-do list and habit tracker with spaced repetition on days 3, 7 and 30, calories, water and a budget. On the web, iPhone and Android. Free to start.",
@@ -1601,6 +1608,8 @@
     "lineCompact": "Mindkeep is the property of WEISEZAHOY © {{year}}",
     "tiktok": "TikTok",
     "tiktokHandle": "@mindkeep.cloud",
+    "youtube": "YouTube",
+    "youtubeHandle": "@mindkeepcloud",
     "paymentsLabel": "Payments",
     "paymentsVia": "Card checkout through Stripe.",
     "paymentsAria": "Accepted cards: Visa, Mastercard, American Express. Payments processed by Stripe.",
@@ -1840,7 +1849,7 @@
       {
         "title": "4. Paid plans",
         "body": [
-          "Paid plans are sold as subscriptions through Stripe Checkout on the website. There is no trial.",
+          "Paid plans are sold as subscriptions through Stripe Checkout on the website. Yearly plans start with 7 free days for customers who never had a Mindkeep subscription. A card is required. The yearly price is charged when the free days end unless you cancel in Account before then. Monthly plans have no trial.",
           "Paid access opens as soon as payment succeeds. By paying you ask us to start a digital service at once. Mindkeep does not run a 14-day money-back window.",
           "A plan change starts after the current paid period ends. Cancel only stops the next charge. Unused days are not paid back. Details are in the Subscription & Refund Policy."
         ]
@@ -1931,7 +1940,7 @@
       {
         "title": "1. What you pay for",
         "body": [
-          "You pay in euro on the website through Stripe. There is no trial and no “try then decide”.",
+          "You pay in euro on the website through Stripe. Yearly plans start with 7 free days for customers who never had a Mindkeep subscription: a card is needed, and the yearly price is charged when the free days end unless you cancel before then. Monthly plans have no trial.",
           "Month or year is shown on /plans before you pay. The same plan then works on the website and in the app."
         ]
       },
@@ -2304,6 +2313,17 @@
     "finishBody": "You can turn services on or off later in More → Settings.",
     "finish": "Go to workspace",
     "needOne": "Choose at least one service to continue.",
+    "pickBody": "Tick what you will use. The rest stays out of the menu, and you can turn it on later in Settings.",
+    "selectAll": "Select all",
+    "start": "Open my desk · {{count}}",
+    "short": {
+      "tasks": "Plan your day, week and month",
+      "review": "Reviews on day 3, 7 and 30",
+      "notes": "Ideas, drafts, lists",
+      "habits": "Tick them off every day",
+      "finance": "Income and spending in any currency",
+      "nutrition": "Calories, water, steps and weight"
+    },
     "nutritionMacros": {
       "title": "Also count protein, fat and carbs",
       "text": "Adds three gram fields next to calories. Pro fills them in from a food photo. You can switch this later in Settings."
@@ -2800,9 +2820,32 @@
     }
   },
   "trial": {
-    "note": "Every new account gets Plus free for 14 days. No card needed. After that you stay on Free and keep everything.",
-    "until": "Plus is free until {{date}}. After that you stay on Free and keep all your data.",
-    "keep": "Keep Plus",
-    "badge": "14 days of Plus free"
+    "note": "Yearly Plus and Pro start with {{days}} days free for new subscribers. A card is needed. Cancel before the free days end and nothing is charged.",
+    "badge": "{{days}} days free",
+    "line": "{{days}} days free, then {{price}}",
+    "cta": "Start {{days}}-day free trial",
+    "ack": "I understand that after {{days}} free days the yearly price is charged automatically unless I cancel in Account before then, and that a paid period is not refunded."
+  },
+  "trialOffer": {
+    "close": "Close",
+    "title": "Try Plus free for {{days}} days",
+    "titleLimit": "You have reached a Free limit",
+    "lead": "Start yearly Plus with {{days}} days free. No caps, and your data stays exactly as it is.",
+    "perks": [
+      "No caps on tasks, notes, habits and review materials",
+      "Full meal and weight history",
+      "More signed-in devices"
+    ],
+    "today": "Today",
+    "todayBody": "Plus opens at once. Nothing is charged today; a card is needed to start.",
+    "cancel": "Before day {{days}}",
+    "cancelBody": "Cancel in Account in one click and you pay nothing. You go back to Free and keep your data.",
+    "end": "Day {{days}}",
+    "endBody": "{{price}} is charged, then once a year until you cancel.",
+    "later": "Not now",
+    "fine": "For new subscribers. Free for {{days}} days, then {{price}}, renewing every year until you cancel in Account. Paid periods are not refunded.",
+    "sidebarTitle": "Try Plus with no caps",
+    "sidebarCta": "How the trial works",
+    "accountLine": "Try Plus free for {{days}} days"
   }
 }

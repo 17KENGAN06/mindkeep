@@ -1,7 +1,7 @@
 {
   "name": "Mindkeep",
   "short_name": "Mindkeep",
-  "description": "Keep what you learn — fixed reviews at 3, 7 and 30 days.",
+  "description": "Daily planner, to-do list and habit tracker with spaced repetition, calories and a budget.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#07110d",
@@ -12,6 +12,10 @@
       "platform": "play",
       "id": "cloud.mindkeep.app",
       "url": "https://play.google.com/store/apps/details?id=cloud.mindkeep.app"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/app/id6821462960"
     }
   ],
   "prefer_related_applications": false,

@@ -18,12 +18,15 @@ export type BillingStatus = {
   hasStripeCustomer: boolean;
   subscribed: boolean;
   betaTester: boolean;
-  /** Free Plus trial (caps lifted, scan stays Pro). Older APIs omit it. */
+  /** Old automatic Plus trial, still running on some accounts. Older APIs omit it. */
   trialActive?: boolean;
   trialEndsAt?: string | null;
   pendingPlan: 'PLUS' | 'PRO' | null;
   pendingInterval: 'MONTH' | 'YEAR' | null;
   pendingChangeAt: string | null;
+  /** A yearly checkout starts with trialDays free days (first subscription only). Older APIs omit it. */
+  trialEligible?: boolean;
+  trialDays?: number;
   usage: {
     materials: BillingUsageItem;
     reviewCategories: BillingUsageItem;

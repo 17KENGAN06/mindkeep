@@ -1,6 +1,7 @@
 import { Check, Minus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PAID_TRIAL_DAYS } from '@/features/billing/planLimit';
 import type { UserPlan } from '@/types/auth';
 
 function asList(value: unknown): string[] {
@@ -32,6 +33,8 @@ type PlanCardsProps = {
   currentPlan?: UserPlan | null;
   recommended?: 'plus' | 'pro';
   interval?: 'month' | 'year';
+  /** Yearly paid cards start with free days (paid trial, first subscription only). */
+  trial?: boolean;
   actions: {
     free: ReactNode;
     plus: ReactNode;
@@ -43,10 +46,13 @@ export function PlanCards({
   currentPlan = null,
   recommended = 'plus',
   interval,
+  trial = false,
   actions,
 }: PlanCardsProps) {
   const { t } = useTranslation();
   const showYear = interval !== 'month';
+  const withTrial = trial && showYear;
+  const trialBilled = (price: string) => (withTrial ? t('trial.line', { days: PAID_TRIAL_DAYS, price }) : price);
 
   const cards = [
     {
@@ -67,7 +73,7 @@ export function PlanCards({
       name: t('plans.plus.name'),
       tagline: t('plans.plus.tagline'),
       price: showYear ? t('plans.plus.yearPerMonth') : t('plans.plus.monthPrice'),
-      billed: showYear ? t('plans.plus.yearCharged') : t('plans.plus.monthCharged'),
+      billed: showYear ? trialBilled(t('plans.plus.yearCharged')) : t('plans.plus.monthCharged'),
       monthly: interval ? undefined : t('plans.plus.monthPrice'),
       accent: recommended === 'plus',
       yes: [
@@ -83,7 +89,7 @@ export function PlanCards({
       name: t('plans.pro.name'),
       tagline: t('plans.pro.tagline'),
       price: showYear ? t('plans.pro.yearPerMonth') : t('plans.pro.monthPrice'),
-      billed: showYear ? t('plans.pro.yearCharged') : t('plans.pro.monthCharged'),
+      billed: showYear ? trialBilled(t('plans.pro.yearCharged')) : t('plans.pro.monthCharged'),
       monthly: interval ? undefined : t('plans.pro.monthPrice'),
       accent: recommended === 'pro',
       yes: [
@@ -125,6 +131,11 @@ export function PlanCards({
               {card.accent ? (
                 <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-on-brand uppercase">
                   {t('home.pricing.recommended')}
+                </span>
+              ) : null}
+              {withTrial && card.id !== 'free' && !card.current ? (
+                <span className="rounded-full bg-panel px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-brand-600 ring-1 ring-brand-500/40 uppercase">
+                  {t('trial.badge', { days: PAID_TRIAL_DAYS })}
                 </span>
               ) : null}
               {card.current ? (

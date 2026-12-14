@@ -13,6 +13,16 @@ const STUDIO_URL = 'https://weisezahoy.com/';
 const STUDIO_NAME = 'WEISEZAHOY';
 const INSTAGRAM_URL = 'https://www.instagram.com/mindkeep.cloud/';
 const TIKTOK_URL = 'https://www.tiktok.com/@mindkeep.cloud';
+const YOUTUBE_URL = 'https://www.youtube.com/@mindkeepcloud';
+
+function YouTubeMark({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect x="2.5" y="5.5" width="19" height="13" rx="4" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M10.2 9.4v5.2l4.4-2.6-4.4-2.6Z" fill="currentColor" />
+    </svg>
+  );
+}
 
 function InstagramMark({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -140,7 +150,7 @@ export function SiteFooter({ compact = false, embedded = false, screen = false }
         }
       >
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-12">
-          <div className="max-w-lg">
+          <div className="max-w-2xl">
             <div className="flex items-center gap-2.5">
               <BrandMark className="h-9 w-9 shrink-0 animate-float-slow" />
               <p className="font-display text-lg font-semibold tracking-tight text-ink">
@@ -148,10 +158,10 @@ export function SiteFooter({ compact = false, embedded = false, screen = false }
               </p>
             </div>
             {tight ? null : (
-              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{t('footer.tagline')}</p>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base">{t('footer.tagline')}</p>
             )}
             {tight ? null : (
-              <p className="mt-3 text-sm leading-relaxed text-ink/80">{t('footer.about')}</p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink/80">{t('footer.about')}</p>
             )}
             <p className={`${screen ? 'mt-7' : 'mt-6'} text-[11px] tracking-[0.24em] text-muted uppercase`}>
               {t('app.eyebrow')}
@@ -174,6 +184,13 @@ export function SiteFooter({ compact = false, embedded = false, screen = false }
                 handle={t('footer.tiktokHandle')}
                 compact={tight}
                 icon={<TikTokMark className="h-[18px] w-[18px]" />}
+              />
+              <SocialLink
+                href={YOUTUBE_URL}
+                label={t('footer.youtube')}
+                handle={t('footer.youtubeHandle')}
+                compact={tight}
+                icon={<YouTubeMark className="h-[18px] w-[18px]" />}
               />
             </div>
           </div>

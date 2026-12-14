@@ -26,32 +26,25 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks(id) {
-          if (!id.includes('node_modules')) return;
-          if (
-            id.includes('react-dom') ||
-            id.includes('/react/') ||
-            id.includes('react-router') ||
-            id.includes('scheduler')
-          ) {
-            return 'react';
-          }
-          if (id.includes('i18next')) return 'i18n';
-          if (id.includes('highlight.js')) return 'hljs';
-          if (
-            id.includes('react-markdown') ||
-            id.includes('remark-') ||
-            id.includes('mdast') ||
-            id.includes('micromark') ||
-            id.includes('unified') ||
-            id.includes('hast-')
-          ) {
-            return 'markdown';
-          }
-          if (id.includes('framer-motion') || id.includes('/motion/')) return 'motion';
-          if (id.includes('@tanstack')) return 'query';
-          if (id.includes('date-fns')) return 'date';
-          if (id.includes('lucide-react')) return 'icons';
+        // Rolldown's own groups instead of `manualChunks`: with `manualChunks` a group
+        // also pulled in its dependencies (React's jsx-runtime landed in `markdown`),
+        // so every page preloaded the markdown chunk. A higher priority wins, so React
+        // stays in `react` and the other groups only get their own libraries.
+        codeSplitting: {
+          groups: [
+            { name: 'react', priority: 20, test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+            { name: 'i18n', priority: 10, test: /node_modules[\\/][^\\/]*i18next/ },
+            { name: 'hljs', priority: 10, test: /node_modules[\\/]highlight\.js[\\/]/ },
+            {
+              name: 'markdown',
+              priority: 10,
+              test: /node_modules[\\/](react-markdown|remark-[^\\/]+|mdast[^\\/]*|micromark[^\\/]*|unified|hast-[^\\/]+)[\\/]/,
+            },
+            { name: 'motion', priority: 10, test: /node_modules[\\/](framer-motion|motion|motion-dom|motion-utils)[\\/]/ },
+            { name: 'query', priority: 10, test: /node_modules[\\/]@tanstack[\\/]/ },
+            { name: 'date', priority: 10, test: /node_modules[\\/]date-fns[\\/]/ },
+            { name: 'icons', priority: 10, test: /node_modules[\\/]lucide-react[\\/]/ },
+          ],
         },
       },
     },

@@ -783,6 +783,7 @@
     "timezoneDetected": "Zeitzone von diesem Telefon: {{timezone}}",
     "or": "oder",
     "continueWithGoogle": "Mit Google fortfahren",
+    "continueWithApple": "Mit Apple fortfahren",
     "googleProcessing": "Anmeldung mit Google",
     "errors": {
       "required": "Dieses Feld ist erforderlich",
@@ -1191,6 +1192,17 @@
     "finishBody": "Später kannst du Dienste unter Mehr → Einstellungen an- und ausschalten.",
     "finish": "Zum Arbeitsbereich",
     "needOne": "Wähle mindestens einen Dienst, um fortzufahren.",
+    "pickBody": "Wähle, was du nutzen willst. Der Rest bleibt aus dem Menü und lässt sich später in den Einstellungen einschalten.",
+    "selectAll": "Alle auswählen",
+    "start": "Los geht’s · {{count}}",
+    "short": {
+      "tasks": "Plan für Tag, Woche und Monat",
+      "review": "Wiederholen an Tag 3, 7 und 30",
+      "notes": "Ideen, Entwürfe, Listen",
+      "habits": "Jeden Tag abhaken",
+      "finance": "Einnahmen und Ausgaben in jeder Währung",
+      "nutrition": "Kalorien, Wasser, Schritte und Gewicht"
+    },
     "modules": {
       "tasks": {
         "title": "Tagesaufgaben",
@@ -1576,9 +1588,10 @@
     "allow": "Erlauben"
   },
   "trial": {
-    "note": "Jedes neue Konto bekommt Plus 14 Tage kostenlos. Ohne Karte. Danach bleibst du bei Free und behältst alles.",
-    "until": "Plus ist bis {{date}} kostenlos. Danach bleibst du bei Free und behältst alle Daten.",
-    "keep": "Plus behalten",
-    "badge": "14 Tage Plus kostenlos"
+    "badge": "{{days}} Tage gratis",
+    "price": "{{days}} Tage gratis, dann {{price}}",
+    "cta": "{{days}} Tage gratis testen",
+    "terms": "{{days}} Tage gratis, dann {{price}}. In den Gratistagen wird nichts abgebucht. Danach verlängert sich das Abo automatisch, wenn du nicht spätestens 24 Stunden vor Ende der Gratistage kündigst. Kündigen unter Einstellungen → dein Name → Abonnements.",
+    "termsPlay": "{{days}} Tage gratis, dann {{price}}. In den Gratistagen wird nichts abgebucht. Danach verlängert sich das Abo automatisch, wenn du nicht vor Ende der Gratistage kündigst. Kündigen im Play Store → Profil → Zahlungen und Abos."
   }
 }

@@ -477,7 +477,7 @@ export function FuelScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['left', 'right']}>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <SectionScrollView
           ref={scrollRef}
           contentInsetAdjustmentBehavior="automatic"

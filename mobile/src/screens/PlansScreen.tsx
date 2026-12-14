@@ -4,7 +4,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { SectionScrollView } from '../components/SectionScrollView';
 import { AppButton, ChoiceChip } from '../components/ui';
-import { TrialBanner } from '../features/billing/TrialBanner';
 import { fonts } from '../config/fonts';
 import { mapAuthError } from '../features/auth/mapAuthError';
 import { useAuth } from '../features/auth/useAuth';
@@ -132,7 +131,6 @@ export function PlansScreen() {
   return (
     <View style={[styles.root, { backgroundColor: colors.bg }]}>
       <SectionScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.content}>
-        <TrialBanner />
         <Text style={[styles.lead, { color: colors.muted }]}>{t('iap.lead')}</Text>
 
         {notice ? <Text style={[styles.notice, { color: colors.brand }]}>{notice}</Text> : null}
@@ -173,6 +171,12 @@ export function PlansScreen() {
                 const offer = offers.find((item) => item.plan === plan && item.interval === interval);
                 const isCurrent = fromStore && currentPlan === plan && currentInterval === interval;
                 const features = t(`iap.${plan}.features`, { returnObjects: true }) as unknown;
+                // Store intro offer (free days before the first charge): Apple 3.1.2 wants its length,
+                // the price after it and how to cancel shown before the purchase.
+                const trialDays = !isCurrent && !(fromStore && currentPlan) ? (offer?.trialDays ?? null) : null;
+                const periodPrice = offer
+                  ? t(interval === 'year' ? 'iap.perYear' : 'iap.perMonth', { price: offer.priceString })
+                  : '';
                 return (
                   <View
                     key={plan}
@@ -190,9 +194,14 @@ export function PlansScreen() {
                           </Text>
                         ))
                       : null}
+                    {trialDays ? (
+                      <Text style={[styles.badge, { color: colors.brand, borderColor: colors.brand }]}>
+                        {t('trial.badge', { days: trialDays })}
+                      </Text>
+                    ) : null}
                     {offer ? (
                       <Text style={[styles.price, { color: colors.ink }]}>
-                        {t(interval === 'year' ? 'iap.perYear' : 'iap.perMonth', { price: offer.priceString })}
+                        {trialDays ? t('trial.price', { days: trialDays, price: periodPrice }) : periodPrice}
                       </Text>
                     ) : null}
                     {isCurrent ? (
@@ -202,12 +211,19 @@ export function PlansScreen() {
                         label={
                           fromStore && currentPlan
                             ? t('iap.switchTo', { plan: t(`iap.${plan}.name`) })
-                            : t('iap.subscribe')
+                            : trialDays
+                              ? t('trial.cta', { days: trialDays })
+                              : t('iap.subscribe')
                         }
                         loading={busy === plan}
                         disabled={busy !== null}
                         onPress={() => void buy(offer)}
                       />
+                    ) : null}
+                    {trialDays ? (
+                      <Text style={[styles.legal, { color: colors.muted }]}>
+                        {t(`trial.terms${storeTextSuffix}`, { days: trialDays, price: periodPrice })}
+                      </Text>
                     ) : null}
                   </View>
                 );
@@ -282,6 +298,16 @@ const styles = StyleSheet.create({
   cardTitle: { fontFamily: fonts.display, fontSize: 24 },
   body: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20 },
   price: { fontFamily: fonts.bold, fontSize: 18, marginTop: 4 },
+  badge: {
+    alignSelf: 'flex-start',
+    borderRadius: 999,
+    borderWidth: 1,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
+    overflow: 'hidden',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
   notice: { fontFamily: fonts.semibold, fontSize: 14 },
   error: { fontFamily: fonts.regular, fontSize: 14 },
   restoreBlock: { borderTopWidth: StyleSheet.hairlineWidth, gap: 8, marginTop: 8, paddingTop: 16 },

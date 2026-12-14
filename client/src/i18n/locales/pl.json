@@ -756,7 +756,7 @@
     "empty": "Nie ma jeszcze użytkowników",
     "loadError": "Nie udało się wczytać danych administratora.",
     "subscribersTitle": "Płatni subskrybenci",
-    "subscribersHint": "Konta z aktywną subskrypcją Stripe.",
+    "subscribersHint": "Płatne Plus i Pro ze strony, App Store i Google Play. Zakupy testowe (sandbox, konto do weryfikacji, zespół) są oznaczone i na końcu.",
     "subscribersEmpty": "Nie ma jeszcze płatnych subskrybentów",
     "betaTitle": "Testerzy beta",
     "betaHint": "Szukaj użytkownika po imieniu lub e-mailu. Dostanie pełny dostęp jak Pro, a w Koncie zobaczy Beta test — nie Admin.",
@@ -862,6 +862,11 @@
     },
     "auditFilterAll": "Wszystko",
     "auditFilterProblems": "Tylko problemy",
+    "auditFilters": { "users": "Prawdziwi użytkownicy", "test": "Weryfikacja i zespół", "problems": "Problemy", "all": "Wszystko" },
+    "audience": { "review": "Weryfikacja sklepu", "team": "Zespół" },
+    "testTag": "Test",
+    "sourceColumn": "Gdzie",
+    "sources": { "stripe": "Strona", "app_store": "App Store", "play_store": "Google Play" },
     "auditReasons": {
       "NO_ACCOUNT": "Brak konta z tym adresem email",
       "WRONG_PASSWORD": "Błędne hasło",
@@ -1054,6 +1059,8 @@
     "dayTitle": "{{date}}",
     "progress": "Kalorie dziś",
     "kcal": "kcal",
+    "weekAverage": "Średnio dziennie",
+    "weekOnGoal": "W granicach celu",
     "overeating": "Przejadanie",
     "addMeal": "Dodaj posiłek",
     "mealTitle": "Posiłek",
@@ -1550,7 +1557,7 @@
       "admin": "Admin · Mindkeep",
       "adminUser": "Aktywność użytkownika · Mindkeep",
       "fallback": "Mindkeep",
-      "blog": "Blog · Mindkeep",
+      "blog": "Blog: pamięć, skupienie, odżywianie i pieniądze · Mindkeep",
       "guide": "Jak korzystać · Mindkeep",
       "privacy": "Polityka prywatności · Mindkeep",
       "contact": "Kontakt · Mindkeep",
@@ -1567,7 +1574,7 @@
       "refund": "Subskrypcja i zwroty · Mindkeep",
       "plans": "Plany · Mindkeep",
       "deleteAccount": "Usuwanie konta · Mindkeep",
-      "app": "Aplikacja MindKeep na iPhone’a i Androida: planer, nawyki i budżet · Mindkeep"
+      "app": "Aplikacja na iPhone’a i Androida: planer i nawyki · Mindkeep"
     },
     "descriptions": {
       "home": "Planer dnia, lista zadań i tracker nawyków z powtórkami w 3., 7. i 30. dniu, kaloriami, wodą i budżetem. W przeglądarce, na iPhonie i Androidzie. Start za darmo.",
@@ -1598,6 +1605,8 @@
     "lineCompact": "Mindkeep jest własnością WEISEZAHOY © {{year}}",
     "tiktok": "TikTok",
     "tiktokHandle": "@mindkeep.cloud",
+    "youtube": "YouTube",
+    "youtubeHandle": "@mindkeepcloud",
     "paymentsLabel": "Płatności",
     "paymentsVia": "Płatność kartą przez Stripe.",
     "paymentsAria": "Akceptowane karty: Visa, Mastercard i American Express. Płatności obsługuje Stripe.",
@@ -2122,6 +2131,17 @@
     "finishBody": "Później włączysz lub wyłączysz usługi w Więcej → Ustawienia.",
     "finish": "Do przestrzeni",
     "needOne": "Wybierz przynajmniej jedną usługę, aby kontynuować.",
+    "pickBody": "Zaznacz, z czego będziesz korzystać. Reszta nie pojawi się w menu, a włączysz ją później w Ustawieniach.",
+    "selectAll": "Zaznacz wszystko",
+    "start": "Zaczynamy · {{count}}",
+    "short": {
+      "tasks": "Plan na dzień, tydzień i miesiąc",
+      "review": "Powtórki w 3., 7. i 30. dniu",
+      "notes": "Pomysły, szkice, listy",
+      "habits": "Odhaczane codziennie",
+      "finance": "Przychody i wydatki w dowolnej walucie",
+      "nutrition": "Kalorie, woda, kroki i waga"
+    },
     "modules": {
       "tasks": {
         "title": "Zadania dnia",
@@ -2277,7 +2297,7 @@
       {
         "title": "4. Paid plans",
         "body": [
-          "Paid plans are sold as subscriptions through Stripe Checkout on the website. There is no trial.",
+          "Paid plans are sold as subscriptions through Stripe Checkout on the website. Yearly plans start with 7 free days for customers who never had a Mindkeep subscription. A card is required. The yearly price is charged when the free days end unless you cancel in Account before then. Monthly plans have no trial.",
           "Płatny dostęp otwiera się zaraz po udanej płatności. Płacąc, prosisz o natychmiastowe rozpoczęcie usługi cyfrowej. Mindkeep nie prowadzi 14-dniowego okna zwrotu pieniędzy.",
           "Zmiana planu po końcu opłaconego okresu. Anulowanie zatrzymuje tylko następne pobranie. Nieużyte dni nie wracają. Szczegóły w polityce subskrypcji i zwrotów."
         ]
@@ -2368,7 +2388,7 @@
       {
         "title": "1. Za co płacisz",
         "body": [
-          "Płatność w euro na stronie przez Stripe. Nie ma okresu próbnego.",
+          "Płatność w euro na stronie przez Stripe. Plany roczne zaczynają się od 7 darmowych dni dla osób, które nigdy nie miały subskrypcji Mindkeep: potrzebna jest karta, a cena roczna jest pobierana po darmowych dniach, jeśli wcześniej nie anulujesz. Plany miesięczne nie mają okresu próbnego.",
           "Miesiąc lub rok widać na /plans przed płatnością. Ten sam plan działa potem na stronie i w aplikacji."
         ]
       },
@@ -2800,9 +2820,32 @@
     }
   },
   "trial": {
-    "note": "Każde nowe konto dostaje Plus za darmo na 14 dni. Bez karty. Potem zostajesz na Free i zachowujesz wszystko.",
-    "until": "Plus jest darmowy do {{date}}. Potem zostajesz na Free i zachowujesz wszystkie dane.",
-    "keep": "Zachowaj Plus",
-    "badge": "14 dni Plus za darmo"
+    "note": "Roczne Plus i Pro zaczynają się od {{days}} dni za darmo dla nowych subskrybentów. Potrzebna jest karta. Anuluj przed końcem darmowych dni, a nic nie zostanie pobrane.",
+    "badge": "{{days}} dni za darmo",
+    "line": "{{days}} dni za darmo, potem {{price}}",
+    "cta": "Zacznij {{days}} dni za darmo",
+    "ack": "Rozumiem, że po {{days}} darmowych dniach cena roczna zostanie pobrana automatycznie, jeśli wcześniej nie anuluję w Koncie, i że opłacony okres nie podlega zwrotowi."
+  },
+  "trialOffer": {
+    "close": "Zamknij",
+    "title": "Wypróbuj Plus za darmo przez {{days}} dni",
+    "titleLimit": "Osiągnięto limit planu Free",
+    "lead": "Zacznij roczny Plus od {{days}} darmowych dni. Bez limitów, a Twoje dane zostają bez zmian.",
+    "perks": [
+      "Bez limitów zadań, notatek, nawyków i materiałów",
+      "Pełna historia posiłków i wagi",
+      "Więcej zalogowanych urządzeń"
+    ],
+    "today": "Dziś",
+    "todayBody": "Plus działa od razu. Dziś nic nie jest pobierane; do startu potrzebna jest karta.",
+    "cancel": "Przed dniem {{days}}",
+    "cancelBody": "Anuluj jednym kliknięciem w Koncie i nic nie płacisz. Wracasz do Free i zachowujesz dane.",
+    "end": "Dzień {{days}}",
+    "endBody": "Pobierane jest {{price}}, potem raz w roku, dopóki nie anulujesz.",
+    "later": "Nie teraz",
+    "fine": "Dla nowych subskrybentów. Za darmo przez {{days}} dni, potem {{price}}, odnawiane co rok, dopóki nie anulujesz w Koncie. Opłacone okresy nie podlegają zwrotowi.",
+    "sidebarTitle": "Wypróbuj Plus bez limitów",
+    "sidebarCta": "Jak działa okres próbny",
+    "accountLine": "Plus za darmo przez {{days}} dni"
   }
 }

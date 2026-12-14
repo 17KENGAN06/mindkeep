@@ -21,6 +21,18 @@ Options -MultiViews -Indexes
   RewriteEngine On
   RewriteBase /
 
+  # One host: www.mindkeep.cloud -> mindkeep.cloud
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Files typed in the address bar get the clean URL. THE_REQUEST is the original
+  # request line, so the internal rewrites below never match (no loops).
+  #   /index.html -> /      /_p/ru/blog.html -> /ru/blog
+  RewriteCond %{THE_REQUEST} ^\S+\s/index\.html[\s?]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} ^\S+\s/_p/(\S+?)\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+
   # Do not rewrite the shells themselves (avoids LiteSpeed rewrite loops)
   RewriteRule ^(index|app)\.html$ - [L]
 
@@ -36,12 +48,22 @@ Options -MultiViews -Indexes
   RewriteRule ^(.+)$ /_p/$1.html [L]
 
   # Keep real files and folders
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
 
-  # Everything else (the app, unknown URLs) gets the app shell
-  RewriteRule . /app.html [L]
+  # The app's own routes (client/src/routes/AppRoutes.tsx) get the app shell with 200.
+  # Add a new app route here too; a missing one still works in the browser, it only
+  # answers with status 404.
+  RewriteRule ^(login|register|forgot-password|reset-password|verify-email|onboarding|billing/return|account|settings|dashboard|tasks|review|calendar|month-plan|nutrition|calories|habits|rhythm|categories|notifications|statistics)$ /app.html [L]
+  RewriteRule ^(admin|notes|materials|finance)(/.*)?$ /app.html [L]
+
+  # Everything else is not a page: real 404 status, with the app shell as the body
+  # so the visitor still sees the app's "not found" page (noindex).
+  RewriteRule ^ - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /app.html
 
 <IfModule mod_expires.c>
   ExpiresActive On

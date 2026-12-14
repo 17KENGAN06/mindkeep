@@ -783,6 +783,7 @@
     "timezoneDetected": "Zona horaria de este teléfono: {{timezone}}",
     "or": "o",
     "continueWithGoogle": "Continuar con Google",
+    "continueWithApple": "Continuar con Apple",
     "googleProcessing": "Iniciando sesión con Google",
     "errors": {
       "required": "Este campo es obligatorio",
@@ -1191,6 +1192,17 @@
     "finishBody": "Más tarde puedes activar o desactivar servicios en Más → Ajustes.",
     "finish": "Ir al espacio",
     "needOne": "Elige al menos un servicio para continuar.",
+    "pickBody": "Marca lo que vas a usar. Lo demás no aparecerá en el menú y podrás activarlo luego en Ajustes.",
+    "selectAll": "Seleccionar todo",
+    "start": "Empezar · {{count}}",
+    "short": {
+      "tasks": "Plan del día, la semana y el mes",
+      "review": "Repaso el día 3, 7 y 30",
+      "notes": "Ideas, borradores, listas",
+      "habits": "Márcalos cada día",
+      "finance": "Ingresos y gastos en cualquier moneda",
+      "nutrition": "Calorías, agua, pasos y peso"
+    },
     "modules": {
       "tasks": {
         "title": "Tareas del día",
@@ -1576,9 +1588,10 @@
     "allow": "Permitir"
   },
   "trial": {
-    "note": "Cada cuenta nueva recibe Plus gratis durante 14 días. Sin tarjeta. Después sigues en Free y conservas todo.",
-    "until": "Plus es gratis hasta el {{date}}. Después sigues en Free y conservas todos tus datos.",
-    "keep": "Mantener Plus",
-    "badge": "14 días de Plus gratis"
+    "badge": "{{days}} días gratis",
+    "price": "{{days}} días gratis, luego {{price}}",
+    "cta": "Empezar {{days}} días gratis",
+    "terms": "Gratis durante {{days}} días, luego {{price}}. Durante los días gratis no se cobra nada. Después la suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes de que terminen los días gratis. Cancélala en Ajustes → tu nombre → Suscripciones.",
+    "termsPlay": "Gratis durante {{days}} días, luego {{price}}. Durante los días gratis no se cobra nada. Después la suscripción se renueva automáticamente salvo que la canceles antes de que terminen los días gratis. Cancélala en Play Store → Perfil → Pagos y suscripciones."
   }
 }

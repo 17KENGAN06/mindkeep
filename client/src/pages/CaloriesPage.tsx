@@ -2,7 +2,7 @@ import { ChevronDown, Droplet, Flame, Footprints, Scale, Smartphone, Target, typ
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError } from '@/api/client';
-import { Calendar } from '@/components/Calendar';
+import { Calendar, type DayMeter } from '@/components/Calendar';
 import { WaterGlasses } from '@/components/nutrition/WaterGlasses';
 import { WeightTrendChart } from '@/components/nutrition/WeightTrendChart';
 import { Badge } from '@/components/ui/Badge';
@@ -214,6 +214,19 @@ export function CaloriesPage() {
     };
   });
 
+  // Calories vs goal for each day of the week strip.
+  const calorieMeters: Record<string, DayMeter> = Object.fromEntries(
+    days.map((day) => [
+      day.date,
+      {
+        percent: Math.round((day.calories / Math.max(settings.calorieGoal, 1)) * 100),
+        over: day.overeating,
+        value: day.calories > 0 ? formatCount(day.calories) : undefined,
+        unit: t('calories.kcal'),
+      },
+    ]),
+  );
+
   const onSaveGoals = async (patch: GoalsPatch) => {
     setGoalsError(null);
     try {
@@ -361,6 +374,32 @@ export function CaloriesPage() {
         month={month}
         selectedDate={selectedDate}
         days={calendarDays}
+        meters={calorieMeters}
+        weekFooter={(dates) => {
+          const logged = days.filter((day) => dates.includes(day.date) && day.calories > 0);
+          const average = logged.length
+            ? Math.round(logged.reduce((sum, day) => sum + day.calories, 0) / logged.length)
+            : null;
+          const onGoal = logged.filter((day) => !day.overeating).length;
+          const stats = [
+            { key: 'avg', label: t('calories.weekAverage'), value: average == null ? '—' : formatCount(average), unit: average == null ? null : t('calories.kcal') },
+            { key: 'goal', label: t('calories.statGoal'), value: formatCount(settings.calorieGoal), unit: t('calories.kcal') },
+            { key: 'ok', label: t('calories.weekOnGoal'), value: logged.length ? `${onGoal} / ${logged.length}` : '—', unit: null },
+          ];
+          return (
+            <dl className="grid grid-cols-3 gap-2 text-center sm:flex sm:items-baseline sm:justify-center sm:gap-x-10 sm:text-left">
+              {stats.map((stat) => (
+                <div key={stat.key} className="min-w-0 sm:flex sm:items-baseline sm:gap-2">
+                  <dt className="truncate text-[11px] font-medium text-muted sm:text-xs">{stat.label}</dt>
+                  <dd className="text-sm font-semibold tabular-nums text-ink">
+                    {stat.value}
+                    {stat.unit ? <span className="ml-1 text-xs font-medium text-muted">{stat.unit}</span> : null}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          );
+        }}
         onMonthChange={(nextYear, nextMonth) => {
           setYear(nextYear);
           setMonth(nextMonth);

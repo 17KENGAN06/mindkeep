@@ -19,7 +19,6 @@ import { TimezoneSuggestion } from '../components/TimezoneSuggestion';
 import { selectedModules, userHasModule, type AppModule } from '../config/appModules';
 import { useAuth } from '../features/auth/useAuth';
 import { hasAutomation, isProAccount } from '../features/billing/planLimit';
-import { TrialBanner } from '../features/billing/TrialBanner';
 import {
   currentPeriodDefaults,
   formatMoney,
@@ -693,7 +692,6 @@ export function TodayScreen() {
             </View>
             <NotificationBell onOpen={openBellTarget} />
           </View>
-          <TrialBanner onOpenPlans={() => open('Plans')} />
           {error ? (
             <Text style={[styles.error, { color: colors.danger }]}>{t('today.error')}</Text>
           ) : null}

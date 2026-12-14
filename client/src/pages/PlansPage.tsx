@@ -14,7 +14,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { mapAuthError } from '@/features/auth/mapAuthError';
 import { useAuth } from '@/features/auth/useAuth';
-import { accountPlan } from '@/features/billing/planLimit';
+import { accountPlan, PAID_TRIAL_DAYS } from '@/features/billing/planLimit';
 import { PAGE_SHELL, PAGE_SHELL_Y } from '@/config/layout';
 import { TrialNote } from '@/components/billing/TrialNote';
 import { useLocalePath } from '@/seo/useLocalePath';
@@ -50,6 +50,10 @@ export function PlansPage() {
     ? expiresAt.toLocaleDateString(i18n.language, { dateStyle: 'medium' })
     : t('plans.periodEnd');
   const pendingPlan = status?.pendingPlan === 'PLUS' ? 'plus' : status?.pendingPlan === 'PRO' ? 'pro' : null;
+  // Signed out: show the offer; Stripe still checks it is the first subscription at checkout.
+  const trialOffer = !isAuthenticated || (Boolean(status?.trialEligible) && !subscribed && !storeSource);
+  const trialDays = status?.trialDays ?? PAID_TRIAL_DAYS;
+  const trialNow = trialOffer && interval === 'year';
 
   const startCheckout = async (plan: PaidPlan) => {
     if (!isAuthenticated) return;
@@ -185,7 +189,7 @@ export function PlansPage() {
         disabled={busy !== null || !immediateAck}
         onClick={() => void startCheckout(plan)}
       >
-        {interval === 'year' ? t('plans.ctaYear') : t('plans.ctaMonth')}
+        {trialNow ? t('trial.cta', { days: trialDays }) : interval === 'year' ? t('plans.ctaYear') : t('plans.ctaMonth')}
         {busy === plan ? null : <ArrowRight className="h-4 w-4" aria-hidden />}
       </Button>
     );
@@ -255,7 +259,7 @@ export function PlansPage() {
               checked={immediateAck}
               onChange={(event) => setImmediateAck(event.target.checked)}
             />
-            <span>{t('plans.immediateAck')}</span>
+            <span>{trialNow ? t('trial.ack', { days: trialDays }) : t('plans.immediateAck')}</span>
           </label>
         ) : null}
 
@@ -263,6 +267,7 @@ export function PlansPage() {
         <PlanCards
           currentPlan={isAuthenticated ? current : null}
             interval={interval}
+            trial={trialOffer}
             actions={{
               free: isAuthenticated ? (
                 <Link to="/dashboard" className="block">

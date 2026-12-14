@@ -13,7 +13,6 @@ import { Input } from '@/components/ui/Input';
 import { mapAuthError } from '@/features/auth/mapAuthError';
 import { useAuth } from '@/features/auth/useAuth';
 import { createRegisterSchema, type RegisterFormValues } from '@/schemas/auth';
-import { TrialNote } from '@/components/billing/TrialNote';
 import { USER_NAME_MAX } from '@/utils/name';
 
 function detectTimezone(): string {
@@ -118,9 +117,7 @@ export function RegisterPage() {
     <div className="space-y-5 sm:space-y-6">
       <div>
         <h1 className="text-xl font-semibold text-ink sm:text-2xl">{t('auth.registerTitle')}</h1>
-        <p className="mt-1 text-sm text-muted">{t('auth.registerSubtitle')}</p>
-        <TrialNote className="mt-3" />
-      </div>
+        <p className="mt-1 text-sm text-muted">{t('auth.registerSubtitle')}</p>      </div>
 
       <div className="space-y-3">
         <GoogleSignIn

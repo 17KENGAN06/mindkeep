@@ -783,6 +783,7 @@
     "timezoneDetected": "Timezone from this phone: {{timezone}}",
     "or": "or",
     "continueWithGoogle": "Continue with Google",
+    "continueWithApple": "Continue with Apple",
     "googleProcessing": "Signing in with Google",
     "errors": {
       "required": "This field is required",
@@ -1191,6 +1192,17 @@
     "finishBody": "You can turn services on or off later in More → Settings.",
     "finish": "Go to workspace",
     "needOne": "Choose at least one service to continue.",
+    "pickBody": "Tick what you will use. The rest stays out of the menu, and you can turn it on later in Settings.",
+    "selectAll": "Select all",
+    "start": "Open my desk · {{count}}",
+    "short": {
+      "tasks": "Plan your day, week and month",
+      "review": "Reviews on day 3, 7 and 30",
+      "notes": "Ideas, drafts, lists",
+      "habits": "Tick them off every day",
+      "finance": "Income and spending in any currency",
+      "nutrition": "Calories, water, steps and weight"
+    },
     "nutritionMacros": {
       "title": "Also count protein, fat and carbs",
       "text": "Adds three gram fields next to calories. Pro fills them in from a food photo. You can switch this later in Settings."
@@ -1576,9 +1588,10 @@
     "allow": "Allow"
   },
   "trial": {
-    "note": "Every new account gets Plus free for 14 days. No card needed. After that you stay on Free and keep everything.",
-    "until": "Plus is free until {{date}}. After that you stay on Free and keep all your data.",
-    "keep": "Keep Plus",
-    "badge": "14 days of Plus free"
+    "badge": "{{days}} days free",
+    "price": "{{days}} days free, then {{price}}",
+    "cta": "Start {{days}}-day free trial",
+    "terms": "Free for {{days}} days, then {{price}}. Nothing is charged during the free days. The subscription then renews automatically unless you cancel at least 24 hours before the free days end. Cancel in Settings → your name → Subscriptions.",
+    "termsPlay": "Free for {{days}} days, then {{price}}. Nothing is charged during the free days. The subscription then renews automatically unless you cancel before the free days end. Cancel in the Play Store → Profile → Payments & subscriptions."
   }
 }

@@ -21,6 +21,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { listFaq } from '@/seo/meta';
 import { useLocalePath } from '@/seo/useLocalePath';
 import { buttonClasses } from '@/components/ui/Button';
+import { TrialNote } from '@/components/billing/TrialNote';
 
 const ICONS: Record<FeatureSlug, LucideIcon> = {
   'spaced-repetition': GraduationCap,
@@ -76,6 +77,7 @@ export function FeaturePage() {
               {t('landing.plans')}
             </Link>
           </div>
+          <TrialNote className="mt-5" />
         </Reveal>
 
         <section className="mt-16 sm:mt-20" aria-labelledby="feature-points">

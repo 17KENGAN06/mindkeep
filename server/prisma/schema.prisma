@@ -114,8 +114,9 @@ model User {
   pendingInterval      PlanInterval?
   pendingChangeAt      DateTime?
   betaTester           Boolean       @default(false)
-  /// Plus for free until then: 14 days from signup (existing users got 14 days on release).
-  trialEndsAt          DateTime?     @default(dbgenerated("(now() + '14 days'::interval)"))
+  /// Old automatic Plus trial: Plus until then. New accounts get null (the default was dropped);
+  /// the paid trial runs through Stripe / the stores instead.
+  trialEndsAt          DateTime?
   onboardingCompletedAt DateTime?
   enabledModules        String[]     @default([])
   createdAt    DateTime @default(now())

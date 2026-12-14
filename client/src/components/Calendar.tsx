@@ -14,7 +14,7 @@
 } from 'date-fns';
 import { de, enUS, es, fi, fr, it, pl, ru, uk } from 'date-fns/locale';
 import { ChevronDown, ChevronLeft, ChevronRight, Flag } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import type { AppLanguage } from '@/i18n';
@@ -32,7 +32,47 @@ type CalendarProps = {
   onSelectDate: (date: string) => void;
   /** Starts as one week; the month opens from the title, so the page's content stays on top. */
   compact?: boolean;
+  /**
+   * Opt-in progress per day (`YYYY-MM-DD` → meter). With it the week strip draws
+   * weekday + date tiles with a ring and a caption (Nutrition: calories vs goal).
+   */
+  meters?: Record<string, DayMeter>;
+  /** With `meters`: a line under the week strip, given the shown week's dates (`YYYY-MM-DD`). */
+  weekFooter?: (dates: string[]) => ReactNode;
 };
+
+export type DayMeter = {
+  /** 0–100+, how far the day got towards its goal. */
+  percent: number;
+  over?: boolean;
+  /** Short value under the ring, e.g. "1 840". */
+  value?: string;
+  /** Unit after the value on wide screens, e.g. "kcal". */
+  unit?: string;
+};
+
+function MeterRing({ percent, over }: { percent: number; over: boolean }) {
+  const r = 21;
+  const c = 2 * Math.PI * r;
+  const shown = percent <= 0 ? 0 : Math.max(4, Math.min(100, percent));
+  return (
+    <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
+      <circle cx="24" cy="24" r={r} fill="none" strokeWidth="3" className="stroke-line" />
+      {shown > 0 ? (
+        <circle
+          cx="24"
+          cy="24"
+          r={r}
+          fill="none"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray={`${(shown / 100) * c} ${c}`}
+          className={`transition-[stroke-dasharray] duration-500 ${over ? 'stroke-red-500' : 'stroke-brand-500'}`}
+        />
+      ) : null}
+    </svg>
+  );
+}
 
 type DayStatus = 'overdue' | 'pending' | 'completed' | 'skipped' | 'none';
 
@@ -106,6 +146,8 @@ export function Calendar({
   onMonthChange,
   onSelectDate,
   compact = false,
+  meters,
+  weekFooter,
 }: CalendarProps) {
   const { t, i18n } = useTranslation();
   const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
@@ -115,6 +157,7 @@ export function Calendar({
   const monthDate = new Date(year, month - 1, 1);
   const [expanded, setExpanded] = useState(false);
   const weekOnly = compact && !expanded;
+  const tiles = weekOnly && meters != null;
   // The week on show: follows the picked day, and the arrows move it on their own.
   const [anchor, setAnchor] = useState(selectedDate ?? todayKey);
   const [anchorFor, setAnchorFor] = useState(selectedDate);
@@ -201,15 +244,17 @@ export function Calendar({
         </Button>
       </div>
 
-      <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-muted sm:text-xs">
-        {weekdayLabels.map((label) => (
-          <div key={label} className="py-1">
-            {label}
-          </div>
-        ))}
-      </div>
+      {tiles ? null : (
+        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-muted sm:text-xs">
+          {weekdayLabels.map((label) => (
+            <div key={label} className="py-1">
+              {label}
+            </div>
+          ))}
+        </div>
+      )}
 
-      <div className="grid grid-cols-7 gap-1">
+      <div className={`grid grid-cols-7 ${tiles ? 'gap-1 sm:gap-2 lg:gap-3' : 'gap-1'}`}>
         {gridDays.map((day) => {
           const key = format(day, 'yyyy-MM-dd');
           const summary = summaryByDate.get(key);
@@ -218,6 +263,62 @@ export function Calendar({
           const isToday = key === todayKey;
           const important = summary?.important ?? 0;
           const status = dayStatus(summary);
+
+          if (tiles) {
+            const meter = meters?.[key];
+            const percent = meter?.percent ?? 0;
+            const over = meter?.over ?? false;
+            const dayLabel = format(day, 'EEEE, d MMMM', { locale });
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => onSelectDate(key)}
+                aria-current={isToday ? 'date' : undefined}
+                aria-pressed={isSelected}
+                aria-label={
+                  meter?.value
+                    ? `${dayLabel}: ${meter.value}${meter.unit ? ` ${meter.unit}` : ''}`
+                    : dayLabel
+                }
+                className={`group flex min-w-0 flex-col items-center gap-1.5 rounded-2xl px-0.5 py-2 ring-1 transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:gap-2 sm:py-3 ${
+                  isSelected
+                    ? 'bg-brand-500/[0.08] shadow-sm ring-2 ring-brand-500'
+                    : isToday
+                      ? 'bg-surface ring-brand-500/40 hover:-translate-y-0.5 hover:shadow-md'
+                      : 'bg-surface/60 ring-line hover:-translate-y-0.5 hover:bg-surface hover:shadow-md hover:ring-brand-500/30'
+                }`}
+              >
+                <span
+                  className={`text-[10px] font-semibold uppercase tracking-wider sm:text-[11px] ${
+                    isSelected || isToday ? 'text-brand-500' : 'text-muted'
+                  }`}
+                >
+                  {format(day, 'EEEEEE', { locale })}
+                </span>
+                <span className="relative inline-flex h-10 w-10 items-center justify-center sm:h-12 sm:w-12 lg:h-14 lg:w-14">
+                  <MeterRing percent={percent} over={over} />
+                  <span
+                    className={`relative inline-flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold tabular-nums sm:h-8 sm:w-8 sm:text-base lg:h-10 lg:w-10 lg:text-lg ${
+                      isToday ? 'bg-brand-500 text-on-brand shadow-sm' : 'text-ink'
+                    }`}
+                  >
+                    {format(day, 'd')}
+                  </span>
+                </span>
+                <span
+                  className={`flex h-4 max-w-full items-baseline justify-center gap-1 truncate px-0.5 text-[10px] font-semibold tabular-nums sm:text-xs ${
+                    !meter?.value ? 'text-muted/50' : over ? 'text-red-500' : 'text-ink/80'
+                  }`}
+                >
+                  {meter?.value ?? '—'}
+                  {meter?.value && meter.unit ? (
+                    <span className="hidden font-medium text-muted xl:inline">{meter.unit}</span>
+                  ) : null}
+                </span>
+              </button>
+            );
+          }
 
           return (
             <button
@@ -280,6 +381,12 @@ export function Calendar({
           );
         })}
       </div>
+
+      {tiles && weekFooter ? (
+        <div className="mt-3 border-t border-line/70 pt-3 sm:mt-4">
+          {weekFooter(gridDays.map((day) => format(day, 'yyyy-MM-dd')))}
+        </div>
+      ) : null}
 
       {weekOnly ? null : (
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">

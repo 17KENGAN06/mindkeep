@@ -90,7 +90,10 @@ export function AdminPage() {
 
   const overview = overviewQuery.data;
   const users = usersQuery.data ?? [];
-  const subscribers = subscribersQuery.data ?? [];
+  // Real paying people first; sandbox, review and team purchases after them.
+  const subscribers = [...(subscribersQuery.data ?? [])].sort(
+    (a, b) => Number(Boolean(a.test)) - Number(Boolean(b.test)),
+  );
   const testers = testersQuery.data ?? [];
   const auditEvents = auditQuery.data ?? [];
   const betaMatches = matchBetaUsers(
@@ -136,6 +139,7 @@ export function AdminPage() {
                   <th className="px-4 py-3 font-medium">{t('admin.columns.name')}</th>
                   <th className="px-4 py-3 font-medium">{t('admin.columns.email')}</th>
                   <th className="px-4 py-3 font-medium">{t('admin.columns.interval')}</th>
+                  <th className="px-4 py-3 font-medium">{t('admin.sourceColumn')}</th>
                   <th className="px-4 py-3 font-medium">{t('admin.columns.expires')}</th>
                 </tr>
               </thead>
@@ -146,15 +150,25 @@ export function AdminPage() {
                     className="cursor-pointer border-t border-line hover:bg-brand-50/70"
                     onClick={() => navigate(`/admin/users/${item.id}`)}
                   >
-                    <td className="max-w-[14rem] truncate px-4 py-3 font-medium text-ink">{item.name}</td>
+                    <td className="max-w-[14rem] truncate px-4 py-3 font-medium text-ink">
+                      {item.name}
+                      {item.test ? (
+                        <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-600 uppercase">
+                          {t('admin.testTag')}
+                        </span>
+                      ) : null}
+                    </td>
                     <td className="px-4 py-3 text-muted">{item.email}</td>
                     <td className="px-4 py-3 text-muted">
+                      {item.plan === 'PLUS' ? t('billing.plusLabel') : t('billing.proLabel')}
+                      {' · '}
                       {item.planInterval === 'YEAR'
                         ? t('billing.yearCard')
                         : item.planInterval === 'MONTH'
                           ? t('billing.monthCard')
-                          : t('billing.proLabel')}
+                          : '—'}
                     </td>
+                    <td className="px-4 py-3 text-muted">{t(`admin.sources.${item.source ?? 'stripe'}`)}</td>
                     <td className="px-4 py-3 text-muted">
                       {item.planExpiresAt
                         ? `${formatDate(item.planExpiresAt, language)}${

@@ -1,5 +1,5 @@
 import { Linking, Platform } from 'react-native';
-import Purchases, { type PurchasesPackage } from 'react-native-purchases';
+import Purchases, { INTRO_ELIGIBILITY_STATUS, type PurchasesPackage } from 'react-native-purchases';
 import { billingApi } from '../../api/billing';
 import { env } from '../../config/env';
 import type { User } from '../../types/auth';
@@ -38,8 +38,56 @@ export type StoreOffer = {
   plan: StorePlanId;
   interval: StoreInterval;
   priceString: string;
+  /** Free days this person gets before the first charge (store intro offer), null when none. */
+  trialDays: number | null;
   pkg: PurchasesPackage;
 };
+
+function periodDays(unit: string, count: number): number | null {
+  if (count <= 0) return null;
+  switch (unit) {
+    case 'DAY':
+      return count;
+    case 'WEEK':
+      return count * 7;
+    case 'MONTH':
+      return count * 30;
+    case 'YEAR':
+      return count * 365;
+    default:
+      return null;
+  }
+}
+
+/**
+ * The free trial of a package. Play only offers the phases this Google account is eligible for
+ * (in defaultOption); on iOS the intro price is free and Apple must confirm eligibility.
+ */
+function freeTrialDays(pkg: PurchasesPackage, iosEligible: boolean): number | null {
+  const product = pkg.product;
+  if (isIos) {
+    const intro = product.introPrice;
+    if (!iosEligible || !intro || intro.price !== 0) return null;
+    return periodDays(intro.periodUnit, intro.periodNumberOfUnits * Math.max(1, intro.cycles));
+  }
+  const phase = product.defaultOption?.freePhase;
+  if (!phase?.billingPeriod) return null;
+  return periodDays(String(phase.billingPeriod.unit), phase.billingPeriod.value * Math.max(1, phase.billingCycleCount ?? 1));
+}
+
+async function iosTrialEligibility(productIds: string[]): Promise<Set<string>> {
+  const eligible = new Set<string>();
+  if (!isIos || productIds.length === 0) return eligible;
+  try {
+    const result = await Purchases.checkTrialOrIntroductoryPriceEligibility(productIds);
+    for (const [id, value] of Object.entries(result)) {
+      if (value.status === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE) eligible.add(id);
+    }
+  } catch {
+    // Unknown eligibility: show no trial; the App Store sheet still shows what applies.
+  }
+  return eligible;
+}
 
 // Play reports subscriptions as "<product id>:<base plan id>".
 const PRODUCT_PATTERN = /^cloud\.mindkeep\.app\.(plus|pro)\.(monthly|yearly)(?::[\w.-]+)?$/;
@@ -86,13 +134,18 @@ export async function loadStoreOffers(): Promise<StoreOffer[]> {
   if (!ensureConfigured()) return [];
   const offerings = await Purchases.getOfferings();
   const offers: StoreOffer[] = [];
-  for (const pkg of offerings.current?.availablePackages ?? []) {
+  const packages = offerings.current?.availablePackages ?? [];
+  const iosEligible = await iosTrialEligibility(
+    packages.filter((pkg) => pkg.product.introPrice).map((pkg) => pkg.product.identifier),
+  );
+  for (const pkg of packages) {
     const match = PRODUCT_PATTERN.exec(pkg.product.identifier);
     if (!match) continue;
     offers.push({
       plan: match[1] as StorePlanId,
       interval: match[2] === 'yearly' ? 'year' : 'month',
       priceString: pkg.product.priceString,
+      trialDays: freeTrialDays(pkg, iosEligible.has(pkg.product.identifier)),
       pkg,
     });
   }

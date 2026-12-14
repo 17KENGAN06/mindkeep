@@ -1,5 +1,8 @@
 # MindKeep 1.0.6: free Plus trial, bigger Free, simpler reviews (prepared 2026-11-29)
 
+> **Superseded on 2026-12-07:** the automatic 14-day Plus is no longer given to new accounts. See docs/release-1.0.9.md. Do not reuse the 14-day texts below.
+
+
 ## What changed
 - **Plus free for 14 days** for every account, without a card. New accounts get it at signup; every existing account got 14 days on the day the server update went live (migration `20261129120000_add_trial_ends_at`). After that the account stays on Free with all its data. The photo scan (Gemini) stays Pro only.
 - **Much bigger Free plan:** tasks 300 per month (was 45), habits 7 (3), notes 100 (20), materials 100 (20), review categories 10 (3), budget operations 150 per month (25), budget categories 15 (5), meals 30 days (7), weight 90 days (30), devices 3 (2).

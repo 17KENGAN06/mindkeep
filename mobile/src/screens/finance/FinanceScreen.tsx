@@ -404,7 +404,7 @@ export function FinanceScreen() {
   return (
     <KeyboardAvoidingView
       style={[styles.flex, { backgroundColor: colors.bg }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior="padding"
     >
       <SectionScrollView
         contentInsetAdjustmentBehavior="automatic"

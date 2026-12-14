@@ -14,6 +14,8 @@ import {
   stripeReturnUrls,
   type CheckoutPlan,
 } from '@/config/stripe.js';
+import { PAID_TRIAL_DAYS } from '@/config/entitlements.js';
+import { notifyAdminsOfPurchase } from '@/services/adminAlerts.service.js';
 import { AppError } from '@/utils/AppError.js';
 
 const PRO_STATUSES = new Set(['active', 'trialing', 'past_due']);
@@ -154,6 +156,20 @@ export async function applySubscription(
     select: { pendingPlan: true, pendingInterval: true, pendingChangeAt: true },
   });
 
+  // A subscription id this account did not have yet = a new purchase. Several webhooks for one
+  // checkout arrive together; this conditional write lets only the first one tell the admins.
+  let newPurchase = false;
+  if (entitled && existing) {
+    const claimed = await prisma.user.updateMany({
+      where: {
+        id: userId,
+        OR: [{ stripeSubscriptionId: null }, { stripeSubscriptionId: { not: subscription.id } }],
+      },
+      data: { stripeSubscriptionId: subscription.id },
+    });
+    newPurchase = claimed.count === 1;
+  }
+
   const pendingMatches =
     Boolean(existing?.pendingPlan) &&
     existing?.pendingPlan === paidPlan &&
@@ -175,6 +191,16 @@ export async function applySubscription(
       pendingChangeAt: keepPending ? existing?.pendingChangeAt : null,
     },
   });
+
+  if (newPurchase) {
+    await notifyAdminsOfPurchase({
+      userId,
+      plan: paidPlan,
+      interval,
+      source: 'stripe',
+      trial: subscription.status === 'trialing',
+    });
+  }
 }
 
 async function applySubscriptionId(userId: string, subscriptionId: string): Promise<void> {
@@ -272,10 +298,41 @@ export async function handleStripeWebhook(rawBody: Buffer, signature: string | u
   }
 }
 
+/**
+ * The free days of a yearly subscription go to people who never subscribed before: no Stripe
+ * subscription in any state on their customer and no App Store / Play subscription on record.
+ */
+async function paidTrialEligible(user: {
+  id: string;
+  stripeCustomerId: string | null;
+  stripeSubscriptionId: string | null;
+}): Promise<boolean> {
+  if (user.stripeSubscriptionId) return false;
+  const store = await prisma.storeSubscription.findUnique({
+    where: { userId: user.id },
+    select: { userId: true },
+  });
+  if (store) return false;
+  if (!user.stripeCustomerId) return true;
+  try {
+    const past = await getStripe().subscriptions.list({
+      customer: user.stripeCustomerId,
+      status: 'all',
+      limit: 1,
+    });
+    return past.data.length === 0;
+  } catch (error) {
+    // A deleted customer has no subscriptions left to count.
+    if (isMissingStripeObject(error)) return true;
+    throw error;
+  }
+}
+
 export async function getBillingFlags(userId: string) {
   const row = await prisma.user.findUnique({
     where: { id: userId },
     select: {
+      id: true,
       stripeCustomerId: true,
       stripeSubscriptionId: true,
       pendingPlan: true,
@@ -283,12 +340,23 @@ export async function getBillingFlags(userId: string) {
       pendingChangeAt: true,
     },
   });
+  let trialEligible = false;
+  if (row && isStripeConfigured()) {
+    try {
+      trialEligible = await paidTrialEligible(row);
+    } catch (error) {
+      console.warn('[billing] trial eligibility check failed', error instanceof Error ? error.message : error);
+    }
+  }
   return {
     hasStripeCustomer: Boolean(row?.stripeCustomerId),
     subscribed: Boolean(row?.stripeSubscriptionId),
     pendingPlan: row?.pendingPlan === UserPlan.PLUS || row?.pendingPlan === UserPlan.PRO ? row.pendingPlan : null,
     pendingInterval: row?.pendingInterval ?? null,
     pendingChangeAt: row?.pendingChangeAt ?? null,
+    /** A yearly checkout here starts with trialDays free days. */
+    trialEligible,
+    trialDays: PAID_TRIAL_DAYS,
   };
 }
 
@@ -352,6 +420,8 @@ export async function createCheckoutSession(
   }
 
   const stripe = getStripe();
+  // Read before a dead subscription is cleared below: any earlier subscription rules the trial out.
+  const withTrial = interval === 'year' && (await paidTrialEligible(user));
 
   if (user.stripeSubscriptionId) {
     try {
@@ -391,13 +461,22 @@ export async function createCheckoutSession(
     metadata: { userId: user.id, plan },
     custom_text: {
       submit: {
-        message:
-          'Paid access opens as soon as payment succeeds. This is a digital service supplied at once. Unused days are not refunded. There is no 14-day money-back window.',
+        message: withTrial
+          ? `The plan opens now with ${PAID_TRIAL_DAYS} days free. Nothing is charged today. The yearly price is charged when the free days end unless you cancel before then in Account. After that charge, unused days are not refunded.`
+          : 'Paid access opens as soon as payment succeeds. This is a digital service supplied at once. Unused days are not refunded. There is no 14-day money-back window.',
       },
     },
     subscription_data: {
       metadata: { userId: user.id, plan },
+      ...(withTrial
+        ? {
+            trial_period_days: PAID_TRIAL_DAYS,
+            trial_settings: { end_behavior: { missing_payment_method: 'cancel' as const } },
+          }
+        : {}),
     },
+    // A card is taken even when nothing is due today, so the plan renews after the free days.
+    payment_method_collection: 'always',
   });
 
   if (!session.url) {

@@ -783,6 +783,7 @@
     "timezoneDetected": "Fuso orario di questo telefono: {{timezone}}",
     "or": "oppure",
     "continueWithGoogle": "Continua con Google",
+    "continueWithApple": "Continua con Apple",
     "googleProcessing": "Accesso con Google",
     "errors": {
       "required": "Questo campo è obbligatorio",
@@ -1191,6 +1192,17 @@
     "finishBody": "Più tardi puoi accendere o spegnere i servizi in Altro → Impostazioni.",
     "finish": "Vai allo spazio",
     "needOne": "Scegli almeno un servizio per continuare.",
+    "pickBody": "Spunta ciò che userai. Il resto non apparirà nel menu e potrai attivarlo più tardi nelle Impostazioni.",
+    "selectAll": "Seleziona tutto",
+    "start": "Inizia · {{count}}",
+    "short": {
+      "tasks": "Piano del giorno, della settimana e del mese",
+      "review": "Ripasso al giorno 3, 7 e 30",
+      "notes": "Idee, bozze, liste",
+      "habits": "Da spuntare ogni giorno",
+      "finance": "Entrate e spese in qualsiasi valuta",
+      "nutrition": "Calorie, acqua, passi e peso"
+    },
     "modules": {
       "tasks": {
         "title": "Compiti del giorno",
@@ -1576,9 +1588,10 @@
     "allow": "Consenti"
   },
   "trial": {
-    "note": "Ogni nuovo account riceve Plus gratis per 14 giorni. Senza carta. Poi resti su Free e conservi tutto.",
-    "until": "Plus è gratis fino al {{date}}. Poi resti su Free e conservi tutti i tuoi dati.",
-    "keep": "Tieni Plus",
-    "badge": "14 giorni di Plus gratis"
+    "badge": "{{days}} giorni gratis",
+    "price": "{{days}} giorni gratis, poi {{price}}",
+    "cta": "Prova {{days}} giorni gratis",
+    "terms": "Gratis per {{days}} giorni, poi {{price}}. Nei giorni gratis non viene addebitato nulla. Poi l’abbonamento si rinnova automaticamente, a meno che tu non lo annulli almeno 24 ore prima della fine dei giorni gratis. Annullalo in Impostazioni → il tuo nome → Abbonamenti.",
+    "termsPlay": "Gratis per {{days}} giorni, poi {{price}}. Nei giorni gratis non viene addebitato nulla. Poi l’abbonamento si rinnova automaticamente, a meno che tu non lo annulli prima della fine dei giorni gratis. Annullalo nel Play Store → Profilo → Pagamenti e abbonamenti."
   }
 }

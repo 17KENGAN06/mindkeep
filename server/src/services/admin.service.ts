@@ -6,6 +6,42 @@ import { prisma } from '@/config/prisma.js';
 import { recordAdminAudit } from '@/services/audit.service.js';
 import { AppError } from '@/utils/AppError.js';
 
+/** Paid through a purchase (website or a store), not opened by the team, still running. */
+function purchasedPlanWhere(now: Date) {
+  return {
+    plan: { in: ['PLUS', 'PRO'] as ('PLUS' | 'PRO')[] },
+    OR: [{ stripeSubscriptionId: { not: null } }, { storeSubscription: { isNot: null } }],
+    AND: [{ OR: [{ planExpiresAt: null }, { planExpiresAt: { gt: now } }] }],
+  };
+}
+
+/** Who is behind a sign-in event: the store review account, the team (admins, beta testers) or a real user. */
+export type AuditAudience = 'review' | 'team' | 'user';
+
+function emailDomainOf(email: string | undefined): string | null {
+  const at = email?.lastIndexOf('@') ?? -1;
+  return email && at > 0 ? email.slice(at + 1) : null;
+}
+
+export function auditAudience(
+  actor: { email: string; role: string; betaTester: boolean } | null,
+  emailDomain: string | null,
+  config: { reviewEmail?: string; adminEmails: string[] } = {
+    reviewEmail: env.REVIEW_LOGIN_EMAIL,
+    adminEmails: env.ADMIN_EMAILS,
+  },
+): AuditAudience {
+  if (actor) {
+    const email = actor.email.toLowerCase();
+    if (config.reviewEmail && email === config.reviewEmail) return 'review';
+    if (actor.role === 'ADMIN' || actor.betaTester || config.adminEmails.includes(email)) return 'team';
+    return 'user';
+  }
+  // No account behind it (a failed or unfinished step): only the email domain is known.
+  if (emailDomain && emailDomain === emailDomainOf(config.reviewEmail)) return 'review';
+  return 'user';
+}
+
 type ActivityModuleId = 'review' | 'tasks' | 'habits' | 'nutrition' | 'finance' | 'notes';
 
 type ActivityEvent = {
@@ -538,9 +574,8 @@ export class AdminService {
         prisma.user.count({ where: { role: 'ADMIN' } }),
         prisma.user.count({
           where: {
-            stripeSubscriptionId: { not: null },
-            plan: 'PRO',
-            OR: [{ planExpiresAt: null }, { planExpiresAt: { gt: now } }],
+            ...purchasedPlanWhere(now),
+            NOT: { storeSubscription: { is: { sandbox: true } } },
           },
         }),
         prisma.user.count({ where: { betaTester: true } }),
@@ -558,22 +593,41 @@ export class AdminService {
 
   async listSubscribers() {
     const now = new Date();
-    return prisma.user.findMany({
-      where: {
-        stripeSubscriptionId: { not: null },
-        plan: 'PRO',
-        OR: [{ planExpiresAt: null }, { planExpiresAt: { gt: now } }],
-      },
+    const rows = await prisma.user.findMany({
+      where: purchasedPlanWhere(now),
       select: {
         id: true,
         name: true,
         email: true,
+        role: true,
+        betaTester: true,
+        plan: true,
         planInterval: true,
         planExpiresAt: true,
         cancelAtPeriodEnd: true,
+        stripeSubscriptionId: true,
         createdAt: true,
+        storeSubscription: {
+          select: { store: true, interval: true, expiresAt: true, willRenew: true, sandbox: true, createdAt: true },
+        },
       },
-      orderBy: { planExpiresAt: 'asc' },
+      orderBy: { updatedAt: 'desc' },
+    });
+    return rows.map((row) => {
+      const store = row.stripeSubscriptionId ? null : row.storeSubscription;
+      return {
+        id: row.id,
+        name: row.name,
+        email: row.email,
+        plan: row.plan,
+        source: store ? (store.store === 'APP_STORE' ? 'app_store' : 'play_store') : 'stripe',
+        planInterval: store?.interval ?? row.planInterval,
+        planExpiresAt: store?.expiresAt ?? row.planExpiresAt,
+        cancelAtPeriodEnd: store ? !store.willRenew : row.cancelAtPeriodEnd,
+        /** Sandbox store purchase or the review account / team: not real money. */
+        test: Boolean(store?.sandbox) || auditAudience(row, null) !== 'user',
+        createdAt: row.createdAt,
+      };
     });
   }
 
@@ -639,8 +693,8 @@ export class AdminService {
 
   async listAuditEvents() {
     // The admin screens show the latest events; the hourly job keeps 30 days in the database.
-    return prisma.adminAuditEvent.findMany({
-      take: 100,
+    const events = await prisma.adminAuditEvent.findMany({
+      take: 300,
       orderBy: { createdAt: 'desc' },
       select: {
         id: true,
@@ -651,9 +705,14 @@ export class AdminService {
         client: true,
         emailDomain: true,
         createdAt: true,
-        actor: { select: { id: true, name: true, email: true } },
+        actor: { select: { id: true, name: true, email: true, role: true, betaTester: true } },
       },
     });
+    return events.map(({ actor, ...event }) => ({
+      ...event,
+      actor: actor ? { id: actor.id, name: actor.name, email: actor.email } : null,
+      audience: auditAudience(actor, event.emailDomain),
+    }));
   }
 }
 

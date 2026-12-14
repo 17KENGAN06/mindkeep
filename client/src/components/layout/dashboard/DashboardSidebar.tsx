@@ -16,6 +16,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BrandLockup } from '@/components/brand/BrandLockup';
 import { PlansCta } from '@/components/layout/PlansCta';
+import { TrialSidebarCard } from '@/components/billing/TrialOfferDialog';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import {
   filterNavForModules,
@@ -138,6 +139,7 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
       </nav>
 
       <div className="space-y-3 border-t border-line/50 px-4 py-4">
+        <TrialSidebarCard />
         <PlansCta className="w-full" />
         <div className="flex items-center gap-1">
           <NotificationBell panelSide="left" />

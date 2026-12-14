@@ -62,7 +62,10 @@ export type PlanUsageFeature = keyof BillingStatus['usage'];
 
 export type PlanAccount = Pick<User, 'plan' | 'role' | 'betaTester' | 'trialActive' | 'trialEndsAt'> | null | undefined;
 
-/** Whole days left in the free Plus trial (0 when none). Counts the current day. */
+/** Free days at the start of a yearly subscription on the website (server: PAID_TRIAL_DAYS). */
+export const PAID_TRIAL_DAYS = 7;
+
+/** Whole days left in the old automatic Plus trial (0 when none). Counts the current day. */
 export function trialDaysLeft(user?: PlanAccount, now: number = Date.now()): number {
   if (!user?.trialActive || !user.trialEndsAt) return 0;
   const ms = new Date(user.trialEndsAt).getTime() - now;

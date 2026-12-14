@@ -51,7 +51,9 @@ export const OG_LOCALES: Record<SeoLanguage, string> = {
 const SAME_AS = [
   'https://www.instagram.com/mindkeep.cloud/',
   'https://www.tiktok.com/@mindkeep.cloud',
+  'https://www.youtube.com/@mindkeepcloud',
   GOOGLE_PLAY_URL,
+  APP_STORE_URL,
 ];
 
 const PAGE_KEYS: Record<string, string> = {
@@ -80,6 +82,7 @@ const organization = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: 'Mindkeep',
+  alternateName: 'MindKeep',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/favicon.png`,
   sameAs: SAME_AS,
@@ -182,6 +185,7 @@ export function pageSeo(path: string, lang: SeoLanguage, t: Translate, list?: Tr
           '@type': 'WebSite',
           '@id': `${SITE_URL}/#website`,
           name: 'Mindkeep',
+          alternateName: 'MindKeep',
           url: `${SITE_URL}/`,
           inLanguage: SEO_LANGUAGES,
           publisher: { '@id': `${SITE_URL}/#organization` },

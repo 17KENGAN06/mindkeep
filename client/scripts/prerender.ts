@@ -100,8 +100,47 @@ function headFor(pagePath: string, lang: SeoLanguage): string {
   return tags.join('\n    ');
 }
 
-function render(head: string, lang: string): string {
-  return template.replace(START, () => head).replace(/<html lang="[^"]*"/, `<html lang="${lang}"`);
+const LEGAL_DOCS: Record<string, string> = {
+  '/privacy': 'privacy',
+  '/terms': 'terms',
+  '/cookies': 'cookies',
+  '/refund': 'refund',
+  '/delete-account': 'deletion',
+};
+
+/**
+ * Legal pages ship their text in the HTML itself, so tools that read pages without running
+ * JavaScript (Google Play's check of the account deletion link, crawlers) see the content.
+ * React replaces it with the normal page as soon as the app starts.
+ */
+function staticBody(pagePath: string, lang: SeoLanguage): string {
+  const doc = LEGAL_DOCS[pagePath];
+  if (!doc) return '';
+  const t = translator(lang);
+  const sections = lookupValue(locales[lang], `${doc}.sections`) ?? lookupValue(locales.en, `${doc}.sections`);
+  const parts = [
+    `<h1>${escapeHtml(t(`${doc}.title`))}</h1>`,
+    `<p>${escapeHtml(t(`${doc}.updated`))}</p>`,
+    `<p>${escapeHtml(t(`${doc}.intro`))}</p>`,
+  ];
+  if (Array.isArray(sections)) {
+    for (const section of sections as Array<{ title?: string; body?: unknown }>) {
+      if (section.title) parts.push(`<h2>${escapeHtml(section.title)}</h2>`);
+      for (const line of Array.isArray(section.body) ? section.body : []) {
+        if (typeof line === 'string') parts.push(`<p>${escapeHtml(line)}</p>`);
+      }
+    }
+  }
+  const contact = doc === 'refund' ? 'admin@mindkeep.cloud' : 'contact@mindkeep.cloud';
+  parts.push(`<p>${escapeHtml(t(`${doc}.contactLabel`))} <a href="mailto:${contact}">${contact}</a></p>`);
+  return `<main style="max-width:48rem;margin:0 auto;padding:2rem 1rem;font-family:sans-serif;line-height:1.6">${parts.join('')}</main>`;
+}
+
+function render(head: string, lang: string, body = ''): string {
+  return template
+    .replace(START, () => head)
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
 function write(relative: string, html: string) {
@@ -111,12 +150,15 @@ function write(relative: string, html: string) {
 }
 
 // App shell first: it is the untouched template, before index.html is overwritten.
+// It serves the app routes and unknown URLs (404), so it is noindex without waiting for JS;
+// SeoHead switches robots to index when the visitor moves on to a public page.
 write(
   'app.html',
   render(
     [
       '<title>Mindkeep</title>',
       '<meta name="description" content="Mindkeep — daily tasks, spaced repetition, notes, habits, a calorie tracker and a budget in one place." />',
+      '<meta name="robots" content="noindex,follow" />',
     ].join('\n    '),
     'en',
   ),
@@ -126,7 +168,7 @@ let pages = 0;
 for (const pagePath of PUBLIC_PATHS) {
   for (const lang of SEO_LANGUAGES) {
     const localized = localizePath(pagePath, lang);
-    const html = render(headFor(pagePath, lang), lang);
+    const html = render(headFor(pagePath, lang), lang, staticBody(pagePath, lang));
     write(localized === '/' ? 'index.html' : `_p${localized}.html`, html);
     pages += 1;
   }

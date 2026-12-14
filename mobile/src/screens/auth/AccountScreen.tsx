@@ -145,7 +145,7 @@ export function AccountScreen() {
   return (
     <KeyboardAvoidingView
       style={[styles.root, { backgroundColor: colors.bg }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior="padding"
     >
       <SectionScrollView
         contentInsetAdjustmentBehavior="automatic"

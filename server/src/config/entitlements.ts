@@ -13,10 +13,17 @@ export const FREE_LIMITS = {
   sessions: 3,
 } as const;
 
-/** Every account gets Plus for this many days (set by the database default on User.trialEndsAt). */
+/**
+ * The old automatic Plus trial: accounts made from 2026-11-29 until migration
+ * 20261207120000_drop_auto_trial_default got 14 days of Plus through a database default on
+ * User.trialEndsAt. New accounts get null; trials already running end on their own date.
+ */
 export const TRIAL_DAYS = 14;
 
-/** The free Plus trial is running. */
+/** Free days at the start of a yearly Stripe subscription, once per customer (card required). */
+export const PAID_TRIAL_DAYS = 7;
+
+/** The old automatic Plus trial is still running for this account. */
 export function trialActive(trialEndsAt: Date | null | undefined, now: number = Date.now()): boolean {
   return Boolean(trialEndsAt && trialEndsAt.getTime() > now);
 }

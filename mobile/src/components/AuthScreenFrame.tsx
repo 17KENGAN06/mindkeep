@@ -23,7 +23,7 @@ export function AuthScreenFrame({ children }: { children: ReactNode }) {
       <BlurTargetView ref={blurTarget} style={styles.root}>
         <KeyboardAvoidingView
           style={styles.root}
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          behavior="padding"
         >
           <ScrollView
             onScroll={(event) => setRaised(event.nativeEvent.contentOffset.y > 4)}

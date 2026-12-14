@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { useLocalePath } from '@/seo/useLocalePath';
 import { useTranslation } from 'react-i18next';
 import { buttonClasses } from '@/components/ui/Button';
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { useAuth } from '@/features/auth/useAuth';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 
@@ -144,6 +145,10 @@ export function PublicMenu({ className = '' }: PublicMenuProps) {
                 </div>
                 <div className="overflow-y-auto px-4 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-5">
                   <PublicPageLinks onNavigate={close} />
+                  <div className="mt-5 sm:hidden">
+                    <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-muted uppercase">{t('common.language')}</p>
+                    <LanguageSwitcher variant="panel" />
+                  </div>
                 </div>
               </div>
             </div>,
