@@ -1131,6 +1131,11 @@ form.rounded-3xl.bg-panel {
   }
 }
 
+/* Pages with a wide board (tasks month calendar) widen the content column and footer together. */
+.dash-main:has(.dash-wide) .dash-column {
+  max-width: 1680px;
+}
+
 .dash-sidebar {
   border-left: 1px solid var(--app-line);
   background: var(--app-surface);
