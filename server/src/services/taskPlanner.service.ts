@@ -1,7 +1,10 @@
-import { env } from '@/config/env.js';
-import { logger } from '@/config/logger.js';
 import { shiftDateKey } from '@/config/entitlements.js';
 import { getEntitlement } from '@/services/entitlements.service.js';
+import {
+  extractGeminiJsonText,
+  requestGeminiJson,
+  type GeminiJsonErrors,
+} from '@/services/geminiJson.service.js';
 import { resolveAppLocale, type AppLocale } from '@/services/emailCopy.js';
 import { AppError } from '@/utils/AppError.js';
 import { todayKeyInTimeZone } from '@/utils/timezone.js';
@@ -14,16 +17,12 @@ import type { TaskPlannerInput } from '@/validations/dailyTask.schemas.js';
  * dates are computed here, so "every Tuesday" is always right.
  */
 
-const GEMINI_TIMEOUT_MS = 30_000;
-const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
-const FALLBACK_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-
 /** Most tasks one request may propose (a month of daily tasks fits comfortably). */
 export const TASK_PLANNER_MAX_TASKS = 100;
 const MAX_RULES = 20;
 const DEFAULT_MINUTES = 30;
 
-const LANGUAGE_NAME: Record<AppLocale, string> = {
+export const LANGUAGE_NAME: Record<AppLocale, string> = {
   uk: 'Ukrainian',
   ru: 'Russian',
   en: 'English',
@@ -35,10 +34,10 @@ const LANGUAGE_NAME: Record<AppLocale, string> = {
   fi: 'Finnish',
 };
 
-const WEEKDAY_NAME = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+export const WEEKDAY_NAME = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 /** Days of the week used when the user says "N times a week" without naming the days. */
-const SPREAD_WEEKDAYS: Record<number, number[]> = {
+export const SPREAD_WEEKDAYS: Record<number, number[]> = {
   1: [3],
   2: [2, 4],
   3: [1, 3, 5],
@@ -205,113 +204,20 @@ export function taskPlannerPrompt(text: string, range: PlannerRange, locale: App
   ].join('\n');
 }
 
-function unwrapJsonText(text: string): string {
-  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  const inner = fence?.[1]?.trim() ?? text.trim();
-  const object = inner.match(/\{[\s\S]*\}/);
-  return object?.[0] ?? inner;
-}
+const PLANNER_ERRORS: GeminiJsonErrors = {
+  failedCode: 'TASK_PLANNER_FAILED',
+  failedMessage: 'Could not plan the tasks',
+  unavailableCode: 'TASK_PLANNER_UNAVAILABLE',
+  unavailableMessage: 'The planner is not connected yet',
+  logLabel: 'Task planner',
+};
 
 export function extractPlannerJson(data: unknown): unknown {
-  const candidate = (
-    data as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> } }>;
-    }
-  )?.candidates?.[0];
-  const text = (candidate?.content?.parts ?? [])
-    .filter((part) => !part.thought && typeof part.text === 'string')
-    .map((part) => part.text)
-    .join('\n')
-    .trim();
-  if (!text) throwPlanner('TASK_PLANNER_FAILED', 'Could not plan the tasks', 502);
-  try {
-    return JSON.parse(unwrapJsonText(text));
-  } catch {
-    throwPlanner('TASK_PLANNER_FAILED', 'Could not plan the tasks', 502);
-  }
-}
-
-function geminiModels(): string[] {
-  const preferred = env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
-  return [...new Set([preferred, ...FALLBACK_GEMINI_MODELS])];
-}
-
-async function callGemini(
-  model: string,
-  key: string,
-  prompt: string,
-  thinkingOff: boolean,
-): Promise<{ ok: true; payload: unknown } | { ok: false; status: number; googleStatus?: string }> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
-  const generationConfig: Record<string, unknown> = {
-    temperature: 0.1,
-    responseMimeType: 'application/json',
-  };
-  if (thinkingOff) generationConfig.thinkingConfig = { thinkingBudget: 0 };
-
-  let response: Response;
-  try {
-    response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        signal: controller.signal,
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig,
-        }),
-      },
-    );
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throwPlanner('TASK_PLANNER_FAILED', 'Could not plan the tasks', 504);
-    }
-    throwPlanner('TASK_PLANNER_FAILED', 'Could not plan the tasks', 502);
-  } finally {
-    clearTimeout(timer);
-  }
-
-  const body = (await response.json().catch(() => null)) as unknown;
-  if (response.ok) return { ok: true, payload: body };
-
-  const error = (body as { error?: { status?: string; message?: string } } | null)?.error;
-  logger.warn('Task planner Gemini rejected', {
-    model,
-    http: response.status,
-    status: error?.status,
-    message: error?.message?.slice(0, 180),
-  });
-  return { ok: false, status: response.status, googleStatus: error?.status };
+  return extractGeminiJsonText(data, PLANNER_ERRORS);
 }
 
 async function rulesFromGemini(prompt: string): Promise<PlannerRule[]> {
-  const key = env.GEMINI_API_KEY;
-  if (!key) throwPlanner('TASK_PLANNER_UNAVAILABLE', 'The planner is not connected yet', 503);
-
-  let sawAuthFailure = false;
-  let lastFailure: { status: number; googleStatus?: string } | null = null;
-  for (const model of geminiModels()) {
-    for (const thinkingOff of [true, false]) {
-      const result = await callGemini(model, key, prompt, thinkingOff);
-      if (result.ok) return parsePlannerPayload(extractPlannerJson(result.payload));
-
-      lastFailure = result;
-      if (result.status === 401 || result.status === 403) {
-        sawAuthFailure = true;
-        break;
-      }
-      if (result.status === 404 || result.googleStatus === 'NOT_FOUND') break;
-      if (result.status === 429) {
-        throwPlanner('RATE_LIMITED', 'Too many requests. Please try again later.', 429);
-      }
-    }
-  }
-
-  if (sawAuthFailure) throwPlanner('TASK_PLANNER_UNAVAILABLE', 'The planner is not connected yet', 503);
-  logger.warn('Task planner Gemini exhausted models', lastFailure ?? {});
-  throwPlanner('TASK_PLANNER_FAILED', 'Could not plan the tasks', 502);
+  return parsePlannerPayload(await requestGeminiJson(prompt, PLANNER_ERRORS));
 }
 
 export const taskPlannerService = {

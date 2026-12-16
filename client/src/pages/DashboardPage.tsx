@@ -62,6 +62,7 @@ import { useAccountToday } from '@/features/time/useAccountToday';
 import { formatDate, lastNKeysFrom } from '@/utils/date';
 import { firstName } from '@/utils/name';
 import { buttonClasses } from '@/components/ui/Button';
+import { AiSetupCard } from '@/features/aiSetup/AiSetupCard';
 
 type WeekTab = 'tasks' | 'reviews';
 
@@ -401,6 +402,8 @@ export function DashboardPage() {
           </div>
         </div>
       </section>
+
+      <AiSetupCard />
 
       {/* Desktop: today's tasks and the week on the left, the rest in a side column.
           Phones: one column in the order below (the column wrappers drop out). */}

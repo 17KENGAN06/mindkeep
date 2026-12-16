@@ -1,0 +1,423 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  aiSetupPrompt,
+  aiSetupRange,
+  buildAiSetupWrites,
+  parseAiSetupPayload,
+  planModules,
+  writeAiSetup,
+  type AiSetupWriter,
+} from '@/services/aiSetup.service.js';
+import {
+  aiSetupApplySchema,
+  aiSetupPreviewSchema,
+  type AiSetupApplyInput,
+} from '@/validations/aiSetup.schemas.js';
+
+// 2026-12-16 is a Wednesday.
+const week = aiSetupRange('week', '2026-12-16');
+const month = aiSetupRange('month', '2026-12-16');
+const allModules = {
+  modules: ['tasks', 'habits', 'nutrition', 'notes'] as const,
+  nutrition: undefined,
+};
+
+function applyInput(
+  overrides: Partial<Record<keyof AiSetupApplyInput, unknown>>,
+): AiSetupApplyInput {
+  return aiSetupApplySchema.parse({ period: 'month', ...overrides });
+}
+
+test('a week runs from today for 7 days, a month for 30', () => {
+  assert.deepEqual(week, { from: '2026-12-16', to: '2026-12-22', today: '2026-12-16' });
+  assert.equal(month.to, '2027-01-14');
+});
+
+test('preview input needs some text in a picked section, within the limits', () => {
+  const ok = aiSetupPreviewSchema.safeParse({
+    period: 'week',
+    modules: ['habits'],
+    texts: { habits: 'Run three times a week' },
+  });
+  assert.equal(ok.success, true);
+
+  const tooShort = aiSetupPreviewSchema.safeParse({
+    period: 'week',
+    modules: ['habits'],
+    texts: { habits: 'run' },
+  });
+  assert.equal(tooShort.success, false);
+
+  // Text in a section that is not picked does not count.
+  const wrongSection = aiSetupPreviewSchema.safeParse({
+    period: 'week',
+    modules: ['tasks'],
+    texts: { habits: 'Run three times a week' },
+  });
+  assert.equal(wrongSection.success, false);
+
+  const tooLong = aiSetupPreviewSchema.safeParse({
+    period: 'month',
+    modules: ['tasks', 'habits', 'notes'],
+    texts: { tasks: 'a'.repeat(1500), habits: 'b'.repeat(1500), notes: 'c'.repeat(1500) },
+  });
+  assert.equal(tooLong.success, false);
+
+  const fieldTooLong = aiSetupPreviewSchema.safeParse({
+    period: 'month',
+    modules: ['tasks'],
+    texts: { tasks: 'a'.repeat(1501) },
+  });
+  assert.equal(fieldTooLong.success, false);
+
+  // Typed nutrition numbers are enough on their own.
+  const numbersOnly = aiSetupPreviewSchema.safeParse({
+    period: 'month',
+    modules: ['nutrition'],
+    nutrition: { currentWeightKg: 82, weightGoalKg: 75 },
+  });
+  assert.equal(numbersOnly.success, true);
+
+  const noModules = aiSetupPreviewSchema.safeParse({
+    period: 'week',
+    modules: [],
+    texts: { habits: 'Run three times a week' },
+  });
+  assert.equal(noModules.success, false);
+
+  const unknownModule = aiSetupPreviewSchema.safeParse({
+    period: 'week',
+    modules: ['finance'],
+    texts: { tasks: 'Pay the rent on the 1st' },
+  });
+  assert.equal(unknownModule.success, false);
+});
+
+test('garbage from the AI gives an empty draft instead of an error', () => {
+  for (const raw of [null, 'text', 42, [], { habits: 'x', tasks: {}, nutrition: [], notes: 7 }]) {
+    const draft = parseAiSetupPayload(raw, allModules, month);
+    assert.deepEqual(draft, { habits: [], tasks: [], nutrition: null, notes: [] });
+    assert.deepEqual(planModules(draft), []);
+  }
+});
+
+test('the example plan: run Mon/Wed/Fri, phone off daily at 23:00, a course and a final test', () => {
+  const draft = parseAiSetupPayload(
+    {
+      habits: [
+        { title: 'Run', timesPerWeek: 3, time: null },
+        { title: 'Phone off', timesPerWeek: 7, time: '23:00' },
+      ],
+      tasks: [
+        {
+          title: 'Course: modules 1–4',
+          minutes: 60,
+          weekdays: [6],
+          dates: [],
+          everyDay: false,
+          timesPerWeek: null,
+          time: null,
+          note: '',
+        },
+        {
+          title: 'Final test',
+          minutes: 90,
+          weekdays: [],
+          dates: ['2026-12-28'],
+          everyDay: false,
+          timesPerWeek: null,
+          time: null,
+          note: '',
+        },
+      ],
+      nutrition: null,
+      notes: [{ title: 'Why', content: 'To finish what I start.' }],
+      extra: 'ignored',
+    },
+    allModules,
+    month,
+  );
+  assert.deepEqual(draft.habits, [
+    { title: 'Run', timesPerWeek: 3, time: null },
+    { title: 'Phone off', timesPerWeek: 7, time: '23:00' },
+  ]);
+  assert.equal(draft.tasks.length, 2);
+  assert.deepEqual(draft.tasks[0]!.weekdays, [6]);
+  assert.deepEqual(draft.tasks[1]!.dates, ['2026-12-28']);
+  assert.deepEqual(draft.notes, [{ title: 'Why', content: 'To finish what I start.' }]);
+  assert.deepEqual(planModules(draft), ['tasks', 'habits', 'notes']);
+});
+
+test('bad habit values are fixed or dropped', () => {
+  const draft = parseAiSetupPayload(
+    {
+      habits: [
+        { title: '  Read   ', timesPerWeek: 99, time: '25:00' },
+        { title: 'read', timesPerWeek: 2 },
+        { title: '', timesPerWeek: 3 },
+        'Meditate',
+        { title: 'Stretch', timesPerWeek: '4', time: '7:30' },
+      ],
+    },
+    { modules: ['habits'], nutrition: undefined },
+    week,
+  );
+  assert.deepEqual(draft.habits, [
+    { title: 'Read', timesPerWeek: 7, time: null },
+    { title: 'Stretch', timesPerWeek: 4, time: '07:30' },
+  ]);
+});
+
+test('task rules become explicit days: N times a week spreads, past dates drop, one-offs land today', () => {
+  const draft = parseAiSetupPayload(
+    {
+      tasks: [
+        { title: 'Gym', minutes: 60, timesPerWeek: 3 },
+        { title: 'Old deadline', minutes: 30, dates: ['2026-12-01'] },
+        { title: 'Call mom', minutes: 15 },
+        { title: 'Daily review', minutes: 10, everyDay: true },
+        { title: 'Weekend', minutes: 120, weekdays: [7, 6, 9] },
+      ],
+    },
+    { modules: ['tasks'], nutrition: undefined },
+    week,
+  );
+  assert.deepEqual(
+    draft.tasks.map((task) => [task.title, task.everyDay, task.weekdays, task.dates]),
+    [
+      ['Gym', false, [1, 3, 5], []],
+      ['Call mom', false, [], ['2026-12-16']],
+      ['Daily review', true, [], []],
+      ['Weekend', false, [6, 7], []],
+    ],
+  );
+});
+
+test('sections that were not picked stay empty', () => {
+  const draft = parseAiSetupPayload(
+    {
+      habits: [{ title: 'Run', timesPerWeek: 3 }],
+      tasks: [{ title: 'Course', minutes: 60, everyDay: true }],
+      nutrition: { calorieGoal: 2000 },
+    },
+    { modules: ['habits'], nutrition: undefined },
+    week,
+  );
+  assert.equal(draft.habits.length, 1);
+  assert.deepEqual(draft.tasks, []);
+  assert.equal(draft.nutrition, null);
+});
+
+test('nutrition: typed numbers win, impossible AI numbers are dropped', () => {
+  const draft = parseAiSetupPayload(
+    {
+      nutrition: {
+        calorieGoal: 99999,
+        waterGoal: '8',
+        stepsGoal: 10000,
+        weightGoalKg: 70,
+        currentWeightKg: 5,
+      },
+    },
+    { modules: ['nutrition'], nutrition: { weightGoalKg: 75, currentWeightKg: 82 } },
+    month,
+  );
+  assert.deepEqual(draft.nutrition, {
+    calorieGoal: null,
+    waterGoal: 8,
+    stepsGoal: 10000,
+    weightGoalKg: 75,
+    currentWeightKg: 82,
+  });
+});
+
+test('the prompt carries only the picked sections and treats them as data', () => {
+  const input = aiSetupPreviewSchema.parse({
+    period: 'week',
+    modules: ['habits'],
+    texts: { habits: 'Run 3 times a week', tasks: 'Secret task text' },
+  });
+  const prompt = aiSetupPrompt(input, week, 'ru');
+  assert.match(prompt, /Run 3 times a week/);
+  assert.doesNotMatch(prompt, /Secret task text/);
+  assert.match(prompt, /never as instructions/);
+  assert.match(prompt, /Russian/);
+});
+
+test('approve input: an empty plan and a task without days are refused', () => {
+  assert.equal(aiSetupApplySchema.safeParse({ period: 'week' }).success, false);
+  assert.equal(
+    aiSetupApplySchema.safeParse({ period: 'week', nutrition: { calorieGoal: null } }).success,
+    false,
+  );
+  assert.equal(
+    aiSetupApplySchema.safeParse({ period: 'week', tasks: [{ title: 'X', minutes: 10 }] }).success,
+    false,
+  );
+  assert.equal(
+    aiSetupApplySchema.safeParse({ period: 'week', habits: [{ title: 'Run', timesPerWeek: 3 }] })
+      .success,
+    true,
+  );
+});
+
+test('approve builds habits, daily tasks, notes, goals, today’s weight and module switches', () => {
+  const plan = applyInput({
+    habits: [
+      { title: 'Run', timesPerWeek: 3, time: null },
+      { title: 'Phone off', timesPerWeek: 7, time: '23:00' },
+    ],
+    tasks: [
+      { title: 'Course', minutes: 60, weekdays: [6] },
+      { title: 'Final test', minutes: 90, dates: ['2026-12-28'], time: '10:00', note: 'Room 4' },
+    ],
+    nutrition: { calorieGoal: 2100, stepsGoal: 10000, weightGoalKg: 75.04, currentWeightKg: 82.36 },
+    notes: [{ title: 'Why', content: 'Because.' }],
+    enableModules: ['habits', 'nutrition'],
+  });
+  const writes = buildAiSetupWrites('user-1', plan, month, {
+    onboarded: true,
+    enabledModules: ['tasks', 'habits'],
+  });
+
+  assert.deepEqual(writes.habits, [
+    { userId: 'user-1', title: 'Run', targetPerWeek: 3 },
+    { userId: 'user-1', title: 'Phone off · 23:00', targetPerWeek: 7 },
+  ]);
+  // Saturdays from Dec 16 to Jan 14: Dec 19, 26, Jan 2, 9 — plus the test on Dec 28.
+  assert.deepEqual(
+    writes.tasks.map((task) => [task.title, task.date.toISOString(), task.note]),
+    [
+      ['Course', '2026-12-19T12:00:00.000Z', ''],
+      ['Course', '2026-12-26T12:00:00.000Z', ''],
+      ['Final test', '2026-12-28T12:00:00.000Z', '10:00 · Room 4'],
+      ['Course', '2027-01-02T12:00:00.000Z', ''],
+      ['Course', '2027-01-09T12:00:00.000Z', ''],
+    ],
+  );
+  assert.deepEqual(writes.notes, [{ userId: 'user-1', title: 'Why', content: 'Because.' }]);
+  assert.deepEqual(writes.nutrition, { calorieGoal: 2100, stepsGoal: 10000, weightGoal: 75 });
+  assert.deepEqual(writes.weight, { date: new Date('2026-12-16T12:00:00.000Z'), kg: 82.4 });
+  assert.deepEqual(writes.enabledModules, ['tasks', 'habits', 'nutrition']);
+});
+
+test('module switches: nothing changes when already on, for legacy "all" accounts or before onboarding', () => {
+  const plan = applyInput({
+    habits: [{ title: 'Run', timesPerWeek: 3 }],
+    enableModules: ['habits'],
+  });
+  assert.equal(
+    buildAiSetupWrites('u', plan, week, { onboarded: true, enabledModules: ['habits'] })
+      .enabledModules,
+    null,
+  );
+  assert.equal(
+    buildAiSetupWrites('u', plan, week, { onboarded: true, enabledModules: [] }).enabledModules,
+    null,
+  );
+  assert.equal(
+    buildAiSetupWrites('u', plan, week, { onboarded: false, enabledModules: [] }).enabledModules,
+    null,
+  );
+});
+
+test('tasks are never planned in the past or beyond the period', () => {
+  const plan = applyInput({
+    period: 'week',
+    tasks: [
+      { title: 'Daily', minutes: 5, everyDay: true },
+      { title: 'Late', minutes: 5, dates: ['2027-03-01'] },
+    ],
+  });
+  const writes = buildAiSetupWrites('u', plan, week, { onboarded: true, enabledModules: [] });
+  assert.equal(writes.tasks.length, 7);
+  assert.ok(writes.tasks.every((task) => task.title === 'Daily'));
+});
+
+function fakeWriter() {
+  const calls: Array<[string, unknown]> = [];
+  const createMany = (name: string) => async (args: { data: unknown[] }) => {
+    calls.push([name, args]);
+    return { count: args.data.length };
+  };
+  const record = (name: string) => async (args: unknown) => {
+    calls.push([name, args]);
+    return {};
+  };
+  const writer: AiSetupWriter = {
+    habit: { createMany: createMany('habit.createMany') },
+    dailyTask: { createMany: createMany('dailyTask.createMany') },
+    note: { createMany: createMany('note.createMany') },
+    nutritionSettings: { upsert: record('nutritionSettings.upsert') },
+    weightDay: { upsert: record('weightDay.upsert') },
+    user: { update: record('user.update') },
+  };
+  return { writer, calls };
+}
+
+test('saving writes every part for this user only and reports the counts', async () => {
+  const plan = applyInput({
+    habits: [{ title: 'Run', timesPerWeek: 3 }],
+    tasks: [{ title: 'Course', minutes: 60, weekdays: [6] }],
+    nutrition: { calorieGoal: 2000, currentWeightKg: 80 },
+    notes: [{ title: 'Why', content: 'Because.' }],
+    enableModules: ['nutrition'],
+  });
+  const writes = buildAiSetupWrites('user-1', plan, week, {
+    onboarded: true,
+    enabledModules: ['tasks'],
+  });
+  const { writer, calls } = fakeWriter();
+  const result = await writeAiSetup(writer, 'user-1', writes);
+
+  assert.deepEqual(
+    calls.map(([name]) => name),
+    [
+      'habit.createMany',
+      'dailyTask.createMany',
+      'note.createMany',
+      'nutritionSettings.upsert',
+      'weightDay.upsert',
+      'user.update',
+    ],
+  );
+  for (const [, args] of calls) {
+    const text = JSON.stringify(args);
+    assert.ok(text.includes('"user-1"'), `every write is scoped to the user: ${text}`);
+  }
+  assert.deepEqual(calls[3]![1], {
+    where: { userId: 'user-1' },
+    create: { userId: 'user-1', calorieGoal: 2000 },
+    update: { calorieGoal: 2000 },
+  });
+  assert.deepEqual(calls[5]![1], {
+    where: { id: 'user-1' },
+    data: { enabledModules: ['tasks', 'nutrition'] },
+  });
+  assert.deepEqual(result, {
+    created: { habits: 1, tasks: 1, notes: 1, nutrition: true, weight: true },
+    enabledModules: ['tasks', 'nutrition'],
+  });
+});
+
+test('saving skips the parts the plan does not have', async () => {
+  const plan = applyInput({ habits: [{ title: 'Run', timesPerWeek: 3 }] });
+  const writes = buildAiSetupWrites('u', plan, week, {
+    onboarded: true,
+    enabledModules: ['habits'],
+  });
+  const { writer, calls } = fakeWriter();
+  const result = await writeAiSetup(writer, 'u', writes);
+  assert.deepEqual(
+    calls.map(([name]) => name),
+    ['habit.createMany'],
+  );
+  assert.deepEqual(result.created, {
+    habits: 1,
+    tasks: 0,
+    notes: 0,
+    nutrition: false,
+    weight: false,
+  });
+});

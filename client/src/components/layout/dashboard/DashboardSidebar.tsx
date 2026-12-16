@@ -68,6 +68,7 @@ function SidebarGroup({ group, getLabel }: { group: DashboardNavGroup; getLabel:
       <button
         type="button"
         className={rowClass(groupActive && !open)}
+        data-tour-id={group.id}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
@@ -87,6 +88,7 @@ function SidebarGroup({ group, getLabel }: { group: DashboardNavGroup; getLabel:
               key={child.id}
               to={child.to}
               end={child.end}
+              data-tour-id={child.id}
               className={() => childClass(isNavLinkActive(pathname, child))}
             >
               {getLabel(child.labelKey)}
@@ -129,6 +131,7 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
               key={entry.id}
               to={entry.to}
               end={entry.end}
+              data-tour-id={entry.id}
               className={() => rowClass(isNavLinkActive(pathname, entry))}
             >
               <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />

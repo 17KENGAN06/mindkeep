@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Select } from '@/components/ui/Select';
 import { APP_MODULES, MODULE_HOME_KEY, selectedModules, type AppModule } from '@/config/appModules';
+import { AiSetupCard } from '@/features/aiSetup/AiSetupCard';
 import { mapAuthError } from '@/features/auth/mapAuthError';
 import { useAuth } from '@/features/auth/useAuth';
 import {
@@ -84,6 +85,8 @@ export function SettingsPage() {
         <h1 className="text-2xl font-semibold text-ink">{t('settings.title')}</h1>
         <p className="mt-2 text-sm text-muted">{t('settings.subtitle')}</p>
       </div>
+
+      <AiSetupCard />
 
       <div className="space-y-3 rounded-3xl border border-line bg-panel/80 p-5">
         <h2 className="text-base font-semibold text-ink">{t('settings.modulesTitle')}</h2>

@@ -387,42 +387,6 @@
       "done": "Done",
       "left": "Left",
       "hint": "Press on a box and drag across the others to tick several at once. Drag a task onto another day to move it. Click a day to open it with all actions."
-    },
-    "ai": {
-      "open": "Plan with AI",
-      "title": "Plan with AI",
-      "hint": "Say or type what to add — the AI spreads it over the days.",
-      "previewHint": "Check the tasks: change a name or minutes, or remove extras. Nothing is saved until you add them.",
-      "period": "Where to add",
-      "periods": {
-        "day": "Day",
-        "week": "Week",
-        "month": "Month"
-      },
-      "request": "What to plan",
-      "placeholders": {
-        "day": "Gym for 90 minutes, reading for 20 minutes, call mom at 18:00 for 15 minutes.",
-        "week": "Gym on Tuesday and Thursday, 90 minutes. Reading every day for 20 minutes.",
-        "month": "Gym twice a week on Tuesday and Thursday, 90 minutes. Cleaning every Saturday for 2 hours. Dentist on the 15th at 18:00."
-      },
-      "voice": "Dictate",
-      "stopVoice": "Stop dictation",
-      "listening": "Listening… speak, then press stop.",
-      "make": "Make a plan",
-      "add": "Add tasks: {{count}}",
-      "back": "Back",
-      "remove": "Remove",
-      "planRequired": "The AI planner is included in Plus and Pro.",
-      "seePlans": "See plans",
-      "errors": {
-        "empty": "Describe what to plan.",
-        "noTasks": "No tasks found in the text. Try to say what, when and for how long.",
-        "pastPeriod": "This period is already over. Pick a later one.",
-        "failed": "Could not make a plan. Please try again.",
-        "unavailable": "The AI planner is not available right now.",
-        "rateLimited": "You have used today's AI requests. Try again tomorrow.",
-        "micDenied": "Microphone access is blocked in the browser."
-      }
     }
   },
   "notes": {
@@ -2847,5 +2811,167 @@
     "sidebarTitle": "Try Plus with no caps",
     "sidebarCta": "How the trial works",
     "accountLine": "Try Plus free for {{days}} days"
+  },
+  "aiSetup": {
+    "open": "AI setup",
+    "badge": "AI setup",
+    "close": "Close",
+    "titleWeek": "What do you want this week?",
+    "titleMonth": "What do you want this month?",
+    "hint": "Write in your own words, one field per section. AI turns it into habits, tasks, goals and notes, and you check everything before it is saved.",
+    "periods": {
+      "week": "This week",
+      "month": "This month"
+    },
+    "periodHint": {
+      "week": "Today and the next 6 days",
+      "month": "Today and the next 29 days"
+    },
+    "pickSections": "What should AI set up?",
+    "sectionOff": "off",
+    "pickOne": "Pick at least one section.",
+    "examples": "Ideas:",
+    "sections": {
+      "tasks": {
+        "label": "Tasks",
+        "help": "Goals with a result: what to finish, deadlines, how often and for how long.",
+        "placeholder": "Finish my online course by the 28th, 1 hour on Saturdays. Prepare the report on Friday.",
+        "examples": [
+          "Finish my online course by the 28th",
+          "1 hour of English on weekdays",
+          "Clean the flat every Saturday"
+        ]
+      },
+      "habits": {
+        "label": "Habits",
+        "help": "Things to repeat: how many times a week and, if you like, at what time.",
+        "placeholder": "Run 3 times a week. Phone off at 23:00 every day. Read 20 minutes before bed.",
+        "examples": [
+          "Run 3 times a week",
+          "Phone off at 23:00",
+          "Read 20 minutes a day"
+        ]
+      },
+      "nutrition": {
+        "label": "Nutrition",
+        "help": "Your weight and goal, calories, steps and water. Exact numbers go in the boxes below.",
+        "placeholder": "I weigh 82 kg and want to get to 75. 10,000 steps a day, 8 glasses of water.",
+        "examples": [
+          "Lose 5 kg",
+          "10,000 steps a day",
+          "8 glasses of water a day"
+        ]
+      },
+      "notes": {
+        "label": "Notes",
+        "help": "Why it matters to you, thoughts and ideas. AI keeps them as notes.",
+        "placeholder": "Why I am doing this: I want more energy and to finish what I start.",
+        "examples": [
+          "Why I am doing this:",
+          "Ideas for this month:"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Weight now, kg",
+      "weightGoalKg": "Goal weight, kg",
+      "calorieGoal": "Calories a day",
+      "stepsGoal": "Steps a day",
+      "waterGoal": "Glasses of water"
+    },
+    "voice": "Dictate",
+    "stopVoice": "Stop dictation",
+    "listening": "Listening… speak, then press stop.",
+    "privacy": "Your text is only used to build this plan and is not saved.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Build my plan",
+    "building": "Building your plan…",
+    "buildingHint": "This usually takes 10–30 seconds.",
+    "review": {
+      "title": "Your plan",
+      "hint": "Change or remove anything. Nothing is saved until you approve.",
+      "period": "{{from}} – {{to}}",
+      "name": "Name",
+      "howOften": "How often",
+      "everyDay": "Every day",
+      "timesPerWeek": "{{count}}× a week",
+      "time": "Time",
+      "remove": "Remove",
+      "tasksHint": "Each task goes into your planner on its days.",
+      "minutes": "Minutes",
+      "min": "min",
+      "when": "When",
+      "onWeekdays": "On weekdays",
+      "onDates": "On dates",
+      "addDate": "date",
+      "noDays": "No days in this period",
+      "occurrences": "Days: {{count}}",
+      "nutritionHint": "Empty boxes stay as they are.",
+      "nutritionRange": "Check the numbers: one of them is out of range.",
+      "noteText": "Note text",
+      "empty": "Nothing left to save. Go back and add more details.",
+      "enableTitle": "Some of these sections are turned off for you:",
+      "enableModule": "Turn on “{{section}}”",
+      "edit": "Edit",
+      "approve": "Approve"
+    },
+    "errors": {
+      "tooShort": "Write a bit more: at least 10 characters in the picked sections.",
+      "tooLong": "That is too long: keep it under 4000 characters.",
+      "dailyLimit": "You have used today’s AI setup tries. Try again tomorrow, or get more with Plus.",
+      "busy": "The AI is busy right now. Try again in a minute.",
+      "unavailable": "AI setup is not available right now.",
+      "nothingFound": "AI found nothing to plan. Add what, when and how often.",
+      "timeout": "The AI took too long. Please try again.",
+      "failed": "Could not build the plan. Please try again.",
+      "micDenied": "Microphone access is blocked in the browser."
+    },
+    "card": {
+      "title": "Set up your week with AI",
+      "text": "Describe what you want, and AI makes habits, tasks, nutrition goals and notes from it."
+    },
+    "tour": {
+      "badge": "Quick tour · {{step}}/{{total}}",
+      "saved": "Saved:",
+      "savedTasks": "tasks: {{count}}",
+      "savedHabits": "habits: {{count}}",
+      "savedGoals": "nutrition goals",
+      "savedNotes": "notes: {{count}}",
+      "skip": "Skip",
+      "next": "Next",
+      "done": "Got it",
+      "tasks": {
+        "title": "Your tasks are here",
+        "points": [
+          "Each task sits on its day: tick it off when it is done.",
+          "Switch between day, week and month views at the top.",
+          "Open AI setup again any time to add more."
+        ]
+      },
+      "habits": {
+        "title": "Your habits are here",
+        "points": [
+          "Tick a habit on each day you did it.",
+          "The month grid shows how it is going.",
+          "Rename or remove habits whenever you like."
+        ]
+      },
+      "nutrition": {
+        "title": "Your nutrition goals are set",
+        "points": [
+          "Your calorie, step, water and weight goals are saved.",
+          "Log meals, water and steps during the day.",
+          "Add your weight now and then to see the trend."
+        ]
+      },
+      "notes": {
+        "title": "Your notes are here",
+        "points": [
+          "The notes from your plan are saved here.",
+          "Sort them into folders or add quick thoughts.",
+          "Open a note to edit it."
+        ]
+      }
+    }
   }
 }

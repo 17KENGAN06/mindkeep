@@ -387,42 +387,6 @@
       "done": "Hechas",
       "left": "Quedan",
       "hint": "Pulsa una casilla y arrastra sobre las demás para marcar varias a la vez. Arrastra una tarea a otro día para moverla. Haz clic en un día para abrirlo con todas las acciones."
-    },
-    "ai": {
-      "open": "Planificar con IA",
-      "title": "Planificar con IA",
-      "hint": "Di o escribe qué añadir y la IA lo repartirá por días.",
-      "previewHint": "Revisa las tareas: cambia el nombre o los minutos, o elimina lo que sobre. No se guarda nada hasta que las añadas.",
-      "period": "Dónde añadir",
-      "periods": {
-        "day": "Día",
-        "week": "Semana",
-        "month": "Mes"
-      },
-      "request": "Qué planificar",
-      "placeholders": {
-        "day": "Gimnasio 90 minutos, leer 20 minutos, a las 18:00 llamar a mamá 15 minutos.",
-        "week": "Gimnasio martes y jueves, 90 minutos. Leer 20 minutos cada día.",
-        "month": "Gimnasio dos veces por semana, martes y jueves, 90 minutos. Limpieza cada sábado 2 horas. El día 15 a las 18:00, dentista."
-      },
-      "voice": "Dictar",
-      "stopVoice": "Detener dictado",
-      "listening": "Escuchando… habla y luego pulsa detener.",
-      "make": "Crear plan",
-      "add": "Añadir tareas: {{count}}",
-      "back": "Atrás",
-      "remove": "Quitar",
-      "planRequired": "El planificador con IA está incluido en Plus y Pro.",
-      "seePlans": "Ver planes",
-      "errors": {
-        "empty": "Describe qué quieres planificar.",
-        "noTasks": "No se encontraron tareas en el texto. Di qué, cuándo y cuánto tiempo.",
-        "pastPeriod": "Este periodo ya ha pasado. Elige uno posterior.",
-        "failed": "No se pudo crear el plan. Inténtalo de nuevo.",
-        "unavailable": "El planificador con IA no está disponible ahora.",
-        "rateLimited": "Has usado las solicitudes de IA de hoy. Vuelve a intentarlo mañana.",
-        "micDenied": "El acceso al micrófono está bloqueado en el navegador."
-      }
     }
   },
   "notes": {
@@ -2847,5 +2811,167 @@
     "sidebarTitle": "Prueba Plus sin límites",
     "sidebarCta": "Cómo funciona la prueba",
     "accountLine": "Prueba Plus gratis {{days}} días"
+  },
+  "aiSetup": {
+    "open": "Configuración con IA",
+    "badge": "Configuración con IA",
+    "close": "Cerrar",
+    "titleWeek": "¿Qué quieres esta semana?",
+    "titleMonth": "¿Qué quieres este mes?",
+    "hint": "Escribe con tus palabras, un campo por sección. La IA lo convierte en hábitos, tareas, objetivos y notas, y tú lo revisas todo antes de guardar.",
+    "periods": {
+      "week": "Esta semana",
+      "month": "Este mes"
+    },
+    "periodHint": {
+      "week": "Hoy y los próximos 6 días",
+      "month": "Hoy y los próximos 29 días"
+    },
+    "pickSections": "¿Qué debe configurar la IA?",
+    "sectionOff": "desactivada",
+    "pickOne": "Elige al menos una sección.",
+    "examples": "Ideas:",
+    "sections": {
+      "tasks": {
+        "label": "Tareas",
+        "help": "Objetivos con resultado: qué terminar, plazos, con qué frecuencia y cuánto tiempo.",
+        "placeholder": "Terminar mi curso online antes del 28, 1 hora los sábados. Preparar el informe para el viernes.",
+        "examples": [
+          "Terminar mi curso online antes del 28",
+          "1 hora de inglés entre semana",
+          "Limpiar el piso cada sábado"
+        ]
+      },
+      "habits": {
+        "label": "Hábitos",
+        "help": "Lo que quieres repetir: cuántas veces por semana y, si quieres, a qué hora.",
+        "placeholder": "Correr 3 veces por semana. Móvil apagado a las 23:00 cada día. Leer 20 minutos antes de dormir.",
+        "examples": [
+          "Correr 3 veces por semana",
+          "Móvil apagado a las 23:00",
+          "Leer 20 minutos al día"
+        ]
+      },
+      "nutrition": {
+        "label": "Nutrición",
+        "help": "Tu peso y objetivo, calorías, pasos y agua. Los números exactos van en las casillas de abajo.",
+        "placeholder": "Peso 82 kg y quiero llegar a 75. 10.000 pasos al día, 8 vasos de agua.",
+        "examples": [
+          "Bajar 5 kg",
+          "10.000 pasos al día",
+          "8 vasos de agua al día"
+        ]
+      },
+      "notes": {
+        "label": "Notas",
+        "help": "Por qué te importa, pensamientos e ideas. La IA los guarda como notas.",
+        "placeholder": "Por qué lo hago: quiero más energía y terminar lo que empiezo.",
+        "examples": [
+          "Por qué lo hago:",
+          "Ideas para este mes:"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Peso actual, kg",
+      "weightGoalKg": "Peso objetivo, kg",
+      "calorieGoal": "Calorías al día",
+      "stepsGoal": "Pasos al día",
+      "waterGoal": "Vasos de agua"
+    },
+    "voice": "Dictar",
+    "stopVoice": "Detener dictado",
+    "listening": "Escuchando… habla y luego pulsa detener.",
+    "privacy": "Tu texto solo se usa para crear este plan y no se guarda.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Crear mi plan",
+    "building": "Creando tu plan…",
+    "buildingHint": "Suele tardar entre 10 y 30 segundos.",
+    "review": {
+      "title": "Tu plan",
+      "hint": "Cambia o quita lo que quieras. No se guarda nada hasta que lo apruebes.",
+      "period": "{{from}} – {{to}}",
+      "name": "Nombre",
+      "howOften": "Frecuencia",
+      "everyDay": "Cada día",
+      "timesPerWeek": "{{count}}× por semana",
+      "time": "Hora",
+      "remove": "Quitar",
+      "tasksHint": "Cada tarea va a tu planificador en sus días.",
+      "minutes": "Minutos",
+      "min": "min",
+      "when": "Cuándo",
+      "onWeekdays": "Ciertos días",
+      "onDates": "En fechas",
+      "addDate": "fecha",
+      "noDays": "No hay días en este periodo",
+      "occurrences": "Días: {{count}}",
+      "nutritionHint": "Las casillas vacías no cambian.",
+      "nutritionRange": "Revisa los números: uno está fuera de rango.",
+      "noteText": "Texto de la nota",
+      "empty": "No queda nada que guardar. Vuelve atrás y añade detalles.",
+      "enableTitle": "Algunas de estas secciones están desactivadas para ti:",
+      "enableModule": "Activar «{{section}}»",
+      "edit": "Editar",
+      "approve": "Aprobar"
+    },
+    "errors": {
+      "tooShort": "Escribe un poco más: al menos 10 caracteres en las secciones elegidas.",
+      "tooLong": "Es demasiado largo: menos de 4000 caracteres.",
+      "dailyLimit": "Has usado tus intentos de configuración con IA de hoy. Vuelve mañana u obtén más con Plus.",
+      "busy": "La IA está ocupada ahora. Inténtalo en un minuto.",
+      "unavailable": "La configuración con IA no está disponible ahora.",
+      "nothingFound": "La IA no encontró nada que planificar. Indica qué, cuándo y con qué frecuencia.",
+      "timeout": "La IA tardó demasiado. Inténtalo de nuevo.",
+      "failed": "No se pudo crear el plan. Inténtalo de nuevo.",
+      "micDenied": "El acceso al micrófono está bloqueado en el navegador."
+    },
+    "card": {
+      "title": "Configura tu semana con IA",
+      "text": "Describe lo que quieres y la IA crea hábitos, tareas, objetivos de nutrición y notas."
+    },
+    "tour": {
+      "badge": "Recorrido rápido · {{step}}/{{total}}",
+      "saved": "Guardado:",
+      "savedTasks": "tareas: {{count}}",
+      "savedHabits": "hábitos: {{count}}",
+      "savedGoals": "objetivos de nutrición",
+      "savedNotes": "notas: {{count}}",
+      "skip": "Saltar",
+      "next": "Siguiente",
+      "done": "Entendido",
+      "tasks": {
+        "title": "Aquí están tus tareas",
+        "points": [
+          "Cada tarea está en su día: márcala cuando esté hecha.",
+          "Arriba cambias entre vista de día, semana y mes.",
+          "Vuelve a abrir la configuración con IA cuando quieras para añadir más."
+        ]
+      },
+      "habits": {
+        "title": "Aquí están tus hábitos",
+        "points": [
+          "Marca un hábito cada día que lo cumplas.",
+          "La cuadrícula del mes muestra cómo vas.",
+          "Cambia el nombre o elimina hábitos cuando quieras."
+        ]
+      },
+      "nutrition": {
+        "title": "Tus objetivos de nutrición están listos",
+        "points": [
+          "Tus objetivos de calorías, pasos, agua y peso están guardados.",
+          "Registra comidas, agua y pasos durante el día.",
+          "Añade tu peso de vez en cuando para ver la tendencia."
+        ]
+      },
+      "notes": {
+        "title": "Aquí están tus notas",
+        "points": [
+          "Las notas de tu plan están guardadas aquí.",
+          "Ordénalas en carpetas o añade pensamientos rápidos.",
+          "Abre una nota para editarla."
+        ]
+      }
+    }
   }
 }

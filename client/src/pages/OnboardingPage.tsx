@@ -49,7 +49,8 @@ export function OnboardingPage() {
     setError(null);
     try {
       await completeOnboarding(picked, picked.includes('nutrition') ? macros : undefined);
-      void navigate('/dashboard', { replace: true });
+      // New accounts go straight to AI setup (they can close it).
+      void navigate('/dashboard?aiSetup=1', { replace: true });
     } catch (caught) {
       setError(mapAuthError(caught, t));
     } finally {

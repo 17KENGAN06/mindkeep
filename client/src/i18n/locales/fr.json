@@ -387,42 +387,6 @@
       "done": "Fait",
       "left": "Reste",
       "hint": "Appuyez sur une case et glissez sur les autres pour en cocher plusieurs à la fois. Faites glisser une tâche sur un autre jour pour la déplacer. Cliquez sur un jour pour l’ouvrir avec toutes les actions."
-    },
-    "ai": {
-      "open": "Planifier avec l’IA",
-      "title": "Planifier avec l’IA",
-      "hint": "Dites ou écrivez ce qu’il faut ajouter : l’IA le répartit sur les jours.",
-      "previewHint": "Vérifiez les tâches : modifiez le nom ou les minutes, supprimez le superflu. Rien n’est enregistré avant l’ajout.",
-      "period": "Où ajouter",
-      "periods": {
-        "day": "Jour",
-        "week": "Semaine",
-        "month": "Mois"
-      },
-      "request": "Quoi planifier",
-      "placeholders": {
-        "day": "Salle de sport 90 minutes, lecture 20 minutes, à 18:00 appeler maman 15 minutes.",
-        "week": "Salle de sport mardi et jeudi, 90 minutes. Lecture 20 minutes chaque jour.",
-        "month": "Salle de sport deux fois par semaine, mardi et jeudi, 90 minutes. Ménage chaque samedi 2 heures. Le 15 à 18:00, dentiste."
-      },
-      "voice": "Dicter",
-      "stopVoice": "Arrêter la dictée",
-      "listening": "J’écoute… parlez, puis appuyez sur stop.",
-      "make": "Créer le plan",
-      "add": "Ajouter les tâches : {{count}}",
-      "back": "Retour",
-      "remove": "Supprimer",
-      "planRequired": "Le planificateur IA est inclus dans Plus et Pro.",
-      "seePlans": "Voir les offres",
-      "errors": {
-        "empty": "Décrivez ce qu’il faut planifier.",
-        "noTasks": "Aucune tâche trouvée dans le texte. Dites quoi, quand et combien de temps.",
-        "pastPeriod": "Cette période est déjà passée. Choisissez-en une plus tardive.",
-        "failed": "Impossible de créer le plan. Réessayez.",
-        "unavailable": "Le planificateur IA n’est pas disponible pour le moment.",
-        "rateLimited": "Vous avez utilisé les requêtes IA du jour. Réessayez demain.",
-        "micDenied": "L’accès au micro est bloqué dans le navigateur."
-      }
     }
   },
   "notes": {
@@ -2847,5 +2811,167 @@
     "sidebarTitle": "Essayez Plus sans limites",
     "sidebarCta": "Comment fonctionne l’essai",
     "accountLine": "Essayez Plus gratuitement {{days}} jours"
+  },
+  "aiSetup": {
+    "open": "Configuration IA",
+    "badge": "Configuration IA",
+    "close": "Fermer",
+    "titleWeek": "Que veux-tu cette semaine ?",
+    "titleMonth": "Que veux-tu ce mois-ci ?",
+    "hint": "Écris avec tes mots, un champ par section. L’IA en fait des habitudes, des tâches, des objectifs et des notes, et tu vérifies tout avant l’enregistrement.",
+    "periods": {
+      "week": "Cette semaine",
+      "month": "Ce mois-ci"
+    },
+    "periodHint": {
+      "week": "Aujourd’hui et les 6 jours suivants",
+      "month": "Aujourd’hui et les 29 jours suivants"
+    },
+    "pickSections": "Que doit configurer l’IA ?",
+    "sectionOff": "désactivée",
+    "pickOne": "Choisis au moins une section.",
+    "examples": "Idées :",
+    "sections": {
+      "tasks": {
+        "label": "Tâches",
+        "help": "Des objectifs avec un résultat : quoi terminer, les échéances, à quelle fréquence et combien de temps.",
+        "placeholder": "Terminer mon cours en ligne avant le 28, 1 heure le samedi. Préparer le rapport pour vendredi.",
+        "examples": [
+          "Terminer mon cours en ligne avant le 28",
+          "1 heure d’anglais en semaine",
+          "Ménage chaque samedi"
+        ]
+      },
+      "habits": {
+        "label": "Habitudes",
+        "help": "Ce que tu veux répéter : combien de fois par semaine et, si tu veux, à quelle heure.",
+        "placeholder": "Courir 3 fois par semaine. Téléphone coupé à 23:00 tous les jours. Lire 20 minutes avant de dormir.",
+        "examples": [
+          "Courir 3 fois par semaine",
+          "Téléphone coupé à 23:00",
+          "Lire 20 minutes par jour"
+        ]
+      },
+      "nutrition": {
+        "label": "Nutrition",
+        "help": "Ton poids et ton objectif, les calories, les pas et l’eau. Les chiffres exacts vont dans les cases ci-dessous.",
+        "placeholder": "Je pèse 82 kg et je veux arriver à 75. 10 000 pas par jour, 8 verres d’eau.",
+        "examples": [
+          "Perdre 5 kg",
+          "10 000 pas par jour",
+          "8 verres d’eau par jour"
+        ]
+      },
+      "notes": {
+        "label": "Notes",
+        "help": "Pourquoi c’est important pour toi, tes pensées et idées. L’IA les garde en notes.",
+        "placeholder": "Pourquoi je le fais : je veux plus d’énergie et aller au bout de ce que je commence.",
+        "examples": [
+          "Pourquoi je le fais :",
+          "Idées pour ce mois :"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Poids actuel, kg",
+      "weightGoalKg": "Poids visé, kg",
+      "calorieGoal": "Calories par jour",
+      "stepsGoal": "Pas par jour",
+      "waterGoal": "Verres d’eau"
+    },
+    "voice": "Dicter",
+    "stopVoice": "Arrêter la dictée",
+    "listening": "J’écoute… parle, puis appuie sur stop.",
+    "privacy": "Ton texte sert uniquement à créer ce plan et n’est pas enregistré.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Créer mon plan",
+    "building": "Création de ton plan…",
+    "buildingHint": "Cela prend en général 10 à 30 secondes.",
+    "review": {
+      "title": "Ton plan",
+      "hint": "Modifie ou supprime ce que tu veux. Rien n’est enregistré avant ta validation.",
+      "period": "{{from}} – {{to}}",
+      "name": "Nom",
+      "howOften": "Fréquence",
+      "everyDay": "Tous les jours",
+      "timesPerWeek": "{{count}}× par semaine",
+      "time": "Heure",
+      "remove": "Supprimer",
+      "tasksHint": "Chaque tâche va dans ton planning à ses jours.",
+      "minutes": "Minutes",
+      "min": "min",
+      "when": "Quand",
+      "onWeekdays": "Certains jours",
+      "onDates": "À des dates",
+      "addDate": "date",
+      "noDays": "Aucun jour dans cette période",
+      "occurrences": "Jours : {{count}}",
+      "nutritionHint": "Les cases vides restent inchangées.",
+      "nutritionRange": "Vérifie les chiffres : l’un d’eux est hors limites.",
+      "noteText": "Texte de la note",
+      "empty": "Plus rien à enregistrer. Reviens en arrière et ajoute des détails.",
+      "enableTitle": "Certaines de ces sections sont désactivées pour toi :",
+      "enableModule": "Activer « {{section}} »",
+      "edit": "Modifier",
+      "approve": "Valider"
+    },
+    "errors": {
+      "tooShort": "Écris un peu plus : au moins 10 caractères dans les sections choisies.",
+      "tooLong": "C’est trop long : reste sous 4000 caractères.",
+      "dailyLimit": "Tu as utilisé tes essais de configuration IA du jour. Réessaie demain ou obtiens-en plus avec Plus.",
+      "busy": "L’IA est occupée. Réessaie dans une minute.",
+      "unavailable": "La configuration IA n’est pas disponible pour le moment.",
+      "nothingFound": "L’IA n’a rien trouvé à planifier. Précise quoi, quand et à quelle fréquence.",
+      "timeout": "L’IA a mis trop de temps. Réessaie.",
+      "failed": "Impossible de créer le plan. Réessaie.",
+      "micDenied": "L’accès au micro est bloqué dans le navigateur."
+    },
+    "card": {
+      "title": "Configure ta semaine avec l’IA",
+      "text": "Décris ce que tu veux, et l’IA en fait des habitudes, des tâches, des objectifs nutrition et des notes."
+    },
+    "tour": {
+      "badge": "Visite rapide · {{step}}/{{total}}",
+      "saved": "Enregistré :",
+      "savedTasks": "tâches : {{count}}",
+      "savedHabits": "habitudes : {{count}}",
+      "savedGoals": "objectifs nutrition",
+      "savedNotes": "notes : {{count}}",
+      "skip": "Passer",
+      "next": "Suivant",
+      "done": "Compris",
+      "tasks": {
+        "title": "Tes tâches sont ici",
+        "points": [
+          "Chaque tâche est à son jour : coche-la quand c’est fait.",
+          "En haut, passe de la vue jour à semaine ou mois.",
+          "Rouvre la configuration IA à tout moment pour en ajouter."
+        ]
+      },
+      "habits": {
+        "title": "Tes habitudes sont ici",
+        "points": [
+          "Coche une habitude chaque jour où tu l’as faite.",
+          "La grille du mois montre où tu en es.",
+          "Renomme ou supprime tes habitudes quand tu veux."
+        ]
+      },
+      "nutrition": {
+        "title": "Tes objectifs nutrition sont fixés",
+        "points": [
+          "Tes objectifs de calories, pas, eau et poids sont enregistrés.",
+          "Note tes repas, ton eau et tes pas au fil de la journée.",
+          "Ajoute ton poids de temps en temps pour voir la tendance."
+        ]
+      },
+      "notes": {
+        "title": "Tes notes sont ici",
+        "points": [
+          "Les notes de ton plan sont enregistrées ici.",
+          "Range-les dans des dossiers ou ajoute des pensées rapides.",
+          "Ouvre une note pour la modifier."
+        ]
+      }
+    }
   }
 }

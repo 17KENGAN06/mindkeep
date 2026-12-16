@@ -387,42 +387,6 @@
       "done": "Zrobione",
       "left": "Zostało",
       "hint": "Przytrzymaj pole i przeciągnij po pozostałych, aby zaznaczyć kilka naraz. Przeciągnij zadanie na inny dzień, aby je przenieść. Kliknij dzień, aby otworzyć go ze wszystkimi akcjami."
-    },
-    "ai": {
-      "open": "Plan z AI",
-      "title": "Zaplanuj z AI",
-      "hint": "Powiedz lub napisz, co dodać — AI rozłoży to na dni.",
-      "previewHint": "Sprawdź zadania: popraw nazwę lub minuty, usuń zbędne. Nic nie zostanie zapisane, dopóki ich nie dodasz.",
-      "period": "Gdzie dodać",
-      "periods": {
-        "day": "Dzień",
-        "week": "Tydzień",
-        "month": "Miesiąc"
-      },
-      "request": "Co zaplanować",
-      "placeholders": {
-        "day": "Siłownia 90 minut, czytanie 20 minut, o 18:00 telefon do mamy na 15 minut.",
-        "week": "Siłownia we wtorek i czwartek po 90 minut. Czytanie codziennie po 20 minut.",
-        "month": "Siłownia 2 razy w tygodniu, wtorek i czwartek, 90 minut. Sprzątanie w każdą sobotę 2 godziny. 15-go o 18:00 dentysta."
-      },
-      "voice": "Dyktuj",
-      "stopVoice": "Zatrzymaj dyktowanie",
-      "listening": "Słucham… mów, a potem naciśnij stop.",
-      "make": "Ułóż plan",
-      "add": "Dodaj zadania: {{count}}",
-      "back": "Wstecz",
-      "remove": "Usuń",
-      "planRequired": "Planer AI jest dostępny w Plus i Pro.",
-      "seePlans": "Zobacz plany",
-      "errors": {
-        "empty": "Opisz, co zaplanować.",
-        "noTasks": "W tekście nie znaleziono zadań. Powiedz co, kiedy i jak długo.",
-        "pastPeriod": "Ten okres już minął. Wybierz późniejszy.",
-        "failed": "Nie udało się ułożyć planu. Spróbuj ponownie.",
-        "unavailable": "Planer AI jest teraz niedostępny.",
-        "rateLimited": "Dzisiejsze zapytania do AI się skończyły. Spróbuj jutro.",
-        "micDenied": "Dostęp do mikrofonu jest zablokowany w przeglądarce."
-      }
     }
   },
   "notes": {
@@ -2847,5 +2811,167 @@
     "sidebarTitle": "Wypróbuj Plus bez limitów",
     "sidebarCta": "Jak działa okres próbny",
     "accountLine": "Plus za darmo przez {{days}} dni"
+  },
+  "aiSetup": {
+    "open": "Konfiguracja AI",
+    "badge": "Konfiguracja AI",
+    "close": "Zamknij",
+    "titleWeek": "Czego chcesz w tym tygodniu?",
+    "titleMonth": "Czego chcesz w tym miesiącu?",
+    "hint": "Napisz własnymi słowami, jedno pole na sekcję. AI zamieni to w nawyki, zadania, cele i notatki, a ty wszystko sprawdzisz przed zapisaniem.",
+    "periods": {
+      "week": "Ten tydzień",
+      "month": "Ten miesiąc"
+    },
+    "periodHint": {
+      "week": "Dziś i kolejne 6 dni",
+      "month": "Dziś i kolejne 29 dni"
+    },
+    "pickSections": "Co ma skonfigurować AI?",
+    "sectionOff": "wyłączona",
+    "pickOne": "Wybierz co najmniej jedną sekcję.",
+    "examples": "Pomysły:",
+    "sections": {
+      "tasks": {
+        "label": "Zadania",
+        "help": "Cele z rezultatem: co skończyć, terminy, jak często i ile czasu.",
+        "placeholder": "Skończyć kurs online do 28., godzina w soboty. Przygotować raport na piątek.",
+        "examples": [
+          "Skończyć kurs online do 28.",
+          "Godzina angielskiego w dni robocze",
+          "Sprzątanie w każdą sobotę"
+        ]
+      },
+      "habits": {
+        "label": "Nawyki",
+        "help": "Co powtarzać: ile razy w tygodniu i, jeśli chcesz, o której.",
+        "placeholder": "Bieganie 3 razy w tygodniu. Telefon off o 23:00 codziennie. Czytanie 20 minut przed snem.",
+        "examples": [
+          "Bieganie 3 razy w tygodniu",
+          "Telefon off o 23:00",
+          "Czytanie 20 minut dziennie"
+        ]
+      },
+      "nutrition": {
+        "label": "Odżywianie",
+        "help": "Waga i cel, kalorie, kroki i woda. Dokładne liczby wpisz w pola poniżej.",
+        "placeholder": "Ważę 82 kg i chcę dojść do 75. 10 000 kroków dziennie, 8 szklanek wody.",
+        "examples": [
+          "Schudnąć 5 kg",
+          "10 000 kroków dziennie",
+          "8 szklanek wody dziennie"
+        ]
+      },
+      "notes": {
+        "label": "Notatki",
+        "help": "Dlaczego to dla ciebie ważne, myśli i pomysły. AI zapisze je jako notatki.",
+        "placeholder": "Dlaczego to robię: chcę mieć więcej energii i kończyć to, co zaczynam.",
+        "examples": [
+          "Dlaczego to robię:",
+          "Pomysły na ten miesiąc:"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Waga teraz, kg",
+      "weightGoalKg": "Docelowa waga, kg",
+      "calorieGoal": "Kalorie dziennie",
+      "stepsGoal": "Kroki dziennie",
+      "waterGoal": "Szklanki wody"
+    },
+    "voice": "Dyktuj",
+    "stopVoice": "Zatrzymaj dyktowanie",
+    "listening": "Słucham… mów, potem naciśnij stop.",
+    "privacy": "Twój tekst służy tylko do stworzenia tego planu i nie jest zapisywany.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Stwórz mój plan",
+    "building": "Tworzę twój plan…",
+    "buildingHint": "Zwykle trwa to 10–30 sekund.",
+    "review": {
+      "title": "Twój plan",
+      "hint": "Zmień lub usuń, co chcesz. Nic nie zostanie zapisane, dopóki nie zatwierdzisz.",
+      "period": "{{from}} – {{to}}",
+      "name": "Nazwa",
+      "howOften": "Jak często",
+      "everyDay": "Codziennie",
+      "timesPerWeek": "{{count}}× w tygodniu",
+      "time": "Godzina",
+      "remove": "Usuń",
+      "tasksHint": "Każde zadanie trafi do planera w swoje dni.",
+      "minutes": "Minuty",
+      "min": "min",
+      "when": "Kiedy",
+      "onWeekdays": "W dni tygodnia",
+      "onDates": "W daty",
+      "addDate": "data",
+      "noDays": "Brak dni w tym okresie",
+      "occurrences": "Dni: {{count}}",
+      "nutritionHint": "Puste pola zostaną bez zmian.",
+      "nutritionRange": "Sprawdź liczby: jedna z nich jest poza zakresem.",
+      "noteText": "Treść notatki",
+      "empty": "Nie ma nic do zapisania. Wróć i dodaj szczegóły.",
+      "enableTitle": "Niektóre z tych sekcji masz wyłączone:",
+      "enableModule": "Włącz „{{section}}”",
+      "edit": "Edytuj",
+      "approve": "Zatwierdź"
+    },
+    "errors": {
+      "tooShort": "Napisz trochę więcej: co najmniej 10 znaków w wybranych sekcjach.",
+      "tooLong": "To za długie: zmieść się w 4000 znaków.",
+      "dailyLimit": "Wykorzystano dzisiejsze próby konfiguracji AI. Spróbuj jutro albo zdobądź więcej z Plus.",
+      "busy": "AI jest teraz zajęte. Spróbuj za minutę.",
+      "unavailable": "Konfiguracja AI jest teraz niedostępna.",
+      "nothingFound": "AI nie znalazło nic do zaplanowania. Napisz co, kiedy i jak często.",
+      "timeout": "AI odpowiadało zbyt długo. Spróbuj ponownie.",
+      "failed": "Nie udało się stworzyć planu. Spróbuj ponownie.",
+      "micDenied": "Dostęp do mikrofonu jest zablokowany w przeglądarce."
+    },
+    "card": {
+      "title": "Ustaw swój tydzień z AI",
+      "text": "Opisz, czego chcesz, a AI zrobi z tego nawyki, zadania, cele żywieniowe i notatki."
+    },
+    "tour": {
+      "badge": "Krótki przewodnik · {{step}}/{{total}}",
+      "saved": "Zapisano:",
+      "savedTasks": "zadania: {{count}}",
+      "savedHabits": "nawyki: {{count}}",
+      "savedGoals": "cele żywieniowe",
+      "savedNotes": "notatki: {{count}}",
+      "skip": "Pomiń",
+      "next": "Dalej",
+      "done": "Jasne",
+      "tasks": {
+        "title": "Tu są twoje zadania",
+        "points": [
+          "Każde zadanie jest w swoim dniu: odhacz je, gdy skończysz.",
+          "U góry przełączasz widok dnia, tygodnia i miesiąca.",
+          "Otwórz konfigurację AI ponownie w każdej chwili, by dodać więcej."
+        ]
+      },
+      "habits": {
+        "title": "Tu są twoje nawyki",
+        "points": [
+          "Odhaczaj nawyk każdego dnia, gdy go wykonasz.",
+          "Siatka miesiąca pokazuje, jak ci idzie.",
+          "Zmieniaj nazwy lub usuwaj nawyki, kiedy chcesz."
+        ]
+      },
+      "nutrition": {
+        "title": "Twoje cele żywieniowe są ustawione",
+        "points": [
+          "Cele kalorii, kroków, wody i wagi są zapisane.",
+          "W ciągu dnia zapisuj posiłki, wodę i kroki.",
+          "Od czasu do czasu dodaj wagę, by widzieć trend."
+        ]
+      },
+      "notes": {
+        "title": "Tu są twoje notatki",
+        "points": [
+          "Notatki z twojego planu są zapisane tutaj.",
+          "Układaj je w folderach lub dodawaj szybkie myśli.",
+          "Otwórz notatkę, by ją edytować."
+        ]
+      }
+    }
   }
 }

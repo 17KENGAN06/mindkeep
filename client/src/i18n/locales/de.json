@@ -387,42 +387,6 @@
       "done": "Erledigt",
       "left": "Offen",
       "hint": "Drück auf ein Kästchen und zieh über die anderen, um mehrere auf einmal abzuhaken. Zieh eine Aufgabe auf einen anderen Tag, um sie zu verschieben. Klick auf einen Tag, um ihn mit allen Aktionen zu öffnen."
-    },
-    "ai": {
-      "open": "Mit KI planen",
-      "title": "Mit KI planen",
-      "hint": "Sag oder schreib, was hinzukommen soll – die KI verteilt es auf die Tage.",
-      "previewHint": "Prüfe die Aufgaben: Namen oder Minuten ändern, Überflüssiges entfernen. Gespeichert wird erst beim Hinzufügen.",
-      "period": "Wohin",
-      "periods": {
-        "day": "Tag",
-        "week": "Woche",
-        "month": "Monat"
-      },
-      "request": "Was planen",
-      "placeholders": {
-        "day": "Fitnessstudio 90 Minuten, 20 Minuten lesen, um 18:00 Mama anrufen, 15 Minuten.",
-        "week": "Fitnessstudio Dienstag und Donnerstag, 90 Minuten. Jeden Tag 20 Minuten lesen.",
-        "month": "Fitnessstudio zweimal pro Woche, Dienstag und Donnerstag, 90 Minuten. Jeden Samstag 2 Stunden putzen. Am 15. um 18:00 Zahnarzt."
-      },
-      "voice": "Diktieren",
-      "stopVoice": "Diktat beenden",
-      "listening": "Ich höre zu… sprich und drücke dann Stopp.",
-      "make": "Plan erstellen",
-      "add": "Aufgaben hinzufügen: {{count}}",
-      "back": "Zurück",
-      "remove": "Entfernen",
-      "planRequired": "Der KI-Planer ist in Plus und Pro enthalten.",
-      "seePlans": "Tarife ansehen",
-      "errors": {
-        "empty": "Beschreibe, was du planen möchtest.",
-        "noTasks": "Im Text wurden keine Aufgaben gefunden. Sag, was, wann und wie lange.",
-        "pastPeriod": "Dieser Zeitraum ist schon vorbei. Wähle einen späteren.",
-        "failed": "Der Plan konnte nicht erstellt werden. Bitte versuche es erneut.",
-        "unavailable": "Der KI-Planer ist gerade nicht verfügbar.",
-        "rateLimited": "Die KI-Anfragen für heute sind aufgebraucht. Versuche es morgen wieder.",
-        "micDenied": "Der Mikrofonzugriff ist im Browser blockiert."
-      }
     }
   },
   "notes": {
@@ -2847,5 +2811,167 @@
     "sidebarTitle": "Plus ohne Limits testen",
     "sidebarCta": "So funktioniert der Test",
     "accountLine": "Plus {{days}} Tage gratis testen"
+  },
+  "aiSetup": {
+    "open": "KI-Einrichtung",
+    "badge": "KI-Einrichtung",
+    "close": "Schließen",
+    "titleWeek": "Was willst du diese Woche?",
+    "titleMonth": "Was willst du diesen Monat?",
+    "hint": "Schreib in deinen eigenen Worten, ein Feld pro Bereich. Die KI macht daraus Gewohnheiten, Aufgaben, Ziele und Notizen, und du prüfst alles vor dem Speichern.",
+    "periods": {
+      "week": "Diese Woche",
+      "month": "Diesen Monat"
+    },
+    "periodHint": {
+      "week": "Heute und die nächsten 6 Tage",
+      "month": "Heute und die nächsten 29 Tage"
+    },
+    "pickSections": "Was soll die KI einrichten?",
+    "sectionOff": "aus",
+    "pickOne": "Wähle mindestens einen Bereich.",
+    "examples": "Ideen:",
+    "sections": {
+      "tasks": {
+        "label": "Aufgaben",
+        "help": "Ziele mit Ergebnis: was fertig werden soll, Fristen, wie oft und wie lange.",
+        "placeholder": "Meinen Onlinekurs bis zum 28. abschließen, samstags 1 Stunde. Den Bericht bis Freitag vorbereiten.",
+        "examples": [
+          "Onlinekurs bis zum 28. abschließen",
+          "Werktags 1 Stunde Englisch",
+          "Jeden Samstag die Wohnung putzen"
+        ]
+      },
+      "habits": {
+        "label": "Gewohnheiten",
+        "help": "Was du wiederholen willst: wie oft pro Woche und, wenn du magst, zu welcher Uhrzeit.",
+        "placeholder": "3-mal pro Woche laufen. Handy aus um 23:00 jeden Tag. 20 Minuten lesen vor dem Schlafen.",
+        "examples": [
+          "3-mal pro Woche laufen",
+          "Handy aus um 23:00",
+          "20 Minuten lesen am Tag"
+        ]
+      },
+      "nutrition": {
+        "label": "Ernährung",
+        "help": "Gewicht und Ziel, Kalorien, Schritte und Wasser. Genaue Zahlen gehören in die Felder unten.",
+        "placeholder": "Ich wiege 82 kg und will auf 75. 10.000 Schritte am Tag, 8 Gläser Wasser.",
+        "examples": [
+          "5 kg abnehmen",
+          "10.000 Schritte am Tag",
+          "8 Gläser Wasser am Tag"
+        ]
+      },
+      "notes": {
+        "label": "Notizen",
+        "help": "Warum es dir wichtig ist, Gedanken und Ideen. Die KI speichert sie als Notizen.",
+        "placeholder": "Warum ich das mache: Ich will mehr Energie und Angefangenes zu Ende bringen.",
+        "examples": [
+          "Warum ich das mache:",
+          "Ideen für diesen Monat:"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Gewicht jetzt, kg",
+      "weightGoalKg": "Zielgewicht, kg",
+      "calorieGoal": "Kalorien am Tag",
+      "stepsGoal": "Schritte am Tag",
+      "waterGoal": "Gläser Wasser"
+    },
+    "voice": "Diktieren",
+    "stopVoice": "Diktat beenden",
+    "listening": "Ich höre zu… sprich und drück dann Stopp.",
+    "privacy": "Dein Text wird nur für diesen Plan verwendet und nicht gespeichert.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Plan erstellen",
+    "building": "Dein Plan entsteht…",
+    "buildingHint": "Das dauert meist 10–30 Sekunden.",
+    "review": {
+      "title": "Dein Plan",
+      "hint": "Ändere oder entferne, was du willst. Gespeichert wird erst, wenn du bestätigst.",
+      "period": "{{from}} – {{to}}",
+      "name": "Name",
+      "howOften": "Wie oft",
+      "everyDay": "Jeden Tag",
+      "timesPerWeek": "{{count}}× pro Woche",
+      "time": "Uhrzeit",
+      "remove": "Entfernen",
+      "tasksHint": "Jede Aufgabe kommt an ihren Tagen in deinen Planer.",
+      "minutes": "Minuten",
+      "min": "Min.",
+      "when": "Wann",
+      "onWeekdays": "An Wochentagen",
+      "onDates": "An Daten",
+      "addDate": "Datum",
+      "noDays": "Keine Tage in diesem Zeitraum",
+      "occurrences": "Tage: {{count}}",
+      "nutritionHint": "Leere Felder bleiben, wie sie sind.",
+      "nutritionRange": "Prüfe die Zahlen: Eine liegt außerhalb des erlaubten Bereichs.",
+      "noteText": "Notiztext",
+      "empty": "Nichts mehr zu speichern. Geh zurück und ergänze Details.",
+      "enableTitle": "Einige dieser Bereiche sind bei dir ausgeschaltet:",
+      "enableModule": "„{{section}}“ einschalten",
+      "edit": "Bearbeiten",
+      "approve": "Bestätigen"
+    },
+    "errors": {
+      "tooShort": "Schreib etwas mehr: mindestens 10 Zeichen in den gewählten Bereichen.",
+      "tooLong": "Das ist zu lang: bitte unter 4000 Zeichen.",
+      "dailyLimit": "Deine KI-Versuche für heute sind aufgebraucht. Versuch es morgen wieder oder hol dir mehr mit Plus.",
+      "busy": "Die KI ist gerade ausgelastet. Versuch es in einer Minute.",
+      "unavailable": "Die KI-Einrichtung ist gerade nicht verfügbar.",
+      "nothingFound": "Die KI hat nichts zum Planen gefunden. Schreib, was, wann und wie oft.",
+      "timeout": "Die KI hat zu lange gebraucht. Bitte versuch es noch einmal.",
+      "failed": "Der Plan konnte nicht erstellt werden. Bitte versuch es noch einmal.",
+      "micDenied": "Der Mikrofonzugriff ist im Browser blockiert."
+    },
+    "card": {
+      "title": "Richte deine Woche mit KI ein",
+      "text": "Beschreib, was du willst, und die KI macht daraus Gewohnheiten, Aufgaben, Ernährungsziele und Notizen."
+    },
+    "tour": {
+      "badge": "Kurze Tour · {{step}}/{{total}}",
+      "saved": "Gespeichert:",
+      "savedTasks": "Aufgaben: {{count}}",
+      "savedHabits": "Gewohnheiten: {{count}}",
+      "savedGoals": "Ernährungsziele",
+      "savedNotes": "Notizen: {{count}}",
+      "skip": "Überspringen",
+      "next": "Weiter",
+      "done": "Verstanden",
+      "tasks": {
+        "title": "Hier sind deine Aufgaben",
+        "points": [
+          "Jede Aufgabe steht an ihrem Tag: hak sie ab, wenn sie erledigt ist.",
+          "Oben wechselst du zwischen Tag, Woche und Monat.",
+          "Öffne die KI-Einrichtung jederzeit wieder, um mehr hinzuzufügen."
+        ]
+      },
+      "habits": {
+        "title": "Hier sind deine Gewohnheiten",
+        "points": [
+          "Hak eine Gewohnheit an jedem Tag ab, an dem du sie geschafft hast.",
+          "Das Monatsraster zeigt, wie es läuft.",
+          "Benenne Gewohnheiten um oder entferne sie, wann du willst."
+        ]
+      },
+      "nutrition": {
+        "title": "Deine Ernährungsziele stehen",
+        "points": [
+          "Deine Ziele für Kalorien, Schritte, Wasser und Gewicht sind gespeichert.",
+          "Trag tagsüber Mahlzeiten, Wasser und Schritte ein.",
+          "Trag ab und zu dein Gewicht ein, um den Verlauf zu sehen."
+        ]
+      },
+      "notes": {
+        "title": "Hier sind deine Notizen",
+        "points": [
+          "Die Notizen aus deinem Plan sind hier gespeichert.",
+          "Sortier sie in Ordner oder füg schnelle Gedanken hinzu.",
+          "Öffne eine Notiz, um sie zu bearbeiten."
+        ]
+      }
+    }
   }
 }

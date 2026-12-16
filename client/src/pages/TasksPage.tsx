@@ -18,7 +18,7 @@ import { PlanRemain } from '@/components/billing/PlanRemain';
 import { TaskCopyDialog } from '@/features/tasks/TaskCopyDialog';
 import { TaskEditDialog } from '@/features/tasks/TaskEditDialog';
 import { TaskImportDialog } from '@/features/tasks/TaskImportDialog';
-import { TaskPlannerDialog } from '@/features/tasks/TaskPlannerDialog';
+import { useAiSetup } from '@/features/aiSetup/aiSetupContext';
 import { TaskDemoPlayer } from '@/features/tasks/TaskDemoPlayer';
 import { useAuth } from '@/features/auth/useAuth';
 import {
@@ -54,6 +54,7 @@ function isDay(value: unknown): value is string {
 
 export function TasksPage() {
   const { t } = useTranslation();
+  const { openAiSetup } = useAiSetup();
   const location = useLocation();
   const navState = location.state as LocationState;
   const { today, year: todayYear, month: todayMonth } = useAccountToday();
@@ -86,7 +87,6 @@ export function TasksPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [copyOpen, setCopyOpen] = useState(false);
-  const [plannerOpen, setPlannerOpen] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const [copyError, setCopyError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -372,10 +372,10 @@ export function TasksPage() {
             type="button"
             variant="secondary"
             className="!w-auto px-4 py-2 text-sm"
-            onClick={() => setPlannerOpen(true)}
+            onClick={() => openAiSetup({ focus: 'tasks', period: showMonth ? 'month' : 'week' })}
           >
             <Sparkles className="h-4 w-4 text-brand-500" aria-hidden />
-            {t('tasks.ai.open')}
+            {t('aiSetup.open')}
           </Button>
         ) : null}
         {isDesktop && user?.role === 'ADMIN' ? (
@@ -414,18 +414,6 @@ export function TasksPage() {
         ) : null}
         </div>
       </section>
-
-      <TaskPlannerDialog
-        open={plannerOpen}
-        anchorDate={selectedDate ?? today}
-        initialPeriod={showMonth ? 'month' : showWeek ? 'week' : 'day'}
-        onClose={() => setPlannerOpen(false)}
-        onSaved={(date) => {
-          setSelectedDate(date);
-          setYear(Number(date.slice(0, 4)));
-          setMonth(Number(date.slice(5, 7)));
-        }}
-      />
 
       {showMonth ? (
         <TaskMonthBoard
