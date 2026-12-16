@@ -351,6 +351,8 @@
       "liveAllow": "Consenti fotocamera",
       "liveAllowHint": "La fotocamera funziona qui; la foto va subito nella stima.",
       "liveSettings": "Apri impostazioni",
+      "livePhotoAdded": "Foto aggiunta · {{count}} di 3",
+      "analyzingHint": "Foto inviate per la stima. Non chiudere la finestra: di solito bastano pochi secondi.",
       "button": "Scansiona il cibo",
       "buttonShort": "Scan",
       "hint": "Puoi scrivere cosa hai mangiato e stimare le calorie — la foto è facoltativa. Oppure entrambi. Fino a 3 foto di piatti diversi — le calorie si sommano in un pasto.",

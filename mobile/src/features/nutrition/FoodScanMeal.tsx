@@ -255,6 +255,17 @@ export function FoodScanMeal({ date, canScan, macrosEnabled = false, onNeedPro, 
         }}
         footer={
           <>
+            {/* Status and errors sit by the button: at the end of the scrolling body they were out of sight. */}
+            {analyzing ? (
+              <View style={styles.analyzing}>
+                <ActivityIndicator color={colors.brand} />
+                <View style={styles.analyzingCopy}>
+                  <Text style={[styles.label, { color: colors.ink }]}>{t('fuel.scan.analyzing')}</Text>
+                  <Text style={[styles.hint, { color: colors.muted }]}>{t('fuel.scan.analyzingHint')}</Text>
+                </View>
+              </View>
+            ) : null}
+            {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
             <AppButton
               label={t('fuel.scan.prepareSubmit')}
               loading={analyzing}
@@ -267,7 +278,12 @@ export function FoodScanMeal({ date, canScan, macrosEnabled = false, onNeedPro, 
       >
         {/* Live camera in a rounded frame, the MindKeep sheet around it; one tap adds the photo. */}
         {photos.length < MAX_PHOTOS ? (
-          <LiveFoodCamera disabled={analyzing} onCapture={(photo) => addAssets([photo])} />
+          <LiveFoodCamera
+            disabled={analyzing}
+            analyzing={analyzing}
+            count={photos.length}
+            onCapture={(photo) => addAssets([photo])}
+          />
         ) : null}
 
         <Text style={[styles.label, { color: colors.ink }]}>{t('fuel.scan.preparePhotos')}</Text>
@@ -312,14 +328,7 @@ export function FoodScanMeal({ date, canScan, macrosEnabled = false, onNeedPro, 
           style={[inputStyle, styles.textarea]}
         />
 
-        {analyzing ? (
-          <View style={styles.analyzing}>
-            <ActivityIndicator color={colors.brand} />
-            <Text style={[styles.hint, { color: colors.muted }]}>{t('fuel.scan.analyzing')}</Text>
-          </View>
-        ) : null}
         <Text style={[styles.hint, { color: colors.muted }]}>{t('fuel.scan.privacy')}</Text>
-        {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
       </SheetModal>
 
       <SheetModal
@@ -431,5 +440,6 @@ const styles = StyleSheet.create({
     top: 4,
     width: 26,
   },
-  analyzing: { alignItems: 'center', flexDirection: 'row', gap: 8 },
+  analyzing: { alignItems: 'center', flexDirection: 'row', gap: 10 },
+  analyzingCopy: { flex: 1, gap: 2 },
 });

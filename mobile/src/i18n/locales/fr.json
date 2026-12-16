@@ -351,6 +351,8 @@
       "liveAllow": "Autoriser la caméra",
       "liveAllowHint": "La caméra fonctionne ici même ; la photo part directement dans l’estimation.",
       "liveSettings": "Ouvrir les réglages",
+      "livePhotoAdded": "Photo ajoutée · {{count}} sur 3",
+      "analyzingHint": "Photos envoyées pour l’estimation. Ne fermez pas la fenêtre : cela prend généralement quelques secondes.",
       "button": "Scanner le plat",
       "buttonShort": "Scan",
       "hint": "Vous pouvez simplement écrire ce que vous avez mangé et estimer les calories — la photo est facultative. Ou les deux. Jusqu’à 3 photos d’assiettes différentes — les calories sont additionnées en un repas.",

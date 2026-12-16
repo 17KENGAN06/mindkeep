@@ -351,6 +351,8 @@
       "liveAllow": "Salli kamera",
       "liveAllowHint": "Kamera toimii suoraan tässä, ja kuva menee heti arvioon.",
       "liveSettings": "Avaa asetukset",
+      "livePhotoAdded": "Kuva lisätty · {{count}}/3",
+      "analyzingHint": "Kuvat lähetetty arvioitavaksi. Pidä ikkuna auki — tämä kestää yleensä muutaman sekunnin.",
       "button": "Skannaa ruoka",
       "buttonShort": "Skan",
       "hint": "Voit kirjoittaa, mitä söit, ja arvioida kalorit — kuva on vapaaehtoinen. Tai molemmat. Enintään 3 kuvaa eri lautasilta — kalorit lasketaan yhteen ateriaksi.",

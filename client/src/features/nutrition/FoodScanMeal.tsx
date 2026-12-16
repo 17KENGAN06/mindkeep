@@ -420,8 +420,23 @@ export function FoodScanMeal({ date, macrosEnabled = false }: FoodScanMealProps)
               )}
             </div>
             <p className="text-xs text-muted">{t('calories.scan.privacy')}</p>
-            <ErrorMessage message={error ?? undefined} />
             </div>
+            {/* By the buttons, so the user always sees that the photo went and what failed. */}
+            {analyzing ? (
+              <p
+                role="status"
+                aria-live="polite"
+                className="mt-4 flex shrink-0 items-center gap-2 text-sm font-medium text-ink"
+              >
+                <LoaderCircle className="h-4 w-4 shrink-0 animate-spin text-brand-500" aria-hidden />
+                {t('calories.scan.analyzing')}
+              </p>
+            ) : null}
+            {error ? (
+              <div className="mt-4 shrink-0">
+                <ErrorMessage message={error} />
+              </div>
+            ) : null}
             <div className="mt-4 flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <Button type="button" variant="secondary" onClick={closePrepare} disabled={analyzing}>
                 {t('calories.scan.cancel')}

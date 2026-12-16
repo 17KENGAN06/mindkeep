@@ -351,6 +351,8 @@
       "liveAllow": "Zezwól na aparat",
       "liveAllowHint": "Aparat działa tutaj; zdjęcie od razu trafia do oszacowania.",
       "liveSettings": "Otwórz ustawienia",
+      "livePhotoAdded": "Dodano zdjęcie · {{count}} z 3",
+      "analyzingHint": "Zdjęcia wysłane do oceny. Nie zamykaj okna — zwykle trwa to kilka sekund.",
       "button": "Skanuj jedzenie",
       "buttonShort": "Skan",
       "hint": "Możesz po prostu napisać, co zjadłeś, i oszacować kalorie — zdjęcie jest opcjonalne. Albo jedno i drugie. Do 3 zdjęć różnych talerzy — kalorie zsumują się w jeden posiłek.",

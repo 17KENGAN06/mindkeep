@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,10 @@ const CORNER = 34;
 type LiveFoodCameraProps = {
   /** Paused while estimating, so the preview does not run under the spinner. */
   disabled?: boolean;
+  /** The estimate is on its way: the frame says so instead of showing a frozen preview. */
+  analyzing?: boolean;
+  /** Photos already added; shown on the frame so a shot never seems lost. */
+  count?: number;
   onCapture: (photo: PickedPhoto) => void;
 };
 
@@ -22,7 +26,7 @@ type LiveFoodCameraProps = {
  * the scan sheet, so the MindKeep screen (note, photos, buttons) stays around it. One tap on the
  * shutter adds the photo to the estimate.
  */
-export function LiveFoodCamera({ disabled = false, onCapture }: LiveFoodCameraProps) {
+export function LiveFoodCamera({ disabled = false, analyzing = false, count = 0, onCapture }: LiveFoodCameraProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [permission, requestPermission] = useCameraPermissions();
@@ -30,6 +34,14 @@ export function LiveFoodCamera({ disabled = false, onCapture }: LiveFoodCameraPr
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // "Photo added" toast on the frame after each shot: the thumbnails sit below, out of sight.
+  const [addedAt, setAddedAt] = useState(0);
+
+  useEffect(() => {
+    if (!addedAt) return;
+    const timer = setTimeout(() => setAddedAt(0), 1800);
+    return () => clearTimeout(timer);
+  }, [addedAt]);
 
   if (!permission) {
     return (
@@ -64,7 +76,10 @@ export function LiveFoodCamera({ disabled = false, onCapture }: LiveFoodCameraPr
     setBusy(true);
     try {
       const picture = await camera.current.takePictureAsync({ quality: 0.8, skipProcessing: false });
-      if (picture?.uri) onCapture({ uri: picture.uri, width: picture.width, height: picture.height });
+      if (picture?.uri) {
+        onCapture({ uri: picture.uri, width: picture.width, height: picture.height });
+        setAddedAt(Date.now());
+      }
     } catch {
       setFailed(true);
     } finally {
@@ -94,9 +109,33 @@ export function LiveFoodCamera({ disabled = false, onCapture }: LiveFoodCameraPr
             <Text style={styles.aimText}>{t('fuel.scan.liveAim')}</Text>
           </View>
         </View>
-        {!ready ? (
+        {!ready && !analyzing ? (
           <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.center]}>
             <ActivityIndicator color="#ffffff" />
+          </View>
+        ) : null}
+        {count > 0 && !analyzing ? (
+          <View pointerEvents="none" style={[styles.counter, { backgroundColor: colors.brand }]}>
+            <AppIcon name="images-outline" color={colors.onBrand} size={14} />
+            <Text style={[styles.counterText, { color: colors.onBrand }]}>
+              {t('fuel.scan.prepareCount', { count })}
+            </Text>
+          </View>
+        ) : null}
+        {addedAt > 0 && !analyzing ? (
+          <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.center]}>
+            <View style={styles.toast}>
+              <View style={[styles.toastIcon, { backgroundColor: colors.brand }]}>
+                <AppIcon name="checkmark" color={colors.onBrand} size={14} />
+              </View>
+              <Text style={styles.toastText}>{t('fuel.scan.livePhotoAdded', { count })}</Text>
+            </View>
+          </View>
+        ) : null}
+        {analyzing ? (
+          <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.center, styles.analyzing]}>
+            <ActivityIndicator color="#ffffff" size="large" />
+            <Text style={styles.analyzingText}>{t('fuel.scan.analyzing')}</Text>
           </View>
         ) : null}
       </View>
@@ -151,6 +190,31 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
   aimText: { color: '#ffffff', fontFamily: fonts.medium, fontSize: 13 },
+  counter: {
+    alignItems: 'center',
+    borderRadius: 999,
+    flexDirection: 'row',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    position: 'absolute',
+    right: 14,
+    top: 14,
+  },
+  counterText: { fontFamily: fonts.semibold, fontSize: 12 },
+  toast: {
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.72)',
+    borderRadius: 999,
+    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  toastIcon: { alignItems: 'center', borderRadius: 999, height: 22, justifyContent: 'center', width: 22 },
+  toastText: { color: '#ffffff', fontFamily: fonts.semibold, fontSize: 14 },
+  analyzing: { backgroundColor: 'rgba(0,0,0,0.6)', gap: 12 },
+  analyzingText: { color: '#ffffff', fontFamily: fonts.semibold, fontSize: 15 },
   shutter: {
     alignItems: 'center',
     borderRadius: 999,

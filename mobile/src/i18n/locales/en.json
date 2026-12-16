@@ -351,6 +351,8 @@
       "liveAllow": "Allow camera",
       "liveAllowHint": "The camera works right here; the photo goes straight into the estimate.",
       "liveSettings": "Open settings",
+      "livePhotoAdded": "Photo added · {{count}} of 3",
+      "analyzingHint": "Photos sent for the estimate. Keep this open — it usually takes a few seconds.",
       "button": "Scan food",
       "buttonShort": "Scan",
       "hint": "You can just write what you ate and estimate calories — a photo is optional. Or use both. Up to 3 photos of different plates — calories are summed into one meal.",

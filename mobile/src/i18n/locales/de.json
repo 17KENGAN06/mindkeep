@@ -351,6 +351,8 @@
       "liveAllow": "Kamera erlauben",
       "liveAllowHint": "Die Kamera läuft direkt hier, das Foto geht sofort in die Schätzung.",
       "liveSettings": "Einstellungen öffnen",
+      "livePhotoAdded": "Foto hinzugefügt · {{count}} von 3",
+      "analyzingHint": "Fotos zur Schätzung gesendet. Fenster bitte offen lassen — das dauert meist nur ein paar Sekunden.",
       "button": "Essen scannen",
       "buttonShort": "Scan",
       "hint": "Du kannst einfach schreiben, was du gegessen hast, und Kalorien schätzen — ein Foto ist optional. Oder beides. Bis zu 3 Fotos verschiedener Teller — die Kalorien werden zu einer Mahlzeit addiert.",

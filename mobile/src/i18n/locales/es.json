@@ -351,6 +351,8 @@
       "liveAllow": "Permitir cámara",
       "liveAllowHint": "La cámara funciona aquí mismo; la foto va directa a la estimación.",
       "liveSettings": "Abrir ajustes",
+      "livePhotoAdded": "Foto añadida · {{count}} de 3",
+      "analyzingHint": "Fotos enviadas para la estimación. No cierres la ventana: suele tardar unos segundos.",
       "button": "Escanear comida",
       "buttonShort": "Scan",
       "hint": "Puedes escribir qué comiste y estimar calorías — la foto es opcional. O ambas. Hasta 3 fotos de platos distintos — las calorías se suman en una comida.",
