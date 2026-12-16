@@ -7,6 +7,7 @@ import {
   LogOut,
   NotebookPen,
   Repeat,
+  Sparkles,
   Utensils,
   Wallet,
   type LucideIcon,
@@ -18,6 +19,7 @@ import { BrandLockup } from '@/components/brand/BrandLockup';
 import { PlansCta } from '@/components/layout/PlansCta';
 import { TrialSidebarCard } from '@/components/billing/TrialOfferDialog';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
+import { useAiSetup } from '@/features/aiSetup/aiSetupContext';
 import {
   filterNavForModules,
   filterNavForRole,
@@ -113,11 +115,24 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
   const { pathname } = useLocation();
   const visible = filterNavForModules(filterNavForRole(entries, isAdmin), user);
   const name = firstName(user?.name);
+  const { openAiSetup } = useAiSetup();
 
   return (
     <aside className="dash-sidebar fixed inset-y-0 right-0 z-30 hidden w-[var(--dash-sidebar)] flex-col min-[1200px]:flex">
       <div className="px-5 pt-5 pb-4">
         <BrandLockup to="/dashboard" size="md" />
+      </div>
+
+      <div className="px-3 pb-2">
+        <button
+          type="button"
+          data-tour-id="ai-setup"
+          onClick={() => openAiSetup()}
+          className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-brand-500/[0.09] px-3 text-left text-sm font-semibold text-brand-600 ring-1 ring-brand-500/25 transition hover:bg-brand-500/[0.15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:text-brand-300"
+        >
+          <Sparkles className="h-[18px] w-[18px] shrink-0" aria-hidden />
+          <span className="min-w-0 truncate">{t('aiSetup.menu')}</span>
+        </button>
       </div>
 
       <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 pb-3" aria-label="Main">

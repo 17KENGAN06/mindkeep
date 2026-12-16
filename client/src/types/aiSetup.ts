@@ -1,3 +1,5 @@
+import type { BodyActivity, BodySex } from '@/types/nutrition';
+
 /** AI setup (server: /api/ai-setup). Sections the AI can plan. */
 export type AiSetupModule = 'tasks' | 'habits' | 'nutrition' | 'notes';
 export type AiSetupPeriod = 'week' | 'month';
@@ -8,6 +10,8 @@ export type AiSetupHabit = {
   timesPerWeek: number;
   /** "HH:MM" or null. */
   time: string | null;
+  /** Minutes each time, if known (used when the habit is kept as a task). */
+  minutes?: number | null;
 };
 
 /** A task rule: every day, on weekdays (1 = Mon … 7 = Sun) or on exact dates. */
@@ -27,19 +31,44 @@ export type AiSetupNutrition = {
   stepsGoal: number | null;
   weightGoalKg: number | null;
   currentWeightKg: number | null;
+  /** "Lose 5 kg" = -5; becomes the target once the current weight is known. */
+  weightChangeKg: number | null;
+  bodySex: BodySex | null;
+  bodyAge: number | null;
+  bodyHeightCm: number | null;
+  bodyActivity: BodyActivity | null;
 };
 
 export type AiSetupNote = { title: string; content: string };
 
 export type AiSetupNutritionNumbers = Partial<
-  Pick<AiSetupNutrition, 'currentWeightKg' | 'weightGoalKg' | 'calorieGoal' | 'stepsGoal' | 'waterGoal'>
+  Pick<
+    AiSetupNutrition,
+    | 'currentWeightKg'
+    | 'weightGoalKg'
+    | 'calorieGoal'
+    | 'stepsGoal'
+    | 'waterGoal'
+    | 'bodySex'
+    | 'bodyAge'
+    | 'bodyHeightCm'
+    | 'bodyActivity'
+  >
 >;
+
+/** Answers to the short questions of each section. */
+export type AiSetupAnswers = {
+  tasks?: { goal: string; deadline: string | null; minutesPerDay: number | null; days: number[] };
+  habits?: { items: Array<{ title: string; timesPerWeek: number; time: string | null }> };
+  notes?: { why: string; obstacles: string };
+};
 
 export type AiSetupPreviewPayload = {
   period: AiSetupPeriod;
   modules: AiSetupModule[];
   texts: Record<AiSetupModule, string>;
   nutrition?: AiSetupNutritionNumbers;
+  answers?: AiSetupAnswers;
 };
 
 export type AiSetupDraft = {
@@ -51,6 +80,10 @@ export type AiSetupDraft = {
   nutrition: AiSetupNutrition | null;
   notes: AiSetupNote[];
   modulesToEnable: AiSetupModule[];
+  /** Habits found although Habits was not picked (older servers leave it out). */
+  habitsSuggested?: boolean;
+  /** Last weight saved in the account (older servers leave it out). */
+  lastWeightKg?: number | null;
 };
 
 export type AiSetupApplyPayload = {

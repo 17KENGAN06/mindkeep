@@ -341,7 +341,7 @@ export function TasksPage() {
   };
 
   const statsBlock = (
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <section data-tour-id="tasks-stats" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
           { label: t('tasks.statTotal'), value: data.totals.total },
           { label: t('tasks.statCompleted'), value: data.totals.completed },
@@ -372,6 +372,7 @@ export function TasksPage() {
             type="button"
             variant="secondary"
             className="!w-auto px-4 py-2 text-sm"
+            data-tour-id="tasks-ai"
             onClick={() => openAiSetup({ focus: 'tasks', period: showMonth ? 'month' : 'week' })}
           >
             <Sparkles className="h-4 w-4 text-brand-500" aria-hidden />
@@ -390,7 +391,7 @@ export function TasksPage() {
           />
         ) : null}
         {isDesktop && view === 'month' ? (
-          <div className="inline-flex rounded-full bg-brand-500/[0.07] p-1 ring-1 ring-line/50" role="group">
+          <div data-tour-id="tasks-layout" className="inline-flex rounded-full bg-brand-500/[0.07] p-1 ring-1 ring-line/50" role="group">
             {(isWide ? (['month', 'week', 'day'] as const) : (['week', 'day'] as const)).map((option) => (
               <button
                 key={option}
@@ -416,6 +417,7 @@ export function TasksPage() {
       </section>
 
       {showMonth ? (
+        <div data-tour-id="tasks-board" className="min-w-0">
         <TaskMonthBoard
           year={year}
           month={month}
@@ -431,10 +433,12 @@ export function TasksPage() {
             setLayout('day');
           }}
         />
+        </div>
       ) : null}
 
       {showWeek ? (
         <>
+          <div data-tour-id="tasks-board" className="min-w-0">
           <TaskWeekBoard
             anchorDate={selectedDate ?? today}
             today={today}
@@ -454,6 +458,7 @@ export function TasksPage() {
               setBoardEditing(task);
             }}
           />
+          </div>
           <TaskEditDialog
             task={boardEditing}
             isLoading={updateTask.isPending}
@@ -520,6 +525,7 @@ export function TasksPage() {
       ) : (
         <>
           {showDayBoard && selectedDate ? (
+            <div data-tour-id="tasks-board" className="min-w-0">
             <TaskDayBoard
               date={selectedDate}
               today={today}
@@ -553,6 +559,7 @@ export function TasksPage() {
               }}
               onYearView={() => setView('year')}
             />
+            </div>
           ) : (
           <>
           <Calendar
@@ -568,7 +575,7 @@ export function TasksPage() {
             onSelectDate={setSelectedDate}
           />
 
-          <section className="space-y-3">
+          <section data-tour-id="tasks-day" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-semibold text-ink">
                 {selectedDate

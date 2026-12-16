@@ -5,6 +5,8 @@ export type AiSetupOpenOptions = {
   /** Section whose field gets the focus first (e.g. "tasks" from the Tasks page). */
   focus?: AiSetupModule;
   period?: AiSetupPeriod;
+  /** Right after the onboarding quiz: full screen, "step 2 of 2". */
+  welcome?: boolean;
 };
 
 export type AiSetupContextValue = {
@@ -20,5 +22,6 @@ export function useAiSetup(): AiSetupContextValue {
   return value;
 }
 
-/** Search param that opens AI setup on arrival (used right after the onboarding quiz). */
+/** Search param that opens AI setup on arrival; `welcome` is the onboarding quiz's second step. */
 export const AI_SETUP_QUERY = 'aiSetup';
+export const AI_SETUP_WELCOME = 'welcome';

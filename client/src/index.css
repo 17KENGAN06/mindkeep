@@ -1199,27 +1199,43 @@ form.rounded-3xl.bg-panel {
 }
 
 /* AI setup tour: the sidebar item of the section being explained. */
-.ai-tour-target {
-  position: relative;
-  border-radius: 0.875rem;
-  box-shadow: 0 0 0 2px var(--app-brand-500);
-  animation: ai-tour-pulse 1.6s ease-in-out infinite;
+/* AI setup tour: everything but the lit window is dimmed; the window has a soft pulsing ring. */
+.ai-tour-hole {
+  position: absolute;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.58);
+  transition:
+    top 0.3s ease,
+    left 0.3s ease,
+    width 0.3s ease,
+    height 0.3s ease;
+  pointer-events: none;
+}
+
+.ai-tour-hole::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid var(--app-brand-500);
+  animation: ai-tour-pulse 1.8s ease-in-out infinite;
 }
 
 @keyframes ai-tour-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 2px var(--app-brand-500);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--app-brand-500) 35%, transparent);
   }
   50% {
-    box-shadow:
-      0 0 0 2px var(--app-brand-500),
-      0 0 0 6px color-mix(in oklab, var(--app-brand-500) 25%, transparent);
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--app-brand-500) 0%, transparent);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ai-tour-target {
+  .ai-tour-hole {
+    transition: none;
+  }
+  .ai-tour-hole::after {
     animation: none;
   }
 }

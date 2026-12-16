@@ -2818,7 +2818,7 @@
     "close": "Chiudi",
     "titleWeek": "Cosa vuoi questa settimana?",
     "titleMonth": "Cosa vuoi questo mese?",
-    "hint": "Scrivi con parole tue, un campo per sezione. L’IA lo trasforma in abitudini, attività, obiettivi e note, e tu controlli tutto prima del salvataggio.",
+    "hint": "Rispondi a qualche breve domanda per ogni sezione e aggiungi il resto con parole tue. L’IA lo trasforma in abitudini, attività, obiettivi e note, e tu controlli tutto prima di salvare.",
     "periods": {
       "week": "Questa settimana",
       "month": "Questo mese"
@@ -2913,7 +2913,15 @@
       "enableTitle": "Alcune di queste sezioni sono disattivate per te:",
       "enableModule": "Attiva «{{section}}»",
       "edit": "Modifica",
-      "approve": "Approva"
+      "approve": "Approva",
+      "habitsHint": "Spuntale ogni giorno in cui le fai; la serie cresce.",
+      "habitsSuggested": "Sembrano abitudini, quindi andranno in Abitudini e quella sezione verrà attivata. Preferisci tenerle come attività nei tuoi giorni?",
+      "allAsTasks": "Tieni tutto come attività",
+      "asTask": "Rendi attività",
+      "weightChangeHint": "Obiettivo: {{change}} kg. Inserisci il peso attuale e il traguardo verrà calcolato.",
+      "weightChangeDone": "Traguardo: {{change}} kg da {{from}} kg.",
+      "caloriesHint": "Ancora nessun obiettivo calorie: indica nelle domande sesso, età, altezza, attività e peso e verrà calcolato.",
+      "caloriesNeedWeight": "Inserisci il peso attuale e l’obiettivo calorie verrà calcolato dal tuo profilo."
     },
     "errors": {
       "tooShort": "Scrivi un po’ di più: almeno 10 caratteri nelle sezioni scelte.",
@@ -2928,7 +2936,16 @@
     },
     "card": {
       "title": "Imposta la tua settimana con l’IA",
-      "text": "Descrivi cosa vuoi e l’IA crea abitudini, attività, obiettivi di alimentazione e note."
+      "text": "Descrivi cosa vuoi e l’IA crea abitudini, attività, obiettivi di alimentazione e note.",
+      "heroTitle": "Prepara il tuo mese con l’IA in 2 minuti",
+      "heroText": "Dì cosa vuoi: l’IA prepara attività, abitudini, obiettivi di nutrizione e note. Nulla viene salvato finché non approvi.",
+      "steps": {
+        "describe": "Rispondi a qualche domanda",
+        "check": "Controlla il piano",
+        "tour": "Fai un breve tour"
+      },
+      "month": "Pianifica il mio mese",
+      "week": "Solo questa settimana"
     },
     "tour": {
       "badge": "Tour veloce · {{step}}/{{total}}",
@@ -2940,37 +2957,118 @@
       "skip": "Salta",
       "next": "Avanti",
       "done": "Capito",
+      "back": "Indietro",
+      "spots": {
+        "tasks": {
+          "day": {
+            "title": "Le attività del giorno",
+            "text": "Ogni attività del piano è nel suo giorno. Spuntala quando è fatta; quelle lunghe si possono dividere in parti."
+          },
+          "views": {
+            "title": "Giorno, settimana o mese",
+            "text": "Cambia la vista qui per vedere tutta la settimana o il mese e spostarti tra i giorni."
+          }
+        },
+        "habits": {
+          "grid": {
+            "title": "Spunta le abitudini",
+            "text": "Ogni scheda è un’abitudine. Tocca un giorno per spuntarlo; la griglia del mese mostra la serie."
+          },
+          "add": {
+            "title": "Aggiungine altre",
+            "text": "Scrivi qui una nuova abitudine quando vuoi. Rinomina o elimina quelle che non servono."
+          }
+        },
+        "nutrition": {
+          "calories": {
+            "title": "Calorie e pasti",
+            "text": "Qui c’è il tuo obiettivo del giorno. Aggiungi i pasti a mano o scansiona una foto; la barra mostra quanto resta."
+          },
+          "water": {
+            "title": "Acqua e passi",
+            "text": "Tocca per aggiungere un bicchiere d’acqua e inserisci i passi; entrambi contano per gli obiettivi del giorno."
+          },
+          "weight": {
+            "title": "Peso",
+            "text": "Annota il peso ogni tanto: il grafico mostra come procedi verso il traguardo."
+          }
+        },
+        "notes": {
+          "list": {
+            "title": "Le tue note",
+            "text": "Qui ci sono le note del piano. Cercale o ordinale in cartelle."
+          },
+          "add": {
+            "title": "Nuova nota",
+            "text": "Da qui scrivi un pensiero veloce o una nota più lunga."
+          }
+        },
+        "again": {
+          "title": "La configurazione IA è sempre qui",
+          "text": "Pianifica la prossima settimana o il prossimo mese, o aggiungi altro, quando vuoi."
+        }
+      }
+    },
+    "menu": "Configurazione IA",
+    "moreText": "Altro? Con parole tue (facoltativo)",
+    "welcome": {
+      "step": "passo 2 di 2",
+      "title": "Prepariamo il tuo mese",
+      "hint": "Rispondi a qualche domanda sulle sezioni scelte. L’IA prepara un piano, tu lo controlli e un breve tour ti mostra dove si trova tutto.",
+      "skip": "Salta, faccio da solo"
+    },
+    "questions": {
       "tasks": {
-        "title": "Qui ci sono le tue attività",
-        "points": [
-          "Ogni attività è nel suo giorno: spuntala quando è fatta.",
-          "In alto passi dalla vista giorno a settimana o mese.",
-          "Riapri la configurazione IA quando vuoi per aggiungerne altre."
-        ]
+        "goal": "Obiettivo principale del periodo",
+        "goalHint": "Qualcosa con un risultato: un esame, un corso, un progetto.",
+        "goalPlaceholder": "Superare l’esame di inglese B2",
+        "deadline": "Scadenza",
+        "minutes": "Tempo per le attività al giorno",
+        "minutesAny": "Non so",
+        "minutesValue": "{{count}} min",
+        "hoursValue": "{{hours}} h",
+        "days": "Giorni comodi",
+        "daysHint": "Le attività senza un giorno preciso andranno in questi giorni. Vuoto = qualsiasi giorno."
       },
       "habits": {
-        "title": "Qui ci sono le tue abitudini",
-        "points": [
-          "Spunta un’abitudine ogni giorno in cui l’hai fatta.",
-          "La griglia del mese mostra come sta andando.",
-          "Rinomina o elimina le abitudini quando vuoi."
+        "list": "Cosa vuoi fare regolarmente?",
+        "name": "Abitudine",
+        "namePlaceholder": "Sport",
+        "often": "Quanto spesso",
+        "time": "Ora (facoltativo)",
+        "add": "Aggiungi abitudine",
+        "hint": "Le abitudini si spuntano ogni giorno e fanno crescere la serie. Sport, lettura, parole quotidiane, sonno: tutto qui.",
+        "suggestions": [
+          {
+            "title": "Sport",
+            "times": 3
+          },
+          {
+            "title": "Leggere 20 minuti",
+            "times": 7
+          },
+          {
+            "title": "Imparare 10 parole",
+            "times": 7
+          },
+          {
+            "title": "A letto entro le 23:00",
+            "times": 7
+          }
         ]
       },
       "nutrition": {
-        "title": "I tuoi obiettivi di alimentazione sono pronti",
-        "points": [
-          "I tuoi obiettivi di calorie, passi, acqua e peso sono salvati.",
-          "Registra pasti, acqua e passi durante la giornata.",
-          "Aggiungi ogni tanto il tuo peso per vedere l’andamento."
-        ]
+        "body": "Su di te (per l’obiettivo calorie)",
+        "age": "Età",
+        "height": "Altezza, cm",
+        "bodyHint": "Con sesso, età, altezza, attività e il tuo peso attuale, le calorie vengono calcolate per te con la stessa formula del calcolatore in Nutrizione.",
+        "goals": "Obiettivi (compila solo ciò che sai)"
       },
       "notes": {
-        "title": "Qui ci sono le tue note",
-        "points": [
-          "Le note del tuo piano sono salvate qui.",
-          "Ordinale in cartelle o aggiungi pensieri veloci.",
-          "Apri una nota per modificarla."
-        ]
+        "why": "Perché è importante per te?",
+        "whyPlaceholder": "Voglio trasferirmi all’estero l’anno prossimo",
+        "obstacles": "Cosa ti ha fermato prima?",
+        "obstaclesPlaceholder": "Le serate spariscono nel telefono"
       }
     }
   }

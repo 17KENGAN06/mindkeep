@@ -1,17 +1,101 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ListChecks, NotebookPen, Repeat, Sparkles, Utensils, X, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { markToured, type AiSetupTourState } from '@/features/aiSetup/aiSetupTourState';
+import { markToured, tourSpots, type AiSetupTourState } from '@/features/aiSetup/aiSetupTourState';
 import type { AiSetupModule } from '@/types/aiSetup';
 
-/** Where each section lives and which sidebar items to light up for it. */
-const TOUR_STEPS: Record<AiSetupModule, { path: string; targets: string[]; Icon: LucideIcon }> = {
-  tasks: { path: '/tasks', targets: ['tasks', 'planning'], Icon: ListChecks },
-  habits: { path: '/habits', targets: ['rhythm'], Icon: Repeat },
-  nutrition: { path: '/nutrition', targets: ['nutrition'], Icon: Utensils },
-  notes: { path: '/notes', targets: ['notes'], Icon: NotebookPen },
+const MODULE_ICONS: Record<AiSetupModule, LucideIcon> = {
+  tasks: ListChecks,
+  habits: Repeat,
+  nutrition: Utensils,
+  notes: NotebookPen,
+};
+
+/** Space around the lit element, gap to the hint, hint width, screen margin. */
+const PAD = 8;
+const GAP = 16;
+const CARD_WIDTH = 340;
+const MARGIN = 12;
+/** How long to wait for the element (the page may still be loading) before showing the hint centred. */
+const FIND_TIMEOUT_MS = 2500;
+
+type Box = { top: number; left: number; width: number; height: number };
+type Side = 'below' | 'above' | 'left' | 'right' | 'center';
+
+function sameBox(a: Box | null, b: Box | null): boolean {
+  if (!a || !b) return a === b;
+  return (
+    Math.abs(a.top - b.top) < 0.5 &&
+    Math.abs(a.left - b.left) < 0.5 &&
+    Math.abs(a.width - b.width) < 0.5 &&
+    Math.abs(a.height - b.height) < 0.5
+  );
+}
+
+function findTarget(selectors: string[]): HTMLElement | null {
+  for (const selector of selectors) {
+    for (const node of Array.from(document.querySelectorAll<HTMLElement>(selector))) {
+      const rect = node.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) return node;
+    }
+  }
+  return null;
+}
+
+/** The lit area: the element plus padding, kept inside the screen. */
+function holeFor(rect: DOMRect): Box {
+  const top = Math.max(MARGIN / 2, rect.top - PAD);
+  const left = Math.max(MARGIN / 2, rect.left - PAD);
+  const bottom = Math.min(window.innerHeight - MARGIN / 2, rect.bottom + PAD);
+  const right = Math.min(window.innerWidth - MARGIN / 2, rect.right + PAD);
+  return { top, left, width: Math.max(0, right - left), height: Math.max(0, bottom - top) };
+}
+
+type Placement = { side: Side; top: number; left: number; width: number; arrow: number };
+
+/** Where the hint goes: below or above the lit area if it fits, else beside it, else centred. */
+function placeCard(hole: Box | null, cardHeight: number): Placement {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const width = Math.min(CARD_WIDTH, vw - MARGIN * 2);
+  const centred = { side: 'center' as const, top: (vh - cardHeight) / 2, left: (vw - width) / 2, width, arrow: 0 };
+  if (!hole) return centred;
+
+  const centerX = hole.left + hole.width / 2;
+  const clampX = (x: number) => Math.min(vw - width - MARGIN, Math.max(MARGIN, x));
+  const clampY = (y: number) => Math.min(vh - cardHeight - MARGIN, Math.max(MARGIN, y));
+  const arrowX = (left: number) => Math.min(width - 24, Math.max(12, centerX - left - 6));
+
+  if (hole.top + hole.height + GAP + cardHeight <= vh - MARGIN) {
+    const left = clampX(centerX - width / 2);
+    return { side: 'below', top: hole.top + hole.height + GAP, left, width, arrow: arrowX(left) };
+  }
+  if (hole.top - GAP - cardHeight >= MARGIN) {
+    const left = clampX(centerX - width / 2);
+    return { side: 'above', top: hole.top - GAP - cardHeight, left, width, arrow: arrowX(left) };
+  }
+  const centerY = hole.top + hole.height / 2;
+  const arrowY = (top: number) => Math.min(cardHeight - 24, Math.max(12, centerY - top - 6));
+  if (hole.left - GAP - width >= MARGIN) {
+    const top = clampY(centerY - cardHeight / 2);
+    return { side: 'left', top, left: hole.left - GAP - width, width, arrow: arrowY(top) };
+  }
+  if (hole.left + hole.width + GAP + width <= vw - MARGIN) {
+    const top = clampY(centerY - cardHeight / 2);
+    return { side: 'right', top, left: hole.left + hole.width + GAP, width, arrow: arrowY(top) };
+  }
+  // The element fills the screen: keep the hint at the bottom, over it.
+  return { ...centred, top: vh - cardHeight - MARGIN };
+}
+
+const ARROW: Record<Exclude<Side, 'center'>, (offset: number) => React.CSSProperties> = {
+  below: (offset) => ({ top: -6, left: offset, transform: 'rotate(45deg)' }),
+  above: (offset) => ({ bottom: -6, left: offset, transform: 'rotate(225deg)' }),
+  left: (offset) => ({ right: -6, top: offset, transform: 'rotate(135deg)' }),
+  right: (offset) => ({ left: -6, top: offset, transform: 'rotate(-45deg)' }),
 };
 
 type AiSetupTourProps = {
@@ -19,34 +103,120 @@ type AiSetupTourProps = {
   onChange: (tour: AiSetupTourState | null) => void;
 };
 
+/**
+ * Coach marks after Approve: the screen is dimmed, the element that matters stays lit, and a hint
+ * with an arrow explains it. Each saved section gets a few stops; the last one shows where AI setup
+ * lives. If an element is not on screen (narrow window, empty page), the hint shows centred.
+ */
 export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const module = tour.steps[tour.index]!;
-  const step = TOUR_STEPS[module];
-  const last = tour.index >= tour.steps.length - 1;
+  const spots = tourSpots(tour.steps);
+  const index = Math.min(tour.index, spots.length - 1);
+  const spot = spots[index]!;
+  const last = index >= spots.length - 1;
 
-  // Go to the section of the current step.
+  const [hole, setHole] = useState<Box | null>(null);
+  const [gaveUp, setGaveUp] = useState(false);
+  const [cardHeight, setCardHeight] = useState(220);
+  const [, setViewport] = useState(0);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+
+  // A new stop starts by looking for its element again (adjusted during render).
+  const [shownIndex, setShownIndex] = useState(index);
+  if (shownIndex !== index) {
+    setShownIndex(index);
+    setHole(null);
+    setGaveUp(false);
+  }
+
+  // Open the section page of the stop.
   useEffect(() => {
-    if (!pathname.startsWith(step.path)) void navigate(step.path);
-    // Only when the step changes; the person may browse inside the section meanwhile.
+    if (spot.path && !pathname.startsWith(spot.path)) void navigate(spot.path);
+    // Only when the stop changes; the person may browse inside the section meanwhile.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [module]);
+  }, [index]);
 
-  // Light up the section in the sidebar.
+  // Find the element, bring it into view, and follow it while the page moves.
+  const targets = spot.targets.join(',');
   useEffect(() => {
-    const nodes = step.targets.flatMap((id) =>
-      Array.from(document.querySelectorAll<HTMLElement>(`[data-tour-id="${id}"]`)),
-    );
-    nodes.forEach((node) => node.classList.add('ai-tour-target'));
-    return () => nodes.forEach((node) => node.classList.remove('ai-tour-target'));
-  }, [step, pathname]);
+    const selectors = targets.split(',');
+    let scrolled = false;
+    const started = Date.now();
+    const update = () => {
+      const node = findTarget(selectors);
+      if (!node) {
+        if (Date.now() - started > FIND_TIMEOUT_MS) setGaveUp(true);
+        setHole((current) => (current === null ? current : null));
+        return;
+      }
+      if (!scrolled) {
+        scrolled = true;
+        const rect = node.getBoundingClientRect();
+        if (rect.top < 80 || rect.bottom > window.innerHeight - 80) {
+          node.scrollIntoView({
+            block: rect.height > window.innerHeight * 0.6 ? 'start' : 'center',
+            behavior: 'smooth',
+          });
+        }
+      }
+      const next = holeFor(node.getBoundingClientRect());
+      setHole((current) => (sameBox(current, next) ? current : next));
+    };
+    const onResize = () => {
+      setViewport(window.innerWidth * 10_000 + window.innerHeight);
+      update();
+    };
+    const timer = window.setInterval(update, 150);
+    const frame = window.requestAnimationFrame(update);
+    window.addEventListener('scroll', update, true);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.clearInterval(timer);
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update, true);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [targets, index]);
+
+  // Measure the hint so it can sit right next to the element.
+  useLayoutEffect(() => {
+    const node = cardRef.current;
+    if (!node) return undefined;
+    const observer = new ResizeObserver(() => setCardHeight(node.offsetHeight));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const finish = () => {
     markToured(tour.steps);
     onChange(null);
   };
+  const go = (next: number) => onChange({ ...tour, index: Math.max(0, Math.min(spots.length - 1, next)) });
+
+  // Keyboard: Escape closes, arrows move between stops.
+  const keys = useRef({ finish, go, index, last });
+  useEffect(() => {
+    keys.current = { finish, go, index, last };
+  });
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const current = keys.current;
+      if (event.key === 'Escape') current.finish();
+      else if (event.key === 'ArrowRight') {
+        if (current.last) current.finish();
+        else current.go(current.index + 1);
+      } else if (event.key === 'ArrowLeft') current.go(current.index - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const searching = !hole && !gaveUp;
+  const place = placeCard(hole, cardHeight);
+  const Icon = spot.module ? MODULE_ICONS[spot.module] : Sparkles;
+  const textKey = spot.module ? `aiSetup.tour.spots.${spot.module}.${spot.key}` : 'aiSetup.tour.spots.again';
 
   const { created } = tour;
   const summary = [
@@ -56,72 +226,99 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
     created.notes > 0 ? t('aiSetup.tour.savedNotes', { count: created.notes }) : null,
   ].filter(Boolean);
 
-  return (
-    <div
-      role="dialog"
-      aria-labelledby="ai-tour-title"
-      className="ai-tour-card fixed inset-x-4 bottom-4 z-[80] mx-auto max-w-md rounded-3xl bg-panel p-5 shadow-xl ring-1 ring-brand-400/50 sm:inset-x-auto sm:right-6 min-[1200px]:right-[calc(var(--dash-sidebar)+1.5rem)]"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-300">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden />
-          {t('aiSetup.tour.badge', { step: tour.index + 1, total: tour.steps.length })}
-        </p>
-        <button
-          type="button"
-          aria-label={t('aiSetup.tour.skip')}
-          className="-mt-1 -mr-1 rounded-full p-1.5 text-muted transition hover:bg-brand-500/10 hover:text-ink"
-          onClick={finish}
-        >
-          <X className="h-4 w-4" aria-hidden />
-        </button>
-      </div>
+  return createPortal(
+    <div className="fixed inset-0 z-[85]">
+      {/* Dimmed screen with a lit window around the element. Clicks on the dim do nothing. */}
+      {hole ? (
+        <div
+          aria-hidden
+          className="ai-tour-hole"
+          style={{ top: hole.top, left: hole.left, width: hole.width, height: hole.height }}
+        />
+      ) : (
+        <div aria-hidden className="absolute inset-0 bg-black/55" />
+      )}
 
-      {tour.index === 0 && summary.length > 0 ? (
-        <p className="mt-2 rounded-xl bg-brand-500/10 px-3 py-2 text-sm font-medium text-ink">
-          ✓ {t('aiSetup.tour.saved')} {summary.join(' · ')}
-        </p>
-      ) : null}
+      <div
+        ref={cardRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ai-tour-title"
+        aria-describedby="ai-tour-text"
+        className={`absolute rounded-3xl border border-brand-400/50 bg-panel p-5 shadow-2xl transition-[top,left,opacity] duration-300 ${
+          searching ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+        style={{ top: place.top, left: place.left, width: place.width }}
+      >
+        {place.side !== 'center' ? (
+          <span
+            aria-hidden
+            className="absolute h-3 w-3 border-t border-l border-brand-400/50 bg-panel"
+            style={ARROW[place.side](place.arrow)}
+          />
+        ) : null}
 
-      <h2 id="ai-tour-title" className="mt-3 flex items-center gap-2 text-base font-semibold text-ink">
-        <step.Icon className="h-5 w-5 text-brand-500" aria-hidden />
-        {t(`aiSetup.tour.${module}.title`)}
-      </h2>
-      <ul className="mt-2 space-y-1.5 text-sm text-muted">
-        {(t(`aiSetup.tour.${module}.points`, { returnObjects: true }) as string[]).map((point) => (
-          <li key={point} className="flex gap-2">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden />
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-4 flex items-center justify-between gap-2">
-        <div className="flex gap-1" aria-hidden>
-          {tour.steps.map((item, index) => (
-            <span
-              key={item}
-              className={`h-1.5 rounded-full transition-all ${
-                index === tour.index ? 'w-5 bg-brand-500' : 'w-1.5 bg-line'
-              }`}
-            />
-          ))}
-        </div>
-        <div className="flex gap-2">
-          {!last ? (
-            <Button type="button" variant="ghost" size="sm" onClick={finish}>
-              {t('aiSetup.tour.skip')}
-            </Button>
-          ) : null}
-          <Button
+        <div className="flex items-start justify-between gap-3">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-300">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />
+            {t('aiSetup.tour.badge', { step: index + 1, total: spots.length })}
+          </p>
+          <button
             type="button"
-            size="sm"
-            onClick={() => (last ? finish() : onChange({ ...tour, index: tour.index + 1 }))}
+            aria-label={t('aiSetup.tour.skip')}
+            className="-mt-1 -mr-1 rounded-full p-1.5 text-muted transition hover:bg-brand-500/10 hover:text-ink"
+            onClick={finish}
           >
-            {last ? t('aiSetup.tour.done') : t('aiSetup.tour.next')}
-          </Button>
+            <X className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
+
+        {index === 0 && summary.length > 0 ? (
+          <p className="mt-2 rounded-xl bg-brand-500/10 px-3 py-2 text-sm font-medium text-ink">
+            ✓ {t('aiSetup.tour.saved')} {summary.join(' · ')}
+          </p>
+        ) : null}
+
+        <h2 id="ai-tour-title" className="mt-3 flex items-center gap-2 text-base font-semibold text-ink">
+          <Icon className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
+          {t(`${textKey}.title`)}
+        </h2>
+        <p id="ai-tour-text" className="mt-1.5 text-sm leading-relaxed text-muted">
+          {t(`${textKey}.text`)}
+        </p>
+
+        <div className="mt-4 flex items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1" aria-hidden>
+            {spots.map((item, position) => (
+              <span
+                key={`${item.module ?? 'end'}-${item.key}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  position === index
+                    ? 'w-5 bg-brand-500'
+                    : position < index
+                      ? 'w-1.5 bg-brand-500/50'
+                      : 'w-1.5 bg-line'
+                }`}
+              />
+            ))}
+          </div>
+          <div className="flex shrink-0 gap-2">
+            {index > 0 ? (
+              <Button type="button" variant="ghost" size="sm" onClick={() => go(index - 1)}>
+                {t('aiSetup.tour.back')}
+              </Button>
+            ) : (
+              <Button type="button" variant="ghost" size="sm" onClick={finish}>
+                {t('aiSetup.tour.skip')}
+              </Button>
+            )}
+            <Button type="button" size="sm" onClick={() => (last ? finish() : go(index + 1))}>
+              {last ? t('aiSetup.tour.done') : t('aiSetup.tour.next')}
+            </Button>
+          </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

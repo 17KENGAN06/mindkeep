@@ -2818,7 +2818,7 @@
     "close": "Fermer",
     "titleWeek": "Que veux-tu cette semaine ?",
     "titleMonth": "Que veux-tu ce mois-ci ?",
-    "hint": "Écris avec tes mots, un champ par section. L’IA en fait des habitudes, des tâches, des objectifs et des notes, et tu vérifies tout avant l’enregistrement.",
+    "hint": "Réponds à quelques questions courtes par section et ajoute le reste avec tes mots. L’IA en fait des habitudes, des tâches, des objectifs et des notes, et tu vérifies tout avant l’enregistrement.",
     "periods": {
       "week": "Cette semaine",
       "month": "Ce mois-ci"
@@ -2913,7 +2913,15 @@
       "enableTitle": "Certaines de ces sections sont désactivées pour toi :",
       "enableModule": "Activer « {{section}} »",
       "edit": "Modifier",
-      "approve": "Valider"
+      "approve": "Valider",
+      "habitsHint": "Coche-les chaque jour où tu les fais ; la série grandit.",
+      "habitsSuggested": "Cela ressemble à des habitudes : elles iront dans Habitudes, et cette section sera activée. Tu préfères les garder comme tâches sur tes jours ?",
+      "allAsTasks": "Tout garder en tâches",
+      "asTask": "En faire une tâche",
+      "weightChangeHint": "Objectif : {{change}} kg. Saisis ton poids actuel et la cible sera calculée.",
+      "weightChangeDone": "Cible : {{change}} kg depuis {{from}} kg.",
+      "caloriesHint": "Pas encore d’objectif calories : indique sexe, âge, taille, activité et poids dans les questions et il sera calculé.",
+      "caloriesNeedWeight": "Saisis ton poids actuel et l’objectif calories sera calculé à partir de ton profil."
     },
     "errors": {
       "tooShort": "Écris un peu plus : au moins 10 caractères dans les sections choisies.",
@@ -2928,7 +2936,16 @@
     },
     "card": {
       "title": "Configure ta semaine avec l’IA",
-      "text": "Décris ce que tu veux, et l’IA en fait des habitudes, des tâches, des objectifs nutrition et des notes."
+      "text": "Décris ce que tu veux, et l’IA en fait des habitudes, des tâches, des objectifs nutrition et des notes.",
+      "heroTitle": "Prépare ton mois avec l’IA en 2 minutes",
+      "heroText": "Dis ce que tu veux : l’IA propose tâches, habitudes, objectifs nutrition et notes. Rien n’est enregistré avant ton accord.",
+      "steps": {
+        "describe": "Réponds à quelques questions",
+        "check": "Vérifie le plan",
+        "tour": "Fais une courte visite"
+      },
+      "month": "Planifier mon mois",
+      "week": "Juste cette semaine"
     },
     "tour": {
       "badge": "Visite rapide · {{step}}/{{total}}",
@@ -2940,37 +2957,118 @@
       "skip": "Passer",
       "next": "Suivant",
       "done": "Compris",
+      "back": "Retour",
+      "spots": {
+        "tasks": {
+          "day": {
+            "title": "Tes tâches du jour",
+            "text": "Chaque tâche du plan est sur son jour. Coche-la quand elle est faite ; les longues peuvent être découpées."
+          },
+          "views": {
+            "title": "Jour, semaine ou mois",
+            "text": "Change la vue ici pour voir toute la semaine ou le mois et passer d’un jour à l’autre."
+          }
+        },
+        "habits": {
+          "grid": {
+            "title": "Coche tes habitudes",
+            "text": "Chaque carte est une habitude. Touche un jour pour le cocher ; la grille du mois montre ta série."
+          },
+          "add": {
+            "title": "Ajoute-en d’autres",
+            "text": "Saisis une nouvelle habitude ici quand tu veux. Renomme ou supprime celles qui ne servent pas."
+          }
+        },
+        "nutrition": {
+          "calories": {
+            "title": "Calories et repas",
+            "text": "Ton objectif du jour est ici. Ajoute tes repas à la main ou scanne une photo ; la barre montre ce qu’il reste."
+          },
+          "water": {
+            "title": "Eau et pas",
+            "text": "Touche pour ajouter un verre d’eau et saisis tes pas ; les deux comptent pour tes objectifs du jour."
+          },
+          "weight": {
+            "title": "Poids",
+            "text": "Note ton poids de temps en temps : le graphique montre ta progression vers la cible."
+          }
+        },
+        "notes": {
+          "list": {
+            "title": "Tes notes",
+            "text": "Les notes du plan sont ici. Cherche dedans ou range-les dans des dossiers."
+          },
+          "add": {
+            "title": "Nouvelle note",
+            "text": "D’ici, écris une idée rapide ou une note plus longue."
+          }
+        },
+        "again": {
+          "title": "La config IA est toujours ici",
+          "text": "Planifie la semaine ou le mois suivant, ou ajoute des choses, quand tu veux."
+        }
+      }
+    },
+    "menu": "Config IA",
+    "moreText": "Autre chose ? Avec tes mots (facultatif)",
+    "welcome": {
+      "step": "étape 2 sur 2",
+      "title": "Préparons ton mois",
+      "hint": "Réponds à quelques questions pour les sections choisies. L’IA prépare un plan, tu le vérifies, puis une courte visite te montre où tout se trouve.",
+      "skip": "Passer, je le fais moi-même"
+    },
+    "questions": {
       "tasks": {
-        "title": "Tes tâches sont ici",
-        "points": [
-          "Chaque tâche est à son jour : coche-la quand c’est fait.",
-          "En haut, passe de la vue jour à semaine ou mois.",
-          "Rouvre la configuration IA à tout moment pour en ajouter."
-        ]
+        "goal": "Objectif principal de la période",
+        "goalHint": "Quelque chose avec un résultat : un examen, un cours, un projet.",
+        "goalPlaceholder": "Réussir l’examen d’anglais B2",
+        "deadline": "Échéance",
+        "minutes": "Temps pour les tâches par jour",
+        "minutesAny": "Je ne sais pas",
+        "minutesValue": "{{count}} min",
+        "hoursValue": "{{hours}} h",
+        "days": "Jours qui te conviennent",
+        "daysHint": "Les tâches sans jour précis iront sur ces jours. Vide = n’importe quel jour."
       },
       "habits": {
-        "title": "Tes habitudes sont ici",
-        "points": [
-          "Coche une habitude chaque jour où tu l’as faite.",
-          "La grille du mois montre où tu en es.",
-          "Renomme ou supprime tes habitudes quand tu veux."
+        "list": "Que veux-tu faire régulièrement ?",
+        "name": "Habitude",
+        "namePlaceholder": "Sport",
+        "often": "Fréquence",
+        "time": "Heure (facultatif)",
+        "add": "Ajouter une habitude",
+        "hint": "Les habitudes se cochent chaque jour et font grandir ta série. Sport, lecture, mots du jour, sommeil : tout va ici.",
+        "suggestions": [
+          {
+            "title": "Sport",
+            "times": 3
+          },
+          {
+            "title": "Lire 20 minutes",
+            "times": 7
+          },
+          {
+            "title": "Apprendre 10 mots",
+            "times": 7
+          },
+          {
+            "title": "Dormir avant 23:00",
+            "times": 7
+          }
         ]
       },
       "nutrition": {
-        "title": "Tes objectifs nutrition sont fixés",
-        "points": [
-          "Tes objectifs de calories, pas, eau et poids sont enregistrés.",
-          "Note tes repas, ton eau et tes pas au fil de la journée.",
-          "Ajoute ton poids de temps en temps pour voir la tendance."
-        ]
+        "body": "À propos de toi (pour l’objectif calories)",
+        "age": "Âge",
+        "height": "Taille, cm",
+        "bodyHint": "Avec le sexe, l’âge, la taille, l’activité et ton poids actuel, les calories sont calculées pour toi avec la même formule que le calculateur de Nutrition.",
+        "goals": "Objectifs (remplis seulement ce que tu sais)"
       },
       "notes": {
-        "title": "Tes notes sont ici",
-        "points": [
-          "Les notes de ton plan sont enregistrées ici.",
-          "Range-les dans des dossiers ou ajoute des pensées rapides.",
-          "Ouvre une note pour la modifier."
-        ]
+        "why": "Pourquoi est-ce important pour toi ?",
+        "whyPlaceholder": "Je veux partir vivre à l’étranger l’an prochain",
+        "obstacles": "Qu’est-ce qui t’a bloqué avant ?",
+        "obstaclesPlaceholder": "Mes soirées disparaissent dans le téléphone"
       }
     }
   }

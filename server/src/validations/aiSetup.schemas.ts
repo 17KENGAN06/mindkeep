@@ -16,6 +16,9 @@ const clockTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const period = z.enum(['week', 'month']);
 const aiSetupModule = z.enum(AI_SETUP_MODULES);
 const sectionText = z.string().trim().max(AI_SETUP_FIELD_MAX).optional().default('');
+const weekday = z.number().int().min(1).max(7);
+export const bodySexSchema = z.enum(['male', 'female']);
+export const bodyActivitySchema = z.enum(['sedentary', 'light', 'moderate', 'high', 'athlete']);
 
 /** Numbers typed into the nutrition fields; they win over what the AI reads from the text. */
 const nutritionNumbers = z
@@ -25,8 +28,72 @@ const nutritionNumbers = z
     calorieGoal: z.coerce.number().int().min(500).max(10000).nullable().optional(),
     stepsGoal: z.coerce.number().int().min(1000).max(100000).nullable().optional(),
     waterGoal: z.coerce.number().int().min(1).max(20).nullable().optional(),
+    bodySex: bodySexSchema.nullable().optional(),
+    bodyAge: z.coerce.number().int().min(10).max(120).nullable().optional(),
+    bodyHeightCm: z.coerce.number().int().min(80).max(250).nullable().optional(),
+    bodyActivity: bodyActivitySchema.nullable().optional(),
   })
   .optional();
+
+/** Short answers to the questions of each section; they make the plan concrete. */
+const answers = z
+  .object({
+    tasks: z
+      .object({
+        goal: z.string().trim().max(300).optional().default(''),
+        deadline: dateKey.nullable().optional().default(null),
+        minutesPerDay: z.coerce.number().int().min(5).max(720).nullable().optional().default(null),
+        days: z.array(weekday).max(7).optional().default([]),
+      })
+      .optional(),
+    habits: z
+      .object({
+        items: z
+          .array(
+            z.object({
+              title: z.string().trim().min(1).max(70),
+              timesPerWeek: z.coerce.number().int().min(1).max(7),
+              time: clockTime.nullable().optional().default(null),
+            }),
+          )
+          .max(AI_SETUP_MAX_HABITS)
+          .optional()
+          .default([]),
+      })
+      .optional(),
+    notes: z
+      .object({
+        why: z.string().trim().max(600).optional().default(''),
+        obstacles: z.string().trim().max(600).optional().default(''),
+      })
+      .optional(),
+  })
+  .optional()
+  .default({});
+
+/** Characters the person wrote in the picked sections (free text and answers). */
+export function aiSetupWrittenLength(value: {
+  modules: readonly string[];
+  texts: Record<AiSetupModule, string>;
+  answers?: z.infer<typeof answers>;
+}): number {
+  const picked = new Set(value.modules);
+  let length = AI_SETUP_MODULES.filter((module) => picked.has(module)).reduce(
+    (sum, module) => sum + value.texts[module].length,
+    0,
+  );
+  const given = value.answers ?? {};
+  if (picked.has('tasks') && given.tasks) length += given.tasks.goal.length;
+  if (picked.has('habits') && given.habits) {
+    length += given.habits.items.reduce(
+      (sum, item) => sum + item.title.length + AI_SETUP_TEXT_MIN,
+      0,
+    );
+  }
+  if (picked.has('notes') && given.notes)
+    length += given.notes.why.length + given.notes.obstacles.length;
+  return length;
+}
 
 /** Build a draft plan. Only the sections listed in `modules` are read and planned. */
 export const aiSetupPreviewSchema = z
@@ -42,13 +109,11 @@ export const aiSetupPreviewSchema = z
       })
       .default({ tasks: '', habits: '', nutrition: '', notes: '' }),
     nutrition: nutritionNumbers,
+    answers,
   })
   .superRefine((value, ctx) => {
     const picked = new Set(value.modules);
-    const length = AI_SETUP_MODULES.filter((module) => picked.has(module)).reduce(
-      (sum, module) => sum + value.texts[module].length,
-      0,
-    );
+    const length = aiSetupWrittenLength(value);
     const numbers = picked.has('nutrition')
       ? Object.values(value.nutrition ?? {}).some((item) => item !== null && item !== undefined)
       : false;
@@ -72,6 +137,8 @@ export const aiSetupHabitSchema = z.object({
   title: z.string().trim().min(1).max(70),
   timesPerWeek: z.coerce.number().int().min(1).max(7),
   time: clockTime.nullable().optional().default(null),
+  /** Minutes per time, used only if the person turns the habit into a task. */
+  minutes: z.coerce.number().int().min(1).max(1440).nullable().optional().default(null),
 });
 
 /** A task rule: every day, on weekdays, or on exact dates. Expanded into daily tasks on save. */
@@ -100,6 +167,12 @@ export const aiSetupNutritionSchema = z.object({
   stepsGoal: z.coerce.number().int().min(1000).max(100000).nullable().default(null),
   weightGoalKg: z.coerce.number().min(20).max(400).nullable().default(null),
   currentWeightKg: z.coerce.number().min(20).max(400).nullable().default(null),
+  /** "Lose 5 kg" = -5: turned into a target once the current weight is known. */
+  weightChangeKg: z.coerce.number().min(-150).max(150).nullable().default(null),
+  bodySex: bodySexSchema.nullable().default(null),
+  bodyAge: z.coerce.number().int().min(10).max(120).nullable().default(null),
+  bodyHeightCm: z.coerce.number().int().min(80).max(250).nullable().default(null),
+  bodyActivity: bodyActivitySchema.nullable().default(null),
 });
 
 export const aiSetupNoteSchema = z.object({

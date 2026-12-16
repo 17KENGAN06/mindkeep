@@ -1,5 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { ListChecks, NotebookPen, Repeat, Trash2, Utensils, X, type LucideIcon } from 'lucide-react';
+import {
+  ArrowRightLeft,
+  Lightbulb,
+  ListChecks,
+  NotebookPen,
+  Repeat,
+  Trash2,
+  Utensils,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { AppLanguage } from '@/i18n';
 import type {
@@ -13,8 +23,12 @@ import type {
 import { formatDayMonth, weekdayShort } from '@/utils/date';
 import {
   daysOf,
+  habitToTask,
   isoWeekday,
   nutritionOutOfRange,
+  planCalories,
+  roundKg,
+  type NutritionNumberKey,
   savedModules,
   taskOccurrences,
 } from '@/features/aiSetup/aiSetupPlan';
@@ -81,17 +95,48 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
     onChange({ ...draft, tasks: draft.tasks.map((item, i) => (i === index ? { ...item, ...change } : item)) });
   const setNote = (index: number, change: Partial<AiSetupNote>) =>
     onChange({ ...draft, notes: draft.notes.map((item, i) => (i === index ? { ...item, ...change } : item)) });
-  const setNutrition = (key: keyof AiSetupNutrition, raw: string) => {
-    const value = raw.trim() === '' ? null : Number(raw.replace(',', '.'));
-    const base: AiSetupNutrition = draft.nutrition ?? {
+  const setNutrition = (key: NutritionNumberKey, raw: string) => {
+    const parsed = raw.trim() === '' ? null : Number(raw.replace(',', '.'));
+    const value = parsed !== null && Number.isFinite(parsed) ? parsed : null;
+    const base: AiSetupNutrition = {
       calorieGoal: null,
       waterGoal: null,
       stepsGoal: null,
       weightGoalKg: null,
       currentWeightKg: null,
+      weightChangeKg: null,
+      bodySex: null,
+      bodyAge: null,
+      bodyHeightCm: null,
+      bodyActivity: null,
+      ...draft.nutrition,
     };
-    onChange({ ...draft, nutrition: { ...base, [key]: value !== null && Number.isFinite(value) ? value : null } });
+    const next = { ...base, [key]: value };
+    // "Lose 5 kg": the target follows the weight typed now, until the target is edited by hand.
+    const change = base.weightChangeKg;
+    if (key === 'currentWeightKg' && change !== null && change !== undefined) {
+      const derived = (weight: number | null) => (weight === null ? null : roundKg(weight + change));
+      if (base.weightGoalKg === null || base.weightGoalKg === derived(base.currentWeightKg)) {
+        next.weightGoalKg = derived(value);
+      }
+    }
+    // Calories follow weight and target while they are the computed value (never a typed one).
+    if (key !== 'calorieGoal' && (base.calorieGoal === null || base.calorieGoal === planCalories(base))) {
+      next.calorieGoal = planCalories(next) ?? base.calorieGoal;
+    }
+    onChange({ ...draft, nutrition: next });
   };
+  const habitAsTask = (index: number) =>
+    onChange({
+      ...draft,
+      habits: draft.habits.filter((_, i) => i !== index),
+      tasks: [...draft.tasks, habitToTask(draft.habits[index]!)],
+    });
+  const allHabitsAsTasks = () =>
+    onChange({ ...draft, habits: [], tasks: [...draft.tasks, ...draft.habits.map(habitToTask)] });
+  const nutrition = draft.nutrition;
+  const weightChange = nutrition?.weightChangeKg ?? null;
+  const weightKnown = nutrition?.currentWeightKg ?? draft.lastWeightKg ?? null;
 
   const totalTasks = draft.tasks.reduce((sum, task) => sum + taskOccurrences(task, draft.from, draft.to), 0);
   const inPlan = savedModules(draft);
@@ -101,6 +146,21 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
     <div className="space-y-6">
       {draft.habits.length > 0 ? (
         <Group Icon={Repeat} title={t('aiSetup.sections.habits.label')} count={draft.habits.length}>
+          {draft.habitsSuggested ? (
+            <div className="flex flex-wrap items-start gap-2 rounded-xl bg-brand-500/[0.07] p-3 text-xs text-ink ring-1 ring-brand-500/25">
+              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+              <p className="min-w-0 flex-1">{t('aiSetup.review.habitsSuggested')}</p>
+              <button
+                type="button"
+                className="rounded-full bg-panel px-3 py-1 font-semibold text-ink ring-1 ring-line transition hover:ring-brand-400"
+                onClick={allHabitsAsTasks}
+              >
+                {t('aiSetup.review.allAsTasks')}
+              </button>
+            </div>
+          ) : (
+            <p className="-mt-1 text-xs text-muted">{t('aiSetup.review.habitsHint')}</p>
+          )}
           <ul className="space-y-2">
             {draft.habits.map((habit, index) => (
               <li
@@ -133,6 +193,15 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                   value={habit.time ?? ''}
                   onChange={(event) => setHabit(index, { time: event.target.value || null })}
                 />
+                <button
+                  type="button"
+                  aria-label={t('aiSetup.review.asTask')}
+                  title={t('aiSetup.review.asTask')}
+                  className="shrink-0 rounded-full p-2 text-muted transition hover:bg-brand-500/10 hover:text-ink"
+                  onClick={() => habitAsTask(index)}
+                >
+                  <ArrowRightLeft className="h-4 w-4" aria-hidden />
+                </button>
                 <RemoveButton
                   label={t('aiSetup.review.remove')}
                   onClick={() => onChange({ ...draft, habits: draft.habits.filter((_, i) => i !== index) })}
@@ -314,6 +383,28 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                 </label>
               ))}
             </div>
+            {weightChange !== null && nutrition?.weightGoalKg === null ? (
+              <p className="mt-2 rounded-lg bg-brand-500/[0.07] px-2.5 py-1.5 text-xs text-ink">
+                {t('aiSetup.review.weightChangeHint', {
+                  change: `${weightChange > 0 ? '+' : '−'}${Math.abs(weightChange)}`,
+                })}
+              </p>
+            ) : null}
+            {weightChange !== null && nutrition?.weightGoalKg !== null && weightKnown !== null ? (
+              <p className="mt-2 text-xs text-muted">
+                {t('aiSetup.review.weightChangeDone', {
+                  change: `${weightChange > 0 ? '+' : '−'}${Math.abs(weightChange)}`,
+                  from: weightKnown,
+                })}
+              </p>
+            ) : null}
+            {nutrition && nutrition.calorieGoal === null ? (
+              <p className="mt-2 text-xs text-muted">
+                {nutrition.bodySex && nutrition.bodyAge && nutrition.bodyHeightCm && nutrition.bodyActivity
+                  ? t('aiSetup.review.caloriesNeedWeight')
+                  : t('aiSetup.review.caloriesHint')}
+              </p>
+            ) : null}
             <div className="mt-2 flex items-center justify-between gap-2">
               <p className={`text-xs ${nutritionOutOfRange(draft.nutrition) ? 'text-red-500' : 'text-muted'}`}>
                 {nutritionOutOfRange(draft.nutrition)

@@ -35,6 +35,19 @@ import type {
 import { AiSetupReview } from '@/features/aiSetup/AiSetupReview';
 import { planIsEmpty, savedModules } from '@/features/aiSetup/aiSetupPlan';
 import { useSpeechInput } from '@/features/aiSetup/useSpeechInput';
+import { AiSetupQuestions } from '@/features/aiSetup/AiSetupQuestions';
+import {
+  AI_SETUP_FIELD_MAX,
+  AI_SETUP_TEXT_MAX,
+  AI_SETUP_TEXT_MIN,
+  EMPTY_ANSWERS,
+  answersLength,
+  answersPayload,
+  bodyPayload,
+  type AnswersState,
+} from '@/features/aiSetup/aiSetupAnswers';
+import { useNutritionSettings } from '@/features/nutrition/useNutrition';
+import { useAccountToday } from '@/features/time/useAccountToday';
 
 const AI_SETUP_SECTIONS: { module: AiSetupModule; Icon: LucideIcon }[] = [
   { module: 'tasks', Icon: ListChecks },
@@ -43,14 +56,14 @@ const AI_SETUP_SECTIONS: { module: AiSetupModule; Icon: LucideIcon }[] = [
   { module: 'notes', Icon: NotebookPen },
 ];
 
-const FIELD_MAX = 1500;
-const TEXT_MIN = 10;
-const TEXT_MAX = 4000;
+const FIELD_MAX = AI_SETUP_FIELD_MAX;
+const TEXT_MIN = AI_SETUP_TEXT_MIN;
+const TEXT_MAX = AI_SETUP_TEXT_MAX;
 
 type Texts = Record<AiSetupModule, string>;
 const EMPTY_TEXTS: Texts = { tasks: '', habits: '', nutrition: '', notes: '' };
 
-type NumberField = keyof Required<AiSetupNutritionNumbers>;
+type NumberField = 'currentWeightKg' | 'weightGoalKg' | 'calorieGoal' | 'stepsGoal' | 'waterGoal';
 const NUMBER_FIELDS: { key: NumberField; min: number; max: number; step: number }[] = [
   { key: 'currentWeightKg', min: 20, max: 400, step: 0.1 },
   { key: 'weightGoalKg', min: 20, max: 400, step: 0.1 },
@@ -63,6 +76,8 @@ type AiSetupDialogProps = {
   open: boolean;
   focus?: AiSetupModule;
   initialPeriod?: AiSetupPeriod;
+  /** Right after sign-up: full screen, as step 2 of the onboarding quiz. */
+  welcome?: boolean;
   onClose: () => void;
   /** Called after Approve saved the plan. */
   onSaved: (result: AiSetupApplyResult, modules: AiSetupModule[]) => void;
@@ -101,11 +116,12 @@ function defaultModules(
   return focus && !picked.includes(focus) ? [...picked, focus] : picked;
 }
 
-export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: AiSetupDialogProps) {
+export function AiSetupDialog({ open, focus, initialPeriod, welcome = false, onClose, onSaved }: AiSetupDialogProps) {
   const { t, i18n } = useTranslation();
   const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const { today } = useAccountToday();
 
   const [period, setPeriod] = useState<AiSetupPeriod>(initialPeriod ?? 'week');
   const [modules, setModules] = useState<AiSetupModule[]>(() => defaultModules(user, focus));
@@ -117,6 +133,8 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
     stepsGoal: '',
     waterGoal: '',
   });
+  const [answers, setAnswers] = useState<AnswersState>(EMPTY_ANSWERS);
+  const [bodyFilled, setBodyFilled] = useState(false);
   const [draft, setDraft] = useState<AiSetupDraft | null>(null);
   const [enable, setEnable] = useState<AiSetupModule[]>([]);
   const [building, setBuilding] = useState(false);
@@ -135,11 +153,29 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
       setPeriod(initialPeriod ?? 'week');
       setModules(defaultModules(user, focus));
       setTexts(EMPTY_TEXTS);
+      setAnswers(EMPTY_ANSWERS);
+      setBodyFilled(false);
       setNumbers({ currentWeightKg: '', weightGoalKg: '', calorieGoal: '', stepsGoal: '', waterGoal: '' });
       setDraft(null);
       setEnable([]);
       setError(null);
     }
+  }
+
+  // The body profile saved for the calorie calculator fills the nutrition questions once.
+  const settings = useNutritionSettings(open && modules.includes('nutrition'));
+  if (open && !bodyFilled && settings.data) {
+    setBodyFilled(true);
+    const saved = settings.data.settings;
+    setAnswers((current) => ({
+      ...current,
+      body: {
+        bodySex: current.body.bodySex || saved.bodySex || '',
+        bodyAge: current.body.bodyAge || (saved.bodyAge ? String(saved.bodyAge) : ''),
+        bodyHeightCm: current.body.bodyHeightCm || (saved.bodyHeightCm ? String(saved.bodyHeightCm) : ''),
+        bodyActivity: current.body.bodyActivity || saved.bodyActivity || '',
+      },
+    }));
   }
 
   const speechAbort = speech.abort;
@@ -172,7 +208,8 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
 
   if (!open) return null;
 
-  const pickedTextLength = modules.reduce((sum, module) => sum + texts[module].trim().length, 0);
+  const pickedTextLength =
+    modules.reduce((sum, module) => sum + texts[module].trim().length, 0) + answersLength(answers, modules);
   const typedNumbers: AiSetupNutritionNumbers = {};
   if (modules.includes('nutrition')) {
     for (const field of NUMBER_FIELDS) {
@@ -182,7 +219,14 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
       }
     }
   }
+  // Only goal numbers count as "something to plan"; the body profile alone is not a plan.
   const hasNumbers = Object.keys(typedNumbers).length > 0;
+  if (modules.includes('nutrition')) {
+    for (const [key, value] of Object.entries(bodyPayload(answers))) {
+      if (value !== null) Object.assign(typedNumbers, { [key]: value });
+    }
+  }
+  const sendNumbers = Object.keys(typedNumbers).length > 0;
   const canBuild =
     modules.length > 0 && (pickedTextLength >= TEXT_MIN || hasNumbers) && pickedTextLength <= TEXT_MAX;
 
@@ -222,7 +266,8 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
           (all, module) => ({ ...all, [module]: texts[module].trim() }),
           { ...EMPTY_TEXTS },
         ),
-        nutrition: hasNumbers ? typedNumbers : undefined,
+        nutrition: sendNumbers ? typedNumbers : undefined,
+        answers: answersPayload(answers, modules),
       });
       setDraft(result);
       setEnable(result.modulesToEnable);
@@ -265,29 +310,42 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
         from: formatDayMonth(draft.from, language),
         to: formatDayMonth(draft.to, language),
       })}`
-    : period === 'week'
-      ? t('aiSetup.titleWeek')
-      : t('aiSetup.titleMonth');
+    : welcome
+      ? t('aiSetup.welcome.title')
+      : period === 'week'
+        ? t('aiSetup.titleWeek')
+        : t('aiSetup.titleMonth');
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
+    <div
+      className={`fixed inset-0 z-[90] flex justify-center overscroll-none ${
+        welcome
+          ? 'bg-surface md:items-center md:bg-ink/55 md:p-6 md:backdrop-blur-sm'
+          : 'items-end bg-ink/40 p-4 sm:items-center'
+      }`}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="ai-setup-title"
-        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-panel shadow-lg ring-1 ring-line"
+        className={`flex w-full flex-col overflow-hidden bg-panel ${
+          welcome
+            ? 'h-dvh md:h-auto md:max-h-[94dvh] md:max-w-4xl md:rounded-[2rem] md:border md:border-line md:shadow-[0_28px_80px_rgba(0,0,0,0.28)]'
+            : 'max-h-[92vh] max-w-3xl rounded-3xl shadow-lg ring-1 ring-line'
+        }`}
       >
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line/60 px-5 pt-5 pb-4 sm:px-6">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-2.5 py-1 text-xs font-semibold text-brand-600 dark:text-brand-300">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
               {t('aiSetup.badge')}
+              {welcome ? <span className="font-normal opacity-80">· {t('aiSetup.welcome.step')}</span> : null}
             </p>
             <h2 id="ai-setup-title" className="mt-2 text-xl font-semibold text-ink">
               {title}
             </h2>
             <p className="mt-1 text-sm text-muted">
-              {draft ? t('aiSetup.review.hint') : t('aiSetup.hint')}
+              {draft ? t('aiSetup.review.hint') : welcome ? t('aiSetup.welcome.hint') : t('aiSetup.hint')}
             </p>
           </div>
           <button
@@ -385,7 +443,43 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
                       {t(`aiSetup.sections.${module}.label`)}
                     </label>
                     <p className="mt-1 text-xs text-muted">{t(`aiSetup.sections.${module}.help`)}</p>
-                    <div className="relative mt-2">
+                    <div className="mt-3">
+                      <AiSetupQuestions
+                        module={module}
+                        answers={answers}
+                        onChange={setAnswers}
+                        language={language}
+                        today={today}
+                      />
+                    </div>
+                    {module === 'nutrition' ? (
+                      <p className="mt-3 text-xs font-semibold text-ink">{t('aiSetup.questions.nutrition.goals')}</p>
+                    ) : null}
+                    {module === 'nutrition' ? (
+                      <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-5">
+                        {NUMBER_FIELDS.map((field) => (
+                          <label key={field.key} className="block min-w-0 space-y-1">
+                            <span className="block truncate text-xs text-muted">
+                              {t(`aiSetup.numbers.${field.key}`)}
+                            </span>
+                            <input
+                              type="number"
+                              inputMode="decimal"
+                              min={field.min}
+                              max={field.max}
+                              step={field.step}
+                              value={numbers[field.key]}
+                              onChange={(event) =>
+                                setNumbers((current) => ({ ...current, [field.key]: event.target.value }))
+                              }
+                              className="w-full rounded-lg border border-line bg-panel px-2.5 py-1.5 text-sm text-ink tabular-nums outline-none focus:border-brand-400"
+                            />
+                          </label>
+                        ))}
+                      </div>
+                    ) : null}
+                    <p className="mt-3 text-xs font-semibold text-ink">{t('aiSetup.moreText')}</p>
+                    <div className="relative mt-1">
                       <textarea
                         id={fieldId}
                         ref={(node) => {
@@ -401,7 +495,7 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
                           }
                         }}
                         placeholder={t(`aiSetup.sections.${module}.placeholder`)}
-                        className="min-h-24 w-full rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
+                        className="min-h-20 w-full rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
                       />
                       {speech.supported ? (
                         <button
@@ -437,29 +531,6 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
                             <Plus className="h-3 w-3 text-brand-500" aria-hidden />
                             {example}
                           </button>
-                        ))}
-                      </div>
-                    ) : null}
-                    {module === 'nutrition' ? (
-                      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
-                        {NUMBER_FIELDS.map((field) => (
-                          <label key={field.key} className="block min-w-0 space-y-1">
-                            <span className="block truncate text-xs text-muted">
-                              {t(`aiSetup.numbers.${field.key}`)}
-                            </span>
-                            <input
-                              type="number"
-                              inputMode="decimal"
-                              min={field.min}
-                              max={field.max}
-                              step={field.step}
-                              value={numbers[field.key]}
-                              onChange={(event) =>
-                                setNumbers((current) => ({ ...current, [field.key]: event.target.value }))
-                              }
-                              className="w-full rounded-lg border border-line bg-panel px-2.5 py-1.5 text-sm text-ink tabular-nums outline-none focus:border-brand-400"
-                            />
-                          </label>
                         ))}
                       </div>
                     ) : null}
@@ -501,7 +572,7 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
                 {t('aiSetup.counter', { count: pickedTextLength, max: TEXT_MAX })}
               </span>
               <Button type="button" variant="secondary" onClick={onClose} disabled={busy}>
-                {t('common.cancel')}
+                {welcome ? t('aiSetup.welcome.skip') : t('common.cancel')}
               </Button>
               <Button type="button" isLoading={building} disabled={!canBuild} onClick={() => void onBuild()}>
                 <Sparkles className="h-4 w-4" aria-hidden />

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { useSearchParams } from 'react-router-dom';
 import {
   AI_SETUP_QUERY,
+  AI_SETUP_WELCOME,
   AiSetupContext,
   type AiSetupOpenOptions,
 } from '@/features/aiSetup/aiSetupContext';
@@ -20,8 +21,10 @@ export function AiSetupHost({ children }: { children: ReactNode }) {
 
   // Open once from the URL (adjusted during render), then drop the parameter so a reload
   // does not reopen it.
-  const fromUrl = Boolean(searchParams.get(AI_SETUP_QUERY));
-  if (fromUrl && !options) setOptions({});
+  const fromUrl = searchParams.get(AI_SETUP_QUERY);
+  if (fromUrl && !options) {
+    setOptions(fromUrl === AI_SETUP_WELCOME ? { welcome: true, period: 'month' } : {});
+  }
   useEffect(() => {
     if (!fromUrl) return;
     const next = new URLSearchParams(searchParams);
@@ -43,6 +46,7 @@ export function AiSetupHost({ children }: { children: ReactNode }) {
         open={options !== null}
         focus={options?.focus}
         initialPeriod={options?.period}
+        welcome={options?.welcome}
         onClose={close}
         onSaved={(result, modules) => {
           setOptions(null);

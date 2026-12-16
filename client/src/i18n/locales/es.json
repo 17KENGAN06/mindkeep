@@ -2818,7 +2818,7 @@
     "close": "Cerrar",
     "titleWeek": "¿Qué quieres esta semana?",
     "titleMonth": "¿Qué quieres este mes?",
-    "hint": "Escribe con tus palabras, un campo por sección. La IA lo convierte en hábitos, tareas, objetivos y notas, y tú lo revisas todo antes de guardar.",
+    "hint": "Responde unas preguntas cortas por sección y añade lo demás con tus palabras. La IA lo convierte en hábitos, tareas, metas y notas, y tú lo revisas todo antes de guardar.",
     "periods": {
       "week": "Esta semana",
       "month": "Este mes"
@@ -2913,7 +2913,15 @@
       "enableTitle": "Algunas de estas secciones están desactivadas para ti:",
       "enableModule": "Activar «{{section}}»",
       "edit": "Editar",
-      "approve": "Aprobar"
+      "approve": "Aprobar",
+      "habitsHint": "Márcalos cada día que los hagas; la racha crece.",
+      "habitsSuggested": "Parecen hábitos, así que irán a Hábitos y esa sección se activará. ¿Prefieres dejarlos como tareas en tus días?",
+      "allAsTasks": "Dejar todo como tareas",
+      "asTask": "Convertir en tarea",
+      "weightChangeHint": "Meta: {{change}} kg. Escribe tu peso actual y el objetivo se calcula.",
+      "weightChangeDone": "Objetivo: {{change}} kg desde {{from}} kg.",
+      "caloriesHint": "Aún no hay meta de calorías: indica en las preguntas sexo, edad, altura, actividad y peso y se calculará.",
+      "caloriesNeedWeight": "Escribe tu peso actual y la meta de calorías se calcula con tu perfil."
     },
     "errors": {
       "tooShort": "Escribe un poco más: al menos 10 caracteres en las secciones elegidas.",
@@ -2928,7 +2936,16 @@
     },
     "card": {
       "title": "Configura tu semana con IA",
-      "text": "Describe lo que quieres y la IA crea hábitos, tareas, objetivos de nutrición y notas."
+      "text": "Describe lo que quieres y la IA crea hábitos, tareas, objetivos de nutrición y notas.",
+      "heroTitle": "Prepara tu mes con IA en 2 minutos",
+      "heroText": "Cuéntale qué quieres: la IA prepara tareas, hábitos, metas de nutrición y notas. Nada se guarda hasta que lo apruebes.",
+      "steps": {
+        "describe": "Responde unas preguntas",
+        "check": "Revisa el plan",
+        "tour": "Haz un breve recorrido"
+      },
+      "month": "Planificar mi mes",
+      "week": "Solo esta semana"
     },
     "tour": {
       "badge": "Recorrido rápido · {{step}}/{{total}}",
@@ -2940,37 +2957,118 @@
       "skip": "Saltar",
       "next": "Siguiente",
       "done": "Entendido",
+      "back": "Atrás",
+      "spots": {
+        "tasks": {
+          "day": {
+            "title": "Tus tareas del día",
+            "text": "Cada tarea del plan está en su día. Márcala al terminarla; las largas se pueden dividir en partes."
+          },
+          "views": {
+            "title": "Día, semana o mes",
+            "text": "Cambia la vista aquí para ver toda la semana o el mes y moverte entre días."
+          }
+        },
+        "habits": {
+          "grid": {
+            "title": "Marca tus hábitos",
+            "text": "Cada tarjeta es un hábito. Toca un día para marcarlo; la cuadrícula del mes muestra tu racha."
+          },
+          "add": {
+            "title": "Añade más",
+            "text": "Escribe aquí un hábito nuevo cuando quieras. Renombra o borra los que no necesites."
+          }
+        },
+        "nutrition": {
+          "calories": {
+            "title": "Calorías y comidas",
+            "text": "Aquí está tu meta del día. Añade comidas a mano o escanea una foto; la barra muestra lo que queda."
+          },
+          "water": {
+            "title": "Agua y pasos",
+            "text": "Toca para añadir un vaso de agua y escribe tus pasos; ambos cuentan para tus metas del día."
+          },
+          "weight": {
+            "title": "Peso",
+            "text": "Apunta tu peso de vez en cuando: el gráfico muestra cómo avanzas hacia el objetivo."
+          }
+        },
+        "notes": {
+          "list": {
+            "title": "Tus notas",
+            "text": "Aquí están las notas del plan. Búscalas u ordénalas en carpetas."
+          },
+          "add": {
+            "title": "Nota nueva",
+            "text": "Desde aquí escribes una idea rápida o una nota más larga."
+          }
+        },
+        "again": {
+          "title": "La configuración IA siempre está aquí",
+          "text": "Planifica la próxima semana o mes, o añade más, cuando quieras."
+        }
+      }
+    },
+    "menu": "Configuración IA",
+    "moreText": "¿Algo más? Con tus palabras (opcional)",
+    "welcome": {
+      "step": "paso 2 de 2",
+      "title": "Vamos a preparar tu mes",
+      "hint": "Responde unas preguntas de las secciones elegidas. La IA prepara un plan, tú lo revisas y un breve recorrido te muestra dónde está cada cosa.",
+      "skip": "Saltar, lo haré yo"
+    },
+    "questions": {
       "tasks": {
-        "title": "Aquí están tus tareas",
-        "points": [
-          "Cada tarea está en su día: márcala cuando esté hecha.",
-          "Arriba cambias entre vista de día, semana y mes.",
-          "Vuelve a abrir la configuración con IA cuando quieras para añadir más."
-        ]
+        "goal": "Meta principal de este periodo",
+        "goalHint": "Algo con resultado: un examen, un curso, un proyecto.",
+        "goalPlaceholder": "Aprobar el examen de inglés B2",
+        "deadline": "Fecha límite",
+        "minutes": "Tiempo para tareas al día",
+        "minutesAny": "No lo sé",
+        "minutesValue": "{{count}} min",
+        "hoursValue": "{{hours}} h",
+        "days": "Días que te van bien",
+        "daysHint": "Las tareas sin día fijo irán a estos días. Vacío = cualquier día."
       },
       "habits": {
-        "title": "Aquí están tus hábitos",
-        "points": [
-          "Marca un hábito cada día que lo cumplas.",
-          "La cuadrícula del mes muestra cómo vas.",
-          "Cambia el nombre o elimina hábitos cuando quieras."
+        "list": "¿Qué quieres hacer con regularidad?",
+        "name": "Hábito",
+        "namePlaceholder": "Deporte",
+        "often": "Con qué frecuencia",
+        "time": "Hora (opcional)",
+        "add": "Añadir hábito",
+        "hint": "Los hábitos se marcan cada día y hacen crecer tu racha. Deporte, lectura, palabras diarias, sueño: todo va aquí.",
+        "suggestions": [
+          {
+            "title": "Deporte",
+            "times": 3
+          },
+          {
+            "title": "Leer 20 minutos",
+            "times": 7
+          },
+          {
+            "title": "Aprender 10 palabras",
+            "times": 7
+          },
+          {
+            "title": "Dormir antes de las 23:00",
+            "times": 7
+          }
         ]
       },
       "nutrition": {
-        "title": "Tus objetivos de nutrición están listos",
-        "points": [
-          "Tus objetivos de calorías, pasos, agua y peso están guardados.",
-          "Registra comidas, agua y pasos durante el día.",
-          "Añade tu peso de vez en cuando para ver la tendencia."
-        ]
+        "body": "Sobre ti (para la meta de calorías)",
+        "age": "Edad",
+        "height": "Altura, cm",
+        "bodyHint": "Con sexo, edad, altura, actividad y tu peso actual, las calorías se calculan solas con la misma fórmula que la calculadora de Nutrición.",
+        "goals": "Metas (rellena solo lo que sepas)"
       },
       "notes": {
-        "title": "Aquí están tus notas",
-        "points": [
-          "Las notas de tu plan están guardadas aquí.",
-          "Ordénalas en carpetas o añade pensamientos rápidos.",
-          "Abre una nota para editarla."
-        ]
+        "why": "¿Por qué es importante para ti?",
+        "whyPlaceholder": "Quiero mudarme al extranjero el año que viene",
+        "obstacles": "¿Qué te frenó antes?",
+        "obstaclesPlaceholder": "Las tardes se me van en el móvil"
       }
     }
   }

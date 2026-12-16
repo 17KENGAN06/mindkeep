@@ -137,7 +137,7 @@ export function RhythmPage() {
         ))}
       </section>
 
-      <form className="w-full min-w-0 max-w-3xl" onSubmit={(event) => void onAdd(event)}>
+      <form data-tour-id="habits-add" className="w-full min-w-0 max-w-3xl" onSubmit={(event) => void onAdd(event)}>
         <Input
           label={t('rhythm.addLabel')}
           value={title}
@@ -163,6 +163,7 @@ export function RhythmPage() {
         </section>
       ) : (
         <section
+          data-tour-id="habits-grid"
           className={`grid min-w-0 gap-4 transition-opacity md:grid-cols-2 xl:grid-cols-3 ${
             periodReady ? 'opacity-100' : 'opacity-60'
           }`}

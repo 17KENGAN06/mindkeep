@@ -2818,7 +2818,7 @@
     "close": "Schließen",
     "titleWeek": "Was willst du diese Woche?",
     "titleMonth": "Was willst du diesen Monat?",
-    "hint": "Schreib in deinen eigenen Worten, ein Feld pro Bereich. Die KI macht daraus Gewohnheiten, Aufgaben, Ziele und Notizen, und du prüfst alles vor dem Speichern.",
+    "hint": "Beantworte ein paar kurze Fragen pro Bereich und ergänze den Rest in deinen Worten. Die KI macht daraus Gewohnheiten, Aufgaben, Ziele und Notizen, und du prüfst alles vor dem Speichern.",
     "periods": {
       "week": "Diese Woche",
       "month": "Diesen Monat"
@@ -2913,7 +2913,15 @@
       "enableTitle": "Einige dieser Bereiche sind bei dir ausgeschaltet:",
       "enableModule": "„{{section}}“ einschalten",
       "edit": "Bearbeiten",
-      "approve": "Bestätigen"
+      "approve": "Bestätigen",
+      "habitsHint": "Hake sie an jedem Tag ab, an dem du sie machst; die Serie wächst.",
+      "habitsSuggested": "Das sieht nach Gewohnheiten aus, deshalb kommen sie zu Gewohnheiten, und dieser Bereich wird eingeschaltet. Lieber als Aufgaben an deinen Tagen?",
+      "allAsTasks": "Alle als Aufgaben behalten",
+      "asTask": "Als Aufgabe",
+      "weightChangeHint": "Ziel: {{change}} kg. Gib dein aktuelles Gewicht ein, dann wird das Zielgewicht berechnet.",
+      "weightChangeDone": "Zielgewicht: {{change}} kg von {{from}} kg.",
+      "caloriesHint": "Noch kein Kalorienziel: Gib bei den Fragen Geschlecht, Alter, Größe, Aktivität und Gewicht an, dann wird es berechnet.",
+      "caloriesNeedWeight": "Gib dein aktuelles Gewicht ein, dann wird das Kalorienziel aus deinem Profil berechnet."
     },
     "errors": {
       "tooShort": "Schreib etwas mehr: mindestens 10 Zeichen in den gewählten Bereichen.",
@@ -2928,7 +2936,16 @@
     },
     "card": {
       "title": "Richte deine Woche mit KI ein",
-      "text": "Beschreib, was du willst, und die KI macht daraus Gewohnheiten, Aufgaben, Ernährungsziele und Notizen."
+      "text": "Beschreib, was du willst, und die KI macht daraus Gewohnheiten, Aufgaben, Ernährungsziele und Notizen.",
+      "heroTitle": "Richte deinen Monat in 2 Minuten mit KI ein",
+      "heroText": "Sag, was du willst: Die KI entwirft Aufgaben, Gewohnheiten, Ernährungsziele und Notizen. Gespeichert wird erst, wenn du zustimmst.",
+      "steps": {
+        "describe": "Ein paar Fragen beantworten",
+        "check": "Plan prüfen",
+        "tour": "Kurze Tour machen"
+      },
+      "month": "Meinen Monat planen",
+      "week": "Nur diese Woche"
     },
     "tour": {
       "badge": "Kurze Tour · {{step}}/{{total}}",
@@ -2940,37 +2957,118 @@
       "skip": "Überspringen",
       "next": "Weiter",
       "done": "Verstanden",
+      "back": "Zurück",
+      "spots": {
+        "tasks": {
+          "day": {
+            "title": "Deine Aufgaben für den Tag",
+            "text": "Jede Aufgabe aus dem Plan steht an ihrem Tag. Hake sie ab, wenn sie erledigt ist; lange lassen sich in Teile aufteilen."
+          },
+          "views": {
+            "title": "Tag, Woche oder Monat",
+            "text": "Wechsle hier die Ansicht, um die ganze Woche oder den Monat zu sehen und zwischen Tagen zu springen."
+          }
+        },
+        "habits": {
+          "grid": {
+            "title": "Gewohnheiten abhaken",
+            "text": "Jede Karte ist eine Gewohnheit. Tippe auf einen Tag, um ihn abzuhaken; das Monatsraster zeigt deine Serie."
+          },
+          "add": {
+            "title": "Weitere hinzufügen",
+            "text": "Trage hier jederzeit eine neue Gewohnheit ein. Unnötige kannst du umbenennen oder löschen."
+          }
+        },
+        "nutrition": {
+          "calories": {
+            "title": "Kalorien und Mahlzeiten",
+            "text": "Hier ist dein Tagesziel. Füge Mahlzeiten von Hand hinzu oder scanne ein Foto; der Balken zeigt, was übrig ist."
+          },
+          "water": {
+            "title": "Wasser und Schritte",
+            "text": "Tippe, um ein Glas Wasser hinzuzufügen, und trage deine Schritte ein; beides zählt für deine Tagesziele."
+          },
+          "weight": {
+            "title": "Gewicht",
+            "text": "Trag ab und zu dein Gewicht ein: Das Diagramm zeigt den Weg zu deinem Ziel."
+          }
+        },
+        "notes": {
+          "list": {
+            "title": "Deine Notizen",
+            "text": "Hier sind die Notizen aus dem Plan. Durchsuche sie oder sortiere sie in Ordner."
+          },
+          "add": {
+            "title": "Neue Notiz",
+            "text": "Von hier schreibst du einen schnellen Gedanken oder eine längere Notiz."
+          }
+        },
+        "again": {
+          "title": "Die KI-Einrichtung ist immer hier",
+          "text": "Plane die nächste Woche oder den nächsten Monat oder ergänze etwas, wann immer du willst."
+        }
+      }
+    },
+    "menu": "KI-Einrichtung",
+    "moreText": "Sonst noch etwas? In deinen Worten (optional)",
+    "welcome": {
+      "step": "Schritt 2 von 2",
+      "title": "Lass uns deinen Monat einrichten",
+      "hint": "Beantworte ein paar Fragen zu den gewählten Bereichen. Die KI erstellt einen Plan, du prüfst ihn, und eine kurze Tour zeigt, wo alles ist.",
+      "skip": "Überspringen, ich mache es selbst"
+    },
+    "questions": {
       "tasks": {
-        "title": "Hier sind deine Aufgaben",
-        "points": [
-          "Jede Aufgabe steht an ihrem Tag: hak sie ab, wenn sie erledigt ist.",
-          "Oben wechselst du zwischen Tag, Woche und Monat.",
-          "Öffne die KI-Einrichtung jederzeit wieder, um mehr hinzuzufügen."
-        ]
+        "goal": "Hauptziel für diesen Zeitraum",
+        "goalHint": "Etwas mit Ergebnis: eine Prüfung, ein Kurs, ein Projekt.",
+        "goalPlaceholder": "Die B2-Englischprüfung bestehen",
+        "deadline": "Frist",
+        "minutes": "Zeit für Aufgaben pro Tag",
+        "minutesAny": "Weiß nicht",
+        "minutesValue": "{{count}} Min.",
+        "hoursValue": "{{hours}} Std.",
+        "days": "Passende Tage",
+        "daysHint": "Aufgaben ohne festen Tag kommen auf diese Tage. Leer lassen für jeden Tag."
       },
       "habits": {
-        "title": "Hier sind deine Gewohnheiten",
-        "points": [
-          "Hak eine Gewohnheit an jedem Tag ab, an dem du sie geschafft hast.",
-          "Das Monatsraster zeigt, wie es läuft.",
-          "Benenne Gewohnheiten um oder entferne sie, wann du willst."
+        "list": "Was möchtest du regelmäßig tun?",
+        "name": "Gewohnheit",
+        "namePlaceholder": "Sport",
+        "often": "Wie oft",
+        "time": "Uhrzeit (optional)",
+        "add": "Gewohnheit hinzufügen",
+        "hint": "Gewohnheiten hakst du täglich ab, und deine Serie wächst. Sport, Lesen, tägliche Vokabeln, Schlaf: alles gehört hierher.",
+        "suggestions": [
+          {
+            "title": "Sport",
+            "times": 3
+          },
+          {
+            "title": "20 Minuten lesen",
+            "times": 7
+          },
+          {
+            "title": "10 neue Wörter lernen",
+            "times": 7
+          },
+          {
+            "title": "Vor 23:00 schlafen",
+            "times": 7
+          }
         ]
       },
       "nutrition": {
-        "title": "Deine Ernährungsziele stehen",
-        "points": [
-          "Deine Ziele für Kalorien, Schritte, Wasser und Gewicht sind gespeichert.",
-          "Trag tagsüber Mahlzeiten, Wasser und Schritte ein.",
-          "Trag ab und zu dein Gewicht ein, um den Verlauf zu sehen."
-        ]
+        "body": "Über dich (für das Kalorienziel)",
+        "age": "Alter",
+        "height": "Größe, cm",
+        "bodyHint": "Mit Geschlecht, Alter, Größe, Aktivität und deinem aktuellen Gewicht werden die Kalorien für dich berechnet, mit derselben Formel wie im Rechner unter Ernährung.",
+        "goals": "Ziele (nur ausfüllen, was du weißt)"
       },
       "notes": {
-        "title": "Hier sind deine Notizen",
-        "points": [
-          "Die Notizen aus deinem Plan sind hier gespeichert.",
-          "Sortier sie in Ordner oder füg schnelle Gedanken hinzu.",
-          "Öffne eine Notiz, um sie zu bearbeiten."
-        ]
+        "why": "Warum ist dir das wichtig?",
+        "whyPlaceholder": "Ich möchte nächstes Jahr ins Ausland ziehen",
+        "obstacles": "Was kam bisher dazwischen?",
+        "obstaclesPlaceholder": "Die Abende verschwinden im Handy"
       }
     }
   }

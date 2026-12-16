@@ -57,7 +57,7 @@ export function NotesPage() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <section data-tour-id="notes-actions" className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-ink">{t('notes.title')}</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">{t('notes.subtitle')}</p>
@@ -111,7 +111,7 @@ export function NotesPage() {
         </section>
       ) : null}
 
-      <section className="space-y-3 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line">
+      <section data-tour-id="notes-filters" className="space-y-3 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line">
         <NoteFolderBar value={folder} onChange={setFolder} />
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)]">
           <Input

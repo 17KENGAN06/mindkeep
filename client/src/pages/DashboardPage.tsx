@@ -282,6 +282,11 @@ export function DashboardPage() {
   const currencyBuckets = summarizeByCurrency(financeQuery.data?.operations ?? []);
 
   const rhythmHabits = rhythmQuery.data?.habits ?? [];
+  // Nothing planned yet: AI setup is the first thing to see.
+  const freshAccount =
+    (showTasks || showHabits) &&
+    (!showTasks || (tasksQuery.data !== undefined && tasksQuery.data.tasks.length === 0)) &&
+    (!showHabits || (rhythmQuery.data !== undefined && rhythmHabits.length === 0));
   const rhythmToday = rhythmQuery.data?.today ?? today;
   const rhythmDone = rhythmHabits.filter((habit) => habit.checks.includes(rhythmToday)).length;
   const rhythmTotal = rhythmHabits.length;
@@ -403,7 +408,7 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <AiSetupCard />
+      <AiSetupCard hero={freshAccount} />
 
       {/* Desktop: today's tasks and the week on the left, the rest in a side column.
           Phones: one column in the order below (the column wrappers drop out). */}

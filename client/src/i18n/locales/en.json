@@ -2818,7 +2818,7 @@
     "close": "Close",
     "titleWeek": "What do you want this week?",
     "titleMonth": "What do you want this month?",
-    "hint": "Write in your own words, one field per section. AI turns it into habits, tasks, goals and notes, and you check everything before it is saved.",
+    "hint": "Answer a few short questions for each section and add anything else in your own words. AI turns it into habits, tasks, goals and notes, and you check everything before it is saved.",
     "periods": {
       "week": "This week",
       "month": "This month"
@@ -2913,7 +2913,15 @@
       "enableTitle": "Some of these sections are turned off for you:",
       "enableModule": "Turn on “{{section}}”",
       "edit": "Edit",
-      "approve": "Approve"
+      "approve": "Approve",
+      "habitsHint": "Tick them off every day you do them; the streak grows.",
+      "habitsSuggested": "These look like habits, so they go to Habits and that section will be turned on. Prefer them as tasks on your days?",
+      "allAsTasks": "Keep all as tasks",
+      "asTask": "Make it a task",
+      "weightChangeHint": "Goal: {{change}} kg. Type your weight now and the target is counted.",
+      "weightChangeDone": "Target: {{change}} kg from {{from}} kg.",
+      "caloriesHint": "No calorie goal yet: fill in sex, age, height, activity and weight in the questions and it is counted for you.",
+      "caloriesNeedWeight": "Type your weight now and the calorie goal is counted from your profile."
     },
     "errors": {
       "tooShort": "Write a bit more: at least 10 characters in the picked sections.",
@@ -2928,7 +2936,16 @@
     },
     "card": {
       "title": "Set up your week with AI",
-      "text": "Describe what you want, and AI makes habits, tasks, nutrition goals and notes from it."
+      "text": "Describe what you want, and AI makes habits, tasks, nutrition goals and notes from it.",
+      "heroTitle": "Set up your month with AI in 2 minutes",
+      "heroText": "Tell it what you want: AI drafts your tasks, habits, nutrition goals and notes. Nothing is saved until you approve.",
+      "steps": {
+        "describe": "Answer a few questions",
+        "check": "Check the plan",
+        "tour": "Take a short tour"
+      },
+      "month": "Plan my month",
+      "week": "Just this week"
     },
     "tour": {
       "badge": "Quick tour · {{step}}/{{total}}",
@@ -2940,37 +2957,118 @@
       "skip": "Skip",
       "next": "Next",
       "done": "Got it",
+      "back": "Back",
+      "spots": {
+        "tasks": {
+          "day": {
+            "title": "Your tasks for the day",
+            "text": "Each task from the plan sits on its day. Tick it off when it is done; long ones can be split into parts."
+          },
+          "views": {
+            "title": "Day, week or month",
+            "text": "Switch the view here to see the whole week or month and move between days."
+          }
+        },
+        "habits": {
+          "grid": {
+            "title": "Tick your habits",
+            "text": "Each card is a habit. Tap a day to mark it done; the month grid shows your streak."
+          },
+          "add": {
+            "title": "Add more habits",
+            "text": "Type a new habit here any time. Rename or remove the ones you do not need."
+          }
+        },
+        "nutrition": {
+          "calories": {
+            "title": "Calories and meals",
+            "text": "Your daily goal is here. Add meals by hand or scan a photo; the bar shows what is left."
+          },
+          "water": {
+            "title": "Water and steps",
+            "text": "Tap to add a glass of water and enter your steps; both count toward your daily goals."
+          },
+          "weight": {
+            "title": "Weight",
+            "text": "Add your weight now and then: the chart shows the trend toward your target."
+          }
+        },
+        "notes": {
+          "list": {
+            "title": "Your notes",
+            "text": "Notes from the plan are here. Search them or sort them into folders."
+          },
+          "add": {
+            "title": "New note",
+            "text": "Write a quick thought or a longer note from here."
+          }
+        },
+        "again": {
+          "title": "AI setup is always here",
+          "text": "Plan the next week or month, or add more, whenever you like."
+        }
+      }
+    },
+    "menu": "AI setup",
+    "moreText": "Anything else? In your own words (optional)",
+    "welcome": {
+      "step": "step 2 of 2",
+      "title": "Let's set up your month",
+      "hint": "Answer a few questions for the sections you picked. AI drafts a plan, you check it, and a short tour shows where everything lives.",
+      "skip": "Skip, I'll set it up myself"
+    },
+    "questions": {
       "tasks": {
-        "title": "Your tasks are here",
-        "points": [
-          "Each task sits on its day: tick it off when it is done.",
-          "Switch between day, week and month views at the top.",
-          "Open AI setup again any time to add more."
-        ]
+        "goal": "Main goal for this period",
+        "goalHint": "Something with a result: an exam, a course, a project.",
+        "goalPlaceholder": "Pass the B2 English exam",
+        "deadline": "Deadline",
+        "minutes": "Time for tasks a day",
+        "minutesAny": "Not sure",
+        "minutesValue": "{{count}} min",
+        "hoursValue": "{{hours}} h",
+        "days": "Days that suit you",
+        "daysHint": "Tasks without a set day go on these days. Leave empty for any day."
       },
       "habits": {
-        "title": "Your habits are here",
-        "points": [
-          "Tick a habit on each day you did it.",
-          "The month grid shows how it is going.",
-          "Rename or remove habits whenever you like."
+        "list": "What do you want to do regularly?",
+        "name": "Habit",
+        "namePlaceholder": "Workout",
+        "often": "How often",
+        "time": "Time (optional)",
+        "add": "Add a habit",
+        "hint": "Habits are ticked off every day and build a streak. Sport, reading, daily words, sleep: they all belong here.",
+        "suggestions": [
+          {
+            "title": "Workout",
+            "times": 3
+          },
+          {
+            "title": "Read 20 minutes",
+            "times": 7
+          },
+          {
+            "title": "Learn 10 new words",
+            "times": 7
+          },
+          {
+            "title": "Sleep by 23:00",
+            "times": 7
+          }
         ]
       },
       "nutrition": {
-        "title": "Your nutrition goals are set",
-        "points": [
-          "Your calorie, step, water and weight goals are saved.",
-          "Log meals, water and steps during the day.",
-          "Add your weight now and then to see the trend."
-        ]
+        "body": "About you (for the calorie goal)",
+        "age": "Age",
+        "height": "Height, cm",
+        "bodyHint": "With sex, age, height, activity and your weight now, calories are counted for you with the same formula as the calculator in Nutrition.",
+        "goals": "Goals (fill only what you know)"
       },
       "notes": {
-        "title": "Your notes are here",
-        "points": [
-          "The notes from your plan are saved here.",
-          "Sort them into folders or add quick thoughts.",
-          "Open a note to edit it."
-        ]
+        "why": "Why does this matter to you?",
+        "whyPlaceholder": "I want to move abroad next year",
+        "obstacles": "What got in the way before?",
+        "obstaclesPlaceholder": "Evenings disappear into the phone"
       }
     }
   }

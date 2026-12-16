@@ -2818,7 +2818,7 @@
     "close": "Zamknij",
     "titleWeek": "Czego chcesz w tym tygodniu?",
     "titleMonth": "Czego chcesz w tym miesiącu?",
-    "hint": "Napisz własnymi słowami, jedno pole na sekcję. AI zamieni to w nawyki, zadania, cele i notatki, a ty wszystko sprawdzisz przed zapisaniem.",
+    "hint": "Odpowiedz na kilka krótkich pytań w każdej sekcji i dopisz resztę własnymi słowami. AI zamieni to w nawyki, zadania, cele i notatki, a ty sprawdzisz wszystko przed zapisaniem.",
     "periods": {
       "week": "Ten tydzień",
       "month": "Ten miesiąc"
@@ -2913,7 +2913,15 @@
       "enableTitle": "Niektóre z tych sekcji masz wyłączone:",
       "enableModule": "Włącz „{{section}}”",
       "edit": "Edytuj",
-      "approve": "Zatwierdź"
+      "approve": "Zatwierdź",
+      "habitsHint": "Odhaczaj je każdego dnia, gdy je zrobisz; seria rośnie.",
+      "habitsSuggested": "To wygląda na nawyki, więc trafią do Nawyków, a ta sekcja zostanie włączona. Wolisz zostawić je jako zadania w twoje dni?",
+      "allAsTasks": "Zostaw jako zadania",
+      "asTask": "Zrób zadaniem",
+      "weightChangeHint": "Cel: {{change}} kg. Wpisz obecną wagę, a docelowa się policzy.",
+      "weightChangeDone": "Docelowo: {{change}} kg od {{from}} kg.",
+      "caloriesHint": "Brak celu kalorii: podaj w pytaniach płeć, wiek, wzrost, aktywność i wagę, a policzy się sam.",
+      "caloriesNeedWeight": "Wpisz obecną wagę, a cel kalorii policzy się z twojego profilu."
     },
     "errors": {
       "tooShort": "Napisz trochę więcej: co najmniej 10 znaków w wybranych sekcjach.",
@@ -2928,7 +2936,16 @@
     },
     "card": {
       "title": "Ustaw swój tydzień z AI",
-      "text": "Opisz, czego chcesz, a AI zrobi z tego nawyki, zadania, cele żywieniowe i notatki."
+      "text": "Opisz, czego chcesz, a AI zrobi z tego nawyki, zadania, cele żywieniowe i notatki.",
+      "heroTitle": "Ustaw miesiąc z AI w 2 minuty",
+      "heroText": "Powiedz, czego chcesz: AI przygotuje zadania, nawyki, cele żywieniowe i notatki. Nic nie zostanie zapisane, dopóki nie zatwierdzisz.",
+      "steps": {
+        "describe": "Odpowiedz na pytania",
+        "check": "Sprawdź plan",
+        "tour": "Krótka wycieczka"
+      },
+      "month": "Zaplanuj mój miesiąc",
+      "week": "Tylko ten tydzień"
     },
     "tour": {
       "badge": "Krótki przewodnik · {{step}}/{{total}}",
@@ -2940,37 +2957,118 @@
       "skip": "Pomiń",
       "next": "Dalej",
       "done": "Jasne",
+      "back": "Wstecz",
+      "spots": {
+        "tasks": {
+          "day": {
+            "title": "Zadania na dzień",
+            "text": "Każde zadanie z planu jest na swoim dniu. Odhacz je po zrobieniu; długie można podzielić na części."
+          },
+          "views": {
+            "title": "Dzień, tydzień lub miesiąc",
+            "text": "Przełącz tu widok, aby zobaczyć cały tydzień lub miesiąc i przechodzić między dniami."
+          }
+        },
+        "habits": {
+          "grid": {
+            "title": "Odhaczaj nawyki",
+            "text": "Każda karta to nawyk. Stuknij dzień, aby go odhaczyć; siatka miesiąca pokazuje serię."
+          },
+          "add": {
+            "title": "Dodawaj kolejne",
+            "text": "Wpisz tu nowy nawyk w dowolnej chwili. Zbędne możesz przemianować lub usunąć."
+          }
+        },
+        "nutrition": {
+          "calories": {
+            "title": "Kalorie i posiłki",
+            "text": "Tu jest twój cel na dzień. Dodawaj posiłki ręcznie lub skanuj zdjęcie; pasek pokazuje, ile zostało."
+          },
+          "water": {
+            "title": "Woda i kroki",
+            "text": "Stuknij, aby dodać szklankę wody, i wpisz kroki; oba liczą się do dziennych celów."
+          },
+          "weight": {
+            "title": "Waga",
+            "text": "Co jakiś czas zapisuj wagę: wykres pokaże drogę do celu."
+          }
+        },
+        "notes": {
+          "list": {
+            "title": "Twoje notatki",
+            "text": "Tu są notatki z planu. Przeszukuj je lub układaj w folderach."
+          },
+          "add": {
+            "title": "Nowa notatka",
+            "text": "Stąd zapiszesz szybką myśl albo dłuższą notatkę."
+          }
+        },
+        "again": {
+          "title": "Konfiguracja AI jest zawsze tutaj",
+          "text": "Zaplanuj kolejny tydzień lub miesiąc albo dodaj coś, kiedy zechcesz."
+        }
+      }
+    },
+    "menu": "Konfiguracja AI",
+    "moreText": "Coś jeszcze? Własnymi słowami (opcjonalnie)",
+    "welcome": {
+      "step": "krok 2 z 2",
+      "title": "Ustawmy twój miesiąc",
+      "hint": "Odpowiedz na kilka pytań o wybrane sekcje. AI przygotuje plan, ty go sprawdzisz, a krótka wycieczka pokaże, gdzie co jest.",
+      "skip": "Pomiń, ustawię sam"
+    },
+    "questions": {
       "tasks": {
-        "title": "Tu są twoje zadania",
-        "points": [
-          "Każde zadanie jest w swoim dniu: odhacz je, gdy skończysz.",
-          "U góry przełączasz widok dnia, tygodnia i miesiąca.",
-          "Otwórz konfigurację AI ponownie w każdej chwili, by dodać więcej."
-        ]
+        "goal": "Główny cel na ten okres",
+        "goalHint": "Coś z rezultatem: egzamin, kurs, projekt.",
+        "goalPlaceholder": "Zdać egzamin z angielskiego na B2",
+        "deadline": "Termin",
+        "minutes": "Czas na zadania dziennie",
+        "minutesAny": "Nie wiem",
+        "minutesValue": "{{count}} min",
+        "hoursValue": "{{hours}} godz.",
+        "days": "Dogodne dni",
+        "daysHint": "Zadania bez konkretnego dnia trafią na te dni. Puste = dowolne dni."
       },
       "habits": {
-        "title": "Tu są twoje nawyki",
-        "points": [
-          "Odhaczaj nawyk każdego dnia, gdy go wykonasz.",
-          "Siatka miesiąca pokazuje, jak ci idzie.",
-          "Zmieniaj nazwy lub usuwaj nawyki, kiedy chcesz."
+        "list": "Co chcesz robić regularnie?",
+        "name": "Nawyk",
+        "namePlaceholder": "Sport",
+        "often": "Jak często",
+        "time": "Godzina (opcjonalnie)",
+        "add": "Dodaj nawyk",
+        "hint": "Nawyki odhacza się codziennie, a seria rośnie. Sport, czytanie, słówka codziennie, sen: wszystko tutaj.",
+        "suggestions": [
+          {
+            "title": "Sport",
+            "times": 3
+          },
+          {
+            "title": "Czytać 20 minut",
+            "times": 7
+          },
+          {
+            "title": "Uczyć się 10 słówek",
+            "times": 7
+          },
+          {
+            "title": "Spać przed 23:00",
+            "times": 7
+          }
         ]
       },
       "nutrition": {
-        "title": "Twoje cele żywieniowe są ustawione",
-        "points": [
-          "Cele kalorii, kroków, wody i wagi są zapisane.",
-          "W ciągu dnia zapisuj posiłki, wodę i kroki.",
-          "Od czasu do czasu dodaj wagę, by widzieć trend."
-        ]
+        "body": "O tobie (do celu kalorii)",
+        "age": "Wiek",
+        "height": "Wzrost, cm",
+        "bodyHint": "Znając płeć, wiek, wzrost, aktywność i obecną wagę, kalorie policzą się same, tym samym wzorem co kalkulator w sekcji Żywienie.",
+        "goals": "Cele (wpisz tylko to, co wiesz)"
       },
       "notes": {
-        "title": "Tu są twoje notatki",
-        "points": [
-          "Notatki z twojego planu są zapisane tutaj.",
-          "Układaj je w folderach lub dodawaj szybkie myśli.",
-          "Otwórz notatkę, by ją edytować."
-        ]
+        "why": "Dlaczego to dla ciebie ważne?",
+        "whyPlaceholder": "Chcę w przyszłym roku wyjechać za granicę",
+        "obstacles": "Co przeszkadzało wcześniej?",
+        "obstaclesPlaceholder": "Wieczory znikają w telefonie"
       }
     }
   }

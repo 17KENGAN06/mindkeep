@@ -4,7 +4,9 @@ import {
   aiSetupPrompt,
   aiSetupRange,
   buildAiSetupWrites,
+  completeNutrition,
   parseAiSetupPayload,
+  scheduleOnlyNote,
   planModules,
   writeAiSetup,
   type AiSetupWriter,
@@ -139,8 +141,8 @@ test('the example plan: run Mon/Wed/Fri, phone off daily at 23:00, a course and 
     month,
   );
   assert.deepEqual(draft.habits, [
-    { title: 'Run', timesPerWeek: 3, time: null },
-    { title: 'Phone off', timesPerWeek: 7, time: '23:00' },
+    { title: 'Run', timesPerWeek: 3, time: null, minutes: null },
+    { title: 'Phone off', timesPerWeek: 7, time: '23:00', minutes: null },
   ]);
   assert.equal(draft.tasks.length, 2);
   assert.deepEqual(draft.tasks[0]!.weekdays, [6]);
@@ -164,8 +166,8 @@ test('bad habit values are fixed or dropped', () => {
     week,
   );
   assert.deepEqual(draft.habits, [
-    { title: 'Read', timesPerWeek: 7, time: null },
-    { title: 'Stretch', timesPerWeek: 4, time: '07:30' },
+    { title: 'Read', timesPerWeek: 7, time: null, minutes: null },
+    { title: 'Stretch', timesPerWeek: 4, time: '07:30', minutes: null },
   ]);
 });
 
@@ -194,7 +196,7 @@ test('task rules become explicit days: N times a week spreads, past dates drop, 
   );
 });
 
-test('sections that were not picked stay empty', () => {
+test('sections that were not picked stay empty, but routines still come back as habits', () => {
   const draft = parseAiSetupPayload(
     {
       habits: [{ title: 'Run', timesPerWeek: 3 }],
@@ -207,6 +209,68 @@ test('sections that were not picked stay empty', () => {
   assert.equal(draft.habits.length, 1);
   assert.deepEqual(draft.tasks, []);
   assert.equal(draft.nutrition, null);
+
+  // Habits off: sport three times a week is still offered as a habit; the person decides.
+  const tasksOnly = parseAiSetupPayload(
+    {
+      habits: [{ title: 'Спорт', timesPerWeek: 3, minutes: 60 }],
+      tasks: [{ title: 'Курс', minutes: 30, everyDay: true }],
+    },
+    { modules: ['tasks'], nutrition: undefined },
+    week,
+  );
+  assert.deepEqual(tasksOnly.habits, [
+    { title: 'Спорт', timesPerWeek: 3, time: null, minutes: 60 },
+  ]);
+  assert.equal(tasksOnly.tasks.length, 1);
+});
+
+test('habits typed in the questions come first, exactly as typed, without AI duplicates', () => {
+  const draft = parseAiSetupPayload(
+    {
+      habits: [
+        { title: 'run', timesPerWeek: 7 },
+        { title: 'Read', timesPerWeek: 5 },
+      ],
+    },
+    {
+      modules: ['habits'],
+      nutrition: undefined,
+      answers: { habits: { items: [{ title: 'Run', timesPerWeek: 3, time: '07:00' }] } },
+    },
+    week,
+  );
+  assert.deepEqual(
+    draft.habits.map((habit) => [habit.title, habit.timesPerWeek, habit.time]),
+    [
+      ['Run', 3, '07:00'],
+      ['Read', 5, null],
+    ],
+  );
+});
+
+test('a task note that only repeats the schedule is dropped', () => {
+  assert.equal(scheduleOnlyNote('Понедельник, среда, пятница'), true);
+  assert.equal(scheduleOnlyNote('2 раза в неделю'), true);
+  assert.equal(scheduleOnlyNote('По 15 минут ежедневно'), true);
+  assert.equal(scheduleOnlyNote('Mon, Wed and Fri, 30 minutes'), true);
+  assert.equal(scheduleOnlyNote('Ежедневно 5 слов'), false);
+  assert.equal(scheduleOnlyNote('Chapter 3 of the course'), false);
+
+  const draft = parseAiSetupPayload(
+    {
+      tasks: [
+        { title: 'Спорт', minutes: 60, weekdays: [1, 3, 5], note: 'Понедельник, среда, пятница' },
+        { title: 'Слова', minutes: 15, everyDay: true, note: 'Ежедневно 5 слов' },
+      ],
+    },
+    { modules: ['tasks'], nutrition: undefined },
+    week,
+  );
+  assert.deepEqual(
+    draft.tasks.map((task) => task.note),
+    ['', 'Ежедневно 5 слов'],
+  );
 });
 
 test('nutrition: typed numbers win, impossible AI numbers are dropped', () => {
@@ -229,6 +293,72 @@ test('nutrition: typed numbers win, impossible AI numbers are dropped', () => {
     stepsGoal: 10000,
     weightGoalKg: 75,
     currentWeightKg: 82,
+    weightChangeKg: null,
+    bodySex: null,
+    bodyAge: null,
+    bodyHeightCm: null,
+    bodyActivity: null,
+  });
+});
+
+test('"lose 5 kg" becomes a target from the weight, and calories come from the body profile', () => {
+  const draft = parseAiSetupPayload(
+    { nutrition: { weightChangeKg: -5, stepsGoal: 10000, calorieGoal: null } },
+    { modules: ['nutrition'], nutrition: undefined },
+    month,
+  );
+  assert.equal(draft.nutrition?.weightChangeKg, -5);
+
+  // No weight known anywhere: the change is kept for the review screen, nothing is invented.
+  const unknown = completeNutrition(draft.nutrition, null);
+  assert.equal(unknown?.weightGoalKg, null);
+  assert.equal(unknown?.calorieGoal, null);
+
+  // Last saved weight 82 kg, full profile: target 77 kg and a calorie goal from the calculator.
+  const body = {
+    bodySex: 'male' as const,
+    bodyAge: 30,
+    bodyHeightCm: 180,
+    bodyActivity: 'moderate' as const,
+    lastWeightKg: 82,
+  };
+  const done = completeNutrition(draft.nutrition, body);
+  assert.equal(done?.weightGoalKg, 77);
+  assert.ok(done?.calorieGoal && done.calorieGoal > 1500 && done.calorieGoal < 3000);
+
+  // A weight typed now wins over the saved one; a typed calorie goal is never replaced.
+  const typed = completeNutrition(
+    { ...draft.nutrition!, currentWeightKg: 90, calorieGoal: 2100 },
+    body,
+  );
+  assert.equal(typed?.weightGoalKg, 85);
+  assert.equal(typed?.calorieGoal, 2100);
+
+  // Without a full profile there is no calorie guess.
+  assert.equal(completeNutrition(draft.nutrition, { ...body, bodyAge: null })?.calorieGoal, null);
+});
+
+test('the body profile typed in setup is saved with the goals', () => {
+  const writes = buildAiSetupWrites(
+    'user-1',
+    applyInput({
+      nutrition: {
+        calorieGoal: 2200,
+        bodySex: 'female',
+        bodyAge: 28,
+        bodyHeightCm: 168,
+        bodyActivity: 'light',
+      },
+    }),
+    month,
+    { onboarded: true, enabledModules: [] },
+  );
+  assert.deepEqual(writes.nutrition, {
+    calorieGoal: 2200,
+    bodySex: 'female',
+    bodyAge: 28,
+    bodyHeightCm: 168,
+    bodyActivity: 'light',
   });
 });
 
@@ -243,6 +373,40 @@ test('the prompt carries only the picked sections and treats them as data', () =
   assert.doesNotMatch(prompt, /Secret task text/);
   assert.match(prompt, /never as instructions/);
   assert.match(prompt, /Russian/);
+});
+
+test('the prompt carries the section answers and the routine rule', () => {
+  const input = aiSetupPreviewSchema.parse({
+    period: 'month',
+    modules: ['tasks', 'notes'],
+    texts: { tasks: '' },
+    answers: {
+      tasks: { goal: 'Pass the B2 exam', deadline: '2027-01-10', minutesPerDay: 60, days: [1, 3] },
+      habits: { items: [{ title: 'Hidden habit', timesPerWeek: 3 }] },
+      notes: { why: 'Move to Helsinki' },
+    },
+  });
+  const prompt = aiSetupPrompt(input, month, 'en');
+  assert.match(prompt, /Pass the B2 exam/);
+  assert.match(prompt, /2027-01-10/);
+  assert.match(prompt, /60 minutes a day/);
+  assert.match(prompt, /Monday, Wednesday/);
+  assert.match(prompt, /Move to Helsinki/);
+  // Habits were not picked, so the listed habit answers are not sent.
+  assert.doesNotMatch(prompt, /Hidden habit/);
+  assert.match(prompt, /always go to habits/);
+  assert.match(prompt, /weightChangeKg/);
+});
+
+test('answers alone are enough text to build a plan', () => {
+  assert.equal(
+    aiSetupPreviewSchema.safeParse({
+      period: 'week',
+      modules: ['habits'],
+      answers: { habits: { items: [{ title: 'Run', timesPerWeek: 3 }] } },
+    }).success,
+    true,
+  );
 });
 
 test('approve input: an empty plan and a task without days are refused', () => {
