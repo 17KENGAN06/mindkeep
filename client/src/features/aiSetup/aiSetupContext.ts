@@ -27,3 +27,27 @@ export function useAiSetup(): AiSetupContextValue {
 /** Search param that opens AI setup on arrival; `welcome` is the onboarding quiz's second step. */
 export const AI_SETUP_QUERY = 'aiSetup';
 export const AI_SETUP_WELCOME = 'welcome';
+
+/**
+ * Set by the onboarding quiz before it saves: the route guard may send the page to /dashboard
+ * on its own as soon as the account counts as set up, dropping `?aiSetup=welcome`. The host
+ * starts the welcome tour from this flag too, whatever URL it lands on.
+ */
+const WELCOME_KEY = 'mindkeep.aiSetup.welcome';
+
+export function setWelcomePending(on: boolean) {
+  try {
+    if (on) window.sessionStorage.setItem(WELCOME_KEY, '1');
+    else window.sessionStorage.removeItem(WELCOME_KEY);
+  } catch {
+    // Storage blocked: the URL parameter still works when it survives.
+  }
+}
+
+export function welcomePending(): boolean {
+  try {
+    return window.sessionStorage.getItem(WELCOME_KEY) === '1';
+  } catch {
+    return false;
+  }
+}

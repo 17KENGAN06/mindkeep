@@ -4,6 +4,8 @@ import {
   AI_SETUP_QUERY,
   AI_SETUP_WELCOME,
   AiSetupContext,
+  setWelcomePending,
+  welcomePending,
   type AiSetupOpenOptions,
 } from '@/features/aiSetup/aiSetupContext';
 import { AiSetupDialog } from '@/features/aiSetup/AiSetupDialog';
@@ -29,12 +31,18 @@ export function AiSetupHost({ children }: { children: ReactNode }) {
 
   // Open once from the URL (adjusted during render), then drop the parameter so a reload
   // does not reopen it.
+  // The welcome also comes from a session flag: the route guard can reach /dashboard first and
+  // drop the parameter (see setWelcomePending).
   const fromUrl = searchParams.get(AI_SETUP_QUERY);
-  if (fromUrl && !options && !tour) {
-    if (fromUrl === AI_SETUP_WELCOME)
-      setTour({ ...fullTour(selectedModules(user)), then: 'welcome' });
+  const welcome = fromUrl === AI_SETUP_WELCOME || welcomePending();
+  if ((fromUrl || welcome) && !options && !tour) {
+    if (welcome) setTour({ ...fullTour(selectedModules(user)), then: 'welcome' });
     else setOptions({});
   }
+  // Started: forget the flag, so a reload or a later visit does not start it again.
+  useEffect(() => {
+    if (tour?.then === 'welcome') setWelcomePending(false);
+  }, [tour?.then]);
   useEffect(() => {
     // The welcome tour leaves for its first section page, which drops the parameter anyway;
     // replacing the URL here as well would pull the page back to the dashboard.
