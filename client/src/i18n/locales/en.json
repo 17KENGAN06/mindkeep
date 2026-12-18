@@ -804,9 +804,37 @@
       "checked": "checked in"
     },
     "auditTitle": "Sign-in log",
-    "auditHint": "Sign-ins and sign-ups with the reason when something failed. Passwords and full emails are not stored.",
+    "auditHint": "One row per sign-in or sign-up attempt: who, whether it worked and why not, how, and from where. Expand a row to see its steps. Passwords and full emails are not stored.",
     "auditEmpty": "No audit events yet",
     "auditAnonymous": "Unknown account",
+    "auditMethods": {
+      "password": "Password + code",
+      "register": "Sign-up",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Signed in",
+      "registered": "Signed up",
+      "failed": "Failed",
+      "unfinished": "Not finished"
+    },
+    "auditUnfinished": {
+      "password": "Code emailed but never entered",
+      "register": "Email sent, address not confirmed",
+      "google": "Opened Google and never came back",
+      "apple": "Never came back from Apple"
+    },
+    "auditFailuresBefore": "Failed steps before: {{n}} ({{reason}})",
+    "auditFailedTimes": "Failed steps: {{n}}",
+    "auditSteps": "Steps: {{n}}",
+    "auditColumns": {
+      "who": "Who",
+      "result": "Result",
+      "method": "Method",
+      "source": "From",
+      "time": "When"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Signed in",
       "LOGIN_FAILURE": "Failed sign-in",

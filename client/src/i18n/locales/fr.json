@@ -804,9 +804,37 @@
       "checked": "s'est pointé"
     },
     "auditTitle": "Journal des connexions",
-    "auditHint": "Connexions et inscriptions, avec la raison en cas d’échec. Ni mots de passe ni emails complets ne sont stockés.",
+    "auditHint": "Une ligne par tentative de connexion ou d’inscription : qui, si cela a marché et pourquoi pas, comment et d’où. Les étapes peuvent être dépliées. Les mots de passe et e-mails complets ne sont pas conservés.",
     "auditEmpty": "Aucun événement pour l'instant",
     "auditAnonymous": "Compte inconnu",
+    "auditMethods": {
+      "password": "Mot de passe + code",
+      "register": "Inscription",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Connecté",
+      "registered": "Inscrit",
+      "failed": "Échec",
+      "unfinished": "Non terminé"
+    },
+    "auditUnfinished": {
+      "password": "Code envoyé mais jamais saisi",
+      "register": "E-mail envoyé, adresse non confirmée",
+      "google": "A ouvert Google sans revenir",
+      "apple": "N’est pas revenu d’Apple"
+    },
+    "auditFailuresBefore": "Étapes échouées avant : {{n}} ({{reason}})",
+    "auditFailedTimes": "Étapes échouées : {{n}}",
+    "auditSteps": "Étapes : {{n}}",
+    "auditColumns": {
+      "who": "Qui",
+      "result": "Résultat",
+      "method": "Méthode",
+      "source": "Depuis",
+      "time": "Quand"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Connecté",
       "LOGIN_FAILURE": "Échec de connexion",

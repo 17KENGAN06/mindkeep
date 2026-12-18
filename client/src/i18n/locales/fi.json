@@ -804,9 +804,37 @@
       "checked": "merkitsi"
     },
     "auditTitle": "Kirjautumisloki",
-    "auditHint": "Kirjautumiset ja rekisteröitymiset, epäonnistuessa syyn kanssa. Salasanoja tai kokonaisia sähköposteja ei tallenneta.",
+    "auditHint": "Yksi rivi per kirjautumis- tai rekisteröitymisyritys: kuka, onnistuiko ja miksi ei, tapa ja mistä. Rivin vaiheet voi avata. Salasanoja ja kokonaisia sähköposteja ei tallenneta.",
     "auditEmpty": "Ei tapahtumia vielä",
     "auditAnonymous": "Tuntematon tili",
+    "auditMethods": {
+      "password": "Salasana + koodi",
+      "register": "Rekisteröityminen",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Kirjautui",
+      "registered": "Rekisteröityi",
+      "failed": "Epäonnistui",
+      "unfinished": "Kesken"
+    },
+    "auditUnfinished": {
+      "password": "Koodi lähetettiin, mutta sitä ei syötetty",
+      "register": "Viesti lähetettiin, sähköpostia ei vahvistettu",
+      "google": "Avasi Googlen eikä palannut",
+      "apple": "Ei palannut Applesta"
+    },
+    "auditFailuresBefore": "Epäonnistuneita vaiheita ennen: {{n}} ({{reason}})",
+    "auditFailedTimes": "Epäonnistuneita vaiheita: {{n}}",
+    "auditSteps": "Vaiheet: {{n}}",
+    "auditColumns": {
+      "who": "Kuka",
+      "result": "Tulos",
+      "method": "Tapa",
+      "source": "Mistä",
+      "time": "Milloin"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Kirjautui sisään",
       "LOGIN_FAILURE": "Kirjautuminen epäonnistui",

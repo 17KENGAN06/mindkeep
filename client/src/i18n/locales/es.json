@@ -804,9 +804,37 @@
       "checked": "marcó asistencia"
     },
     "auditTitle": "Registro de accesos",
-    "auditHint": "Inicios de sesión y registros, con el motivo si algo falló. No se guardan contraseñas ni emails completos.",
+    "auditHint": "Una fila por intento de inicio de sesión o registro: quién, si funcionó y por qué no, cómo y desde dónde. Puedes desplegar los pasos. No se guardan contraseñas ni emails completos.",
     "auditEmpty": "Aún no hay eventos",
     "auditAnonymous": "Cuenta desconocida",
+    "auditMethods": {
+      "password": "Contraseña + código",
+      "register": "Registro",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Entró",
+      "registered": "Se registró",
+      "failed": "Falló",
+      "unfinished": "Sin terminar"
+    },
+    "auditUnfinished": {
+      "password": "Código enviado, pero no introducido",
+      "register": "Correo enviado, email sin confirmar",
+      "google": "Abrió Google y no volvió",
+      "apple": "No volvió de Apple"
+    },
+    "auditFailuresBefore": "Pasos fallidos antes: {{n}} ({{reason}})",
+    "auditFailedTimes": "Pasos fallidos: {{n}}",
+    "auditSteps": "Pasos: {{n}}",
+    "auditColumns": {
+      "who": "Quién",
+      "result": "Resultado",
+      "method": "Método",
+      "source": "Desde",
+      "time": "Cuándo"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Inició sesión",
       "LOGIN_FAILURE": "Inicio de sesión fallido",

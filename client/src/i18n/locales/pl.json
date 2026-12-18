@@ -804,9 +804,37 @@
       "checked": "odhaczył"
     },
     "auditTitle": "Dziennik logowań",
-    "auditHint": "Logowania i rejestracje, a gdy coś się nie uda — powód. Hasła i pełne adresy email nie są zapisywane.",
+    "auditHint": "Jeden wiersz to jedna próba logowania lub rejestracji: kto, czy się udało i dlaczego nie, sposób i skąd. Kroki można rozwinąć. Hasła i pełne adresy e-mail nie są przechowywane.",
     "auditEmpty": "Brak zdarzeń",
     "auditAnonymous": "Nieznane konto",
+    "auditMethods": {
+      "password": "Hasło + kod",
+      "register": "Rejestracja",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Zalogowano",
+      "registered": "Zarejestrowano",
+      "failed": "Nieudane",
+      "unfinished": "Nieukończone"
+    },
+    "auditUnfinished": {
+      "password": "Kod wysłany, ale nie wpisany",
+      "register": "E-mail wysłany, adres niepotwierdzony",
+      "google": "Otworzył Google i nie wrócił",
+      "apple": "Nie wrócił z Apple"
+    },
+    "auditFailuresBefore": "Wcześniej nieudanych kroków: {{n}} ({{reason}})",
+    "auditFailedTimes": "Nieudanych kroków: {{n}}",
+    "auditSteps": "Kroki: {{n}}",
+    "auditColumns": {
+      "who": "Kto",
+      "result": "Wynik",
+      "method": "Sposób",
+      "source": "Skąd",
+      "time": "Kiedy"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Zalogował się",
       "LOGIN_FAILURE": "Nieudane logowanie",

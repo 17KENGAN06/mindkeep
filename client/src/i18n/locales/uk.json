@@ -804,9 +804,37 @@
       "checked": "позначив"
     },
     "auditTitle": "Журнал входів",
-    "auditHint": "Входи та реєстрації, а якщо щось не вдалося — причина. Паролі й повні email не зберігаються.",
+    "auditHint": "Один рядок — одна спроба входу чи реєстрації: хто, чи вдалося і чому ні, спосіб, звідки. Кроки спроби можна розгорнути. Паролі та повні email не зберігаються.",
     "auditEmpty": "Поки немає подій",
     "auditAnonymous": "Невідомий акаунт",
+    "auditMethods": {
+      "password": "Пароль + код",
+      "register": "Реєстрація",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Увійшов",
+      "registered": "Зареєструвався",
+      "failed": "Не увійшов",
+      "unfinished": "Не завершив"
+    },
+    "auditUnfinished": {
+      "password": "Код надіслано на пошту, але не введено",
+      "register": "Лист надіслано, пошту не підтверджено",
+      "google": "Відкрив Google і не повернувся",
+      "apple": "Не повернувся з Apple"
+    },
+    "auditFailuresBefore": "Перед цим невдалих кроків: {{n}} ({{reason}})",
+    "auditFailedTimes": "Невдалих кроків: {{n}}",
+    "auditSteps": "Кроки: {{n}}",
+    "auditColumns": {
+      "who": "Хто",
+      "result": "Результат",
+      "method": "Спосіб",
+      "source": "Звідки",
+      "time": "Коли"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Увійшов",
       "LOGIN_FAILURE": "Невдалий вхід",

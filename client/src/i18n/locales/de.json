@@ -804,9 +804,37 @@
       "checked": "hat eingecheckt"
     },
     "auditTitle": "Anmeldeprotokoll",
-    "auditHint": "Anmeldungen und Registrierungen, bei Fehlern mit Grund. Passwörter und vollständige E-Mails werden nicht gespeichert.",
+    "auditHint": "Eine Zeile pro Anmelde- oder Registrierungsversuch: wer, ob es geklappt hat und warum nicht, wie und von wo. Die Schritte lassen sich aufklappen. Passwörter und vollständige E-Mails werden nicht gespeichert.",
     "auditEmpty": "Noch keine Protokolleinträge",
     "auditAnonymous": "Unbekanntes Konto",
+    "auditMethods": {
+      "password": "Passwort + Code",
+      "register": "Registrierung",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Angemeldet",
+      "registered": "Registriert",
+      "failed": "Fehlgeschlagen",
+      "unfinished": "Nicht abgeschlossen"
+    },
+    "auditUnfinished": {
+      "password": "Code gemailt, aber nie eingegeben",
+      "register": "E-Mail gesendet, Adresse nicht bestätigt",
+      "google": "Google geöffnet und nicht zurückgekehrt",
+      "apple": "Nicht von Apple zurückgekehrt"
+    },
+    "auditFailuresBefore": "Fehlgeschlagene Schritte davor: {{n}} ({{reason}})",
+    "auditFailedTimes": "Fehlgeschlagene Schritte: {{n}}",
+    "auditSteps": "Schritte: {{n}}",
+    "auditColumns": {
+      "who": "Wer",
+      "result": "Ergebnis",
+      "method": "Methode",
+      "source": "Woher",
+      "time": "Wann"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Angemeldet",
       "LOGIN_FAILURE": "Anmeldung fehlgeschlagen",

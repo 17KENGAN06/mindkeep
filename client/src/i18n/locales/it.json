@@ -804,9 +804,37 @@
       "checked": "ha fatto check-in"
     },
     "auditTitle": "Registro di accessi",
-    "auditHint": "Accessi e registrazioni, con il motivo se qualcosa non va. Password ed email complete non vengono salvate.",
+    "auditHint": "Una riga per tentativo di accesso o registrazione: chi, se è riuscito e perché no, come e da dove. I passaggi si possono espandere. Password ed email complete non vengono salvate.",
     "auditEmpty": "Nessun evento ancora",
     "auditAnonymous": "Account sconosciuto",
+    "auditMethods": {
+      "password": "Password + codice",
+      "register": "Registrazione",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Accesso eseguito",
+      "registered": "Registrato",
+      "failed": "Non riuscito",
+      "unfinished": "Non completato"
+    },
+    "auditUnfinished": {
+      "password": "Codice inviato ma mai inserito",
+      "register": "Email inviata, indirizzo non confermato",
+      "google": "Ha aperto Google e non è tornato",
+      "apple": "Non è tornato da Apple"
+    },
+    "auditFailuresBefore": "Passaggi non riusciti prima: {{n}} ({{reason}})",
+    "auditFailedTimes": "Passaggi non riusciti: {{n}}",
+    "auditSteps": "Passaggi: {{n}}",
+    "auditColumns": {
+      "who": "Chi",
+      "result": "Esito",
+      "method": "Metodo",
+      "source": "Da",
+      "time": "Quando"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Accesso effettuato",
       "LOGIN_FAILURE": "Accesso non riuscito",

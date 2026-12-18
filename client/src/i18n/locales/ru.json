@@ -804,9 +804,37 @@
       "checked": "отметил"
     },
     "auditTitle": "Журнал входов",
-    "auditHint": "Входы и регистрации, а если что-то не удалось — причина. Пароли и полные email не хранятся.",
+    "auditHint": "Одна строка — одна попытка входа или регистрации: кто, получилось ли и почему нет, способ, откуда. Шаги попытки можно раскрыть. Пароли и полные email не хранятся.",
     "auditEmpty": "Пока нет событий",
     "auditAnonymous": "Неизвестный аккаунт",
+    "auditMethods": {
+      "password": "Пароль + код",
+      "register": "Регистрация",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Вошёл",
+      "registered": "Зарегистрировался",
+      "failed": "Не вошёл",
+      "unfinished": "Не завершил"
+    },
+    "auditUnfinished": {
+      "password": "Код отправлен на почту, но не введён",
+      "register": "Письмо отправлено, почта не подтверждена",
+      "google": "Открыл Google и не вернулся",
+      "apple": "Не вернулся из Apple"
+    },
+    "auditFailuresBefore": "До этого неудачных шагов: {{n}} ({{reason}})",
+    "auditFailedTimes": "Неудачных шагов: {{n}}",
+    "auditSteps": "Шаги: {{n}}",
+    "auditColumns": {
+      "who": "Кто",
+      "result": "Результат",
+      "method": "Способ",
+      "source": "Откуда",
+      "time": "Когда"
+    },
     "auditActions": {
       "LOGIN_SUCCESS": "Вошёл",
       "LOGIN_FAILURE": "Неудачный вход",
