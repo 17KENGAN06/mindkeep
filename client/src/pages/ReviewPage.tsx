@@ -127,10 +127,12 @@ export function ReviewPage() {
 
   return (
     <div className="space-y-6">
-      <ReviewTabs />
+      <div data-tour-id="review-tabs" className="min-w-0">
+        <ReviewTabs />
+      </div>
       <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-semibold text-ink">{t('review.title')}</h1>
-        <Link to="/materials/new">
+        <Link to="/materials/new" data-tour-id="review-add">
           <Button className="gap-2">
             <Plus className="h-4 w-4" aria-hidden />
             {t('materials.create')}
@@ -145,6 +147,7 @@ export function ReviewPage() {
       ) : null}
       <ErrorMessage message={errorMessage ?? undefined} />
 
+      <div data-tour-id="review-list" className="min-w-0">
       {nothingAtAll ? (
         <EmptyState title={t('review.howTitle')} description={t('review.howBody')} />
       ) : (
@@ -171,6 +174,7 @@ export function ReviewPage() {
           )}
         </section>
       )}
+      </div>
 
       {upcoming.length > 0 ? <UpcomingList reminders={upcoming} /> : null}
     </div>

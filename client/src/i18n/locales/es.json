@@ -826,11 +826,23 @@
     },
     "auditFilterAll": "Todo",
     "auditFilterProblems": "Solo problemas",
-    "auditFilters": { "users": "Usuarios reales", "test": "Revisión y equipo", "problems": "Problemas", "all": "Todo" },
-    "audience": { "review": "Revisión de tienda", "team": "Equipo" },
+    "auditFilters": {
+      "users": "Usuarios reales",
+      "test": "Revisión y equipo",
+      "problems": "Problemas",
+      "all": "Todo"
+    },
+    "audience": {
+      "review": "Revisión de tienda",
+      "team": "Equipo"
+    },
     "testTag": "Prueba",
     "sourceColumn": "Dónde",
-    "sources": { "stripe": "Web", "app_store": "App Store", "play_store": "Google Play" },
+    "sources": {
+      "stripe": "Web",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
     "auditReasons": {
       "NO_ACCOUNT": "No hay cuenta con este email",
       "WRONG_PASSWORD": "Contraseña incorrecta",
@@ -2948,7 +2960,6 @@
       "week": "Solo esta semana"
     },
     "tour": {
-      "badge": "Recorrido rápido · {{step}}/{{total}}",
       "saved": "Guardado:",
       "savedTasks": "tareas: {{count}}",
       "savedHabits": "hábitos: {{count}}",
@@ -2960,53 +2971,159 @@
       "back": "Atrás",
       "spots": {
         "tasks": {
-          "day": {
-            "title": "Tus tareas del día",
-            "text": "Cada tarea del plan está en su día. Márcala al terminarla; las largas se pueden dividir en partes."
+          "intro": {
+            "title": "Tareas: un plan para cada día",
+            "text": "Todas tus tareas, repartidas por días. Las de hoy las ves enseguida, las siguientes esperan en su día. Así funciona."
+          },
+          "board": {
+            "title": "Días y tareas",
+            "text": "Cada columna es un día. Pulsa «Añadir tarea», escribe un nombre y cuántos minutos lleva. ¿Hecha? Márcala. Cada tarea tiene una bandera de «Importante» (llega al instante a las notificaciones), un lápiz para editarla y «Dividir» para partir una tarea grande. «Copiar día» repite el plan de un día en otros días."
           },
           "views": {
             "title": "Día, semana o mes",
-            "text": "Cambia la vista aquí para ver toda la semana o el mes y moverte entre días."
+            "text": "El selector de vista. «Semana» es lo mejor para planificar, «Día» muestra un día de cerca, «Mes» todo el mes de un vistazo."
+          },
+          "stats": {
+            "title": "Tus totales",
+            "text": "Cuántas tareas tienes, cuántas están hechas, cuántas atrasadas y cuántos minutos lleva todo."
+          },
+          "ai": {
+            "title": "Planificar con IA",
+            "text": "Escribe con tus palabras lo que quieres hacer y la IA reparte las tareas por días. No se guarda nada hasta que revises el plan y pulses «Aprobar»."
           }
         },
         "habits": {
-          "grid": {
-            "title": "Marca tus hábitos",
-            "text": "Cada tarjeta es un hábito. Toca un día para marcarlo; la cuadrícula del mes muestra tu racha."
+          "intro": {
+            "title": "Hábitos: lo que haces con regularidad",
+            "text": "Deporte, lectura, sueño, vocabulario: todo lo que quieras convertir en hábito. Marcas los días y ves tu racha: cuántos días seguidos lo lograste."
           },
           "add": {
-            "title": "Añade más",
-            "text": "Escribe aquí un hábito nuevo cuando quieras. Renombra o borra los que no necesites."
+            "title": "Nuevo hábito",
+            "text": "Escribe un nombre corto, por ejemplo «Leer 20 minutos», y pulsa Enter. El hábito aparece abajo como una tarjeta."
+          },
+          "grid": {
+            "title": "Marca los días cumplidos",
+            "text": "Cada tarjeta es un hábito con los días del mes. ¿Lo hiciste hoy? Toca la casilla de hoy; vuelve a tocar para deshacer. Arriba de la tarjeta ves la racha y el contador de días hasta afianzar el hábito. Haz clic en el nombre para renombrarlo; la papelera lo borra."
+          },
+          "stats": {
+            "title": "La visión general",
+            "text": "Cuántos hábitos tienes, cuántos marcaste hoy, tu mejor racha y cuántos ya están afianzados."
           }
         },
         "nutrition": {
+          "intro": {
+            "title": "Nutrición: comida, agua, pasos y peso",
+            "text": "Apunta lo que comes y ve cuánto queda de tu meta diaria de calorías. El agua, los pasos y el peso también están aquí. Todo en la página es del día elegido."
+          },
+          "calendar": {
+            "title": "Elige un día",
+            "text": "Toca un día y abajo se abre todo lo anotado ese día. ¿Se te olvidó ayer? Elige ayer y complétalo."
+          },
+          "goals": {
+            "title": "Tus metas",
+            "text": "Tus calorías diarias, vasos de agua, pasos y peso objetivo. ¿No sabes tus calorías? Abre la calculadora: sexo, edad, altura, peso y actividad, y la calcula por ti."
+          },
           "calories": {
-            "title": "Calorías y comidas",
-            "text": "Aquí está tu meta del día. Añade comidas a mano o escanea una foto; la barra muestra lo que queda."
+            "title": "Calorías de hoy",
+            "text": "Tres números: lo comido, tu meta y lo que queda. La barra se llena con cada comida y se pone roja si te pasas."
+          },
+          "macros": {
+            "title": "Proteínas, grasas, carbohidratos",
+            "text": "Opcional. Actívalo si quieres contar más que calorías: cada comida tendrá proteínas, grasas y carbohidratos, y aquí verás los totales del día."
+          },
+          "add": {
+            "title": "Anotar comida",
+            "text": "Elige la comida (desayuno, almuerzo, cena, tentempié), escribe lo que comiste y las calorías, y añádelo. Con Pro basta con una foto del plato: la IA reconoce el plato y cuenta las calorías."
           },
           "water": {
-            "title": "Agua y pasos",
-            "text": "Toca para añadir un vaso de agua y escribe tus pasos; ambos cuentan para tus metas del día."
+            "title": "Agua",
+            "text": "¿Te tomaste un vaso? Toca y se cuenta. Cuántos vasos al día buscas se ajusta en «Metas»."
+          },
+          "steps": {
+            "title": "Pasos",
+            "text": "Añade tú los pasos del día o marca la meta como cumplida. En la app MindKeep del móvil los pasos se cuentan solos."
           },
           "weight": {
             "title": "Peso",
-            "text": "Apunta tu peso de vez en cuando: el gráfico muestra cómo avanzas hacia el objetivo."
+            "text": "Pésate de vez en cuando, por ejemplo una vez a la semana por la mañana, y anótalo en ese día. El gráfico muestra cómo cambia tu peso y cuánto falta para la meta."
           }
         },
         "notes": {
-          "list": {
-            "title": "Tus notas",
-            "text": "Aquí están las notas del plan. Búscalas u ordénalas en carpetas."
+          "intro": {
+            "title": "Notas: todo lo que no quieres olvidar",
+            "text": "Dos tipos de entradas: «Nota» con título y texto, y «Pensamiento», una frase corta. Ordénalas en carpetas y encuéntralas con la búsqueda."
+          },
+          "page": {
+            "title": "«Nota»: para escribir con calma",
+            "text": "Pulsa «Nota» y se abre una página aparte. Ponle un título (por ejemplo «Ideas para las vacaciones»), escribe el texto y, si quieres, añade un enlace de fuente y una carpeta. Sirve para resúmenes, planes y todo lo que ocupe más de un par de líneas."
+          },
+          "thought": {
+            "title": "«Pensamiento»: guárdalo en un segundo",
+            "text": "Pulsa «Pensamiento» y aquí mismo aparece un campo. Escribe una frase, sin título, y pulsa «Guardar pensamiento». Útil cuando una idea te llega de camino y no quieres perderla."
+          },
+          "folders": {
+            "title": "Carpetas",
+            "text": "Ordena las entradas por temas: Trabajo, Estudios, Ideas. «Nueva carpeta» crea una; al tocar una carpeta ves solo sus entradas. Si borras una carpeta, las entradas se quedan."
+          },
+          "search": {
+            "title": "Búsqueda y filtros",
+            "text": "Empieza a escribir una palabra y la lista se filtra al momento. Puedes ordenar por fecha y mostrar solo notas o solo pensamientos."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Repasos: para que lo aprendido no se olvide",
+            "text": "Añade lo que aprendiste y MindKeep te recuerda repasarlo a los 3, 7 y 30 días. Así el conocimiento pasa a la memoria a largo plazo."
           },
           "add": {
-            "title": "Nota nueva",
-            "text": "Desde aquí escribes una idea rápida o una nota más larga."
+            "title": "Añadir material",
+            "text": "Púlsalo e indica lo que aprendiste (un capítulo, una clase, vocabulario), una categoría y el día en que lo estudiaste. Los días de repaso se calculan solos."
+          },
+          "list": {
+            "title": "Qué repasar hoy",
+            "text": "Aquí aparecen los materiales cuyo día de repaso es hoy. Repasa y pulsa «Completado». ¿Hoy no puedes? «Omitir». Los siguientes repasos se quedan en su fecha."
+          },
+          "tabs": {
+            "title": "Pestañas de la sección",
+            "text": "«Hoy» es lo que toca repasar ahora, «Calendario» muestra los repasos por día, «Materiales» es todo lo que añadiste y «Categorías» los temas en que se ordenan."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Finanzas: a dónde va tu dinero",
+            "text": "Anota ingresos y gastos y ve el resultado de un mes o un año. Cada moneda se cuenta aparte y puedes fijar un límite de gasto mensual."
+          },
+          "period": {
+            "title": "Periodo",
+            "text": "Elige qué ver: un mes en detalle o todo el año. Todas las cifras de abajo se actualizan."
+          },
+          "add": {
+            "title": "Nueva operación",
+            "text": "Elige «Gasto» o «Ingreso», escribe el importe, la moneda, efectivo o tarjeta, una categoría (por ejemplo «Comida») y la fecha. Con Pro haces una foto del recibo y la IA lo rellena todo."
+          },
+          "budgets": {
+            "title": "Resumen por moneda",
+            "text": "Para cada moneda: ingresos, gastos y lo que queda. Fija un límite mensual y la barra muestra cuánto puedes gastar aún. Los selectores de arriba separan efectivo y tarjeta."
           }
         },
         "again": {
-          "title": "La configuración IA siempre está aquí",
-          "text": "Planifica la próxima semana o mes, o añade más, cuando quieras."
+          "title": "Puedes volver a abrir todo esto",
+          "text": "«Configuración IA» en el menú te ayuda a planificar la próxima semana o mes, y «Ver el recorrido» te vuelve a guiar por todas las secciones."
         }
+      },
+      "start": "Ver el recorrido",
+      "sectionBadge": "{{section}} · sección {{current}} de {{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Último paso",
+      "notOnScreen": "Esta parte aparecerá aquí cuando añadas tu primera entrada.",
+      "skipSection": "Pasar a {{section}} →",
+      "skipToEnd": "Ir al final →",
+      "sections": {
+        "tasks": "Tareas",
+        "habits": "Hábitos",
+        "nutrition": "Nutrición",
+        "notes": "Notas",
+        "review": "Repasos",
+        "finance": "Finanzas"
       }
     },
     "menu": "Configuración IA",

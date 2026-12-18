@@ -9,7 +9,7 @@ import { useAiSetup } from '@/features/aiSetup/aiSetupContext';
  */
 export function AiSetupCard({ className = '', hero = false }: { className?: string; hero?: boolean }) {
   const { t } = useTranslation();
-  const { openAiSetup } = useAiSetup();
+  const { openAiSetup, startTour } = useAiSetup();
 
   if (hero) {
     const steps = [
@@ -27,7 +27,7 @@ export function AiSetupCard({ className = '', hero = false }: { className?: stri
           className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl"
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0 max-w-xl">
+          <div className="min-w-0 max-w-3xl">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-2.5 py-1 text-xs font-semibold text-on-brand">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
               {t('aiSetup.badge')}
@@ -35,10 +35,10 @@ export function AiSetupCard({ className = '', hero = false }: { className?: stri
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
               {t('aiSetup.card.heroTitle')}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{t('aiSetup.card.heroText')}</p>
-            <ol className="mt-4 grid gap-2 sm:grid-cols-3">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{t('aiSetup.card.heroText')}</p>
+            <ol className="mt-4 flex flex-wrap gap-2">
               {steps.map(({ Icon, key }, index) => (
-                <li key={key} className="flex items-center gap-2 rounded-2xl bg-panel/70 px-3 py-2 text-sm text-ink ring-1 ring-line">
+                <li key={key} className="flex items-center gap-2 whitespace-nowrap rounded-2xl bg-panel/70 py-2 pr-4 pl-2 text-sm text-ink ring-1 ring-line">
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500/15 text-brand-500">
                     <Icon className="h-3.5 w-3.5" aria-hidden />
                   </span>
@@ -77,10 +77,16 @@ export function AiSetupCard({ className = '', hero = false }: { className?: stri
           <p className="mt-0.5 text-sm text-muted">{t('aiSetup.card.text')}</p>
         </div>
       </div>
-      <Button type="button" className="!w-auto shrink-0 px-5" onClick={() => openAiSetup()}>
-        <Sparkles className="h-4 w-4" aria-hidden />
-        {t('aiSetup.open')}
-      </Button>
+      <div className="flex shrink-0 flex-wrap gap-2">
+        <Button type="button" variant="secondary" className="!w-auto px-4" onClick={startTour}>
+          <Compass className="h-4 w-4" aria-hidden />
+          {t('aiSetup.tour.start')}
+        </Button>
+        <Button type="button" className="!w-auto px-5" onClick={() => openAiSetup()}>
+          <Sparkles className="h-4 w-4" aria-hidden />
+          {t('aiSetup.open')}
+        </Button>
+      </div>
     </section>
   );
 }

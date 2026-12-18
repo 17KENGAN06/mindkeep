@@ -826,11 +826,23 @@
     },
     "auditFilterAll": "Wszystko",
     "auditFilterProblems": "Tylko problemy",
-    "auditFilters": { "users": "Prawdziwi użytkownicy", "test": "Weryfikacja i zespół", "problems": "Problemy", "all": "Wszystko" },
-    "audience": { "review": "Weryfikacja sklepu", "team": "Zespół" },
+    "auditFilters": {
+      "users": "Prawdziwi użytkownicy",
+      "test": "Weryfikacja i zespół",
+      "problems": "Problemy",
+      "all": "Wszystko"
+    },
+    "audience": {
+      "review": "Weryfikacja sklepu",
+      "team": "Zespół"
+    },
     "testTag": "Test",
     "sourceColumn": "Gdzie",
-    "sources": { "stripe": "Strona", "app_store": "App Store", "play_store": "Google Play" },
+    "sources": {
+      "stripe": "Strona",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
     "auditReasons": {
       "NO_ACCOUNT": "Brak konta z tym adresem email",
       "WRONG_PASSWORD": "Błędne hasło",
@@ -2948,7 +2960,6 @@
       "week": "Tylko ten tydzień"
     },
     "tour": {
-      "badge": "Krótki przewodnik · {{step}}/{{total}}",
       "saved": "Zapisano:",
       "savedTasks": "zadania: {{count}}",
       "savedHabits": "nawyki: {{count}}",
@@ -2960,53 +2971,159 @@
       "back": "Wstecz",
       "spots": {
         "tasks": {
-          "day": {
-            "title": "Zadania na dzień",
-            "text": "Każde zadanie z planu jest na swoim dniu. Odhacz je po zrobieniu; długie można podzielić na części."
+          "intro": {
+            "title": "Zadania: plan na każdy dzień",
+            "text": "Wszystkie twoje sprawy rozłożone na dni. Dzisiejsze widać od razu, kolejne czekają w swoich dniach. Pokażę, jak to działa."
+          },
+          "board": {
+            "title": "Dni i zadania",
+            "text": "Każda kolumna to jeden dzień. Naciśnij „Dodaj zadanie”, wpisz nazwę i ile minut zajmie. Zrobione? Odhacz. Każde zadanie ma flagę „Ważne” (od razu trafia do powiadomień), ołówek do edycji i „Podziel”, by rozbić duże zadanie na części. „Kopiuj dzień” powtarza plan dnia w inne dni."
           },
           "views": {
             "title": "Dzień, tydzień lub miesiąc",
-            "text": "Przełącz tu widok, aby zobaczyć cały tydzień lub miesiąc i przechodzić między dniami."
+            "text": "Przełącznik widoku. „Tydzień” najlepiej nadaje się do planowania, „Dzień” pokazuje jeden dzień z bliska, „Miesiąc” cały miesiąc na raz."
+          },
+          "stats": {
+            "title": "Podsumowanie",
+            "text": "Ile masz zadań, ile już zrobionych, ile zaległych i ile minut to wszystko zajmie."
+          },
+          "ai": {
+            "title": "Zaplanuj z AI",
+            "text": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni. Nic się nie zapisze, dopóki nie sprawdzisz planu i nie naciśniesz „Zatwierdź”."
           }
         },
         "habits": {
-          "grid": {
-            "title": "Odhaczaj nawyki",
-            "text": "Każda karta to nawyk. Stuknij dzień, aby go odhaczyć; siatka miesiąca pokazuje serię."
+          "intro": {
+            "title": "Nawyki: to, co robisz regularnie",
+            "text": "Sport, czytanie, sen, nowe słówka — wszystko, co chcesz zamienić w nawyk. Odhaczasz dni i widzisz serię: ile dni z rzędu się udało."
           },
           "add": {
-            "title": "Dodawaj kolejne",
-            "text": "Wpisz tu nowy nawyk w dowolnej chwili. Zbędne możesz przemianować lub usunąć."
+            "title": "Nowy nawyk",
+            "text": "Wpisz krótką nazwę, np. „Czytać 20 minut”, i naciśnij Enter. Nawyk pojawi się poniżej jako karta."
+          },
+          "grid": {
+            "title": "Odhaczaj zrobione dni",
+            "text": "Każda karta to jeden nawyk z dniami miesiąca. Zrobione dziś? Stuknij dzisiejsze pole; stuknij ponownie, by cofnąć. Na górze karty jest seria i licznik dni do utrwalenia nawyku. Kliknij nazwę, by ją zmienić; kosz usuwa nawyk."
+          },
+          "stats": {
+            "title": "Ogólny obraz",
+            "text": "Ile masz nawyków, ile odhaczonych dziś, najlepsza seria i ile nawyków jest już utrwalonych."
           }
         },
         "nutrition": {
+          "intro": {
+            "title": "Żywienie: jedzenie, woda, kroki i waga",
+            "text": "Zapisujesz, co jesz, i widzisz, ile zostało do dziennej normy kalorii. Tu są też woda, kroki i waga. Wszystko na stronie dotyczy wybranego dnia."
+          },
+          "calendar": {
+            "title": "Wybór dnia",
+            "text": "Stuknij dzień, a poniżej otworzy się wszystko, co w nim zapisano. Zapomniałeś wczoraj? Wybierz wczoraj i uzupełnij."
+          },
+          "goals": {
+            "title": "Twoje cele",
+            "text": "Dzienna norma kalorii, szklanki wody, kroki i waga docelowa. Nie znasz swojej normy? Otwórz kalkulator: płeć, wiek, wzrost, waga i aktywność — policzy sam."
+          },
           "calories": {
-            "title": "Kalorie i posiłki",
-            "text": "Tu jest twój cel na dzień. Dodawaj posiłki ręcznie lub skanuj zdjęcie; pasek pokazuje, ile zostało."
+            "title": "Kalorie dziś",
+            "text": "Trzy liczby: zjedzone, twoja norma i ile jeszcze można. Pasek wypełnia się z każdym posiłkiem i robi się czerwony po przekroczeniu normy."
+          },
+          "macros": {
+            "title": "Białko, tłuszcze, węglowodany",
+            "text": "Opcjonalnie. Włącz, jeśli chcesz liczyć więcej niż kalorie: przy każdym jedzeniu wpiszesz białko, tłuszcze i węglowodany, a tu pojawią się sumy dnia."
+          },
+          "add": {
+            "title": "Zapisz jedzenie",
+            "text": "Wybierz posiłek (śniadanie, obiad, kolacja, przekąska), wpisz, co zjadłeś, i kalorie, i dodaj. Z Pro wystarczy zdjęcie talerza: AI rozpozna danie i policzy kalorie."
           },
           "water": {
-            "title": "Woda i kroki",
-            "text": "Stuknij, aby dodać szklankę wody, i wpisz kroki; oba liczą się do dziennych celów."
+            "title": "Woda",
+            "text": "Wypiłeś szklankę? Stuknij, a zostanie zaliczona. Ile szklanek dziennie to cel, ustawiasz w „Celach”."
+          },
+          "steps": {
+            "title": "Kroki",
+            "text": "Dodaj kroki z dnia ręcznie albo zaznacz, że cel osiągnięty. W aplikacji MindKeep na telefonie kroki liczą się same."
           },
           "weight": {
             "title": "Waga",
-            "text": "Co jakiś czas zapisuj wagę: wykres pokaże drogę do celu."
+            "text": "Waż się co jakiś czas, np. raz w tygodniu rano, i zapisuj wagę dla tego dnia. Wykres pokaże, jak zmienia się waga i ile zostało do celu."
           }
         },
         "notes": {
-          "list": {
-            "title": "Twoje notatki",
-            "text": "Tu są notatki z planu. Przeszukuj je lub układaj w folderach."
+          "intro": {
+            "title": "Notatki: wszystko, czego nie chcesz zapomnieć",
+            "text": "Dwa rodzaje wpisów: „Notatka” z tytułem i tekstem oraz „Myśl” — jedno krótkie zdanie. Układaj je w folderach i znajduj wyszukiwarką."
+          },
+          "page": {
+            "title": "„Notatka” — do dłuższych zapisków",
+            "text": "Naciśnij „Notatka”, a otworzy się osobna strona. Nadaj tytuł (np. „Pomysły na urlop”), napisz tekst i w razie potrzeby dodaj link do źródła i folder. Dobre na konspekty, plany i wszystko dłuższe niż kilka linijek."
+          },
+          "thought": {
+            "title": "„Myśl” — zapis w sekundę",
+            "text": "Naciśnij „Myśl”, a tutaj pojawi się pole. Wpisz jedno zdanie, bez tytułu, i naciśnij „Zapisz myśl”. Wygodne, gdy pomysł przyjdzie w biegu i nie chcesz go zgubić."
+          },
+          "folders": {
+            "title": "Foldery",
+            "text": "Układaj wpisy według tematów: Praca, Nauka, Pomysły. „Nowy folder” tworzy folder; stuknięcie folderu pokazuje tylko jego wpisy. Po usunięciu folderu wpisy zostają."
+          },
+          "search": {
+            "title": "Szukanie i filtry",
+            "text": "Zacznij wpisywać słowo, a lista od razu się przefiltruje. Możesz sortować po dacie i pokazywać tylko notatki albo tylko myśli."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Powtórki: żeby wiedza nie uciekała",
+            "text": "Dodajesz to, czego się nauczyłeś, a MindKeep przypomni o powtórce po 3, 7 i 30 dniach. Tak wiedza trafia do pamięci długotrwałej."
           },
           "add": {
-            "title": "Nowa notatka",
-            "text": "Stąd zapiszesz szybką myśl albo dłuższą notatkę."
+            "title": "Dodaj materiał",
+            "text": "Naciśnij i wpisz, czego się nauczyłeś (rozdział, wykład, słówka), kategorię i dzień nauki. Dni powtórek policzą się same."
+          },
+          "list": {
+            "title": "Co powtórzyć dziś",
+            "text": "Tu pojawiają się materiały, które mają dziś dzień powtórki. Powtórz i naciśnij „Ukończone”. Dziś się nie da? „Pomiń”. Kolejne powtórki zostają na swoich datach."
+          },
+          "tabs": {
+            "title": "Zakładki sekcji",
+            "text": "„Dziś” — co powtórzyć teraz, „Kalendarz” — powtórki według dni, „Materiały” — wszystko, co dodałeś, „Kategorie” — tematy, w których są ułożone."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Finanse: dokąd idą pieniądze",
+            "text": "Zapisuj przychody i wydatki, a zobaczysz wynik za miesiąc lub rok. Każda waluta liczy się osobno, a na miesiąc możesz ustawić limit wydatków."
+          },
+          "period": {
+            "title": "Okres",
+            "text": "Wybierz, co oglądasz: jeden miesiąc szczegółowo lub cały rok. Wszystkie liczby poniżej się przeliczą."
+          },
+          "add": {
+            "title": "Nowa operacja",
+            "text": "Wybierz „Wydatek” lub „Przychód”, wpisz kwotę, walutę, gotówka czy karta, kategorię (np. „Jedzenie”) i datę. Z Pro zrobisz zdjęcie paragonu, a AI wypełni wszystko."
+          },
+          "budgets": {
+            "title": "Podsumowanie według walut",
+            "text": "Dla każdej waluty: przychody, wydatki i reszta. Ustaw limit na miesiąc, a pasek pokaże, ile jeszcze możesz wydać. Przełączniki u góry pokazują osobno gotówkę lub kartę."
           }
         },
         "again": {
-          "title": "Konfiguracja AI jest zawsze tutaj",
-          "text": "Zaplanuj kolejny tydzień lub miesiąc albo dodaj coś, kiedy zechcesz."
+          "title": "Wszystko to możesz otworzyć ponownie",
+          "text": "„Konfiguracja AI” w menu pomoże zaplanować kolejny tydzień lub miesiąc, a „Pokaż samouczek” znów przeprowadzi cię przez wszystkie sekcje."
         }
+      },
+      "start": "Pokaż samouczek",
+      "sectionBadge": "{{section}} · sekcja {{current}} z {{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Ostatni krok",
+      "notOnScreen": "Ta część pojawi się tutaj po dodaniu pierwszego wpisu.",
+      "skipSection": "Przejdź do: {{section}} →",
+      "skipToEnd": "Przejdź do końca →",
+      "sections": {
+        "tasks": "Zadania",
+        "habits": "Nawyki",
+        "nutrition": "Żywienie",
+        "notes": "Notatki",
+        "review": "Powtórki",
+        "finance": "Finanse"
       }
     },
     "menu": "Konfiguracja AI",

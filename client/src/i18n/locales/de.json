@@ -826,11 +826,23 @@
     },
     "auditFilterAll": "Alle",
     "auditFilterProblems": "Nur Probleme",
-    "auditFilters": { "users": "Echte Nutzer", "test": "Prüfung & Team", "problems": "Probleme", "all": "Alle" },
-    "audience": { "review": "Store-Prüfung", "team": "Team" },
+    "auditFilters": {
+      "users": "Echte Nutzer",
+      "test": "Prüfung & Team",
+      "problems": "Probleme",
+      "all": "Alle"
+    },
+    "audience": {
+      "review": "Store-Prüfung",
+      "team": "Team"
+    },
     "testTag": "Test",
     "sourceColumn": "Wo",
-    "sources": { "stripe": "Website", "app_store": "App Store", "play_store": "Google Play" },
+    "sources": {
+      "stripe": "Website",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
     "auditReasons": {
       "NO_ACCOUNT": "Kein Konto mit dieser E-Mail",
       "WRONG_PASSWORD": "Falsches Passwort",
@@ -2948,7 +2960,6 @@
       "week": "Nur diese Woche"
     },
     "tour": {
-      "badge": "Kurze Tour · {{step}}/{{total}}",
       "saved": "Gespeichert:",
       "savedTasks": "Aufgaben: {{count}}",
       "savedHabits": "Gewohnheiten: {{count}}",
@@ -2960,53 +2971,159 @@
       "back": "Zurück",
       "spots": {
         "tasks": {
-          "day": {
-            "title": "Deine Aufgaben für den Tag",
-            "text": "Jede Aufgabe aus dem Plan steht an ihrem Tag. Hake sie ab, wenn sie erledigt ist; lange lassen sich in Teile aufteilen."
+          "intro": {
+            "title": "Aufgaben: ein Plan für jeden Tag",
+            "text": "Alle deine To-dos, verteilt auf Tage. Die heutigen siehst du sofort, spätere warten an ihrem Tag. So funktioniert es."
+          },
+          "board": {
+            "title": "Tage und Aufgaben",
+            "text": "Jede Spalte ist ein Tag. Drücke „Aufgabe hinzufügen“, gib einen Namen und die Minuten ein. Erledigt? Abhaken. Jede Aufgabe hat eine Flagge für „Wichtig“ (geht sofort in die Benachrichtigungen), einen Stift zum Bearbeiten und „Teilen“, um eine große Aufgabe aufzuteilen. „Tag kopieren“ übernimmt den Plan eines Tages auf andere Tage."
           },
           "views": {
             "title": "Tag, Woche oder Monat",
-            "text": "Wechsle hier die Ansicht, um die ganze Woche oder den Monat zu sehen und zwischen Tagen zu springen."
+            "text": "Der Ansichtsschalter. „Woche“ eignet sich am besten zum Planen, „Tag“ zeigt einen Tag im Detail, „Monat“ den ganzen Monat auf einen Blick."
+          },
+          "stats": {
+            "title": "Deine Summen",
+            "text": "Wie viele Aufgaben du hast, wie viele erledigt und überfällig sind und wie viele Minuten alles dauert."
+          },
+          "ai": {
+            "title": "Mit KI planen",
+            "text": "Schreib in eigenen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage. Nichts wird gespeichert, bevor du den Plan prüfst und „Übernehmen“ drückst."
           }
         },
         "habits": {
-          "grid": {
-            "title": "Gewohnheiten abhaken",
-            "text": "Jede Karte ist eine Gewohnheit. Tippe auf einen Tag, um ihn abzuhaken; das Monatsraster zeigt deine Serie."
+          "intro": {
+            "title": "Gewohnheiten: was du regelmäßig tust",
+            "text": "Sport, Lesen, Schlaf, Vokabeln — alles, was zur Gewohnheit werden soll. Du hakst Tage ab und siehst deine Serie: wie viele Tage am Stück es geklappt hat."
           },
           "add": {
-            "title": "Weitere hinzufügen",
-            "text": "Trage hier jederzeit eine neue Gewohnheit ein. Unnötige kannst du umbenennen oder löschen."
+            "title": "Neue Gewohnheit",
+            "text": "Gib einen kurzen Namen ein, z. B. „20 Minuten lesen“, und drücke Enter. Die Gewohnheit erscheint unten als Karte."
+          },
+          "grid": {
+            "title": "Erledigte Tage abhaken",
+            "text": "Jede Karte ist eine Gewohnheit mit den Tagen des Monats. Heute geschafft? Tippe auf das heutige Feld; erneut tippen macht es rückgängig. Oben auf der Karte stehen Serie und Tageszähler bis zur festen Gewohnheit. Klicke auf den Namen zum Umbenennen; der Papierkorb löscht sie."
+          },
+          "stats": {
+            "title": "Der Überblick",
+            "text": "Wie viele Gewohnheiten du hast, wie viele heute abgehakt sind, deine beste Serie und wie viele schon gefestigt sind."
           }
         },
         "nutrition": {
+          "intro": {
+            "title": "Ernährung: Essen, Wasser, Schritte und Gewicht",
+            "text": "Trag ein, was du isst, und sieh, wie viel von deinem Kalorienziel übrig ist. Wasser, Schritte und Gewicht sind auch hier. Alles auf der Seite gilt für den gewählten Tag."
+          },
+          "calendar": {
+            "title": "Tag wählen",
+            "text": "Tippe auf einen Tag, und darunter öffnet sich alles, was dafür eingetragen ist. Gestern vergessen? Wähle gestern und trag es nach."
+          },
+          "goals": {
+            "title": "Deine Ziele",
+            "text": "Deine Kalorien pro Tag, Gläser Wasser, Schritte und Zielgewicht. Unsicher bei den Kalorien? Öffne den Rechner: Geschlecht, Alter, Größe, Gewicht und Aktivität eingeben, er rechnet es aus."
+          },
           "calories": {
-            "title": "Kalorien und Mahlzeiten",
-            "text": "Hier ist dein Tagesziel. Füge Mahlzeiten von Hand hinzu oder scanne ein Foto; der Balken zeigt, was übrig ist."
+            "title": "Kalorien heute",
+            "text": "Drei Zahlen: gegessen, dein Ziel und was übrig ist. Der Balken füllt sich mit jedem Essen und wird rot, wenn du drüber bist."
+          },
+          "macros": {
+            "title": "Eiweiß, Fett, Kohlenhydrate",
+            "text": "Optional. Schalte es ein, wenn du mehr als Kalorien zählen willst: Jedes Essen bekommt Eiweiß, Fett und Kohlenhydrate, und hier erscheinen die Tagessummen."
+          },
+          "add": {
+            "title": "Essen eintragen",
+            "text": "Wähle die Mahlzeit (Frühstück, Mittag, Abend, Snack), gib ein, was du gegessen hast, und die Kalorien, und füge es hinzu. Mit Pro reicht ein Foto vom Teller: Die KI erkennt das Gericht und zählt die Kalorien."
           },
           "water": {
-            "title": "Wasser und Schritte",
-            "text": "Tippe, um ein Glas Wasser hinzuzufügen, und trage deine Schritte ein; beides zählt für deine Tagesziele."
+            "title": "Wasser",
+            "text": "Ein Glas getrunken? Tippen, und es wird gezählt. Wie viele Gläser pro Tag dein Ziel sind, stellst du in „Ziele“ ein."
+          },
+          "steps": {
+            "title": "Schritte",
+            "text": "Trag die Schritte des Tages selbst ein oder hake das Ziel ab. In der MindKeep-App auf dem Handy werden Schritte automatisch gezählt."
           },
           "weight": {
             "title": "Gewicht",
-            "text": "Trag ab und zu dein Gewicht ein: Das Diagramm zeigt den Weg zu deinem Ziel."
+            "text": "Wieg dich ab und zu, z. B. einmal pro Woche morgens, und trag es für den Tag ein. Das Diagramm zeigt, wie sich dein Gewicht ändert und wie weit das Ziel ist."
           }
         },
         "notes": {
-          "list": {
-            "title": "Deine Notizen",
-            "text": "Hier sind die Notizen aus dem Plan. Durchsuche sie oder sortiere sie in Ordner."
+          "intro": {
+            "title": "Notizen: alles, was du nicht vergessen willst",
+            "text": "Zwei Arten von Einträgen: „Notiz“ hat Titel und Text, „Gedanke“ ist ein kurzer Satz. Sortiere sie in Ordner und finde sie über die Suche."
+          },
+          "page": {
+            "title": "„Notiz“ — für längere Texte",
+            "text": "Drücke „Notiz“, und eine eigene Seite öffnet sich. Gib einen Titel ein (z. B. „Urlaubsideen“), schreib den Text und füge bei Bedarf einen Quelllink und einen Ordner hinzu. Gut für Zusammenfassungen, Pläne und alles, was länger als ein paar Zeilen ist."
+          },
+          "thought": {
+            "title": "„Gedanke“ — in Sekunden gespeichert",
+            "text": "Drücke „Gedanke“, und direkt hier erscheint ein Feld. Schreib einen Satz, ohne Titel, und drücke „Gedanke speichern“. Praktisch, wenn dir unterwegs eine Idee kommt, die du nicht verlieren willst."
+          },
+          "folders": {
+            "title": "Ordner",
+            "text": "Sortiere Einträge nach Themen: Arbeit, Studium, Ideen. „Neuer Ordner“ legt einen an; ein Tipp auf einen Ordner zeigt nur seine Einträge. Löschst du einen Ordner, bleiben die Einträge erhalten."
+          },
+          "search": {
+            "title": "Suche und Filter",
+            "text": "Fang an, ein Wort zu tippen, und die Liste filtert sofort. Du kannst nach Datum sortieren und nur Notizen oder nur Gedanken zeigen."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Wiederholungen: damit Gelerntes bleibt",
+            "text": "Füge hinzu, was du gelernt hast, und MindKeep erinnert dich nach 3, 7 und 30 Tagen ans Wiederholen. So wandert Wissen ins Langzeitgedächtnis."
           },
           "add": {
-            "title": "Neue Notiz",
-            "text": "Von hier schreibst du einen schnellen Gedanken oder eine längere Notiz."
+            "title": "Material hinzufügen",
+            "text": "Drücke darauf und gib ein, was du gelernt hast (Kapitel, Vorlesung, Vokabeln), eine Kategorie und den Lerntag. Die Wiederholungstage werden für dich berechnet."
+          },
+          "list": {
+            "title": "Was heute dran ist",
+            "text": "Hier erscheinen Materialien, deren Wiederholungstag heute ist. Wiederhole eins und drücke „Erledigt“. Heute nicht möglich? „Überspringen“. Spätere Wiederholungen bleiben auf ihrem Datum."
+          },
+          "tabs": {
+            "title": "Reiter des Bereichs",
+            "text": "„Heute“ ist, was jetzt dran ist, „Kalender“ zeigt Wiederholungen nach Tagen, „Materialien“ ist alles, was du hinzugefügt hast, „Kategorien“ sind die Themen, nach denen sie sortiert sind."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Finanzen: wohin dein Geld geht",
+            "text": "Trag Einnahmen und Ausgaben ein und sieh das Ergebnis für einen Monat oder ein Jahr. Jede Währung wird getrennt gezählt, und du kannst ein monatliches Ausgabenlimit setzen."
+          },
+          "period": {
+            "title": "Zeitraum",
+            "text": "Wähle, was du sehen willst: einen Monat im Detail oder das ganze Jahr. Alle Zahlen darunter passen sich an."
+          },
+          "add": {
+            "title": "Neue Buchung",
+            "text": "Wähle „Ausgabe“ oder „Einnahme“, gib Betrag, Währung, bar oder Karte, eine Kategorie (z. B. „Essen“) und das Datum ein. Mit Pro fotografierst du einen Beleg, und die KI füllt alles aus."
+          },
+          "budgets": {
+            "title": "Übersicht je Währung",
+            "text": "Für jede Währung: Einnahmen, Ausgaben und Rest. Setz ein Monatslimit, und der Balken zeigt, wie viel du noch ausgeben kannst. Die Schalter oben zeigen bar oder Karte getrennt."
           }
         },
         "again": {
-          "title": "Die KI-Einrichtung ist immer hier",
-          "text": "Plane die nächste Woche oder den nächsten Monat oder ergänze etwas, wann immer du willst."
+          "title": "Das alles kannst du wieder öffnen",
+          "text": "„KI-Einrichtung“ im Menü hilft beim Planen der nächsten Woche oder des nächsten Monats, und „Tour anzeigen“ führt dich wieder durch alle Bereiche."
         }
+      },
+      "start": "Tour anzeigen",
+      "sectionBadge": "{{section}} · Bereich {{current}} von {{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Letzter Schritt",
+      "notOnScreen": "Dieser Teil erscheint hier, sobald du den ersten Eintrag machst.",
+      "skipSection": "Weiter zu {{section}} →",
+      "skipToEnd": "Zum Ende →",
+      "sections": {
+        "tasks": "Aufgaben",
+        "habits": "Gewohnheiten",
+        "nutrition": "Ernährung",
+        "notes": "Notizen",
+        "review": "Wiederholungen",
+        "finance": "Finanzen"
       }
     },
     "menu": "KI-Einrichtung",

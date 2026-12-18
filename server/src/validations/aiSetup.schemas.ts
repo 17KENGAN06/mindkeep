@@ -4,9 +4,10 @@ import { z } from 'zod';
 export const AI_SETUP_MODULES = ['tasks', 'habits', 'nutrition', 'notes'] as const;
 export type AiSetupModule = (typeof AI_SETUP_MODULES)[number];
 
-export const AI_SETUP_FIELD_MAX = 1500;
+export const AI_SETUP_FIELD_MAX = 3000;
 export const AI_SETUP_TEXT_MIN = 10;
-export const AI_SETUP_TEXT_MAX = 4000;
+export const AI_SETUP_GOAL_MAX = 1000;
+export const AI_SETUP_TEXT_MAX = 8000;
 export const AI_SETUP_MAX_HABITS = 10;
 export const AI_SETUP_MAX_TASK_RULES = 20;
 export const AI_SETUP_MAX_NOTES = 5;
@@ -40,7 +41,7 @@ const answers = z
   .object({
     tasks: z
       .object({
-        goal: z.string().trim().max(300).optional().default(''),
+        goal: z.string().trim().max(AI_SETUP_GOAL_MAX).optional().default(''),
         deadline: dateKey.nullable().optional().default(null),
         minutesPerDay: z.coerce.number().int().min(5).max(720).nullable().optional().default(null),
         days: z.array(weekday).max(7).optional().default([]),

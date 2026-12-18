@@ -1,38 +1,81 @@
-import type { AiSetupApplyResult, AiSetupModule } from '@/types/aiSetup';
+import type { AppModule } from '@/config/appModules';
+import type { AiSetupApplyResult } from '@/types/aiSetup';
 
 const TOURED_KEY = 'mindkeep.aiSetup.toured';
 
-/** One stop of the tour: a section page and the element on it the hint points at. */
+/** One stop of the tour: a page and the element on it the hint points at. */
 export type AiSetupTourSpot = {
   /** Section the stop belongs to; null for the closing "AI setup is always here" stop. */
-  module: AiSetupModule | null;
+  module: AppModule | null;
   key: string;
   /** Page to open first (null = stay where the person is). */
   path: string | null;
-  /** CSS selectors tried in order; the first one on screen is highlighted. */
+  /** CSS selectors tried in order; the first one on screen is lit. [] = a centred card. */
   targets: string[];
 };
 
 const tour = (id: string) => `[data-tour-id="${id}"]`;
 
-/** What to point at in each section, in order. */
-export const TOUR_SPOTS: Record<AiSetupModule, Omit<AiSetupTourSpot, 'module'>[]> = {
+/** Sections in the order of the side menu. */
+export const TOUR_MODULES: AppModule[] = ['notes', 'nutrition', 'habits', 'tasks', 'review', 'finance'];
+
+const MODULE_PATH: Record<AppModule, string> = {
+  notes: '/notes',
+  nutrition: '/nutrition',
+  habits: '/habits',
+  tasks: '/tasks',
+  review: '/review',
+  finance: '/finance',
+};
+
+/** Side menu item of each section: the intro card points at it. */
+const MENU_ID: Record<AppModule, string> = {
+  notes: 'notes',
+  nutrition: 'nutrition',
+  habits: 'rhythm',
+  tasks: 'planning',
+  review: 'review',
+  finance: 'finance',
+};
+
+/** What to explain in each section, after its intro, in page order. */
+const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[] }>> = {
   tasks: [
-    { key: 'day', path: '/tasks', targets: [tour('tasks-board'), tour('tasks-day')] },
-    { key: 'views', path: '/tasks', targets: [tour('tasks-layout')] },
+    { key: 'board', targets: [tour('tasks-board'), tour('tasks-day')] },
+    { key: 'views', targets: [tour('tasks-layout')] },
+    { key: 'stats', targets: [tour('tasks-stats')] },
+    { key: 'ai', targets: [tour('tasks-ai')] },
   ],
   habits: [
-    { key: 'grid', path: '/habits', targets: [tour('habits-grid'), tour('habits-add')] },
-    { key: 'add', path: '/habits', targets: [tour('habits-add')] },
+    { key: 'add', targets: [tour('habits-add')] },
+    { key: 'grid', targets: [tour('habits-grid')] },
+    { key: 'stats', targets: [tour('habits-stats')] },
   ],
   nutrition: [
-    { key: 'calories', path: '/nutrition', targets: ['#nutrition-calories'] },
-    { key: 'water', path: '/nutrition', targets: ['#nutrition-water', '#nutrition-steps'] },
-    { key: 'weight', path: '/nutrition', targets: ['#nutrition-weight'] },
+    { key: 'calendar', targets: [tour('nutrition-calendar')] },
+    { key: 'goals', targets: [tour('nutrition-goals')] },
+    { key: 'calories', targets: ['#nutrition-calories'] },
+    { key: 'macros', targets: [tour('nutrition-macros')] },
+    { key: 'add', targets: [tour('nutrition-add')] },
+    { key: 'water', targets: ['#nutrition-water'] },
+    { key: 'steps', targets: ['#nutrition-steps'] },
+    { key: 'weight', targets: ['#nutrition-weight'] },
   ],
   notes: [
-    { key: 'list', path: '/notes', targets: [tour('notes-filters')] },
-    { key: 'add', path: '/notes', targets: [tour('notes-actions')] },
+    { key: 'page', targets: [tour('notes-new-page'), tour('notes-actions')] },
+    { key: 'thought', targets: [tour('notes-new-thought'), tour('notes-actions')] },
+    { key: 'folders', targets: [tour('notes-folders')] },
+    { key: 'search', targets: [tour('notes-filters')] },
+  ],
+  review: [
+    { key: 'add', targets: [tour('review-add')] },
+    { key: 'list', targets: [tour('review-list')] },
+    { key: 'tabs', targets: [tour('review-tabs')] },
+  ],
+  finance: [
+    { key: 'period', targets: [tour('finance-period')] },
+    { key: 'add', targets: [tour('finance-add')] },
+    { key: 'budgets', targets: [tour('finance-budgets')] },
   ],
 };
 
@@ -44,30 +87,40 @@ const CLOSING_SPOT: AiSetupTourSpot = {
 };
 
 export type AiSetupTourState = {
-  /** Sections explained in this tour. */
-  steps: AiSetupModule[];
+  /** Sections explained in this tour, in menu order. */
+  steps: AppModule[];
   /** Index into tourSpots(steps). */
   index: number;
-  created: AiSetupApplyResult['created'];
+  /** What Approve saved (null when the tour was started from the menu). */
+  created: AiSetupApplyResult['created'] | null;
+  /** "welcome": a brand-new account; AI setup opens when the tour ends or is closed. */
+  then?: 'welcome';
 };
 
-export function tourSpots(modules: AiSetupModule[]): AiSetupTourSpot[] {
+export function tourSpots(modules: AppModule[]): AiSetupTourSpot[] {
   return [
-    ...modules.flatMap((module) => TOUR_SPOTS[module].map((spot) => ({ ...spot, module }))),
+    ...modules.flatMap((module) => [
+      { module, key: 'intro', path: MODULE_PATH[module], targets: [tour(MENU_ID[module])] },
+      ...SECTION_SPOTS[module].map((spot) => ({ ...spot, module, path: MODULE_PATH[module] })),
+    ]),
     CLOSING_SPOT,
   ];
 }
 
-function touredModules(): AiSetupModule[] {
+function inMenuOrder(modules: AppModule[]): AppModule[] {
+  return TOUR_MODULES.filter((module) => modules.includes(module));
+}
+
+function touredModules(): AppModule[] {
   try {
     const raw = JSON.parse(window.localStorage.getItem(TOURED_KEY) ?? '[]') as unknown;
-    return Array.isArray(raw) ? (raw.filter((item) => typeof item === 'string') as AiSetupModule[]) : [];
+    return Array.isArray(raw) ? (raw.filter((item) => typeof item === 'string') as AppModule[]) : [];
   } catch {
     return [];
   }
 }
 
-export function markToured(modules: AiSetupModule[]) {
+export function markToured(modules: AppModule[]) {
   try {
     const all = [...new Set([...touredModules(), ...modules])];
     window.localStorage.setItem(TOURED_KEY, JSON.stringify(all));
@@ -77,11 +130,23 @@ export function markToured(modules: AiSetupModule[]) {
 }
 
 /**
- * The tour after Approve: stops for each section that got data, explained the first time only.
- * Sections already explained before still count in the summary but get no stops of their own.
+ * The tour after Approve: every section switched on for the account that was not explained yet,
+ * whether or not the plan put data there. Already explained sections are skipped; if all were,
+ * only the summary and the closing stop remain.
  */
-export function tourFor(result: AiSetupApplyResult, modules: AiSetupModule[]): AiSetupTourState {
+export function tourAfterSetup(
+  result: AiSetupApplyResult,
+  enabledModules: AppModule[],
+): AiSetupTourState {
   const seen = touredModules();
-  const fresh = modules.filter((module) => !seen.includes(module));
-  return { steps: fresh.length > 0 ? fresh : modules.slice(0, 1), index: 0, created: result.created };
+  return {
+    steps: inMenuOrder(enabledModules.filter((module) => !seen.includes(module))),
+    index: 0,
+    created: result.created,
+  };
+}
+
+/** The full tour of every switched-on section (from the menu or settings). */
+export function fullTour(enabledModules: AppModule[]): AiSetupTourState {
+  return { steps: inMenuOrder(enabledModules), index: 0, created: null };
 }

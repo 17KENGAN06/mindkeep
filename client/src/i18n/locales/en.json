@@ -826,11 +826,23 @@
     },
     "auditFilterAll": "All",
     "auditFilterProblems": "Problems only",
-    "auditFilters": { "users": "Real users", "test": "Review & team", "problems": "Problems", "all": "All" },
-    "audience": { "review": "Store review", "team": "Team" },
+    "auditFilters": {
+      "users": "Real users",
+      "test": "Review & team",
+      "problems": "Problems",
+      "all": "All"
+    },
+    "audience": {
+      "review": "Store review",
+      "team": "Team"
+    },
     "testTag": "Test",
     "sourceColumn": "Where",
-    "sources": { "stripe": "Website", "app_store": "App Store", "play_store": "Google Play" },
+    "sources": {
+      "stripe": "Website",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
     "auditReasons": {
       "NO_ACCOUNT": "No account with this email",
       "WRONG_PASSWORD": "Wrong password",
@@ -2948,7 +2960,6 @@
       "week": "Just this week"
     },
     "tour": {
-      "badge": "Quick tour · {{step}}/{{total}}",
       "saved": "Saved:",
       "savedTasks": "tasks: {{count}}",
       "savedHabits": "habits: {{count}}",
@@ -2960,53 +2971,159 @@
       "back": "Back",
       "spots": {
         "tasks": {
-          "day": {
-            "title": "Your tasks for the day",
-            "text": "Each task from the plan sits on its day. Tick it off when it is done; long ones can be split into parts."
+          "intro": {
+            "title": "Tasks: a plan for every day",
+            "text": "All your to-dos, placed on days. Today’s are right in front of you, later ones wait on their days. Here is how it works."
+          },
+          "board": {
+            "title": "Days and tasks",
+            "text": "Each column is one day. Press \"Add task\", type a name and how many minutes it takes. Done? Tick it. Each task has a flag for \"Important\" (it goes to notifications right away), a pencil to edit it, and \"Split\" to break a big task into parts. \"Copy day\" repeats a day’s plan on other days."
           },
           "views": {
             "title": "Day, week or month",
-            "text": "Switch the view here to see the whole week or month and move between days."
+            "text": "The view switch. \"Week\" is best for planning, \"Day\" shows one day up close, \"Month\" shows the whole month at a glance."
+          },
+          "stats": {
+            "title": "Your totals",
+            "text": "How many tasks you have, how many are done, how many are overdue and how many minutes it all takes."
+          },
+          "ai": {
+            "title": "Plan with AI",
+            "text": "Write in your own words what you want to get done, and AI spreads the tasks over the days. Nothing is saved until you check the plan and press \"Approve\"."
           }
         },
         "habits": {
-          "grid": {
-            "title": "Tick your habits",
-            "text": "Each card is a habit. Tap a day to mark it done; the month grid shows your streak."
+          "intro": {
+            "title": "Habits: things you do regularly",
+            "text": "Sport, reading, sleep, new words — anything you want to turn into a habit. You tick off days and see your streak: how many days in a row you made it."
           },
           "add": {
-            "title": "Add more habits",
-            "text": "Type a new habit here any time. Rename or remove the ones you do not need."
+            "title": "New habit",
+            "text": "Type a short name, for example \"Read 20 minutes\", and press Enter. The habit appears as a card below."
+          },
+          "grid": {
+            "title": "Tick the days you did it",
+            "text": "Each card is one habit with the days of the month. Did it today? Tap today’s cell; tap again to undo. The top of the card shows your streak and the day count toward forming the habit. Click the name to rename it; the bin deletes it."
+          },
+          "stats": {
+            "title": "The big picture",
+            "text": "How many habits you have, how many are ticked today, your best streak and how many habits are already formed."
           }
         },
         "nutrition": {
+          "intro": {
+            "title": "Nutrition: food, water, steps and weight",
+            "text": "Write down what you eat and see how much is left of your daily calorie goal. Water, steps and weight are here too. Everything on the page is for the selected day."
+          },
+          "calendar": {
+            "title": "Pick a day",
+            "text": "Tap a day and everything logged for it opens below. Forgot yesterday? Pick yesterday and fill it in."
+          },
+          "goals": {
+            "title": "Your goals",
+            "text": "Your daily calories, glasses of water, steps and target weight. Not sure about calories? Open the calculator: enter sex, age, height, weight and activity, and it works it out for you."
+          },
           "calories": {
-            "title": "Calories and meals",
-            "text": "Your daily goal is here. Add meals by hand or scan a photo; the bar shows what is left."
+            "title": "Calories today",
+            "text": "Three numbers: eaten, your goal and what is left. The bar fills up as you eat and turns red if you go over."
+          },
+          "macros": {
+            "title": "Protein, fat, carbs",
+            "text": "Optional. Turn it on if you want to count more than calories: each food gets protein, fat and carbs, and the day’s totals show here."
+          },
+          "add": {
+            "title": "Log food",
+            "text": "Pick the meal (breakfast, lunch, dinner, snack), type what you ate and the calories, and add it. With Pro you can just take a photo of your plate: AI recognises the dish and counts the calories."
           },
           "water": {
-            "title": "Water and steps",
-            "text": "Tap to add a glass of water and enter your steps; both count toward your daily goals."
+            "title": "Water",
+            "text": "Drank a glass? Tap and it is counted. How many glasses a day you aim for is set in \"Goals\"."
+          },
+          "steps": {
+            "title": "Steps",
+            "text": "Add the day’s steps yourself or mark the goal as reached. In the MindKeep phone app steps are counted automatically."
           },
           "weight": {
             "title": "Weight",
-            "text": "Add your weight now and then: the chart shows the trend toward your target."
+            "text": "Weigh yourself now and then, for example once a week in the morning, and log it for that day. The chart shows how your weight changes and how far the goal is."
           }
         },
         "notes": {
-          "list": {
-            "title": "Your notes",
-            "text": "Notes from the plan are here. Search them or sort them into folders."
+          "intro": {
+            "title": "Notes: everything you don’t want to forget",
+            "text": "Two kinds of entries: \"Note\" has a title and text, \"Thought\" is one short sentence. Sort them into folders and find them with search."
+          },
+          "page": {
+            "title": "\"Note\" — for longer writing",
+            "text": "Press \"Note\" and a separate page opens. Give it a title (for example \"Holiday ideas\"), write the text, and add a source link and a folder if you like. Good for summaries, plans and anything longer than a couple of lines."
+          },
+          "thought": {
+            "title": "\"Thought\" — save it in a second",
+            "text": "Press \"Thought\" and a field appears right here. Type one sentence, no title, and press \"Save thought\". Handy when an idea comes on the go and you don’t want to lose it."
+          },
+          "folders": {
+            "title": "Folders",
+            "text": "Sort entries by topic: Work, Study, Ideas. \"New folder\" creates one; tapping a folder shows only its entries. Deleting a folder keeps the entries."
+          },
+          "search": {
+            "title": "Search and filters",
+            "text": "Start typing a word and the list filters at once. You can sort by date and show only notes or only thoughts."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Reviews: so what you learn sticks",
+            "text": "Add what you learned and MindKeep reminds you to go over it after 3, 7 and 30 days. That is how knowledge moves to long-term memory."
           },
           "add": {
-            "title": "New note",
-            "text": "Write a quick thought or a longer note from here."
+            "title": "Add a material",
+            "text": "Press it and enter what you learned (a chapter, a lecture, words), a category and the day you studied it. The review days are worked out for you."
+          },
+          "list": {
+            "title": "What to review today",
+            "text": "Materials whose review day is today show up here. Go over one and press \"Completed\". Can’t today? Press \"Skip\". Later reviews stay on their dates."
+          },
+          "tabs": {
+            "title": "Section tabs",
+            "text": "\"Today\" is what to review now, \"Calendar\" shows reviews by day, \"Materials\" is everything you added, \"Categories\" are the topics they are sorted into."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Finance: where your money goes",
+            "text": "Log income and expenses and see the result for a month or a year. Each currency is counted separately, and you can set a monthly spending limit."
+          },
+          "period": {
+            "title": "Period",
+            "text": "Choose what to look at: one month in detail or the whole year. All numbers below update."
+          },
+          "add": {
+            "title": "New operation",
+            "text": "Choose \"Expense\" or \"Income\", enter the amount, currency, cash or card, a category (for example \"Food\") and the date. With Pro you can take a photo of a receipt and AI fills it all in."
+          },
+          "budgets": {
+            "title": "Summary by currency",
+            "text": "For each currency: income, expenses and what is left. Set a monthly limit and the bar shows how much you can still spend. The switches at the top show cash or card separately."
           }
         },
         "again": {
-          "title": "AI setup is always here",
-          "text": "Plan the next week or month, or add more, whenever you like."
+          "title": "You can open all this again",
+          "text": "\"AI setup\" in the menu helps you plan the next week or month, and \"Show the tour\" walks you through every section again."
         }
+      },
+      "start": "Show the tour",
+      "sectionBadge": "{{section}} · section {{current}} of {{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Last step",
+      "notOnScreen": "This part appears here once you add your first entry.",
+      "skipSection": "Skip to {{section}} →",
+      "skipToEnd": "Skip to the end →",
+      "sections": {
+        "tasks": "Tasks",
+        "habits": "Habits",
+        "nutrition": "Nutrition",
+        "notes": "Notes",
+        "review": "Reviews",
+        "finance": "Finance"
       }
     },
     "menu": "AI setup",

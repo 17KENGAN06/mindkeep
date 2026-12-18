@@ -1,6 +1,7 @@
 import {
   CalendarCheck,
   ChevronDown,
+  Compass,
   Ellipsis,
   GraduationCap,
   House,
@@ -115,7 +116,7 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
   const { pathname } = useLocation();
   const visible = filterNavForModules(filterNavForRole(entries, isAdmin), user);
   const name = firstName(user?.name);
-  const { openAiSetup } = useAiSetup();
+  const { openAiSetup, startTour } = useAiSetup();
 
   return (
     <aside className="dash-sidebar fixed inset-y-0 right-0 z-30 hidden w-[var(--dash-sidebar)] flex-col min-[1200px]:flex">
@@ -132,6 +133,14 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
         >
           <Sparkles className="h-[18px] w-[18px] shrink-0" aria-hidden />
           <span className="min-w-0 truncate">{t('aiSetup.menu')}</span>
+        </button>
+        <button
+          type="button"
+          onClick={startTour}
+          className="mt-1 flex min-h-9 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium text-muted transition hover:bg-brand-500/[0.08] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        >
+          <Compass className="h-4 w-4 shrink-0" aria-hidden />
+          <span className="min-w-0 truncate">{t('aiSetup.tour.start')}</span>
         </button>
       </div>
 

@@ -57,20 +57,21 @@ export function NotesPage() {
 
   return (
     <div className="space-y-6">
-      <section data-tour-id="notes-actions" className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-ink">{t('notes.title')}</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">{t('notes.subtitle')}</p>
           <PlanRemain feature="notes" />
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:shrink-0">
-          <Link to={newPageLink} className="sm:shrink-0">
+        <div data-tour-id="notes-actions" className="flex flex-col gap-2 sm:flex-row sm:shrink-0">
+          <Link to={newPageLink} className="sm:shrink-0" data-tour-id="notes-new-page">
             <Button className="w-full sm:w-auto">{t('notes.createPage')}</Button>
           </Link>
           <Button
             variant="secondary"
             type="button"
             className="w-full sm:w-auto"
+            data-tour-id="notes-new-thought"
             onClick={openComposer}
           >
             {t('notes.createSnippet')}
@@ -112,7 +113,9 @@ export function NotesPage() {
       ) : null}
 
       <section data-tour-id="notes-filters" className="space-y-3 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line">
-        <NoteFolderBar value={folder} onChange={setFolder} />
+        <div data-tour-id="notes-folders" className="min-w-0">
+          <NoteFolderBar value={folder} onChange={setFolder} />
+        </div>
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)]">
           <Input
             label={t('notes.search')}

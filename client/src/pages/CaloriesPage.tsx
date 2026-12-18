@@ -368,6 +368,7 @@ export function CaloriesPage() {
         <PlanRemain feature="meals" />
       </section>
 
+      <div data-tour-id="nutrition-calendar" className="min-w-0">
       <Calendar
         compact
         year={year}
@@ -411,6 +412,7 @@ export function CaloriesPage() {
         }}
         onSelectDate={setSelectedDate}
       />
+      </div>
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -420,7 +422,7 @@ export function CaloriesPage() {
             </h2>
             {overeating ? <Badge tone="danger">{t('calories.overeating')}</Badge> : null}
           </div>
-          <Button type="button" variant="secondary" size="sm" onClick={openGoals}>
+          <Button type="button" variant="secondary" size="sm" onClick={openGoals} data-tour-id="nutrition-goals">
             <Target className="h-4 w-4 text-brand-500" aria-hidden />
             {t('calories.goalsOpen')}
           </Button>
@@ -463,7 +465,7 @@ export function CaloriesPage() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div data-tour-id="nutrition-macros" className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-medium text-ink">{t('calories.macros.title')}</p>
                 <button
@@ -488,7 +490,7 @@ export function CaloriesPage() {
               )}
             </div>
 
-            <div className="border-t border-line pt-4">
+            <div data-tour-id="nutrition-add" className="border-t border-line pt-4">
               <h4 className="text-sm font-semibold text-ink">{t('calories.addMeal')}</h4>
               <div className="mt-3">
                 <FoodScanMeal date={selectedDate} macrosEnabled={macrosEnabled} />

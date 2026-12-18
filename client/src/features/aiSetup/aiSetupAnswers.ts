@@ -3,8 +3,9 @@ import type { BodyActivity, BodySex } from '@/types/nutrition';
 
 /** Same as the server: picked sections need this much written (or typed nutrition numbers). */
 export const AI_SETUP_TEXT_MIN = 10;
-export const AI_SETUP_TEXT_MAX = 4000;
-export const AI_SETUP_FIELD_MAX = 1500;
+export const AI_SETUP_TEXT_MAX = 8000;
+export const AI_SETUP_FIELD_MAX = 3000;
+export const AI_SETUP_GOAL_MAX = 1000;
 export const AI_SETUP_MAX_HABITS = 10;
 
 export type HabitRow = { title: string; timesPerWeek: number; time: string };
@@ -51,7 +52,7 @@ export function answersPayload(answers: AnswersState, modules: AiSetupModule[]):
     const { goal, deadline, minutesPerDay, days } = answers.tasks;
     if (goal.trim() || deadline || minutesPerDay || days.length > 0) {
       payload.tasks = {
-        goal: goal.trim().slice(0, 300),
+        goal: goal.trim().slice(0, AI_SETUP_GOAL_MAX),
         deadline: deadline || null,
         minutesPerDay: intInRange(minutesPerDay, 5, 720),
         days: [...days].sort(),

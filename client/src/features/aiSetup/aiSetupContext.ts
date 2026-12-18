@@ -11,6 +11,8 @@ export type AiSetupOpenOptions = {
 
 export type AiSetupContextValue = {
   openAiSetup: (options?: AiSetupOpenOptions) => void;
+  /** The guided tour of every switched-on section. */
+  startTour: () => void;
 };
 
 export const AiSetupContext = createContext<AiSetupContextValue | null>(null);

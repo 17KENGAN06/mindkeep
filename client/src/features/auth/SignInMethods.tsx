@@ -33,12 +33,15 @@ function MethodRow({
   title,
   status,
   on,
+  hint,
   children,
 }: {
   icon: ReactNode;
   title: string;
   status: string;
   on: boolean;
+  /** A short line under the status, for a method that cannot be connected here. */
+  hint?: string;
   children?: ReactNode;
 }) {
   return (
@@ -50,6 +53,7 @@ function MethodRow({
         <span className="min-w-0">
           <span className="block text-sm font-semibold text-ink">{title}</span>
           <span className={`mt-0.5 block text-xs ${on ? 'font-semibold text-brand-600' : 'text-muted'}`}>{status}</span>
+          {hint ? <span className="mt-0.5 block text-xs text-muted">{hint}</span> : null}
         </span>
       </div>
       {children ? <div className="sm:w-56 sm:shrink-0">{children}</div> : null}
@@ -169,6 +173,7 @@ export function SignInMethods() {
         title={t('auth.methods.apple')}
         status={hasApple ? t('auth.methods.googleOn') : t('auth.methods.googleOff')}
         on={hasApple}
+        hint={hasApple ? undefined : t('auth.methods.appleOnlyIphone')}
       >
         {hasApple ? (
           <Button
@@ -181,9 +186,7 @@ export function SignInMethods() {
           >
             {t('auth.methods.disconnect')}
           </Button>
-        ) : (
-          <p className="text-xs text-muted sm:text-right">{t('auth.methods.appleOnlyIphone')}</p>
-        )}
+        ) : null}
       </MethodRow>
       {hasApple && !hasPassword && !hasGoogle ? (
         <p className="text-xs text-muted">{t('auth.methods.disconnectNeedsOther')}</p>

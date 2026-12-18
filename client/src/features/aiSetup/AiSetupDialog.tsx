@@ -487,7 +487,14 @@ export function AiSetupDialog({ open, focus, initialPeriod, welcome = false, onC
                         }}
                         value={texts[module]}
                         maxLength={FIELD_MAX}
+                        rows={5}
                         onChange={(event) => setText(module, event.target.value)}
+                        onInput={(event) => {
+                          // Grow with the text, up to about 20 lines; then it scrolls.
+                          const node = event.currentTarget;
+                          node.style.height = 'auto';
+                          node.style.height = `${Math.min(node.scrollHeight + 2, 480)}px`;
+                        }}
                         onKeyDown={(event) => {
                           if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
                             event.preventDefault();
@@ -495,7 +502,7 @@ export function AiSetupDialog({ open, focus, initialPeriod, welcome = false, onC
                           }
                         }}
                         placeholder={t(`aiSetup.sections.${module}.placeholder`)}
-                        className="min-h-20 w-full rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
+                        className="min-h-32 w-full resize-y rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
                       />
                       {speech.supported ? (
                         <button

@@ -50,7 +50,7 @@ export function OnboardingPage() {
     setError(null);
     try {
       await completeOnboarding(picked, picked.includes('nutrition') ? macros : undefined);
-      // New accounts go straight to AI setup (they can close it).
+      // New accounts get the tour of the picked sections, then AI setup (they can close both).
       void navigate(`/dashboard?${AI_SETUP_QUERY}=${AI_SETUP_WELCOME}`, { replace: true });
     } catch (caught) {
       setError(mapAuthError(caught, t));

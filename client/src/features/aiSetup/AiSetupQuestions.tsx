@@ -6,6 +6,7 @@ import type { AiSetupModule } from '@/types/aiSetup';
 import type { BodyActivity } from '@/types/nutrition';
 import { weekdayShort } from '@/utils/date';
 import {
+  AI_SETUP_GOAL_MAX,
   AI_SETUP_MAX_HABITS,
   TASK_MINUTES_OPTIONS,
   type AnswersState,
@@ -93,13 +94,14 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
     const set = (change: Partial<AnswersState['tasks']>) =>
       onChange({ ...answers, tasks: { ...tasks, ...change } });
     return (
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_11rem]">
-        <Question label={q('goal')} hint={q('goalHint')} htmlFor="ai-q-goal">
-          <input
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Question label={q('goal')} hint={q('goalHint')} htmlFor="ai-q-goal" className="sm:col-span-2">
+          <textarea
             id="ai-q-goal"
-            className={questionInputClass}
+            rows={4}
+            className={`${questionInputClass} min-h-28 resize-y leading-relaxed`}
             value={tasks.goal}
-            maxLength={300}
+            maxLength={AI_SETUP_GOAL_MAX}
             placeholder={q('goalPlaceholder')}
             onChange={(event) => set({ goal: event.target.value })}
           />

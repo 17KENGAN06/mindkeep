@@ -62,14 +62,23 @@ test('preview input needs some text in a picked section, within the limits', () 
   const tooLong = aiSetupPreviewSchema.safeParse({
     period: 'month',
     modules: ['tasks', 'habits', 'notes'],
-    texts: { tasks: 'a'.repeat(1500), habits: 'b'.repeat(1500), notes: 'c'.repeat(1500) },
+    texts: { tasks: 'a'.repeat(3000), habits: 'b'.repeat(3000), notes: 'c'.repeat(2500) },
   });
   assert.equal(tooLong.success, false);
+
+  // Long, detailed answers fit: two full fields and a long goal.
+  const detailed = aiSetupPreviewSchema.safeParse({
+    period: 'month',
+    modules: ['tasks', 'habits'],
+    texts: { tasks: 'a'.repeat(3000), habits: 'b'.repeat(3000) },
+    answers: { tasks: { goal: 'g'.repeat(1000) } },
+  });
+  assert.equal(detailed.success, true);
 
   const fieldTooLong = aiSetupPreviewSchema.safeParse({
     period: 'month',
     modules: ['tasks'],
-    texts: { tasks: 'a'.repeat(1501) },
+    texts: { tasks: 'a'.repeat(3001) },
   });
   assert.equal(fieldTooLong.success, false);
 

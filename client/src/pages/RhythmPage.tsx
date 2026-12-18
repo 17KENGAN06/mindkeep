@@ -120,7 +120,7 @@ export function RhythmPage() {
         </div>
       </section>
 
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <section data-tour-id="habits-stats" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { label: t('rhythm.statHabits'), value: String(habits.length) },
           { label: t('rhythm.statToday'), value: habits.length === 0 ? '—' : `${todayDone} / ${habits.length}` },

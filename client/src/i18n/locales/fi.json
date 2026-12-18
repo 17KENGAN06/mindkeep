@@ -826,11 +826,23 @@
     },
     "auditFilterAll": "Kaikki",
     "auditFilterProblems": "Vain ongelmat",
-    "auditFilters": { "users": "Oikeat käyttäjät", "test": "Tarkastus ja tiimi", "problems": "Ongelmat", "all": "Kaikki" },
-    "audience": { "review": "Kaupan tarkastus", "team": "Tiimi" },
+    "auditFilters": {
+      "users": "Oikeat käyttäjät",
+      "test": "Tarkastus ja tiimi",
+      "problems": "Ongelmat",
+      "all": "Kaikki"
+    },
+    "audience": {
+      "review": "Kaupan tarkastus",
+      "team": "Tiimi"
+    },
     "testTag": "Testi",
     "sourceColumn": "Missä",
-    "sources": { "stripe": "Sivusto", "app_store": "App Store", "play_store": "Google Play" },
+    "sources": {
+      "stripe": "Sivusto",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
     "auditReasons": {
       "NO_ACCOUNT": "Tällä sähköpostilla ei ole tiliä",
       "WRONG_PASSWORD": "Väärä salasana",
@@ -2948,7 +2960,6 @@
       "week": "Vain tämä viikko"
     },
     "tour": {
-      "badge": "Pikakierros · {{step}}/{{total}}",
       "saved": "Tallennettu:",
       "savedTasks": "tehtäviä: {{count}}",
       "savedHabits": "tapoja: {{count}}",
@@ -2960,53 +2971,159 @@
       "back": "Takaisin",
       "spots": {
         "tasks": {
-          "day": {
-            "title": "Päivän tehtävät",
-            "text": "Jokainen suunnitelman tehtävä on omalla päivällään. Kuittaa se, kun se on tehty; pitkät voi jakaa osiin."
+          "intro": {
+            "title": "Tehtävät: suunnitelma joka päivälle",
+            "text": "Kaikki tekemisesi päiville jaettuna. Tämän päivän tehtävät näet heti, myöhemmät odottavat omina päivinään. Näin se toimii."
+          },
+          "board": {
+            "title": "Päivät ja tehtävät",
+            "text": "Jokainen sarake on yksi päivä. Paina ”Lisää tehtävä”, kirjoita nimi ja montako minuuttia se vie. Tehty? Kuittaa. Jokaisessa tehtävässä on lippu ”Tärkeä” (menee heti ilmoituksiin), kynä muokkaamiseen ja ”Jaa”, jolla iso tehtävä jaetaan osiin. ”Kopioi päivä” toistaa päivän suunnitelman muille päiville."
           },
           "views": {
             "title": "Päivä, viikko tai kuukausi",
-            "text": "Vaihda näkymää tästä nähdäksesi koko viikon tai kuukauden ja siirtyäksesi päivästä toiseen."
+            "text": "Näkymän valitsin. ”Viikko” sopii parhaiten suunnitteluun, ”Päivä” näyttää yhden päivän tarkasti, ”Kuukausi” koko kuukauden kerralla."
+          },
+          "stats": {
+            "title": "Yhteenveto",
+            "text": "Montako tehtävää on, montako tehty, montako myöhässä ja montako minuuttia kaikki vie."
+          },
+          "ai": {
+            "title": "Suunnittele AI:n kanssa",
+            "text": "Kirjoita omin sanoin, mitä haluat saada tehdyksi, ja AI jakaa tehtävät päiville. Mitään ei tallenneta, ennen kuin tarkistat suunnitelman ja painat ”Hyväksy”."
           }
         },
         "habits": {
-          "grid": {
-            "title": "Kuittaa tavat",
-            "text": "Jokainen kortti on tapa. Napauta päivää kuitataksesi; kuukausiruudukko näyttää putken."
+          "intro": {
+            "title": "Tavat: asiat, joita teet säännöllisesti",
+            "text": "Liikunta, lukeminen, uni, uudet sanat — kaikki, mistä haluat tavan. Kuittaat päiviä ja näet putken: montako päivää peräkkäin onnistuit."
           },
           "add": {
-            "title": "Lisää uusia",
-            "text": "Kirjoita uusi tapa tähän milloin vain. Turhat voit nimetä uudelleen tai poistaa."
+            "title": "Uusi tapa",
+            "text": "Kirjoita lyhyt nimi, esimerkiksi ”Lue 20 minuuttia”, ja paina Enter. Tapa ilmestyy alle korttina."
+          },
+          "grid": {
+            "title": "Kuittaa tehdyt päivät",
+            "text": "Jokainen kortti on yksi tapa kuukauden päivineen. Tehty tänään? Napauta tämän päivän ruutua; napauta uudelleen perua. Kortin yläosassa näkyvät putki ja päivälaskuri tavan vakiintumiseen. Napsauta nimeä nimetäksesi uudelleen; roskakori poistaa."
+          },
+          "stats": {
+            "title": "Kokonaiskuva",
+            "text": "Montako tapaa sinulla on, montako kuitattu tänään, paras putki ja montako tapaa on jo vakiintunut."
           }
         },
         "nutrition": {
+          "intro": {
+            "title": "Ravinto: ruoka, vesi, askeleet ja paino",
+            "text": "Kirjaa, mitä syöt, ja näe, paljonko päivän kaloritavoitteesta on jäljellä. Täällä ovat myös vesi, askeleet ja paino. Kaikki sivulla koskee valittua päivää."
+          },
+          "calendar": {
+            "title": "Valitse päivä",
+            "text": "Napauta päivää, niin alle avautuu kaikki sille kirjattu. Unohtuiko eilinen? Valitse eilinen ja täydennä."
+          },
+          "goals": {
+            "title": "Tavoitteesi",
+            "text": "Päivän kalorit, vesilasit, askeleet ja tavoitepaino. Etkö tiedä kaloritarvettasi? Avaa laskuri: sukupuoli, ikä, pituus, paino ja aktiivisuus, niin se laskee puolestasi."
+          },
           "calories": {
-            "title": "Kalorit ja ateriat",
-            "text": "Tässä on päivätavoitteesi. Lisää ateriat käsin tai skannaa kuva; palkki näyttää, paljonko on jäljellä."
+            "title": "Tämän päivän kalorit",
+            "text": "Kolme lukua: syöty, tavoitteesi ja jäljellä. Palkki täyttyy jokaisesta ateriasta ja muuttuu punaiseksi, jos ylität tavoitteen."
+          },
+          "macros": {
+            "title": "Proteiini, rasva, hiilihydraatit",
+            "text": "Valinnainen. Ota käyttöön, jos haluat laskea muutakin kuin kaloreita: jokaiselle ruualle merkitään proteiini, rasva ja hiilihydraatit, ja päivän summat näkyvät tässä."
+          },
+          "add": {
+            "title": "Kirjaa ruoka",
+            "text": "Valitse ateria (aamiainen, lounas, päivällinen, välipala), kirjoita mitä söit ja kalorit, ja lisää. Prolla riittää kuva lautasesta: AI tunnistaa ruoan ja laskee kalorit."
           },
           "water": {
-            "title": "Vesi ja askeleet",
-            "text": "Napauta lisätäksesi lasin vettä ja kirjoita askeleet; molemmat lasketaan päivätavoitteisiin."
+            "title": "Vesi",
+            "text": "Joitko lasin? Napauta, niin se lasketaan. Montako lasia päivässä tavoittelet, asetetaan kohdassa ”Tavoitteet”."
+          },
+          "steps": {
+            "title": "Askeleet",
+            "text": "Lisää päivän askeleet itse tai merkitse tavoite saavutetuksi. MindKeepin puhelinsovelluksessa askeleet lasketaan automaattisesti."
           },
           "weight": {
             "title": "Paino",
-            "text": "Kirjaa painosi silloin tällöin: kaavio näyttää kehityksen kohti tavoitetta."
+            "text": "Punnitse itsesi silloin tällöin, esimerkiksi kerran viikossa aamulla, ja kirjaa paino sille päivälle. Kaavio näyttää, miten paino muuttuu ja paljonko tavoitteeseen on matkaa."
           }
         },
         "notes": {
-          "list": {
-            "title": "Muistiinpanosi",
-            "text": "Suunnitelman muistiinpanot ovat täällä. Hae niistä tai järjestä ne kansioihin."
+          "intro": {
+            "title": "Muistiinpanot: kaikki, mitä et halua unohtaa",
+            "text": "Kaksi merkintätyyppiä: ”Muistiinpano”, jossa on otsikko ja teksti, ja ”Ajatus”, yksi lyhyt lause. Järjestä ne kansioihin ja löydä haulla."
+          },
+          "page": {
+            "title": "”Muistiinpano” — pidempiin teksteihin",
+            "text": "Paina ”Muistiinpano”, niin avautuu oma sivu. Anna otsikko (esimerkiksi ”Lomaideat”), kirjoita teksti ja lisää halutessasi lähdelinkki ja kansio. Sopii tiivistelmiin, suunnitelmiin ja kaikkeen, mikä on paria riviä pidempää."
+          },
+          "thought": {
+            "title": "”Ajatus” — tallessa sekunnissa",
+            "text": "Paina ”Ajatus”, niin tähän ilmestyy kenttä. Kirjoita yksi lause, ilman otsikkoa, ja paina ”Tallenna ajatus”. Kätevä, kun idea tulee liikkeellä eikä sitä halua hukata."
+          },
+          "folders": {
+            "title": "Kansiot",
+            "text": "Järjestä merkinnät aiheittain: Työ, Opiskelu, Ideat. ”Uusi kansio” luo kansion; kansion napauttaminen näyttää vain sen merkinnät. Kansion poistaminen säilyttää merkinnät."
+          },
+          "search": {
+            "title": "Haku ja suodattimet",
+            "text": "Ala kirjoittaa sanaa, niin lista suodattuu heti. Voit järjestää päivämäärän mukaan ja näyttää vain muistiinpanot tai vain ajatukset."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Kertaukset: jotta opittu pysyy",
+            "text": "Lisää oppimasi, niin MindKeep muistuttaa kertaamaan sen 3, 7 ja 30 päivän päästä. Näin tieto siirtyy pitkäkestoiseen muistiin."
           },
           "add": {
-            "title": "Uusi muistiinpano",
-            "text": "Täältä kirjoitat nopean ajatuksen tai pidemmän muistiinpanon."
+            "title": "Lisää materiaali",
+            "text": "Paina ja kirjoita, mitä opit (luku, luento, sanat), kategoria ja opiskelupäivä. Kertauspäivät lasketaan puolestasi."
+          },
+          "list": {
+            "title": "Mitä kerrataan tänään",
+            "text": "Tänne tulevat materiaalit, joiden kertauspäivä on tänään. Kertaa ja paina ”Kertattu”. Ei onnistu tänään? ”Ohita”. Seuraavat kertaukset pysyvät päivämäärillään."
+          },
+          "tabs": {
+            "title": "Osion välilehdet",
+            "text": "”Tänään” on se, mitä kerrataan nyt, ”Kalenteri” näyttää kertaukset päivittäin, ”Materiaalit” on kaikki lisäämäsi ja ”Kategoriat” aiheet, joihin ne on järjestetty."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Talous: mihin rahasi menevät",
+            "text": "Kirjaa tulot ja menot ja näe tulos kuukaudelta tai vuodelta. Jokainen valuutta lasketaan erikseen, ja voit asettaa kuukauden menorajan."
+          },
+          "period": {
+            "title": "Jakso",
+            "text": "Valitse, mitä katsot: yksi kuukausi tarkasti tai koko vuosi. Kaikki alla olevat luvut päivittyvät."
+          },
+          "add": {
+            "title": "Uusi tapahtuma",
+            "text": "Valitse ”Meno” tai ”Tulo”, kirjoita summa, valuutta, käteinen vai kortti, kategoria (esimerkiksi ”Ruoka”) ja päivämäärä. Prolla otat kuvan kuitista, ja AI täyttää kaiken."
+          },
+          "budgets": {
+            "title": "Yhteenveto valuutoittain",
+            "text": "Jokaiselle valuutalle: tulot, menot ja jäljellä oleva. Aseta kuukausiraja, niin palkki näyttää, paljonko voit vielä käyttää. Yläosan valitsimet erottavat käteisen ja kortin."
           }
         },
         "again": {
-          "title": "AI-asetus on aina täällä",
-          "text": "Suunnittele seuraava viikko tai kuukausi tai lisää jotain, milloin haluat."
+          "title": "Kaiken tämän voi avata uudelleen",
+          "text": "”AI-asetus” valikossa auttaa suunnittelemaan seuraavan viikon tai kuukauden, ja ”Näytä opastus” vie taas kaikkien osioiden läpi."
         }
+      },
+      "start": "Näytä opastus",
+      "sectionBadge": "{{section}} · osio {{current}}/{{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Viimeinen vaihe",
+      "notOnScreen": "Tämä osa näkyy tässä, kun lisäät ensimmäisen merkinnän.",
+      "skipSection": "Siirry osioon {{section}} →",
+      "skipToEnd": "Siirry loppuun →",
+      "sections": {
+        "tasks": "Tehtävät",
+        "habits": "Tavat",
+        "nutrition": "Ravinto",
+        "notes": "Muistiinpanot",
+        "review": "Kertaukset",
+        "finance": "Talous"
       }
     },
     "menu": "AI-asetus",

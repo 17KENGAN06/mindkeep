@@ -264,6 +264,7 @@ export function FinanceBudgetPage() {
         <PlanRemain feature="financeOperations" />
       </section>
 
+      <div data-tour-id="finance-period" className="min-w-0">
       <FinancePeriodControls
         view={view}
         year={year}
@@ -272,8 +273,9 @@ export function FinanceBudgetPage() {
         onYearChange={setYear}
         onMonthChange={setMonth}
       />
+      </div>
 
-      <section className="min-w-0 overflow-visible rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+      <section data-tour-id="finance-add" className="min-w-0 overflow-visible rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
         <h2 className="text-base font-semibold text-ink">{t('finance.addOperation')}</h2>
         <div className="mt-4">
           <FinanceScanReceipt
@@ -357,7 +359,7 @@ export function FinanceBudgetPage() {
         </form>
       </section>
 
-      <section className="space-y-3">
+      <section data-tour-id="finance-budgets" className="space-y-3">
         <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 lg:max-w-xl">
             <h2 className="text-base font-semibold text-ink">{t('finance.perCurrencyTitle')}</h2>
