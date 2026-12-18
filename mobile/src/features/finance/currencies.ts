@@ -1,7 +1,7 @@
 export const FINANCE_CURRENCIES = [
-  'UAH',
   'EUR',
   'USD',
+  'UAH',
   'PLN',
   'GBP',
   'CHF',

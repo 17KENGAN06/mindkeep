@@ -63,6 +63,7 @@ import { useAccountToday } from '../../features/time/useAccountToday';
 import { formatDate, formatMonthTitle } from '../../utils/date';
 import { fonts } from '../../config/fonts';
 import { DatePickerField } from '../../components/DatePickerField';
+import { TourTarget, useTourTarget } from '../../features/aiSetup/TourTarget';
 
 function Chip({
   label,
@@ -187,7 +188,7 @@ export function FinanceScreen() {
   const [view, setView] = useState<FinanceView>('month');
   const [type, setType] = useState<FinanceOperationType>('EXPENSE');
   const [moneyKind, setMoneyKind] = useState<FinanceMoneyKind>('ELECTRONIC');
-  const [currency, setCurrency] = useState<FinanceCurrency>('UAH');
+  const [currency, setCurrency] = useState<FinanceCurrency>('EUR');
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState(today);
   const [comment, setComment] = useState('');
@@ -212,6 +213,9 @@ export function FinanceScreen() {
   const bulkCreate = useBulkCreateFinanceOperations();
   const { user } = useAuth();
   const navigation = useNavigation<NativeStackNavigationProp<MoreStackParamList>>();
+  // AI setup tour: the budget and "add operation" cards.
+  const budgetsTarget = useTourTarget('finance-budgets');
+  const addTarget = useTourTarget('finance-add');
   // In-app purchases: straight to the plans. Otherwise plans live on Account; store builds
   // without in-app purchases have no purchase path (see config/env.ts).
   const onNeedPro = inAppPurchasesEnabled
@@ -222,7 +226,7 @@ export function FinanceScreen() {
   const deleteOperation = useDeleteFinanceOperation();
   const updateSettings = useUpdateFinanceSettings();
   const [savingLimit, setSavingLimit] = useState<string | null>(null);
-  const [addLimitCurrency, setAddLimitCurrency] = useState<FinanceCurrency>('UAH');
+  const [addLimitCurrency, setAddLimitCurrency] = useState<FinanceCurrency>('EUR');
   const [addLimitAmount, setAddLimitAmount] = useState('');
 
   const summary = summaryQuery.data;
@@ -267,7 +271,7 @@ export function FinanceScreen() {
   const freeBudgetCurrencies = FINANCE_CURRENCIES.filter((code) => !takenForNewBudget.has(code));
   const addLimitSelected = freeBudgetCurrencies.includes(addLimitCurrency)
     ? addLimitCurrency
-    : (freeBudgetCurrencies[0] ?? 'UAH');
+    : (freeBudgetCurrencies[0] ?? 'EUR');
 
   const shiftPeriod = (delta: number) => {
     if (view === 'year') {
@@ -423,6 +427,7 @@ export function FinanceScreen() {
       >
         <Text style={[styles.subtitle, { color: colors.muted }]}>{t('finance.subtitle')}</Text>
 
+        <TourTarget id="finance-period" style={styles.tourBlock}>
         <View style={styles.row}>
           <Chip
             label={t('finance.viewMonth')}
@@ -447,6 +452,7 @@ export function FinanceScreen() {
             <Text style={[styles.navText, { color: colors.ink }]}>›</Text>
           </Pressable>
         </View>
+        </TourTarget>
 
         {summaryQuery.isError ? (
           <Text style={[styles.error, { color: colors.danger }]}>{t('auth.errors.generic')}</Text>
@@ -488,7 +494,11 @@ export function FinanceScreen() {
         ) : null}
 
         {view === 'month' && freeBudgetCurrencies.length > 0 ? (
-          <View style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+          <View
+            ref={budgetsTarget}
+            collapsable={false}
+            style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
+          >
             <Text style={[styles.cardTitle, { color: colors.ink }]}>{t('finance.limits.addTitle')}</Text>
             <Text style={[styles.subtitle, { color: colors.muted }]}>{t('finance.limits.addHint')}</Text>
             <View style={styles.row}>
@@ -615,7 +625,11 @@ export function FinanceScreen() {
           })
         )}
 
-        <View style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+        <View
+          ref={addTarget}
+          collapsable={false}
+          style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
+        >
           <Text style={[styles.cardTitle, { color: colors.ink }]}>{t('finance.addOperation')}</Text>
           <FinanceScanReceipt
             canScan={hasAutomation(user)}
@@ -840,6 +854,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   centered: { alignItems: 'center', flex: 1, justifyContent: 'center' },
   content: { gap: 12, padding: 20, paddingBottom: 40 },
+  tourBlock: { gap: 12 },
   subtitle: { fontFamily: fonts.regular, fontSize: 14 },
   monthRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
   monthTitle: { fontSize: 18, fontFamily: fonts.bold },

@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactElement,
@@ -22,6 +23,8 @@ import {
   type ScrollViewProps,
 } from 'react-native';
 import { CONTENT_MAX_WIDTH, centeredContent, useLayout } from './layout';
+import { NavigationContext } from '@react-navigation/native';
+import { TourScrollContext, makeReveal, registerTourScroll } from '../features/aiSetup/TourTarget';
 
 /** Space kept between a focused field and the top of the keyboard. */
 const KEYBOARD_GAP = 24;
@@ -138,6 +141,26 @@ export const SectionScrollView = forwardRef<ScrollView, SectionScrollViewProps>(
     [ref],
   );
   const keyboardPad = useAndroidKeyboardPad(scrollRef, offsetY, keyboardOnAndroid);
+  // The AI setup tour scrolls its targets into view (needs the scroll position on both platforms).
+  const reveal = useMemo(
+    () =>
+      makeReveal(() => {
+        const node = scrollRef.current;
+        if (!node) return null;
+        return {
+          scrollTo: (options) => node.scrollTo(options),
+          frame: node.getNativeScrollRef() as unknown as View | null,
+          // Present at runtime (React Native's ScrollView), missing from its TypeScript types.
+          content: (node as unknown as { getInnerViewRef?: () => View | null }).getInnerViewRef?.() ?? null,
+        };
+      }),
+    [],
+  );
+  const navigation = useContext(NavigationContext);
+  useEffect(
+    () => registerTourScroll({ reveal, isFocused: () => navigation?.isFocused() ?? false }),
+    [navigation, reveal],
+  );
   const keyboardSpacer = keyboardPad > 0 ? <View style={{ height: keyboardPad }} /> : null;
 
   if (!android) {
@@ -159,7 +182,7 @@ export const SectionScrollView = forwardRef<ScrollView, SectionScrollViewProps>(
         {...rest}
         contentContainerStyle={contentStyle}
       >
-        {children}
+        <TourScrollContext.Provider value={reveal}>{children}</TourScrollContext.Provider>
         {keyboardSpacer}
       </ScrollView>
     );
@@ -185,7 +208,7 @@ export const SectionScrollView = forwardRef<ScrollView, SectionScrollViewProps>(
       scrollEventThrottle={scrollEventThrottle ?? 16}
     >
       <View style={{ height: topInset }} />
-      {children}
+      <TourScrollContext.Provider value={reveal}>{children}</TourScrollContext.Provider>
       {keyboardSpacer}
     </ScrollView>
   );

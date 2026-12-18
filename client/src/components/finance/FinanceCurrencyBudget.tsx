@@ -188,10 +188,10 @@ export function FinanceAddCurrencyBudget({
   const { t } = useTranslation();
   const takenSet = new Set(taken);
   const free = FINANCE_CURRENCIES.filter((code) => !takenSet.has(code));
-  const [currency, setCurrency] = useState<FinanceCurrency>(free[0] ?? 'UAH');
+  const [currency, setCurrency] = useState<FinanceCurrency>(free[0] ?? 'EUR');
   const [amount, setAmount] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const selected = free.includes(currency) ? currency : (free[0] ?? 'UAH');
+  const selected = free.includes(currency) ? currency : (free[0] ?? 'EUR');
 
   if (free.length === 0) return null;
 

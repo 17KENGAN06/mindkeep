@@ -28,6 +28,7 @@ import type { AppLanguage } from '../i18n';
 import { useAccountToday } from '../features/time/useAccountToday';
 import { formatMonthTitle, monthCells, weekdayLabels } from '../utils/date';
 import { fonts } from '../config/fonts';
+import { TourTarget } from '../features/aiSetup/TourTarget';
 
 function habitsForMonth(habits: RhythmHabit[], year: number, month: number, ready: boolean): RhythmHabit[] {
   if (ready) return habits;
@@ -188,6 +189,7 @@ export function RhythmScreen() {
     >
       <Text style={[styles.lead, { color: colors.muted }]}>{t('rhythm.subtitle', { days: cycleDays })}</Text>
 
+      <TourTarget id="habits-month">
       <View style={styles.monthRow}>
         <Pressable
           accessibilityRole="button"
@@ -209,7 +211,9 @@ export function RhythmScreen() {
           <AppIcon name="chevron-forward" color={colors.ink} size={18} />
         </Pressable>
       </View>
+      </TourTarget>
 
+      <TourTarget id="habits-add" style={styles.addBlock}>
       <TextInput
         value={title}
         onChangeText={setTitle}
@@ -218,6 +222,7 @@ export function RhythmScreen() {
         style={[styles.input, { backgroundColor: colors.panel, borderColor: colors.line, color: colors.ink }]}
       />
       <AppButton label={t('rhythm.add')} loading={createHabit.isPending} onPress={() => void onAdd()} />
+      </TourTarget>
       {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
 
       {periodQuery.isError && periodQuery.data ? <InlineQueryError error={periodQuery.error} /> : null}
@@ -238,6 +243,7 @@ export function RhythmScreen() {
       ) : habits.length === 0 ? (
         <Text style={[styles.muted, { color: colors.muted }]}>{t('rhythm.empty')}</Text>
       ) : (
+        <TourTarget id="habits-grid">
         <View style={[styles.cards, !periodReady && styles.cardsPending]}>
           {habits.map((habit) => (
             <HabitMonthCard
@@ -255,6 +261,7 @@ export function RhythmScreen() {
             />
           ))}
         </View>
+        </TourTarget>
       )}
     </SectionScrollView>
   );
@@ -263,6 +270,7 @@ export function RhythmScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { gap: 12, padding: 16, paddingBottom: 32 },
+  addBlock: { gap: 12 },
   lead: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20 },
   monthRow: { alignItems: 'center', flexDirection: 'row', gap: 10, justifyContent: 'space-between' },
   monthBtn: { borderRadius: 12, borderWidth: 1, padding: 8 },

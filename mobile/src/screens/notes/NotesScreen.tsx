@@ -25,6 +25,7 @@ import type { MoreStackParamList } from '../../navigation/types';
 import type { NoteKind, NotesQuery } from '../../types/note';
 import { formatDate } from '../../utils/date';
 import { fonts } from '../../config/fonts';
+import { TourTarget } from '../../features/aiSetup/TourTarget';
 
 export function NotesScreen() {
   const { t, i18n } = useTranslation();
@@ -78,10 +79,17 @@ export function NotesScreen() {
       }
     >
       <Text style={[styles.subtitle, { color: colors.muted }]}>{t('notes.subtitle')}</Text>
-      <NoteFolderBar value={folder} onChange={setFolder} />
-      <ThoughtComposer folderId={folderId} />
-      <AppButton variant="secondary" label={t('notes.create')} onPress={() => navigation.navigate('NoteCreate', folderId ? { folderId } : undefined)} />
+      <TourTarget id="notes-folders">
+        <NoteFolderBar value={folder} onChange={setFolder} />
+      </TourTarget>
+      <TourTarget id="notes-thought">
+        <ThoughtComposer folderId={folderId} />
+      </TourTarget>
+      <TourTarget id="notes-page">
+        <AppButton variant="secondary" label={t('notes.create')} onPress={() => navigation.navigate('NoteCreate', folderId ? { folderId } : undefined)} />
+      </TourTarget>
 
+      <TourTarget id="notes-search" style={styles.searchBlock}>
       <TextInput
         style={[
           styles.input,
@@ -117,6 +125,7 @@ export function NotesScreen() {
           );
         })}
       </View>
+      </TourTarget>
 
       {notesQuery.isLoading && !notesQuery.data ? (
         <ActivityIndicator color={colors.brand} style={styles.loader} />
@@ -185,6 +194,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   sortRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  searchBlock: { gap: 12 },
   loader: { marginTop: 16 },
   empty: {
     borderRadius: 16,

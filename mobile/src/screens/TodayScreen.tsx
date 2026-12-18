@@ -55,6 +55,7 @@ import { NotificationBell, type BellTarget } from '../features/notifications/Not
 import { GlassBackground } from '../components/GlassBackground';
 import { WIDE_CONTENT_MAX_WIDTH, centeredContent, useLayout } from '../components/layout';
 import { outlineChip } from '../components/premium';
+import { AiSetupCard } from '../features/aiSetup/AiSetupCard';
 
 /** Sections suggested on a sparse Home, most useful day to day first. */
 const DISCOVER_ORDER: AppModule[] = ['tasks', 'habits', 'nutrition', 'review', 'notes', 'finance'];
@@ -581,6 +582,11 @@ export function TodayScreen() {
   }
 
   const showFeed = showTasks || showReview || showHabits;
+  // Nothing planned yet (as the site's dashboard): AI setup is the first thing to see.
+  const freshAccount =
+    (showTasks || showHabits) &&
+    (!showTasks || (monthTasksQuery.data !== undefined && monthTasksQuery.data.tasks.length === 0)) &&
+    (!showHabits || (rhythmQuery.data !== undefined && rhythmQuery.data.habits.length === 0));
   // Two lines so a long name never gets cut mid-phrase: a small "Good afternoon" over the name
   // in large type (which shrinks to fit). The phrase is the greeting with the name left out.
   const greetingName = firstName(user?.name);
@@ -695,6 +701,8 @@ export function TodayScreen() {
           {error ? (
             <Text style={[styles.error, { color: colors.danger }]}>{t('today.error')}</Text>
           ) : null}
+
+          <AiSetupCard hero={freshAccount} />
 
           {layout.isWide ? (
             // iPad landscape: the day's rings and shortcuts on the left, what to do now on the right.

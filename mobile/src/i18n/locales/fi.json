@@ -1595,5 +1595,372 @@
     "cta": "Aloita {{days}} päivän ilmainen kokeilu",
     "terms": "Ilmainen {{days}} päivää, sitten {{price}}. Ilmaisina päivinä ei veloiteta mitään. Sen jälkeen tilaus uusiutuu automaattisesti, ellet peru sitä viimeistään 24 tuntia ennen ilmaisten päivien loppua. Peru kohdassa Asetukset → nimesi → Tilaukset.",
     "termsPlay": "Ilmainen {{days}} päivää, sitten {{price}}. Ilmaisina päivinä ei veloiteta mitään. Sen jälkeen tilaus uusiutuu automaattisesti, ellet peru sitä ennen ilmaisten päivien loppua. Peru Play Kaupassa → Profiili → Maksut ja tilaukset."
+  },
+  "aiSetup": {
+    "open": "AI-asetus",
+    "badge": "AI-asetus",
+    "close": "Sulje",
+    "titleWeek": "Mitä haluat tällä viikolla?",
+    "titleMonth": "Mitä haluat tässä kuussa?",
+    "hint": "Vastaa muutamaan lyhyeen kysymykseen joka osiossa ja kirjoita loput omin sanoin. AI tekee niistä tapoja, tehtäviä, tavoitteita ja muistiinpanoja, ja tarkistat kaiken ennen tallennusta.",
+    "periods": {
+      "week": "Tämä viikko",
+      "month": "Tämä kuukausi"
+    },
+    "periodHint": {
+      "week": "Tänään ja seuraavat 6 päivää",
+      "month": "Tänään ja seuraavat 29 päivää"
+    },
+    "pickSections": "Mitä AI:n pitää asettaa?",
+    "sectionOff": "pois päältä",
+    "pickOne": "Valitse vähintään yksi osio.",
+    "examples": "Ideoita:",
+    "sections": {
+      "tasks": {
+        "label": "Tehtävät",
+        "help": "Tavoitteet, joilla on tulos: mitä saada valmiiksi, määräajat, kuinka usein ja kuinka kauan.",
+        "placeholder": "Verkkokurssi valmiiksi 28. päivään mennessä, tunti lauantaisin. Raportti valmiiksi perjantaiksi.",
+        "examples": [
+          "Verkkokurssi valmiiksi 28. päivään mennessä",
+          "Tunti englantia arkisin",
+          "Siivous joka lauantai"
+        ]
+      },
+      "habits": {
+        "label": "Tavat",
+        "help": "Mitä toistaa: kuinka monta kertaa viikossa ja halutessasi mihin aikaan.",
+        "placeholder": "Juoksu 3 kertaa viikossa. Puhelin pois klo 23:00 joka päivä. Lukeminen 20 minuuttia ennen nukkumaanmenoa.",
+        "examples": [
+          "Juoksu 3 kertaa viikossa",
+          "Puhelin pois klo 23:00",
+          "Lukeminen 20 minuuttia päivässä"
+        ]
+      },
+      "nutrition": {
+        "label": "Ravinto",
+        "help": "Paino ja tavoite, kalorit, askeleet ja vesi. Tarkat luvut voi kirjoittaa alla oleviin kenttiin.",
+        "placeholder": "Painan 82 kg ja haluan päästä 75:een. 10 000 askelta päivässä, 8 lasia vettä.",
+        "examples": [
+          "Pudottaa 5 kg",
+          "10 000 askelta päivässä",
+          "8 lasia vettä päivässä"
+        ]
+      },
+      "notes": {
+        "label": "Muistiinpanot",
+        "help": "Miksi tämä on sinulle tärkeää, ajatukset ja ideat. AI tallentaa ne muistiinpanoiksi.",
+        "placeholder": "Miksi teen tämän: haluan enemmän energiaa ja viedä aloittamani loppuun.",
+        "examples": [
+          "Miksi teen tämän:",
+          "Ideoita tälle kuulle:"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Paino nyt, kg",
+      "weightGoalKg": "Tavoitepaino, kg",
+      "calorieGoal": "Kalorit päivässä",
+      "stepsGoal": "Askeleet päivässä",
+      "waterGoal": "Lasia vettä"
+    },
+    "privacy": "Tekstiäsi käytetään vain tämän suunnitelman tekemiseen, eikä sitä tallenneta.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Tee suunnitelma",
+    "building": "Teen suunnitelmaasi…",
+    "buildingHint": "Tämä vie yleensä 10–30 sekuntia.",
+    "review": {
+      "title": "Suunnitelmasi",
+      "hint": "Muuta tai poista mitä haluat. Mitään ei tallenneta ennen hyväksyntää.",
+      "period": "{{from}} – {{to}}",
+      "name": "Nimi",
+      "howOften": "Kuinka usein",
+      "everyDay": "Joka päivä",
+      "timesPerWeek": "{{count}}× viikossa",
+      "time": "Aika",
+      "remove": "Poista",
+      "tasksHint": "Jokainen tehtävä menee suunnittelijaan omille päivilleen.",
+      "minutes": "Minuutit",
+      "min": "min",
+      "when": "Milloin",
+      "onWeekdays": "Viikonpäivinä",
+      "onDates": "Päivämäärinä",
+      "addDate": "päivä",
+      "noDays": "Ei päiviä tällä jaksolla",
+      "occurrences": "Päiviä: {{count}}",
+      "nutritionHint": "Tyhjät kentät pysyvät ennallaan.",
+      "nutritionRange": "Tarkista luvut: yksi niistä on sallitun alueen ulkopuolella.",
+      "noteText": "Muistiinpanon teksti",
+      "empty": "Ei mitään tallennettavaa. Palaa takaisin ja lisää tietoja.",
+      "enableTitle": "Osa näistä osioista on sinulla pois päältä:",
+      "enableModule": "Ota käyttöön ”{{section}}”",
+      "edit": "Muokkaa",
+      "approve": "Hyväksy",
+      "habitsHint": "Kuittaa ne joka päivä, kun teet ne; putki kasvaa.",
+      "habitsSuggested": "Nämä näyttävät tavoilta, joten ne menevät Tapoihin ja osio otetaan käyttöön. Haluatko pitää ne tehtävinä valitsemillasi päivillä?",
+      "allAsTasks": "Pidä kaikki tehtävinä",
+      "asTask": "Tee tehtäväksi",
+      "weightChangeHint": "Tavoite: {{change}} kg. Kirjoita nykyinen painosi, niin tavoitepaino lasketaan.",
+      "weightChangeDone": "Tavoitepaino: {{change}} kg painosta {{from}} kg.",
+      "caloriesHint": "Kaloritavoitetta ei vielä ole: kerro kysymyksissä sukupuoli, ikä, pituus, aktiivisuus ja paino, niin se lasketaan.",
+      "caloriesNeedWeight": "Kirjoita nykyinen painosi, niin kaloritavoite lasketaan profiilistasi."
+    },
+    "errors": {
+      "tooShort": "Kirjoita vähän enemmän: vähintään 10 merkkiä valituissa osioissa.",
+      "tooLong": "Liian pitkä: enintään {{max}} merkkiä.",
+      "dailyLimit": "Tämän päivän AI-asetuskerrat on käytetty. Kokeile huomenna tai saat lisää Plus-tilauksella.",
+      "busy": "AI on juuri nyt kiireinen. Yritä minuutin päästä.",
+      "unavailable": "AI-asetus ei ole juuri nyt käytettävissä.",
+      "nothingFound": "AI ei löytänyt suunniteltavaa. Kirjoita mitä, milloin ja kuinka usein.",
+      "timeout": "AI:lla kesti liian kauan. Yritä uudelleen.",
+      "failed": "Suunnitelman tekeminen epäonnistui. Yritä uudelleen.",
+      "dailyLimitStore": "Tämän päivän AI-asetuskerrat on käytetty. Yritä huomenna uudelleen."
+    },
+    "card": {
+      "title": "Aseta viikkosi AI:n avulla",
+      "text": "Kerro mitä haluat, niin AI tekee siitä tapoja, tehtäviä, ravintotavoitteita ja muistiinpanoja.",
+      "heroTitle": "Suunnittele kuukausi AI:n kanssa 2 minuutissa",
+      "heroText": "Kerro mitä haluat: AI laatii tehtävät, tavat, ravintotavoitteet ja muistiinpanot. Mitään ei tallenneta ennen hyväksyntääsi.",
+      "steps": {
+        "describe": "Vastaa kysymyksiin",
+        "check": "Tarkista suunnitelma",
+        "tour": "Lyhyt kierros"
+      },
+      "month": "Suunnittele kuukausi",
+      "week": "Vain tämä viikko"
+    },
+    "tour": {
+      "saved": "Tallennettu:",
+      "savedTasks": "tehtäviä: {{count}}",
+      "savedHabits": "tapoja: {{count}}",
+      "savedGoals": "ravintotavoitteet",
+      "savedNotes": "muistiinpanoja: {{count}}",
+      "skip": "Ohita",
+      "next": "Seuraava",
+      "done": "Selvä",
+      "back": "Takaisin",
+      "spots": {
+        "notes": {
+          "intro": {
+            "title": "Muistiinpanot: kaikki, mitä ei saa unohtaa",
+            "text": "Kahdenlaisia merkintöjä: muistiinpanossa on otsikko ja teksti, ajatus on yksi lyhyt lause. Järjestä ne kansioihin ja löydä haulla."
+          },
+          "folders": {
+            "title": "Kansiot",
+            "text": "Järjestä merkinnät aiheittain: Työ, Opiskelu, Ideat. ”$t(notes.folders.add)” luo kansion, kansiota napauttamalla näet vain sen merkinnät. Kun kansio poistetaan, merkinnät säilyvät."
+          },
+          "thought": {
+            "title": "”$t(notes.thought.label)” – talteen sekunnissa",
+            "text": "Kirjoita yksi lause ilman otsikkoa ja napauta ”$t(notes.thought.save)”. Kätevä, kun idea tulee liikkeellä eikä sitä halua menettää."
+          },
+          "page": {
+            "title": "”$t(notes.create)” – pidemmille merkinnöille",
+            "text": "Avautuu omalle näytölleen: anna otsikko (esim. ”Lomaideat”), kirjoita teksti, lisää halutessasi lähdelinkki ja valitse kansio. Sopii tiivistelmiin, suunnitelmiin ja kaikkeen, mikä on paria riviä pidempää."
+          },
+          "search": {
+            "title": "Haku ja suodattimet",
+            "text": "Ala kirjoittaa sanaa, niin lista suodattuu heti. Alempana voit näyttää vain muistiinpanot tai vain ajatukset ja lajitella päivämäärän mukaan."
+          }
+        },
+        "nutrition": {
+          "intro": {
+            "title": "Ravinto: ruoka, vesi, askeleet ja paino",
+            "text": "Kirjaa, mitä söit, ja näe, paljonko päivän kaloreista on jäljellä. Täällä myös vesi, askeleet ja paino. Kaikki näytöllä koskee valittua päivää."
+          },
+          "calendar": {
+            "title": "Valitse päivä",
+            "text": "Napauta päivää, niin sen merkinnät avautuvat alle. Unohditko kirjata eilen? Valitse eilinen ja lisää."
+          },
+          "goals": {
+            "title": "Tavoitteesi",
+            "text": "Painike ”$t(fuel.goalsOpen)”: päivän kalorit, vesilasit, askeleet ja tavoitepaino. Etkö tiedä kaloritarvettasi? Siellä on laskuri: anna sukupuoli, ikä, pituus, paino ja aktiivisuus, niin se laskee."
+          },
+          "calories": {
+            "title": "Päivän kalorit",
+            "text": "Mitä söit, tavoitteesi ja paljonko on jäljellä. Palkki täyttyy syödessä ja muuttuu punaiseksi, jos tavoite ylittyy."
+          },
+          "macros": {
+            "title": "$t(fuel.macros.title)",
+            "text": "Vapaaehtoinen. Kytke päälle, jos haluat laskea muutakin kuin kaloreita: jokaiselle aterialle voi kirjata proteiinit, rasvat ja hiilihydraatit, ja päivän summat näkyvät tässä."
+          },
+          "add": {
+            "title": "Kirjaa ateria",
+            "text": "Valitse ateria, kirjoita mitä söit ja kalorit ja napauta ”$t(fuel.saveMeal)”. Pro-tilauksella voit vain kuvata lautasen: AI tunnistaa ruoan ja laskee kalorit."
+          },
+          "water": {
+            "title": "Vesi",
+            "text": "Joit lasillisen? Napauta sitä, niin se merkitään. Päivän lasimäärää muutetaan kohdassa ”$t(fuel.goalsOpen)”."
+          },
+          "steps": {
+            "title": "Askeleet",
+            "text": "Merkitse ”$t(fuel.stepsCheck)”, kun olet kävellyt tavoitteesi. Jos puhelimesi laskee askeleet ja sallit pääsyn, sovellus merkitsee sen itse."
+          },
+          "weight": {
+            "title": "Paino",
+            "text": "Punnitse itsesi silloin tällöin, vaikka kerran viikossa aamulla, ja kirjaa paino sille päivälle. Kaavio näyttää, miten paino muuttuu ja paljonko tavoitteeseen on matkaa."
+          }
+        },
+        "habits": {
+          "intro": {
+            "title": "Tavat: mitä teet säännöllisesti",
+            "text": "Liikunta, lukeminen, uni, uudet sanat – kaikki, mistä haluat tehdä tavan. Merkitse päivät ja seuraa putkeasi."
+          },
+          "month": {
+            "title": "Kuukausi",
+            "text": "Vaihda kuukautta nuolilla; alla olevat taparuudukot näyttävät valitun kuukauden."
+          },
+          "add": {
+            "title": "Uusi tapa",
+            "text": "Kirjoita lyhyt nimi, esimerkiksi ”Lue 20 minuuttia”, ja napauta ”$t(rhythm.add)”. Tapa ilmestyy kortiksi alle."
+          },
+          "grid": {
+            "title": "Merkitse tehdyt päivät",
+            "text": "Jokainen kortti on yksi tapa ja kuukauden päivien ruudut. Tehty tänään? Napauta tämän päivän ruutua; napauta uudelleen perua. Kortin yläosassa näkyy putki ja montako päivää tavan vakiintumiseen. Roskakori poistaa."
+          }
+        },
+        "tasks": {
+          "intro": {
+            "title": "Tehtävät: suunnitelma joka päivälle",
+            "text": "Kaikki tehtäväsi päivittäin jaoteltuina. Tämän päivän tehtävät näkyvät heti, tulevat odottavat omina päivinään. Näin se toimii."
+          },
+          "calendar": {
+            "title": "Kalenteri",
+            "text": "Valitse päivä, niin sen tehtävät näkyvät alla. Vaihda kuukautta nuolilla."
+          },
+          "day": {
+            "title": "Päivän tehtävät",
+            "text": "Valmis? Rastita. Lippu ”$t(tasks.important)” lähettää tehtävän muistutuksiin, ”$t(common.edit)” muuttaa nimeä ja aikaa, ”$t(tasks.split)” jakaa ison tehtävän osiin."
+          },
+          "add": {
+            "title": "$t(tasks.add)",
+            "text": "Kirjoita nimi ja montako minuuttia se vie ja napauta ”$t(tasks.save)”. ”$t(tasks.import)” lisää kokonaisen listan kerralla, ”$t(tasks.copy)” toistaa valitun päivän tehtävät muille päiville."
+          },
+          "plan": {
+            "title": "$t(tasks.planTitle)",
+            "text": "Avaa koko kuukauden kerralla – kätevä suunnitella eteenpäin ja nähdä, mitkä päivät ovat jo täynnä."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Kertaus: jotta opittu ei unohdu",
+            "text": "Lisää, mitä opit, niin MindKeep muistuttaa kertaamaan 3, 7 ja 30 päivän päästä. Niin tieto siirtyy pitkäkestoiseen muistiin."
+          },
+          "add": {
+            "title": "$t(materials.create)",
+            "text": "Napauta ja kerro, mitä opit (luku, luento, sanat), kategoria ja opiskelupäivä. Kertauspäivät lasketaan puolestasi."
+          },
+          "tabs": {
+            "title": "Materiaalit ja kalenteri",
+            "text": "”$t(materials.title)”: kaikki lisäämäsi. ”$t(calendar.title)”: kertaukset päivittäin."
+          },
+          "list": {
+            "title": "Mitä kerrata nyt",
+            "text": "Tänne tulevat materiaalit, joiden kertauspäivä on tänään. Kertaa ja merkitse ”$t(review.completed)”. Ei onnistu tänään? ”$t(review.skip)”. Seuraavat kertaukset pysyvät päivillään."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Talous: mihin rahat menevät",
+            "text": "Kirjaa tulot ja menot ja näe kuukauden tai vuoden yhteenveto. Jokainen valuutta lasketaan erikseen, ja kuukaudelle voi asettaa kulurajan."
+          },
+          "period": {
+            "title": "Jakso",
+            "text": "”$t(finance.viewMonth)”: yksi kuukausi tarkasti, ”$t(finance.viewYear)”: koko vuosi. Liiku nuolilla taakse ja eteen; kaikki luvut alla päivittyvät."
+          },
+          "budgets": {
+            "title": "Kuukauden budjetti",
+            "text": "Aseta valuutalle kuluraja ja näe, paljonko tässä kuussa voi vielä käyttää. Tulot, menot ja saldo jokaisesta valuutasta ovat tässä vieressä."
+          },
+          "add": {
+            "title": "$t(finance.addOperation)",
+            "text": "Valitse ”$t(finance.expense)” tai ”$t(finance.income)”, kirjoita summa, valuutta, käteinen vai kortti, kategoria ja päivä. Pro-tilauksella voit kuvata kuitin, ja AI täyttää kaiken."
+          }
+        },
+        "again": {
+          "title": "Tämän kaiken voi avata uudelleen",
+          "text": "AI-asetus auttaa suunnittelemaan seuraavan viikon tai kuukauden, ja ”$t(aiSetup.tour.start)” käy kaikki osiot läpi uudelleen. Molemmat löytyvät täältä, kohdasta ”$t(tabs.sections)”, ja kohdasta ”$t(settings.title)”."
+        }
+      },
+      "start": "Näytä opastus",
+      "sectionBadge": "{{section}} · osio {{current}}/{{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Viimeinen vaihe",
+      "notOnScreen": "Tämä osa näkyy tässä, kun lisäät ensimmäisen merkinnän.",
+      "skipSection": "Siirry osioon {{section}} →",
+      "skipToEnd": "Siirry loppuun →",
+      "sections": {
+        "tasks": "Tehtävät",
+        "habits": "Tavat",
+        "nutrition": "Ravinto",
+        "notes": "Muistiinpanot",
+        "review": "Kertaukset",
+        "finance": "Talous"
+      }
+    },
+    "menu": "AI-asetus",
+    "moreText": "Jotain muuta? Omin sanoin (valinnainen)",
+    "welcome": {
+      "step": "vaihe 2/2",
+      "title": "Laaditaan kuukautesi",
+      "hint": "Vastaa muutamaan kysymykseen valituista osioista. AI tekee suunnitelman, tarkistat sen, ja lyhyt kierros näyttää, missä mikin on.",
+      "skip": "Ohita, teen itse"
+    },
+    "questions": {
+      "tasks": {
+        "goal": "Jakson päätavoite",
+        "goalHint": "Jotain, jolla on tulos: koe, kurssi, projekti.",
+        "goalPlaceholder": "Läpäise englannin B2-koe",
+        "deadline": "Määräpäivä",
+        "minutes": "Aikaa tehtäville päivässä",
+        "minutesAny": "En tiedä",
+        "minutesValue": "{{count}} min",
+        "hoursValue": "{{hours}} h",
+        "days": "Sopivat päivät",
+        "daysHint": "Tehtävät ilman päivää tulevat näille päiville. Tyhjä = mikä tahansa päivä."
+      },
+      "habits": {
+        "list": "Mitä haluat tehdä säännöllisesti?",
+        "name": "Tapa",
+        "namePlaceholder": "Treeni",
+        "often": "Kuinka usein",
+        "time": "Kellonaika (valinnainen)",
+        "add": "Lisää tapa",
+        "hint": "Tavat kuitataan joka päivä, ja putki kasvaa. Liikunta, lukeminen, päivän sanat, uni: kaikki tänne.",
+        "suggestions": [
+          {
+            "title": "Treeni",
+            "times": 3
+          },
+          {
+            "title": "Lue 20 minuuttia",
+            "times": 7
+          },
+          {
+            "title": "Opi 10 uutta sanaa",
+            "times": 7
+          },
+          {
+            "title": "Nukkumaan ennen 23:00",
+            "times": 7
+          }
+        ]
+      },
+      "nutrition": {
+        "body": "Sinusta (kaloritavoitetta varten)",
+        "age": "Ikä",
+        "height": "Pituus, cm",
+        "bodyHint": "Kun sukupuoli, ikä, pituus, aktiivisuus ja nykyinen paino ovat tiedossa, kalorit lasketaan samalla kaavalla kuin Ravinto-osion laskurissa.",
+        "goals": "Tavoitteet (täytä vain se, minkä tiedät)"
+      },
+      "notes": {
+        "why": "Miksi tämä on sinulle tärkeää?",
+        "whyPlaceholder": "Haluan muuttaa ulkomaille ensi vuonna",
+        "obstacles": "Mikä on ollut esteenä?",
+        "obstaclesPlaceholder": "Illat katoavat puhelimeen"
+      }
+    },
+    "consent": {
+      "title": "AI-asetus käyttää Google Geminiä",
+      "body": "Suunnitelman tekemiseksi MindKeep lähettää vastauksesi ja tekstisi palvelimemme kautta Google Geminiin, Googlen tekoälypalveluun. Niitä käytetään vain tähän suunnitelmaan, eikä niitä tallenneta. Mitään ei lähetetä ennen kuin sallit sen.",
+      "allow": "Salli"
+    }
   }
 }

@@ -330,7 +330,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
         {spot.module && nextSectionStart >= 0 ? (
           <button
             type="button"
-            className="mt-3 text-xs font-semibold text-brand-600 hover:underline dark:text-brand-300"
+            className="mt-3 inline-flex items-center rounded-full border border-brand-500/45 bg-brand-500/12 px-3.5 py-1.5 text-xs font-semibold text-brand-700 transition hover:border-brand-500/70 hover:bg-brand-500/20 dark:text-brand-200"
             onClick={() => go(nextSectionStart)}
           >
             {nextModule

@@ -24,6 +24,7 @@ import { StepsAutoSetting } from '../../features/steps/StepsPanel';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
 import { useTheme } from '../../features/theme/useTheme';
 import { fonts } from '../../config/fonts';
+import { AiSetupCard } from '../../features/aiSetup/AiSetupCard';
 
 export function SettingsScreen() {
   const { t } = useTranslation();
@@ -74,6 +75,7 @@ export function SettingsScreen() {
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['bottom']}>
       <SectionScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.content}>
         <Text style={[styles.lead, { color: colors.muted }]}>{t('settings.subtitle')}</Text>
+        <AiSetupCard />
         <Text style={[styles.section, { color: colors.ink }]}>{t('settings.modulesTitle')}</Text>
         <Text style={[styles.hint, { color: colors.muted }]}>{t('settings.modulesHint')}</Text>
         {APP_MODULES.map((module) => {

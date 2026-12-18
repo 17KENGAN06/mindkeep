@@ -1595,5 +1595,372 @@
     "cta": "Empezar {{days}} días gratis",
     "terms": "Gratis durante {{days}} días, luego {{price}}. Durante los días gratis no se cobra nada. Después la suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes de que terminen los días gratis. Cancélala en Ajustes → tu nombre → Suscripciones.",
     "termsPlay": "Gratis durante {{days}} días, luego {{price}}. Durante los días gratis no se cobra nada. Después la suscripción se renueva automáticamente salvo que la canceles antes de que terminen los días gratis. Cancélala en Play Store → Perfil → Pagos y suscripciones."
+  },
+  "aiSetup": {
+    "open": "Configuración con IA",
+    "badge": "Configuración con IA",
+    "close": "Cerrar",
+    "titleWeek": "¿Qué quieres esta semana?",
+    "titleMonth": "¿Qué quieres este mes?",
+    "hint": "Responde unas preguntas cortas por sección y añade lo demás con tus palabras. La IA lo convierte en hábitos, tareas, metas y notas, y tú lo revisas todo antes de guardar.",
+    "periods": {
+      "week": "Esta semana",
+      "month": "Este mes"
+    },
+    "periodHint": {
+      "week": "Hoy y los próximos 6 días",
+      "month": "Hoy y los próximos 29 días"
+    },
+    "pickSections": "¿Qué debe configurar la IA?",
+    "sectionOff": "desactivada",
+    "pickOne": "Elige al menos una sección.",
+    "examples": "Ideas:",
+    "sections": {
+      "tasks": {
+        "label": "Tareas",
+        "help": "Objetivos con resultado: qué terminar, plazos, con qué frecuencia y cuánto tiempo.",
+        "placeholder": "Terminar mi curso online antes del 28, 1 hora los sábados. Preparar el informe para el viernes.",
+        "examples": [
+          "Terminar mi curso online antes del 28",
+          "1 hora de inglés entre semana",
+          "Limpiar el piso cada sábado"
+        ]
+      },
+      "habits": {
+        "label": "Hábitos",
+        "help": "Lo que quieres repetir: cuántas veces por semana y, si quieres, a qué hora.",
+        "placeholder": "Correr 3 veces por semana. Móvil apagado a las 23:00 cada día. Leer 20 minutos antes de dormir.",
+        "examples": [
+          "Correr 3 veces por semana",
+          "Móvil apagado a las 23:00",
+          "Leer 20 minutos al día"
+        ]
+      },
+      "nutrition": {
+        "label": "Nutrición",
+        "help": "Tu peso y objetivo, calorías, pasos y agua. Los números exactos van en las casillas de abajo.",
+        "placeholder": "Peso 82 kg y quiero llegar a 75. 10.000 pasos al día, 8 vasos de agua.",
+        "examples": [
+          "Bajar 5 kg",
+          "10.000 pasos al día",
+          "8 vasos de agua al día"
+        ]
+      },
+      "notes": {
+        "label": "Notas",
+        "help": "Por qué te importa, pensamientos e ideas. La IA los guarda como notas.",
+        "placeholder": "Por qué lo hago: quiero más energía y terminar lo que empiezo.",
+        "examples": [
+          "Por qué lo hago:",
+          "Ideas para este mes:"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Peso actual, kg",
+      "weightGoalKg": "Peso objetivo, kg",
+      "calorieGoal": "Calorías al día",
+      "stepsGoal": "Pasos al día",
+      "waterGoal": "Vasos de agua"
+    },
+    "privacy": "Tu texto solo se usa para crear este plan y no se guarda.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Crear mi plan",
+    "building": "Creando tu plan…",
+    "buildingHint": "Suele tardar entre 10 y 30 segundos.",
+    "review": {
+      "title": "Tu plan",
+      "hint": "Cambia o quita lo que quieras. No se guarda nada hasta que lo apruebes.",
+      "period": "{{from}} – {{to}}",
+      "name": "Nombre",
+      "howOften": "Frecuencia",
+      "everyDay": "Cada día",
+      "timesPerWeek": "{{count}}× por semana",
+      "time": "Hora",
+      "remove": "Quitar",
+      "tasksHint": "Cada tarea va a tu planificador en sus días.",
+      "minutes": "Minutos",
+      "min": "min",
+      "when": "Cuándo",
+      "onWeekdays": "Ciertos días",
+      "onDates": "En fechas",
+      "addDate": "fecha",
+      "noDays": "No hay días en este periodo",
+      "occurrences": "Días: {{count}}",
+      "nutritionHint": "Las casillas vacías no cambian.",
+      "nutritionRange": "Revisa los números: uno está fuera de rango.",
+      "noteText": "Texto de la nota",
+      "empty": "No queda nada que guardar. Vuelve atrás y añade detalles.",
+      "enableTitle": "Algunas de estas secciones están desactivadas para ti:",
+      "enableModule": "Activar «{{section}}»",
+      "edit": "Editar",
+      "approve": "Aprobar",
+      "habitsHint": "Márcalos cada día que los hagas; la racha crece.",
+      "habitsSuggested": "Parecen hábitos, así que irán a Hábitos y esa sección se activará. ¿Prefieres dejarlos como tareas en tus días?",
+      "allAsTasks": "Dejar todo como tareas",
+      "asTask": "Convertir en tarea",
+      "weightChangeHint": "Meta: {{change}} kg. Escribe tu peso actual y el objetivo se calcula.",
+      "weightChangeDone": "Objetivo: {{change}} kg desde {{from}} kg.",
+      "caloriesHint": "Aún no hay meta de calorías: indica en las preguntas sexo, edad, altura, actividad y peso y se calculará.",
+      "caloriesNeedWeight": "Escribe tu peso actual y la meta de calorías se calcula con tu perfil."
+    },
+    "errors": {
+      "tooShort": "Escribe un poco más: al menos 10 caracteres en las secciones elegidas.",
+      "tooLong": "Demasiado largo: como máximo {{max}} caracteres.",
+      "dailyLimit": "Has usado tus intentos de configuración con IA de hoy. Vuelve mañana u obtén más con Plus.",
+      "busy": "La IA está ocupada ahora. Inténtalo en un minuto.",
+      "unavailable": "La configuración con IA no está disponible ahora.",
+      "nothingFound": "La IA no encontró nada que planificar. Indica qué, cuándo y con qué frecuencia.",
+      "timeout": "La IA tardó demasiado. Inténtalo de nuevo.",
+      "failed": "No se pudo crear el plan. Inténtalo de nuevo.",
+      "dailyLimitStore": "Has usado los intentos de configuración con IA de hoy. Vuelve a intentarlo mañana."
+    },
+    "card": {
+      "title": "Configura tu semana con IA",
+      "text": "Describe lo que quieres y la IA crea hábitos, tareas, objetivos de nutrición y notas.",
+      "heroTitle": "Prepara tu mes con IA en 2 minutos",
+      "heroText": "Cuéntale qué quieres: la IA prepara tareas, hábitos, metas de nutrición y notas. Nada se guarda hasta que lo apruebes.",
+      "steps": {
+        "describe": "Responde unas preguntas",
+        "check": "Revisa el plan",
+        "tour": "Haz un breve recorrido"
+      },
+      "month": "Planificar mi mes",
+      "week": "Solo esta semana"
+    },
+    "tour": {
+      "saved": "Guardado:",
+      "savedTasks": "tareas: {{count}}",
+      "savedHabits": "hábitos: {{count}}",
+      "savedGoals": "objetivos de nutrición",
+      "savedNotes": "notas: {{count}}",
+      "skip": "Saltar",
+      "next": "Siguiente",
+      "done": "Entendido",
+      "back": "Atrás",
+      "spots": {
+        "notes": {
+          "intro": {
+            "title": "Notas: todo lo que no quieres olvidar",
+            "text": "Dos tipos de entradas: una nota tiene título y texto; una idea es una frase corta. Organízalas en carpetas y encuéntralas con la búsqueda."
+          },
+          "folders": {
+            "title": "Carpetas",
+            "text": "Ordena las entradas por temas: Trabajo, Estudio, Ideas. «$t(notes.folders.add)» crea una carpeta; al tocar una carpeta ves solo sus entradas. Si borras una carpeta, las entradas se quedan."
+          },
+          "thought": {
+            "title": "«$t(notes.thought.label)»: apúntala en un segundo",
+            "text": "Escribe una frase, sin título, y toca «$t(notes.thought.save)». Útil cuando se te ocurre algo sobre la marcha y no quieres perderlo."
+          },
+          "page": {
+            "title": "«$t(notes.create)»: para entradas largas",
+            "text": "Se abre en su propia pantalla: ponle un título (por ejemplo, «Ideas para las vacaciones»), escribe el texto, añade un enlace a la fuente si quieres y elige una carpeta. Ideal para resúmenes, planes y todo lo que ocupe más de un par de líneas."
+          },
+          "search": {
+            "title": "Búsqueda y filtros",
+            "text": "Empieza a escribir una palabra y la lista se filtra al instante. Debajo puedes mostrar solo notas o solo ideas y ordenar por fecha."
+          }
+        },
+        "nutrition": {
+          "intro": {
+            "title": "Nutrición: comida, agua, pasos y peso",
+            "text": "Apunta lo que comes y mira cuánto te queda de tus calorías del día. Aquí también están el agua, los pasos y el peso. Todo en pantalla es del día elegido."
+          },
+          "calendar": {
+            "title": "Elige un día",
+            "text": "Toca un día y debajo se abre todo lo apuntado. ¿Se te olvidó ayer? Elige ayer y complétalo."
+          },
+          "goals": {
+            "title": "Tus objetivos",
+            "text": "El botón «$t(fuel.goalsOpen)»: calorías al día, vasos de agua, pasos y peso deseado. ¿No sabes tus calorías? Ahí hay una calculadora: indica sexo, edad, altura, peso y actividad, y la calcula."
+          },
+          "calories": {
+            "title": "Calorías de hoy",
+            "text": "Lo que has comido, tu objetivo y cuánto te queda. La barra se llena con cada comida y se pone roja si te pasas."
+          },
+          "macros": {
+            "title": "$t(fuel.macros.title)",
+            "text": "Opcional. Actívalo si quieres contar algo más que calorías: en cada comida podrás anotar proteínas, grasas y carbohidratos, y aquí verás el total del día."
+          },
+          "add": {
+            "title": "Apuntar una comida",
+            "text": "Elige la comida, escribe qué comiste y las calorías y toca «$t(fuel.saveMeal)». Con Pro basta con hacer una foto al plato: la IA reconoce el plato y cuenta las calorías."
+          },
+          "water": {
+            "title": "Agua",
+            "text": "¿Te has bebido un vaso? Tócalo y queda marcado. Cuántos vasos necesitas al día se cambia en «$t(fuel.goalsOpen)»."
+          },
+          "steps": {
+            "title": "Pasos",
+            "text": "Marca «$t(fuel.stepsCheck)» cuando hayas caminado tu objetivo. Si tu móvil cuenta pasos y das acceso, la app lo marca sola."
+          },
+          "weight": {
+            "title": "Peso",
+            "text": "Pésate de vez en cuando, por ejemplo una vez a la semana por la mañana, y apunta el peso de ese día. La gráfica muestra cómo cambia tu peso y cuánto te queda para el objetivo."
+          }
+        },
+        "habits": {
+          "intro": {
+            "title": "Hábitos: lo que haces con regularidad",
+            "text": "Deporte, lectura, sueño, palabras nuevas: todo lo que quieras convertir en hábito. Marcas los días y ves crecer tu racha."
+          },
+          "month": {
+            "title": "Mes",
+            "text": "Cambia de mes con las flechas; las cuadrículas de abajo muestran el mes elegido."
+          },
+          "add": {
+            "title": "Nuevo hábito",
+            "text": "Escribe un nombre corto, como «Leer 20 minutos», y toca «$t(rhythm.add)». El hábito aparece como tarjeta debajo."
+          },
+          "grid": {
+            "title": "Marca los días hechos",
+            "text": "Cada tarjeta es un hábito con una casilla por cada día del mes. ¿Hecho hoy? Toca la casilla de hoy; vuelve a tocar para deshacer. Arriba en la tarjeta ves la racha y los días que faltan para afianzarlo. La papelera lo borra."
+          }
+        },
+        "tasks": {
+          "intro": {
+            "title": "Tareas: un plan para cada día",
+            "text": "Todas tus tareas, ordenadas por días. Las de hoy se ven enseguida; las futuras esperan en su día. Así funciona."
+          },
+          "calendar": {
+            "title": "Calendario",
+            "text": "Elige un día y debajo aparecen sus tareas. Cambia de mes con las flechas."
+          },
+          "day": {
+            "title": "Tareas del día",
+            "text": "¿Hecha? Márcala. La bandera «$t(tasks.important)» manda la tarea a tus recordatorios, «$t(common.edit)» cambia nombre y hora, «$t(tasks.split)» divide una tarea grande en partes."
+          },
+          "add": {
+            "title": "$t(tasks.add)",
+            "text": "Escribe el nombre y cuántos minutos lleva y toca «$t(tasks.save)». «$t(tasks.import)» añade una lista entera de golpe; «$t(tasks.copy)» repite las tareas del día elegido en otros días."
+          },
+          "plan": {
+            "title": "$t(tasks.planTitle)",
+            "text": "Abre el mes entero de una vez: útil para planificar con antelación y ver qué días ya están ocupados."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Repaso: para que lo aprendido no se olvide",
+            "text": "Añade lo que has aprendido y MindKeep te recordará repasarlo a los 3, 7 y 30 días. Así pasa a la memoria a largo plazo."
+          },
+          "add": {
+            "title": "$t(materials.create)",
+            "text": "Toca e indica qué aprendiste (un capítulo, una clase, palabras), una categoría y el día en que lo estudiaste. Los días de repaso se calculan solos."
+          },
+          "tabs": {
+            "title": "Materiales y calendario",
+            "text": "«$t(materials.title)»: todo lo que has añadido. «$t(calendar.title)»: repasos por día."
+          },
+          "list": {
+            "title": "Qué repasar ahora",
+            "text": "Aquí aparecen los materiales que hoy toca repasar. Repasa y marca «$t(review.completed)». ¿Hoy no puedes? «$t(review.skip)». Los siguientes repasos se quedan en sus fechas."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Finanzas: adónde va el dinero",
+            "text": "Apunta ingresos y gastos y verás el total del mes o del año. Cada moneda se cuenta por separado y puedes poner un límite de gasto mensual."
+          },
+          "period": {
+            "title": "Periodo",
+            "text": "«$t(finance.viewMonth)»: un mes en detalle; «$t(finance.viewYear)»: el año entero. Avanza y retrocede con las flechas; todas las cifras de abajo se actualizan."
+          },
+          "budgets": {
+            "title": "Presupuesto del mes",
+            "text": "Pon un límite de gasto para una moneda y verás cuánto te queda este mes. Ingresos, gastos y saldo de cada moneda están justo aquí."
+          },
+          "add": {
+            "title": "$t(finance.addOperation)",
+            "text": "Elige «$t(finance.expense)» o «$t(finance.income)», escribe el importe, la moneda, efectivo o tarjeta, una categoría y la fecha. Con Pro puedes fotografiar un ticket y la IA lo rellena todo."
+          }
+        },
+        "again": {
+          "title": "Todo esto se puede volver a abrir",
+          "text": "La configuración con IA te ayuda a planificar la próxima semana o el próximo mes, y «$t(aiSetup.tour.start)» te vuelve a guiar por todas las secciones. Los dos están aquí, en «$t(tabs.sections)», y en «$t(settings.title)»."
+        }
+      },
+      "start": "Ver el recorrido",
+      "sectionBadge": "{{section}} · sección {{current}} de {{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Último paso",
+      "notOnScreen": "Esta parte aparecerá aquí cuando añadas tu primera entrada.",
+      "skipSection": "Pasar a {{section}} →",
+      "skipToEnd": "Ir al final →",
+      "sections": {
+        "tasks": "Tareas",
+        "habits": "Hábitos",
+        "nutrition": "Nutrición",
+        "notes": "Notas",
+        "review": "Repasos",
+        "finance": "Finanzas"
+      }
+    },
+    "menu": "Configuración IA",
+    "moreText": "¿Algo más? Con tus palabras (opcional)",
+    "welcome": {
+      "step": "paso 2 de 2",
+      "title": "Vamos a preparar tu mes",
+      "hint": "Responde unas preguntas de las secciones elegidas. La IA prepara un plan, tú lo revisas y un breve recorrido te muestra dónde está cada cosa.",
+      "skip": "Saltar, lo haré yo"
+    },
+    "questions": {
+      "tasks": {
+        "goal": "Meta principal de este periodo",
+        "goalHint": "Algo con resultado: un examen, un curso, un proyecto.",
+        "goalPlaceholder": "Aprobar el examen de inglés B2",
+        "deadline": "Fecha límite",
+        "minutes": "Tiempo para tareas al día",
+        "minutesAny": "No lo sé",
+        "minutesValue": "{{count}} min",
+        "hoursValue": "{{hours}} h",
+        "days": "Días que te van bien",
+        "daysHint": "Las tareas sin día fijo irán a estos días. Vacío = cualquier día."
+      },
+      "habits": {
+        "list": "¿Qué quieres hacer con regularidad?",
+        "name": "Hábito",
+        "namePlaceholder": "Deporte",
+        "often": "Con qué frecuencia",
+        "time": "Hora (opcional)",
+        "add": "Añadir hábito",
+        "hint": "Los hábitos se marcan cada día y hacen crecer tu racha. Deporte, lectura, palabras diarias, sueño: todo va aquí.",
+        "suggestions": [
+          {
+            "title": "Deporte",
+            "times": 3
+          },
+          {
+            "title": "Leer 20 minutos",
+            "times": 7
+          },
+          {
+            "title": "Aprender 10 palabras",
+            "times": 7
+          },
+          {
+            "title": "Dormir antes de las 23:00",
+            "times": 7
+          }
+        ]
+      },
+      "nutrition": {
+        "body": "Sobre ti (para la meta de calorías)",
+        "age": "Edad",
+        "height": "Altura, cm",
+        "bodyHint": "Con sexo, edad, altura, actividad y tu peso actual, las calorías se calculan solas con la misma fórmula que la calculadora de Nutrición.",
+        "goals": "Metas (rellena solo lo que sepas)"
+      },
+      "notes": {
+        "why": "¿Por qué es importante para ti?",
+        "whyPlaceholder": "Quiero mudarme al extranjero el año que viene",
+        "obstacles": "¿Qué te frenó antes?",
+        "obstaclesPlaceholder": "Las tardes se me van en el móvil"
+      }
+    },
+    "consent": {
+      "title": "La configuración con IA usa Google Gemini",
+      "body": "Para crear tu plan, MindKeep envía tus respuestas y tu texto a través de nuestro servidor a Google Gemini, el servicio de IA de Google. Solo se usan para este plan y no se guardan. No se envía nada hasta que lo permitas.",
+      "allow": "Permitir"
+    }
   }
 }

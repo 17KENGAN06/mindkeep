@@ -100,7 +100,7 @@ export function FinanceBudgetPage() {
 
   const [type, setType] = useState<FinanceOperationType>('EXPENSE');
   const [moneyKind, setMoneyKind] = useState<FinanceMoneyKind>('ELECTRONIC');
-  const [currency, setCurrency] = useState<FinanceCurrency>('UAH');
+  const [currency, setCurrency] = useState<FinanceCurrency>('EUR');
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState(today);
   const [comment, setComment] = useState('');

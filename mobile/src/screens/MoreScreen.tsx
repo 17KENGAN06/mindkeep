@@ -20,6 +20,7 @@ import type { MoreStackParamList } from '../navigation/types';
 import { fonts } from '../config/fonts';
 import { WIDE_CONTENT_MAX_WIDTH, centeredContent, useLayout } from '../components/layout';
 import { SplitColumn, SplitRow } from '../components/ResponsiveGrid';
+import { AiSetupCard } from '../features/aiSetup/AiSetupCard';
 
 const TILE_GAP = 10;
 
@@ -289,6 +290,8 @@ export function MoreScreen() {
           </View>
         </ProfileCard>
 
+        {/* AI setup and the tour; the tour's last stop points here. */}
+        <AiSetupCard tourId="ai-setup" />
         {layout.isTablet ? null : <TileGrid tiles={tiles} columns={columns} />}
         <MenuGroup title={t('more.sections.account')} items={account} />
         <MenuGroup title={t('more.sections.help')} items={help} />

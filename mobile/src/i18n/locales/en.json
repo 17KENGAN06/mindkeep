@@ -1595,5 +1595,372 @@
     "cta": "Start {{days}}-day free trial",
     "terms": "Free for {{days}} days, then {{price}}. Nothing is charged during the free days. The subscription then renews automatically unless you cancel at least 24 hours before the free days end. Cancel in Settings → your name → Subscriptions.",
     "termsPlay": "Free for {{days}} days, then {{price}}. Nothing is charged during the free days. The subscription then renews automatically unless you cancel before the free days end. Cancel in the Play Store → Profile → Payments & subscriptions."
+  },
+  "aiSetup": {
+    "open": "AI setup",
+    "badge": "AI setup",
+    "close": "Close",
+    "titleWeek": "What do you want this week?",
+    "titleMonth": "What do you want this month?",
+    "hint": "Answer a few short questions for each section and add anything else in your own words. AI turns it into habits, tasks, goals and notes, and you check everything before it is saved.",
+    "periods": {
+      "week": "This week",
+      "month": "This month"
+    },
+    "periodHint": {
+      "week": "Today and the next 6 days",
+      "month": "Today and the next 29 days"
+    },
+    "pickSections": "What should AI set up?",
+    "sectionOff": "off",
+    "pickOne": "Pick at least one section.",
+    "examples": "Ideas:",
+    "sections": {
+      "tasks": {
+        "label": "Tasks",
+        "help": "Goals with a result: what to finish, deadlines, how often and for how long.",
+        "placeholder": "Finish my online course by the 28th, 1 hour on Saturdays. Prepare the report on Friday.",
+        "examples": [
+          "Finish my online course by the 28th",
+          "1 hour of English on weekdays",
+          "Clean the flat every Saturday"
+        ]
+      },
+      "habits": {
+        "label": "Habits",
+        "help": "Things to repeat: how many times a week and, if you like, at what time.",
+        "placeholder": "Run 3 times a week. Phone off at 23:00 every day. Read 20 minutes before bed.",
+        "examples": [
+          "Run 3 times a week",
+          "Phone off at 23:00",
+          "Read 20 minutes a day"
+        ]
+      },
+      "nutrition": {
+        "label": "Nutrition",
+        "help": "Your weight and goal, calories, steps and water. Exact numbers go in the boxes below.",
+        "placeholder": "I weigh 82 kg and want to get to 75. 10,000 steps a day, 8 glasses of water.",
+        "examples": [
+          "Lose 5 kg",
+          "10,000 steps a day",
+          "8 glasses of water a day"
+        ]
+      },
+      "notes": {
+        "label": "Notes",
+        "help": "Why it matters to you, thoughts and ideas. AI keeps them as notes.",
+        "placeholder": "Why I am doing this: I want more energy and to finish what I start.",
+        "examples": [
+          "Why I am doing this:",
+          "Ideas for this month:"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Weight now, kg",
+      "weightGoalKg": "Goal weight, kg",
+      "calorieGoal": "Calories a day",
+      "stepsGoal": "Steps a day",
+      "waterGoal": "Glasses of water"
+    },
+    "privacy": "Your text is only used to build this plan and is not saved.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Build my plan",
+    "building": "Building your plan…",
+    "buildingHint": "This usually takes 10–30 seconds.",
+    "review": {
+      "title": "Your plan",
+      "hint": "Change or remove anything. Nothing is saved until you approve.",
+      "period": "{{from}} – {{to}}",
+      "name": "Name",
+      "howOften": "How often",
+      "everyDay": "Every day",
+      "timesPerWeek": "{{count}}× a week",
+      "time": "Time",
+      "remove": "Remove",
+      "tasksHint": "Each task goes into your planner on its days.",
+      "minutes": "Minutes",
+      "min": "min",
+      "when": "When",
+      "onWeekdays": "On weekdays",
+      "onDates": "On dates",
+      "addDate": "date",
+      "noDays": "No days in this period",
+      "occurrences": "Days: {{count}}",
+      "nutritionHint": "Empty boxes stay as they are.",
+      "nutritionRange": "Check the numbers: one of them is out of range.",
+      "noteText": "Note text",
+      "empty": "Nothing left to save. Go back and add more details.",
+      "enableTitle": "Some of these sections are turned off for you:",
+      "enableModule": "Turn on “{{section}}”",
+      "edit": "Edit",
+      "approve": "Approve",
+      "habitsHint": "Tick them off every day you do them; the streak grows.",
+      "habitsSuggested": "These look like habits, so they go to Habits and that section will be turned on. Prefer them as tasks on your days?",
+      "allAsTasks": "Keep all as tasks",
+      "asTask": "Make it a task",
+      "weightChangeHint": "Goal: {{change}} kg. Type your weight now and the target is counted.",
+      "weightChangeDone": "Target: {{change}} kg from {{from}} kg.",
+      "caloriesHint": "No calorie goal yet: fill in sex, age, height, activity and weight in the questions and it is counted for you.",
+      "caloriesNeedWeight": "Type your weight now and the calorie goal is counted from your profile."
+    },
+    "errors": {
+      "tooShort": "Write a bit more: at least 10 characters in the picked sections.",
+      "tooLong": "Too long: keep it under {{max}} characters.",
+      "dailyLimit": "You have used today’s AI setup tries. Try again tomorrow, or get more with Plus.",
+      "busy": "The AI is busy right now. Try again in a minute.",
+      "unavailable": "AI setup is not available right now.",
+      "nothingFound": "AI found nothing to plan. Add what, when and how often.",
+      "timeout": "The AI took too long. Please try again.",
+      "failed": "Could not build the plan. Please try again.",
+      "dailyLimitStore": "You've used today's AI setup tries. Try again tomorrow."
+    },
+    "card": {
+      "title": "Set up your week with AI",
+      "text": "Describe what you want, and AI makes habits, tasks, nutrition goals and notes from it.",
+      "heroTitle": "Set up your month with AI in 2 minutes",
+      "heroText": "Tell it what you want: AI drafts your tasks, habits, nutrition goals and notes. Nothing is saved until you approve.",
+      "steps": {
+        "describe": "Answer a few questions",
+        "check": "Check the plan",
+        "tour": "Take a short tour"
+      },
+      "month": "Plan my month",
+      "week": "Just this week"
+    },
+    "tour": {
+      "saved": "Saved:",
+      "savedTasks": "tasks: {{count}}",
+      "savedHabits": "habits: {{count}}",
+      "savedGoals": "nutrition goals",
+      "savedNotes": "notes: {{count}}",
+      "skip": "Skip",
+      "next": "Next",
+      "done": "Got it",
+      "back": "Back",
+      "spots": {
+        "notes": {
+          "intro": {
+            "title": "Notes: everything worth keeping",
+            "text": "Two kinds of entries: a note has a title and text, a thought is one short line. Put them in folders and find them with search."
+          },
+          "folders": {
+            "title": "Folders",
+            "text": "Sort entries by topic: Work, Study, Ideas. \"$t(notes.folders.add)\" creates a folder; tap a folder to see only its entries. Deleting a folder keeps the entries."
+          },
+          "thought": {
+            "title": "\"$t(notes.thought.label)\": capture it in a second",
+            "text": "Type one line, no title, and tap \"$t(notes.thought.save)\". Handy when an idea comes on the go and you don't want to lose it."
+          },
+          "page": {
+            "title": "\"$t(notes.create)\": for longer entries",
+            "text": "Opens its own screen: give it a title (say, \"Holiday ideas\"), write the text, add a source link if you like and pick a folder. Good for summaries, plans and anything longer than a couple of lines."
+          },
+          "search": {
+            "title": "Search and filters",
+            "text": "Start typing a word and the list filters right away. Below you can show only notes or only thoughts and sort by date."
+          }
+        },
+        "nutrition": {
+          "intro": {
+            "title": "Nutrition: food, water, steps and weight",
+            "text": "Log what you eat and see how much is left of your daily calories. Water, steps and weight are here too. Everything on the screen is for the selected day."
+          },
+          "calendar": {
+            "title": "Pick a day",
+            "text": "Tap a day and everything logged for it opens below. Forgot to log yesterday? Pick yesterday and add it."
+          },
+          "goals": {
+            "title": "Your goals",
+            "text": "The \"$t(fuel.goalsOpen)\" button: daily calories, glasses of water, steps and target weight. Not sure of your calories? There's a calculator: enter sex, age, height, weight and activity, and it works it out."
+          },
+          "calories": {
+            "title": "Calories today",
+            "text": "What you ate, your goal and how much is left. The bar fills as you eat and turns red when you go over."
+          },
+          "macros": {
+            "title": "$t(fuel.macros.title)",
+            "text": "Optional. Turn the switch on to count more than calories: each meal gets protein, fat and carbs fields, and the day's totals show here."
+          },
+          "add": {
+            "title": "Log a meal",
+            "text": "Pick the meal, type what you ate and the calories, then tap \"$t(fuel.saveMeal)\". With Pro you can just take a photo of the plate: AI recognises the dish and counts the calories."
+          },
+          "water": {
+            "title": "Water",
+            "text": "Drank a glass? Tap it and it's marked. Change how many glasses a day you need in \"$t(fuel.goalsOpen)\"."
+          },
+          "steps": {
+            "title": "Steps",
+            "text": "Tick \"$t(fuel.stepsCheck)\" when you've walked your goal. If your phone counts steps and you allow access, the app ticks it for you."
+          },
+          "weight": {
+            "title": "Weight",
+            "text": "Weigh yourself now and then, say once a week in the morning, and log it for that day. The chart shows how your weight changes and how far you are from your goal."
+          }
+        },
+        "habits": {
+          "intro": {
+            "title": "Habits: what you do regularly",
+            "text": "Sport, reading, sleep, new words: anything you want to turn into a habit. Tick off days and watch your streak grow."
+          },
+          "month": {
+            "title": "Month",
+            "text": "Use the arrows to switch months; the habit grids below show the selected month."
+          },
+          "add": {
+            "title": "New habit",
+            "text": "Type a short name, like \"Read 20 minutes\", and tap \"$t(rhythm.add)\". The habit appears as a card below."
+          },
+          "grid": {
+            "title": "Tick off the days",
+            "text": "Each card is one habit with a cell for every day of the month. Done today? Tap today's cell; tap again to undo. The top of the card shows your streak and how many days until it sticks. The bin deletes it."
+          }
+        },
+        "tasks": {
+          "intro": {
+            "title": "Tasks: a plan for every day",
+            "text": "All your to-dos, laid out by day. Today's are right there; future ones wait on their days. Here's how it works."
+          },
+          "calendar": {
+            "title": "Calendar",
+            "text": "Pick a day and its tasks appear below. Use the arrows to switch months."
+          },
+          "day": {
+            "title": "The day's tasks",
+            "text": "Done? Tick it. The \"$t(tasks.important)\" flag sends the task to your reminders, \"$t(common.edit)\" changes its name and time, \"$t(tasks.split)\" breaks a big task into parts."
+          },
+          "add": {
+            "title": "$t(tasks.add)",
+            "text": "Type the name and how many minutes it takes, then tap \"$t(tasks.save)\". \"$t(tasks.import)\" adds a whole list at once; \"$t(tasks.copy)\" repeats the selected day's tasks on other days."
+          },
+          "plan": {
+            "title": "$t(tasks.planTitle)",
+            "text": "Opens the whole month at once: handy for planning ahead and seeing which days are already busy."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Review: so what you learn sticks",
+            "text": "Add what you've learned and MindKeep reminds you to review it after 3, 7 and 30 days. That's how it moves into long-term memory."
+          },
+          "add": {
+            "title": "$t(materials.create)",
+            "text": "Tap and enter what you learned (a chapter, a lecture, words), a category and the day you studied it. Review dates are worked out for you."
+          },
+          "tabs": {
+            "title": "Materials and calendar",
+            "text": "\"$t(materials.title)\": everything you've added. \"$t(calendar.title)\": reviews by day."
+          },
+          "list": {
+            "title": "What to review now",
+            "text": "Materials due for review today show up here. Review and mark \"$t(review.completed)\". Can't today? \"$t(review.skip)\". Later reviews stay on their dates."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Finance: where your money goes",
+            "text": "Log income and spending and see the total for a month or a year. Each currency is counted on its own, and you can set a monthly spending limit."
+          },
+          "period": {
+            "title": "Period",
+            "text": "\"$t(finance.viewMonth)\": one month in detail; \"$t(finance.viewYear)\": the whole year. Use the arrows to go back and forth; everything below updates."
+          },
+          "budgets": {
+            "title": "Monthly budget",
+            "text": "Set a spending limit for a currency and see how much is left this month. Income, spending and balance for each currency are right here too."
+          },
+          "add": {
+            "title": "$t(finance.addOperation)",
+            "text": "Choose \"$t(finance.expense)\" or \"$t(finance.income)\", enter the amount, currency, cash or card, a category and the date. With Pro you can photograph a receipt and AI fills it all in."
+          }
+        },
+        "again": {
+          "title": "You can open all this again",
+          "text": "AI setup helps you plan the next week or month, and \"$t(aiSetup.tour.start)\" walks you through every section again. Both are here in \"$t(tabs.sections)\" and in \"$t(settings.title)\"."
+        }
+      },
+      "start": "Show the tour",
+      "sectionBadge": "{{section}} · section {{current}} of {{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Last step",
+      "notOnScreen": "This part appears here once you add your first entry.",
+      "skipSection": "Skip to {{section}} →",
+      "skipToEnd": "Skip to the end →",
+      "sections": {
+        "tasks": "Tasks",
+        "habits": "Habits",
+        "nutrition": "Nutrition",
+        "notes": "Notes",
+        "review": "Reviews",
+        "finance": "Finance"
+      }
+    },
+    "menu": "AI setup",
+    "moreText": "Anything else? In your own words (optional)",
+    "welcome": {
+      "step": "step 2 of 2",
+      "title": "Let's set up your month",
+      "hint": "Answer a few questions for the sections you picked. AI drafts a plan, you check it, and a short tour shows where everything lives.",
+      "skip": "Skip, I'll set it up myself"
+    },
+    "questions": {
+      "tasks": {
+        "goal": "Main goal for this period",
+        "goalHint": "Something with a result: an exam, a course, a project.",
+        "goalPlaceholder": "Pass the B2 English exam",
+        "deadline": "Deadline",
+        "minutes": "Time for tasks a day",
+        "minutesAny": "Not sure",
+        "minutesValue": "{{count}} min",
+        "hoursValue": "{{hours}} h",
+        "days": "Days that suit you",
+        "daysHint": "Tasks without a set day go on these days. Leave empty for any day."
+      },
+      "habits": {
+        "list": "What do you want to do regularly?",
+        "name": "Habit",
+        "namePlaceholder": "Workout",
+        "often": "How often",
+        "time": "Time (optional)",
+        "add": "Add a habit",
+        "hint": "Habits are ticked off every day and build a streak. Sport, reading, daily words, sleep: they all belong here.",
+        "suggestions": [
+          {
+            "title": "Workout",
+            "times": 3
+          },
+          {
+            "title": "Read 20 minutes",
+            "times": 7
+          },
+          {
+            "title": "Learn 10 new words",
+            "times": 7
+          },
+          {
+            "title": "Sleep by 23:00",
+            "times": 7
+          }
+        ]
+      },
+      "nutrition": {
+        "body": "About you (for the calorie goal)",
+        "age": "Age",
+        "height": "Height, cm",
+        "bodyHint": "With sex, age, height, activity and your weight now, calories are counted for you with the same formula as the calculator in Nutrition.",
+        "goals": "Goals (fill only what you know)"
+      },
+      "notes": {
+        "why": "Why does this matter to you?",
+        "whyPlaceholder": "I want to move abroad next year",
+        "obstacles": "What got in the way before?",
+        "obstaclesPlaceholder": "Evenings disappear into the phone"
+      }
+    },
+    "consent": {
+      "title": "AI setup uses Google Gemini",
+      "body": "To build your plan, MindKeep sends your answers and text through our server to Google Gemini, Google's AI service. They are used only for this plan and are not stored. Nothing is sent until you allow it.",
+      "allow": "Allow"
+    }
   }
 }

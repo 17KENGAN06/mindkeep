@@ -58,6 +58,7 @@ import type { Meal } from '../types/nutrition';
 import { useAccountToday, useTodayRollover } from '../features/time/useAccountToday';
 import { formatDate } from '../utils/date';
 import { fonts } from '../config/fonts';
+import { TourTarget, useTourTarget } from '../features/aiSetup/TourTarget';
 
 function firstOfMonth(year: number, month: number): string {
   return `${year}-${String(month).padStart(2, '0')}-01`;
@@ -131,6 +132,11 @@ export function FuelScreen() {
   const [helperOpen, setHelperOpen] = useState(false);
   // "Sources" under the title jumps to the sources card at the end of the screen.
   const scrollRef = useRef<ScrollView>(null);
+  // AI setup tour: cards it points at (they keep their own onLayout, so no wrapper).
+  const macrosTarget = useTourTarget('nutrition-macros');
+  const waterTarget = useTourTarget('nutrition-water');
+  const stepsTarget = useTourTarget('nutrition-steps');
+  const weightTarget = useTourTarget('nutrition-weight');
   const sourcesY = useRef(0);
   // Card positions for the day summary tiles (tap a tile → scroll to its card).
   const cardY = useRef<Record<string, number>>({});
@@ -509,6 +515,7 @@ export function FuelScreen() {
             <Text style={[styles.error, { color: colors.danger }]}>{t('auth.errors.generic')}</Text>
           ) : null}
 
+          <TourTarget id="nutrition-calendar">
           <MonthGrid
             compact
             year={year}
@@ -518,12 +525,14 @@ export function FuelScreen() {
             onMonthChange={onMonthChange}
             onSelectDate={setSelectedDate}
           />
+          </TourTarget>
 
           <View style={styles.dayHead}>
             <Text style={[styles.dayTitle, { color: colors.ink }]}>
               {t('fuel.dayTitle', { date: formatDate(selectedDate, language) })}
             </Text>
             {overeating ? <Badge tone="danger" label={t('fuel.overeating')} /> : null}
+            <TourTarget id="nutrition-goals">
             <Pressable
               accessibilityRole="button"
               hitSlop={8}
@@ -533,6 +542,7 @@ export function FuelScreen() {
               <AppIcon name="create-outline" size={15} color={colors.brand} />
               <Text style={[styles.goalsButtonText, { color: colors.ink }]}>{t('fuel.goalsOpen')}</Text>
             </Pressable>
+            </TourTarget>
           </View>
 
           <DaySummary items={summaryItems} wide={layout.isTablet} />
@@ -541,6 +551,7 @@ export function FuelScreen() {
             onLayout={(event) => (cardY.current.calories = event.nativeEvent.layout.y)}
             style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
           >
+            <TourTarget id="nutrition-calories" style={styles.tourBlock}>
             <CardHeader icon="flame-outline" title={t('fuel.caloriesTitle')} />
             <View style={styles.stats}>
               <Stat label={t('fuel.statEaten')} value={`${eaten} ${t('fuel.kcal')}`} />
@@ -571,8 +582,9 @@ export function FuelScreen() {
                 ]}
               />
             </View>
+            </TourTarget>
 
-            <View style={styles.macroHead}>
+            <View style={styles.macroHead} ref={macrosTarget} collapsable={false}>
               <Text style={[styles.sectionTitle, { color: colors.ink }]}>{t('fuel.macros.title')}</Text>
               <Pressable
                 accessibilityRole="switch"
@@ -614,6 +626,7 @@ export function FuelScreen() {
               <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.macros.offHint')}</Text>
             )}
 
+            <TourTarget id="nutrition-add" style={styles.tourBlock}>
             <Text style={[styles.sectionTitle, { color: colors.ink }]}>
               {editingId ? t('fuel.editMeal') : t('fuel.addMeal')}
             </Text>
@@ -626,6 +639,7 @@ export function FuelScreen() {
                 openRequest={openScanRequest}
               />
             )}
+            </TourTarget>
             <MealKindPicker value={mealKind} pro={pro} onChange={setMealKind} onNeedPro={onNeedPro} />
             <Text style={[styles.label, { color: colors.muted }]}>{t('fuel.mealTitle')}</Text>
             <TextInput
@@ -747,7 +761,11 @@ export function FuelScreen() {
             onLayout={(event) => (cardY.current.water = event.nativeEvent.layout.y)}
             style={[styles.pair, roomy && styles.pairWide]}
           >
-            <View style={[styles.card, roomy && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+            <View
+              ref={waterTarget}
+              collapsable={false}
+              style={[styles.card, roomy && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}
+            >
               <CardHeader icon="water-outline" title={t('fuel.waterTitle')} />
               <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.waterHint')}</Text>
               <View style={styles.progressRow}>
@@ -770,6 +788,8 @@ export function FuelScreen() {
             <View
               // y inside the pair (0 when side by side); scrollToCard adds the pair's own top.
               onLayout={(event) => (cardY.current.stepsOffset = event.nativeEvent.layout.y)}
+              ref={stepsTarget}
+              collapsable={false}
               style={[styles.card, roomy && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}
             >
               <CardHeader icon="footsteps-outline" title={t('fuel.stepsTitle')} />
@@ -829,6 +849,8 @@ export function FuelScreen() {
 
           <View
             onLayout={(event) => (cardY.current.weight = event.nativeEvent.layout.y)}
+            ref={weightTarget}
+            collapsable={false}
             style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
           >
             <CardHeader icon="scale-outline" title={t('fuel.weightTitle')} />
@@ -960,6 +982,7 @@ const styles = StyleSheet.create({
   subtitle: { fontFamily: fonts.regular, fontSize: 14 },
   dayHead: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   dayTitle: { flex: 1, fontSize: 18, fontFamily: fonts.bold },
+  tourBlock: { gap: 10 },
   card: {
     borderRadius: 16,
     borderWidth: 1,

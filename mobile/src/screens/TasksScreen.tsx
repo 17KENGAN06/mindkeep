@@ -47,6 +47,7 @@ import type { DailyTask } from '../types/dailyTask';
 import { useAccountToday, useTodayRollover } from '../features/time/useAccountToday';
 import { formatDate, formatMonthTitle } from '../utils/date';
 import { fonts } from '../config/fonts';
+import { TourTarget } from '../features/aiSetup/TourTarget';
 
 function firstOfMonth(year: number, month: number): string {
   return `${year}-${String(month).padStart(2, '0')}-01`;
@@ -431,6 +432,7 @@ export function TasksScreen() {
   // wide windows, so both columns are filled and start level.
   const addForm = (
     <>
+        <TourTarget id="tasks-add">
         <View style={[styles.form, { backgroundColor: colors.panel, borderColor: colors.line }]}>
           <Text style={[styles.formTitle, { color: colors.ink }]}>{t('tasks.add')}</Text>
           <View style={styles.formActions}>
@@ -488,7 +490,9 @@ export function TasksScreen() {
             onPress={() => void onSave()}
           />
         </View>
+        </TourTarget>
   
+        <TourTarget id="tasks-plan">
         <Pressable accessibilityRole="button"
           onPress={() => navigation.navigate('MonthPlan')}
           style={[styles.planLink, { backgroundColor: colors.panel, borderColor: colors.line }]}
@@ -496,6 +500,7 @@ export function TasksScreen() {
           <AppIcon name="calendar-outline" color={colors.brand} size={18} />
           <Text style={[styles.planLinkText, { color: colors.brand }]}>{t('tasks.planTitle')}</Text>
         </Pressable>
+        </TourTarget>
     </>
   );
 
@@ -537,6 +542,7 @@ export function TasksScreen() {
             }}
           >
             <SplitColumn wide={layout.isWide} style={styles.calendarColumn}>
+              <TourTarget id="tasks-calendar">
               <MonthGrid
                 compact
                 year={year}
@@ -546,18 +552,21 @@ export function TasksScreen() {
                 onMonthChange={onMonthChange}
                 onSelectDate={setSelectedDate}
               />
+              </TourTarget>
               {layout.isWide ? addForm : null}
             </SplitColumn>
 
             <SplitColumn wide={layout.isWide}>
-              <Text
-                style={[styles.dayTitle, { color: colors.ink }]}
+              <TourTarget
+                id="tasks-day"
                 onLayout={(event) => {
                   dayListY.current = event.nativeEvent.layout.y;
                 }}
               >
+              <Text style={[styles.dayTitle, { color: colors.ink }]}>
                 {t('tasks.dayTitle', { date: formatDate(selectedDate, language) })}
               </Text>
+              </TourTarget>
 
               {dayTasks.length === 0 ? (
                 <Text style={[styles.empty, { color: colors.muted }]}>{t('tasks.empty')}</Text>

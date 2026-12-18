@@ -1595,5 +1595,372 @@
     "cta": "{{days}} Tage gratis testen",
     "terms": "{{days}} Tage gratis, dann {{price}}. In den Gratistagen wird nichts abgebucht. Danach verlängert sich das Abo automatisch, wenn du nicht spätestens 24 Stunden vor Ende der Gratistage kündigst. Kündigen unter Einstellungen → dein Name → Abonnements.",
     "termsPlay": "{{days}} Tage gratis, dann {{price}}. In den Gratistagen wird nichts abgebucht. Danach verlängert sich das Abo automatisch, wenn du nicht vor Ende der Gratistage kündigst. Kündigen im Play Store → Profil → Zahlungen und Abos."
+  },
+  "aiSetup": {
+    "open": "KI-Einrichtung",
+    "badge": "KI-Einrichtung",
+    "close": "Schließen",
+    "titleWeek": "Was willst du diese Woche?",
+    "titleMonth": "Was willst du diesen Monat?",
+    "hint": "Beantworte ein paar kurze Fragen pro Bereich und ergänze den Rest in deinen Worten. Die KI macht daraus Gewohnheiten, Aufgaben, Ziele und Notizen, und du prüfst alles vor dem Speichern.",
+    "periods": {
+      "week": "Diese Woche",
+      "month": "Diesen Monat"
+    },
+    "periodHint": {
+      "week": "Heute und die nächsten 6 Tage",
+      "month": "Heute und die nächsten 29 Tage"
+    },
+    "pickSections": "Was soll die KI einrichten?",
+    "sectionOff": "aus",
+    "pickOne": "Wähle mindestens einen Bereich.",
+    "examples": "Ideen:",
+    "sections": {
+      "tasks": {
+        "label": "Aufgaben",
+        "help": "Ziele mit Ergebnis: was fertig werden soll, Fristen, wie oft und wie lange.",
+        "placeholder": "Meinen Onlinekurs bis zum 28. abschließen, samstags 1 Stunde. Den Bericht bis Freitag vorbereiten.",
+        "examples": [
+          "Onlinekurs bis zum 28. abschließen",
+          "Werktags 1 Stunde Englisch",
+          "Jeden Samstag die Wohnung putzen"
+        ]
+      },
+      "habits": {
+        "label": "Gewohnheiten",
+        "help": "Was du wiederholen willst: wie oft pro Woche und, wenn du magst, zu welcher Uhrzeit.",
+        "placeholder": "3-mal pro Woche laufen. Handy aus um 23:00 jeden Tag. 20 Minuten lesen vor dem Schlafen.",
+        "examples": [
+          "3-mal pro Woche laufen",
+          "Handy aus um 23:00",
+          "20 Minuten lesen am Tag"
+        ]
+      },
+      "nutrition": {
+        "label": "Ernährung",
+        "help": "Gewicht und Ziel, Kalorien, Schritte und Wasser. Genaue Zahlen gehören in die Felder unten.",
+        "placeholder": "Ich wiege 82 kg und will auf 75. 10.000 Schritte am Tag, 8 Gläser Wasser.",
+        "examples": [
+          "5 kg abnehmen",
+          "10.000 Schritte am Tag",
+          "8 Gläser Wasser am Tag"
+        ]
+      },
+      "notes": {
+        "label": "Notizen",
+        "help": "Warum es dir wichtig ist, Gedanken und Ideen. Die KI speichert sie als Notizen.",
+        "placeholder": "Warum ich das mache: Ich will mehr Energie und Angefangenes zu Ende bringen.",
+        "examples": [
+          "Warum ich das mache:",
+          "Ideen für diesen Monat:"
+        ]
+      }
+    },
+    "numbers": {
+      "currentWeightKg": "Gewicht jetzt, kg",
+      "weightGoalKg": "Zielgewicht, kg",
+      "calorieGoal": "Kalorien am Tag",
+      "stepsGoal": "Schritte am Tag",
+      "waterGoal": "Gläser Wasser"
+    },
+    "privacy": "Dein Text wird nur für diesen Plan verwendet und nicht gespeichert.",
+    "counter": "{{count}} / {{max}}",
+    "build": "Plan erstellen",
+    "building": "Dein Plan entsteht…",
+    "buildingHint": "Das dauert meist 10–30 Sekunden.",
+    "review": {
+      "title": "Dein Plan",
+      "hint": "Ändere oder entferne, was du willst. Gespeichert wird erst, wenn du bestätigst.",
+      "period": "{{from}} – {{to}}",
+      "name": "Name",
+      "howOften": "Wie oft",
+      "everyDay": "Jeden Tag",
+      "timesPerWeek": "{{count}}× pro Woche",
+      "time": "Uhrzeit",
+      "remove": "Entfernen",
+      "tasksHint": "Jede Aufgabe kommt an ihren Tagen in deinen Planer.",
+      "minutes": "Minuten",
+      "min": "Min.",
+      "when": "Wann",
+      "onWeekdays": "An Wochentagen",
+      "onDates": "An Daten",
+      "addDate": "Datum",
+      "noDays": "Keine Tage in diesem Zeitraum",
+      "occurrences": "Tage: {{count}}",
+      "nutritionHint": "Leere Felder bleiben, wie sie sind.",
+      "nutritionRange": "Prüfe die Zahlen: Eine liegt außerhalb des erlaubten Bereichs.",
+      "noteText": "Notiztext",
+      "empty": "Nichts mehr zu speichern. Geh zurück und ergänze Details.",
+      "enableTitle": "Einige dieser Bereiche sind bei dir ausgeschaltet:",
+      "enableModule": "„{{section}}“ einschalten",
+      "edit": "Bearbeiten",
+      "approve": "Bestätigen",
+      "habitsHint": "Hake sie an jedem Tag ab, an dem du sie machst; die Serie wächst.",
+      "habitsSuggested": "Das sieht nach Gewohnheiten aus, deshalb kommen sie zu Gewohnheiten, und dieser Bereich wird eingeschaltet. Lieber als Aufgaben an deinen Tagen?",
+      "allAsTasks": "Alle als Aufgaben behalten",
+      "asTask": "Als Aufgabe",
+      "weightChangeHint": "Ziel: {{change}} kg. Gib dein aktuelles Gewicht ein, dann wird das Zielgewicht berechnet.",
+      "weightChangeDone": "Zielgewicht: {{change}} kg von {{from}} kg.",
+      "caloriesHint": "Noch kein Kalorienziel: Gib bei den Fragen Geschlecht, Alter, Größe, Aktivität und Gewicht an, dann wird es berechnet.",
+      "caloriesNeedWeight": "Gib dein aktuelles Gewicht ein, dann wird das Kalorienziel aus deinem Profil berechnet."
+    },
+    "errors": {
+      "tooShort": "Schreib etwas mehr: mindestens 10 Zeichen in den gewählten Bereichen.",
+      "tooLong": "Zu lang: höchstens {{max}} Zeichen.",
+      "dailyLimit": "Deine KI-Versuche für heute sind aufgebraucht. Versuch es morgen wieder oder hol dir mehr mit Plus.",
+      "busy": "Die KI ist gerade ausgelastet. Versuch es in einer Minute.",
+      "unavailable": "Die KI-Einrichtung ist gerade nicht verfügbar.",
+      "nothingFound": "Die KI hat nichts zum Planen gefunden. Schreib, was, wann und wie oft.",
+      "timeout": "Die KI hat zu lange gebraucht. Bitte versuch es noch einmal.",
+      "failed": "Der Plan konnte nicht erstellt werden. Bitte versuch es noch einmal.",
+      "dailyLimitStore": "Die KI-Setup-Versuche für heute sind aufgebraucht. Versuch es morgen wieder."
+    },
+    "card": {
+      "title": "Richte deine Woche mit KI ein",
+      "text": "Beschreib, was du willst, und die KI macht daraus Gewohnheiten, Aufgaben, Ernährungsziele und Notizen.",
+      "heroTitle": "Richte deinen Monat in 2 Minuten mit KI ein",
+      "heroText": "Sag, was du willst: Die KI entwirft Aufgaben, Gewohnheiten, Ernährungsziele und Notizen. Gespeichert wird erst, wenn du zustimmst.",
+      "steps": {
+        "describe": "Ein paar Fragen beantworten",
+        "check": "Plan prüfen",
+        "tour": "Kurze Tour machen"
+      },
+      "month": "Meinen Monat planen",
+      "week": "Nur diese Woche"
+    },
+    "tour": {
+      "saved": "Gespeichert:",
+      "savedTasks": "Aufgaben: {{count}}",
+      "savedHabits": "Gewohnheiten: {{count}}",
+      "savedGoals": "Ernährungsziele",
+      "savedNotes": "Notizen: {{count}}",
+      "skip": "Überspringen",
+      "next": "Weiter",
+      "done": "Verstanden",
+      "back": "Zurück",
+      "spots": {
+        "notes": {
+          "intro": {
+            "title": "Notizen: alles, was du nicht vergessen willst",
+            "text": "Zwei Arten von Einträgen: Eine Notiz hat Titel und Text, ein Gedanke ist ein kurzer Satz. Ordne sie in Ordner und finde sie über die Suche."
+          },
+          "folders": {
+            "title": "Ordner",
+            "text": "Sortiere Einträge nach Themen: Arbeit, Lernen, Ideen. „$t(notes.folders.add)“ legt einen Ordner an, ein Tipp auf einen Ordner zeigt nur seine Einträge. Löschst du einen Ordner, bleiben die Einträge erhalten."
+          },
+          "thought": {
+            "title": "„$t(notes.thought.label)“ – in einer Sekunde notiert",
+            "text": "Schreib einen Satz, ohne Titel, und tippe auf „$t(notes.thought.save)“. Praktisch, wenn dir unterwegs eine Idee kommt, die du nicht verlieren willst."
+          },
+          "page": {
+            "title": "„$t(notes.create)“ – für ausführliche Einträge",
+            "text": "Öffnet einen eigenen Bildschirm: Gib einen Titel ein (z. B. „Urlaubsideen“), schreib den Text, füge bei Bedarf einen Quelllink hinzu und wähle einen Ordner. Gut für Zusammenfassungen, Pläne und alles, was länger als ein paar Zeilen ist."
+          },
+          "search": {
+            "title": "Suche und Filter",
+            "text": "Fang an, ein Wort zu tippen – die Liste filtert sofort. Darunter kannst du nur Notizen oder nur Gedanken zeigen und nach Datum sortieren."
+          }
+        },
+        "nutrition": {
+          "intro": {
+            "title": "Ernährung: Essen, Wasser, Schritte und Gewicht",
+            "text": "Trag ein, was du gegessen hast, und sieh, wie viel von deinem Kalorienziel übrig ist. Wasser, Schritte und Gewicht sind auch hier. Alles auf dem Bildschirm gilt für den gewählten Tag."
+          },
+          "calendar": {
+            "title": "Tag wählen",
+            "text": "Tippe auf einen Tag – darunter öffnet sich alles, was dafür eingetragen ist. Gestern vergessen? Wähle gestern und trag es nach."
+          },
+          "goals": {
+            "title": "Deine Ziele",
+            "text": "Die Schaltfläche „$t(fuel.goalsOpen)“: Kalorien pro Tag, Gläser Wasser, Schritte und Wunschgewicht. Kennst du deinen Bedarf nicht? Dort gibt es einen Rechner: Geschlecht, Alter, Größe, Gewicht und Aktivität eingeben, er rechnet selbst."
+          },
+          "calories": {
+            "title": "Kalorien heute",
+            "text": "Was du gegessen hast, dein Ziel und wie viel noch geht. Der Balken füllt sich mit jeder Mahlzeit und wird rot, wenn du drüber bist."
+          },
+          "macros": {
+            "title": "$t(fuel.macros.title)",
+            "text": "Optional. Schalte es ein, wenn du mehr als Kalorien zählen willst: Zu jeder Mahlzeit kannst du Eiweiß, Fett und Kohlenhydrate eintragen, hier erscheinen die Tagessummen."
+          },
+          "add": {
+            "title": "Mahlzeit eintragen",
+            "text": "Wähle die Mahlzeit, schreib, was du gegessen hast, und die Kalorien, dann tippe auf „$t(fuel.saveMeal)“. Mit Pro kannst du einfach den Teller fotografieren: Die KI erkennt das Gericht und zählt die Kalorien."
+          },
+          "water": {
+            "title": "Wasser",
+            "text": "Ein Glas getrunken? Tippe es an, dann ist es markiert. Wie viele Gläser du am Tag brauchst, änderst du unter „$t(fuel.goalsOpen)“."
+          },
+          "steps": {
+            "title": "Schritte",
+            "text": "Hake „$t(fuel.stepsCheck)“ ab, wenn du dein Ziel gegangen bist. Wenn dein Handy Schritte zählt und du den Zugriff erlaubst, hakt die App es selbst ab."
+          },
+          "weight": {
+            "title": "Gewicht",
+            "text": "Wieg dich ab und zu, etwa einmal pro Woche morgens, und trag das Gewicht für den Tag ein. Die Kurve zeigt, wie sich dein Gewicht ändert und wie weit es noch zum Ziel ist."
+          }
+        },
+        "habits": {
+          "intro": {
+            "title": "Gewohnheiten: was du regelmäßig tust",
+            "text": "Sport, Lesen, Schlaf, neue Wörter – alles, was zur Gewohnheit werden soll. Du hakst Tage ab und siehst deine Serie wachsen."
+          },
+          "month": {
+            "title": "Monat",
+            "text": "Mit den Pfeilen wechselst du den Monat; die Raster darunter zeigen den gewählten Monat."
+          },
+          "add": {
+            "title": "Neue Gewohnheit",
+            "text": "Gib einen kurzen Namen ein, z. B. „20 Minuten lesen“, und tippe auf „$t(rhythm.add)“. Die Gewohnheit erscheint darunter als Karte."
+          },
+          "grid": {
+            "title": "Erledigte Tage abhaken",
+            "text": "Jede Karte ist eine Gewohnheit mit einem Feld für jeden Tag des Monats. Heute erledigt? Tippe auf das heutige Feld; nochmal tippen macht es rückgängig. Oben auf der Karte stehen die Serie und die Tage bis zur festen Gewohnheit. Der Papierkorb löscht sie."
+          }
+        },
+        "tasks": {
+          "intro": {
+            "title": "Aufgaben: ein Plan für jeden Tag",
+            "text": "Alle deine Aufgaben, nach Tagen geordnet. Die von heute siehst du sofort, künftige warten an ihren Tagen. So funktioniert es."
+          },
+          "calendar": {
+            "title": "Kalender",
+            "text": "Wähle einen Tag – darunter erscheinen seine Aufgaben. Mit den Pfeilen wechselst du den Monat."
+          },
+          "day": {
+            "title": "Aufgaben des Tages",
+            "text": "Erledigt? Abhaken. Die Markierung „$t(tasks.important)“ schickt die Aufgabe in deine Erinnerungen, „$t(common.edit)“ ändert Name und Zeit, „$t(tasks.split)“ teilt eine große Aufgabe in Teile."
+          },
+          "add": {
+            "title": "$t(tasks.add)",
+            "text": "Gib den Namen ein und wie viele Minuten es dauert, dann tippe auf „$t(tasks.save)“. „$t(tasks.import)“ fügt eine ganze Liste auf einmal hinzu, „$t(tasks.copy)“ wiederholt die Aufgaben des gewählten Tages an anderen Tagen."
+          },
+          "plan": {
+            "title": "$t(tasks.planTitle)",
+            "text": "Öffnet den ganzen Monat auf einmal – praktisch, um vorauszuplanen und zu sehen, welche Tage schon voll sind."
+          }
+        },
+        "review": {
+          "intro": {
+            "title": "Wiederholen: damit Gelerntes bleibt",
+            "text": "Trag ein, was du gelernt hast – MindKeep erinnert dich, es nach 3, 7 und 30 Tagen zu wiederholen. So wandert es ins Langzeitgedächtnis."
+          },
+          "add": {
+            "title": "$t(materials.create)",
+            "text": "Tippe und gib ein, was du gelernt hast (Kapitel, Vorlesung, Vokabeln), eine Kategorie und den Lerntag. Die Wiederholungstage werden selbst berechnet."
+          },
+          "tabs": {
+            "title": "Materialien und Kalender",
+            "text": "„$t(materials.title)“: alles, was du eingetragen hast. „$t(calendar.title)“: Wiederholungen nach Tagen."
+          },
+          "list": {
+            "title": "Was jetzt dran ist",
+            "text": "Hier erscheinen Materialien, deren Wiederholung heute fällig ist. Wiederhole und markiere „$t(review.completed)“. Klappt es heute nicht: „$t(review.skip)“. Die nächsten Wiederholungen bleiben an ihren Terminen."
+          }
+        },
+        "finance": {
+          "intro": {
+            "title": "Finanzen: wohin das Geld geht",
+            "text": "Trag Einnahmen und Ausgaben ein und sieh die Bilanz für einen Monat oder ein Jahr. Jede Währung wird getrennt gerechnet, und du kannst ein monatliches Ausgabenlimit setzen."
+          },
+          "period": {
+            "title": "Zeitraum",
+            "text": "„$t(finance.viewMonth)“: ein Monat im Detail, „$t(finance.viewYear)“: das ganze Jahr. Mit den Pfeilen vor und zurück; alle Zahlen darunter passen sich an."
+          },
+          "budgets": {
+            "title": "Monatsbudget",
+            "text": "Setz ein Ausgabenlimit für eine Währung und sieh, wie viel diesen Monat noch geht. Einnahmen, Ausgaben und Saldo jeder Währung stehen gleich daneben."
+          },
+          "add": {
+            "title": "$t(finance.addOperation)",
+            "text": "Wähle „$t(finance.expense)“ oder „$t(finance.income)“, gib Betrag, Währung, bar oder Karte, Kategorie und Datum ein. Mit Pro kannst du einen Beleg fotografieren, und die KI füllt alles aus."
+          }
+        },
+        "again": {
+          "title": "Das alles kannst du wieder öffnen",
+          "text": "Das KI-Setup hilft dir, die nächste Woche oder den nächsten Monat zu planen, und „$t(aiSetup.tour.start)“ führt dich erneut durch alle Bereiche. Beides findest du hier unter „$t(tabs.sections)“ und in „$t(settings.title)“."
+        }
+      },
+      "start": "Tour anzeigen",
+      "sectionBadge": "{{section}} · Bereich {{current}} von {{total}} · {{step}}/{{steps}}",
+      "finalBadge": "Letzter Schritt",
+      "notOnScreen": "Dieser Teil erscheint hier, sobald du den ersten Eintrag machst.",
+      "skipSection": "Weiter zu {{section}} →",
+      "skipToEnd": "Zum Ende →",
+      "sections": {
+        "tasks": "Aufgaben",
+        "habits": "Gewohnheiten",
+        "nutrition": "Ernährung",
+        "notes": "Notizen",
+        "review": "Wiederholungen",
+        "finance": "Finanzen"
+      }
+    },
+    "menu": "KI-Einrichtung",
+    "moreText": "Sonst noch etwas? In deinen Worten (optional)",
+    "welcome": {
+      "step": "Schritt 2 von 2",
+      "title": "Lass uns deinen Monat einrichten",
+      "hint": "Beantworte ein paar Fragen zu den gewählten Bereichen. Die KI erstellt einen Plan, du prüfst ihn, und eine kurze Tour zeigt, wo alles ist.",
+      "skip": "Überspringen, ich mache es selbst"
+    },
+    "questions": {
+      "tasks": {
+        "goal": "Hauptziel für diesen Zeitraum",
+        "goalHint": "Etwas mit Ergebnis: eine Prüfung, ein Kurs, ein Projekt.",
+        "goalPlaceholder": "Die B2-Englischprüfung bestehen",
+        "deadline": "Frist",
+        "minutes": "Zeit für Aufgaben pro Tag",
+        "minutesAny": "Weiß nicht",
+        "minutesValue": "{{count}} Min.",
+        "hoursValue": "{{hours}} Std.",
+        "days": "Passende Tage",
+        "daysHint": "Aufgaben ohne festen Tag kommen auf diese Tage. Leer lassen für jeden Tag."
+      },
+      "habits": {
+        "list": "Was möchtest du regelmäßig tun?",
+        "name": "Gewohnheit",
+        "namePlaceholder": "Sport",
+        "often": "Wie oft",
+        "time": "Uhrzeit (optional)",
+        "add": "Gewohnheit hinzufügen",
+        "hint": "Gewohnheiten hakst du täglich ab, und deine Serie wächst. Sport, Lesen, tägliche Vokabeln, Schlaf: alles gehört hierher.",
+        "suggestions": [
+          {
+            "title": "Sport",
+            "times": 3
+          },
+          {
+            "title": "20 Minuten lesen",
+            "times": 7
+          },
+          {
+            "title": "10 neue Wörter lernen",
+            "times": 7
+          },
+          {
+            "title": "Vor 23:00 schlafen",
+            "times": 7
+          }
+        ]
+      },
+      "nutrition": {
+        "body": "Über dich (für das Kalorienziel)",
+        "age": "Alter",
+        "height": "Größe, cm",
+        "bodyHint": "Mit Geschlecht, Alter, Größe, Aktivität und deinem aktuellen Gewicht werden die Kalorien für dich berechnet, mit derselben Formel wie im Rechner unter Ernährung.",
+        "goals": "Ziele (nur ausfüllen, was du weißt)"
+      },
+      "notes": {
+        "why": "Warum ist dir das wichtig?",
+        "whyPlaceholder": "Ich möchte nächstes Jahr ins Ausland ziehen",
+        "obstacles": "Was kam bisher dazwischen?",
+        "obstaclesPlaceholder": "Die Abende verschwinden im Handy"
+      }
+    },
+    "consent": {
+      "title": "KI-Setup mit Google Gemini",
+      "body": "Um deinen Plan zu erstellen, sendet MindKeep deine Antworten und deinen Text über unseren Server an Google Gemini, den KI-Dienst von Google. Sie werden nur für diesen Plan verwendet und nicht gespeichert. Nichts wird gesendet, bevor du es erlaubst.",
+      "allow": "Erlauben"
+    }
   }
 }

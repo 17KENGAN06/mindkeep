@@ -26,6 +26,8 @@ type SheetModalProps = {
   children: ReactNode;
   /** Buttons pinned under the scrolling body. */
   footer?: ReactNode;
+  /** A new value starts the body again from the top (e.g. a form turning into its result). */
+  bodyKey?: string;
 };
 
 /**
@@ -55,7 +57,7 @@ export function SheetModal(props: SheetModalProps) {
   );
 }
 
-function SheetBody({ title, subtitle, onClose, children, footer }: SheetModalProps) {
+function SheetBody({ title, subtitle, onClose, children, footer, bodyKey }: SheetModalProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -82,6 +84,7 @@ function SheetBody({ title, subtitle, onClose, children, footer }: SheetModalPro
       </View>
       <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <ScrollView
+          key={bodyKey}
           style={styles.flex}
           contentContainerStyle={[
             styles.body,

@@ -29,6 +29,7 @@ import { useTheme } from '../../features/theme/useTheme';
 import type { ReviewStackParamList } from '../../navigation/types';
 import type { Reminder } from '../../types/reminder';
 import { fonts } from '../../config/fonts';
+import { TourTarget, useTourTarget } from '../../features/aiSetup/TourTarget';
 
 const UPCOMING_PREVIEW = 3;
 
@@ -131,6 +132,9 @@ export function ReviewInboxScreen() {
   };
 
   const openMaterial = (id: string) => navigation.navigate('MaterialDetail', { id });
+  // AI setup tour: the materials/calendar links and the list.
+  const tabsTarget = useTourTarget('review-tabs');
+  const listTarget = useTourTarget('review-list');
 
   if (loading && !overdueQuery.data && !todayQuery.data) {
     return (
@@ -154,8 +158,10 @@ export function ReviewInboxScreen() {
         <Text style={[styles.title, { color: colors.ink }]}>{t('review.title')}</Text>
 
         {/* One action, two quiet links: what a new person needs and nothing more. */}
-        <AppButton icon="add" label={t('materials.create')} onPress={() => navigation.navigate('MaterialCreate')} />
-        <View style={styles.shortcuts}>
+        <TourTarget id="review-add">
+          <AppButton icon="add" label={t('materials.create')} onPress={() => navigation.navigate('MaterialCreate')} />
+        </TourTarget>
+        <View style={styles.shortcuts} ref={tabsTarget} collapsable={false}>
           <ChoiceChip icon="library-outline" label={t('materials.title')} selected={false} onPress={() => navigation.navigate('Materials')} />
           <ChoiceChip icon="calendar-outline" label={t('calendar.title')} selected={false} onPress={() => navigation.navigate('ReviewCalendar')} />
         </View>
@@ -166,12 +172,16 @@ export function ReviewInboxScreen() {
         ) : null}
 
         {nothingAtAll ? (
-          <View style={[styles.empty, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+          <View
+            ref={listTarget}
+            collapsable={false}
+            style={[styles.empty, { backgroundColor: colors.panel, borderColor: colors.line }]}
+          >
             <Text style={[styles.emptyTitle, { color: colors.ink }]}>{t('review.howTitle')}</Text>
             <Text style={[styles.emptyBody, { color: colors.muted }]}>{t('review.howBody')}</Text>
           </View>
         ) : (
-          <View style={styles.section}>
+          <View style={styles.section} ref={listTarget} collapsable={false}>
             <Text style={[styles.sectionTitle, { color: colors.ink }]}>
               {t('review.dueNow')} <Text style={[styles.count, { color: colors.muted }]}>({dueNow.length})</Text>
             </Text>
