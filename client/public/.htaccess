@@ -56,7 +56,7 @@ Options -MultiViews -Indexes
   # Add a new app route here too; a missing one still works in the browser, it only
   # answers with status 404.
   RewriteRule ^(login|register|forgot-password|reset-password|verify-email|onboarding|billing/return|account|settings|dashboard|tasks|review|calendar|month-plan|nutrition|calories|habits|rhythm|categories|notifications|statistics)$ /app.html [L]
-  RewriteRule ^(admin|notes|materials|finance)(/.*)?$ /app.html [L]
+  RewriteRule ^(admin|notes|diary|materials|finance)(/.*)?$ /app.html [L]
 
   # Everything else is not a page: real 404 status, with the app shell as the body
   # so the visitor still sees the app's "not found" page (noindex).
