@@ -3080,8 +3080,28 @@
         },
         "notes": {
           "intro": {
-            "title": "Notes: everything you don’t want to forget",
-            "text": "Two kinds of entries: \"Note\" has a title and text, \"Thought\" is one short sentence. Sort them into folders and find them with search."
+            "title": "Diary: your day and how you feel",
+            "text": "Every day has its own page here: how you feel, what went well, and what you did across tasks, habits and nutrition. Notes and thoughts live here too, in the “Notes” tab."
+          },
+          "weather": {
+            "title": "The weather inside",
+            "text": "Mark what today feels like inside, from storm to sunny. One tap and it’s saved. Over a month these marks add up to a picture you can see in the “Month” tab."
+          },
+          "state": {
+            "title": "Energy, sleep and load",
+            "text": "Energy from 1 to 5, how long you slept, how heavy the day was, and a few tags like “work” or “sport”. Everything is optional — mark what you like. From these marks the diary will later tell you when you are overdoing it."
+          },
+          "writing": {
+            "title": "Today’s entry",
+            "text": "Write a few lines about the day: what went well, what got in the way and what matters tomorrow. It saves by itself — no button needed."
+          },
+          "summary": {
+            "title": "Day summary",
+            "text": "The diary counts your closed goals by itself: tasks, habits, reviews, food, water and steps. Tap a line to open that section."
+          },
+          "stats": {
+            "title": "Statistics",
+            "text": "See where you are heading: work and energy over 4 weeks, last week’s summary and a year of inner weather. If you overwork several days in a row and your energy drops, the diary gently warns you and offers to make tomorrow light."
           },
           "page": {
             "title": "\"Note\" — for longer writing",
@@ -3151,7 +3171,7 @@
         "tasks": "Tasks",
         "habits": "Habits",
         "nutrition": "Nutrition",
-        "notes": "Notes",
+        "notes": "Diary",
         "review": "Reviews",
         "finance": "Finance"
       }

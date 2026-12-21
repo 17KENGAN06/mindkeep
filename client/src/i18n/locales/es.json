@@ -3080,8 +3080,28 @@
         },
         "notes": {
           "intro": {
-            "title": "Notas: todo lo que no quieres olvidar",
-            "text": "Dos tipos de entradas: «Nota» con título y texto, y «Pensamiento», una frase corta. Ordénalas en carpetas y encuéntralas con la búsqueda."
+            "title": "Diario: tu día y cómo te sientes",
+            "text": "Cada día tiene aquí su página: cómo te sientes, qué salió bien y qué hiciste en tareas, hábitos y alimentación. Las notas y los pensamientos también están aquí, en la pestaña «Notas»."
+          },
+          "weather": {
+            "title": "El tiempo por dentro",
+            "text": "Marca cómo es hoy por dentro, de tormenta a sol. Un toque y queda guardado. En un mes estas marcas forman una imagen que ves en la pestaña «Mes»."
+          },
+          "state": {
+            "title": "Energía, sueño y carga",
+            "text": "Energía del 1 al 5, cuánto dormiste, lo pesado que fue el día y algunas etiquetas como «trabajo» o «deporte». Todo es opcional: marca lo que quieras. Con estas marcas el diario te avisará más adelante cuando te estés pasando."
+          },
+          "writing": {
+            "title": "Entrada del día",
+            "text": "Escribe unas líneas sobre el día: qué salió bien, qué te frenó y qué importa mañana. Se guarda solo, sin botón."
+          },
+          "summary": {
+            "title": "Resumen del día",
+            "text": "El diario cuenta solo tus metas cumplidas: tareas, hábitos, repasos, comida, agua y pasos. Toca una línea para abrir esa sección."
+          },
+          "stats": {
+            "title": "Estadísticas",
+            "text": "Aquí ves hacia dónde vas: trabajo y energía en 4 semanas, el resumen de la semana pasada y un año de tiempo por dentro. Si trabajas de más varios días seguidos y tu energía baja, el diario te avisa con calma y te propone hacer mañana ligero."
           },
           "page": {
             "title": "«Nota»: para escribir con calma",
@@ -3151,7 +3171,7 @@
         "tasks": "Tareas",
         "habits": "Hábitos",
         "nutrition": "Nutrición",
-        "notes": "Notas",
+        "notes": "Diario",
         "review": "Repasos",
         "finance": "Finanzas"
       }

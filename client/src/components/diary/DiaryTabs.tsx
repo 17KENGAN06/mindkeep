@@ -19,6 +19,7 @@ export function DiaryTabs({ className = '' }: { className?: string }) {
             key={tab.to}
             to={tab.to}
             end={tab.end}
+            data-tour-id={`diary-tab-${tab.key}`}
             className={({ isActive }) =>
               `min-h-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold no-underline transition ${
                 isActive ? 'bg-brand-500 text-on-brand' : 'text-muted hover:text-ink'

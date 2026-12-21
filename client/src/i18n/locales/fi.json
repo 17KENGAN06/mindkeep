@@ -3080,8 +3080,28 @@
         },
         "notes": {
           "intro": {
-            "title": "Muistiinpanot: kaikki, mitä et halua unohtaa",
-            "text": "Kaksi merkintätyyppiä: ”Muistiinpano”, jossa on otsikko ja teksti, ja ”Ajatus”, yksi lyhyt lause. Järjestä ne kansioihin ja löydä haulla."
+            "title": "Päiväkirja: päiväsi ja olosi",
+            "text": "Jokaisella päivällä on täällä oma sivunsa: miltä tuntuu, mikä onnistui ja mitä teit tehtävissä, tavoissa ja ravinnossa. Muistiinpanot ja ajatukset ovat myös täällä, välilehdellä ”Muistiinpanot”."
+          },
+          "weather": {
+            "title": "Sisäinen sää",
+            "text": "Merkitse, millainen päivä on sisältä, ukkosesta aurinkoon. Yksi napautus, ja se on tallessa. Kuukaudessa merkinnöistä muodostuu kuva, jonka näet välilehdellä ”Kuukausi”."
+          },
+          "state": {
+            "title": "Energia, uni ja kuorma",
+            "text": "Energia 1–5, kauanko nukuit, kuinka raskas päivä oli ja muutama tunniste, kuten ”työ” tai ”urheilu”. Kaikki on vapaaehtoista – merkitse mitä haluat. Näistä merkinnöistä päiväkirja kertoo myöhemmin, kun kuormitat itseäsi liikaa."
+          },
+          "writing": {
+            "title": "Päivän merkintä",
+            "text": "Kirjoita pari riviä päivästä: mikä onnistui, mikä haittasi ja mikä on tärkeää huomenna. Se tallentuu itsestään, nappia ei tarvita."
+          },
+          "summary": {
+            "title": "Päivän yhteenveto",
+            "text": "Päiväkirja laskee saavutetut tavoitteet itse: tehtävät, tavat, kertaukset, ruoan, veden ja askeleet. Napauta riviä avataksesi osion."
+          },
+          "stats": {
+            "title": "Tilastot",
+            "text": "Täältä näet, mihin olet menossa: työ ja energia 4 viikon ajalta, viime viikon yhteenveto ja vuosi sisäistä säätä. Jos teet liikaa useana päivänä peräkkäin ja energia laskee, päiväkirja varoittaa lempeästi ja tarjoaa kevyemmän huomisen."
           },
           "page": {
             "title": "”Muistiinpano” — pidempiin teksteihin",
@@ -3151,7 +3171,7 @@
         "tasks": "Tehtävät",
         "habits": "Tavat",
         "nutrition": "Ravinto",
-        "notes": "Muistiinpanot",
+        "notes": "Päiväkirja",
         "review": "Kertaukset",
         "finance": "Talous"
       }

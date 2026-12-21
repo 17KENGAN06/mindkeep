@@ -20,7 +20,7 @@ const tour = (id: string) => `[data-tour-id="${id}"]`;
 export const TOUR_MODULES: AppModule[] = ['notes', 'nutrition', 'habits', 'tasks', 'review', 'finance'];
 
 const MODULE_PATH: Record<AppModule, string> = {
-  notes: '/notes',
+  notes: '/diary',
   nutrition: '/nutrition',
   habits: '/habits',
   tasks: '/tasks',
@@ -39,7 +39,7 @@ const MENU_ID: Record<AppModule, string> = {
 };
 
 /** What to explain in each section, after its intro, in page order. */
-const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[] }>> = {
+const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; path?: string }>> = {
   tasks: [
     { key: 'board', targets: [tour('tasks-board'), tour('tasks-day')] },
     { key: 'views', targets: [tour('tasks-layout')] },
@@ -61,11 +61,15 @@ const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[] }>
     { key: 'steps', targets: ['#nutrition-steps'] },
     { key: 'weight', targets: ['#nutrition-weight'] },
   ],
+  // The notes section is the diary now: the day page first, then statistics, then the notes tab.
   notes: [
-    { key: 'page', targets: [tour('notes-new-page'), tour('notes-actions')] },
-    { key: 'thought', targets: [tour('notes-new-thought'), tour('notes-actions')] },
-    { key: 'folders', targets: [tour('notes-folders')] },
-    { key: 'search', targets: [tour('notes-filters')] },
+    { key: 'weather', targets: [tour('diary-weather')] },
+    { key: 'state', targets: [tour('diary-state')] },
+    { key: 'writing', targets: [tour('diary-writing')] },
+    { key: 'summary', targets: [tour('diary-summary')] },
+    { key: 'stats', targets: [tour('diary-tab-stats')] },
+    { key: 'page', path: '/notes', targets: [tour('notes-new-page'), tour('notes-actions')] },
+    { key: 'thought', path: '/notes', targets: [tour('notes-new-thought'), tour('notes-actions')] },
   ],
   review: [
     { key: 'add', targets: [tour('review-add')] },
@@ -101,7 +105,7 @@ export function tourSpots(modules: AppModule[]): AiSetupTourSpot[] {
   return [
     ...modules.flatMap((module) => [
       { module, key: 'intro', path: MODULE_PATH[module], targets: [tour(MENU_ID[module])] },
-      ...SECTION_SPOTS[module].map((spot) => ({ ...spot, module, path: MODULE_PATH[module] })),
+      ...SECTION_SPOTS[module].map((spot) => ({ ...spot, module, path: spot.path ?? MODULE_PATH[module] })),
     ]),
     CLOSING_SPOT,
   ];

@@ -3080,8 +3080,28 @@
         },
         "notes": {
           "intro": {
-            "title": "Notizen: alles, was du nicht vergessen willst",
-            "text": "Zwei Arten von Einträgen: „Notiz“ hat Titel und Text, „Gedanke“ ist ein kurzer Satz. Sortiere sie in Ordner und finde sie über die Suche."
+            "title": "Tagebuch: dein Tag und wie es dir geht",
+            "text": "Jeder Tag hat hier eine eigene Seite: wie du dich fühlst, was gut lief und was du bei Aufgaben, Gewohnheiten und Ernährung geschafft hast. Notizen und Gedanken sind auch hier, im Tab „Notizen“."
+          },
+          "weather": {
+            "title": "Das Wetter in dir",
+            "text": "Markiere, wie sich der Tag innen anfühlt – von Gewitter bis Sonne. Ein Tipp, und es ist gespeichert. Über einen Monat ergibt das ein Bild, das du im Tab „Monat“ siehst."
+          },
+          "state": {
+            "title": "Energie, Schlaf und Belastung",
+            "text": "Energie von 1 bis 5, wie lange du geschlafen hast, wie schwer der Tag war und ein paar Tags wie „Arbeit“ oder „Sport“. Alles ist freiwillig – markiere, was du möchtest. Daraus erkennt das Tagebuch später, wann du dich überlastest."
+          },
+          "writing": {
+            "title": "Eintrag des Tages",
+            "text": "Schreib ein paar Zeilen über den Tag: was gut lief, was gestört hat und was morgen wichtig ist. Er wird von selbst gespeichert – kein Knopf nötig."
+          },
+          "summary": {
+            "title": "Tagesbilanz",
+            "text": "Das Tagebuch zählt deine erreichten Ziele von selbst: Aufgaben, Gewohnheiten, Wiederholungen, Essen, Wasser und Schritte. Tippe auf eine Zeile, um den Bereich zu öffnen."
+          },
+          "stats": {
+            "title": "Statistik",
+            "text": "Hier siehst du, wohin du dich bewegst: Arbeit und Energie über 4 Wochen, die Bilanz der letzten Woche und ein Jahr Wetter in dir. Arbeitest du mehrere Tage zu viel und sinkt die Energie, warnt dich das Tagebuch sanft und bietet an, morgen leicht zu machen."
           },
           "page": {
             "title": "„Notiz“ — für längere Texte",
@@ -3151,7 +3171,7 @@
         "tasks": "Aufgaben",
         "habits": "Gewohnheiten",
         "nutrition": "Ernährung",
-        "notes": "Notizen",
+        "notes": "Tagebuch",
         "review": "Wiederholungen",
         "finance": "Finanzen"
       }

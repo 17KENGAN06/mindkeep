@@ -3080,8 +3080,28 @@
         },
         "notes": {
           "intro": {
-            "title": "Note: tutto ciò che non vuoi dimenticare",
-            "text": "Due tipi di voci: «Nota» con titolo e testo, «Pensiero» con una frase breve. Ordinale in cartelle e ritrovale con la ricerca."
+            "title": "Diario: la tua giornata e come stai",
+            "text": "Ogni giorno ha qui la sua pagina: come ti senti, cosa è andato bene e cosa hai fatto tra attività, abitudini e alimentazione. Anche note e pensieri sono qui, nella scheda «Note»."
+          },
+          "weather": {
+            "title": "Il tempo interiore",
+            "text": "Segna com’è oggi dentro di te, dal temporale al sole. Un tocco ed è salvato. In un mese questi segni formano un quadro che vedi nella scheda «Mese»."
+          },
+          "state": {
+            "title": "Energia, sonno e carico",
+            "text": "Energia da 1 a 5, quanto hai dormito, quanto è stata pesante la giornata e qualche etichetta come «lavoro» o «sport». Tutto è facoltativo: segna ciò che vuoi. Da questi segni il diario ti avviserà quando stai esagerando."
+          },
+          "writing": {
+            "title": "Pagina del giorno",
+            "text": "Scrivi qualche riga sulla giornata: cosa è andato bene, cosa ti ha frenato e cosa conta domani. Si salva da sola, senza pulsante."
+          },
+          "summary": {
+            "title": "Riepilogo del giorno",
+            "text": "Il diario conta da solo gli obiettivi raggiunti: attività, abitudini, ripassi, cibo, acqua e passi. Tocca una riga per aprire la sezione."
+          },
+          "stats": {
+            "title": "Statistiche",
+            "text": "Qui vedi dove stai andando: lavoro ed energia in 4 settimane, il riepilogo della settimana scorsa e un anno di tempo interiore. Se lavori troppo per più giorni di fila e l’energia cala, il diario ti avvisa con calma e propone di alleggerire domani."
           },
           "page": {
             "title": "«Nota»: per scrivere con calma",
@@ -3151,7 +3171,7 @@
         "tasks": "Attività",
         "habits": "Abitudini",
         "nutrition": "Nutrizione",
-        "notes": "Note",
+        "notes": "Diario",
         "review": "Ripassi",
         "finance": "Finanze"
       }

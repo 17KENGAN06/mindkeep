@@ -52,7 +52,12 @@ export function DiaryPage() {
           </h1>
         </div>
         <div className="flex items-center gap-1.5">
-          <Button variant="secondary" size="sm" onClick={() => goTo(shiftDateKey(date, -1))} aria-label={t('diary.prevDay')}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => goTo(shiftDateKey(date, -1))}
+            aria-label={t('diary.prevDay')}
+          >
             <ChevronLeft className="h-4 w-4" aria-hidden />
           </Button>
           {!isToday ? (
@@ -79,29 +84,40 @@ export function DiaryPage() {
         <div className="grid min-w-0 gap-5 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 space-y-5 lg:col-span-8">
             <section className="dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-6">
-              <div className="flex items-center gap-4">
-                <WeatherOrb mood={day?.mood ?? null} />
-                <div className="min-w-0">
-                  <p className="text-lg font-semibold text-ink">
-                    {weather ? t(`diary.weather.${weather.key}`) : t('diary.weather.question')}
-                  </p>
-                  <p className="mt-0.5 text-sm text-muted">
-                    {weather ? t(`diary.weather.${weather.key}Line`) : t('diary.weather.hint')}
-                  </p>
+              <div data-tour-id="diary-weather">
+                <div className="flex items-center gap-4">
+                  <WeatherOrb mood={day?.mood ?? null} />
+                  <div className="min-w-0">
+                    <p className="text-lg font-semibold text-ink">
+                      {weather ? t(`diary.weather.${weather.key}`) : t('diary.weather.question')}
+                    </p>
+                    <p className="mt-0.5 text-sm text-muted">
+                      {weather ? t(`diary.weather.${weather.key}Line`) : t('diary.weather.hint')}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-5">
+                  <WeatherPicker value={day?.mood ?? null} onChange={(mood) => mark({ mood })} />
                 </div>
               </div>
-              <div className="mt-5">
-                <WeatherPicker value={day?.mood ?? null} onChange={(mood) => mark({ mood })} />
-              </div>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                <EnergyBars value={day?.energy ?? null} mood={day?.mood ?? null} onChange={(energy) => mark({ energy })} />
-                <SleepStepper value={day?.sleepHours ?? null} onChange={(sleepHours) => mark({ sleepHours })} />
-              </div>
-              <div className="mt-5">
-                <LoadPicker value={day?.load ?? null} onChange={(load) => mark({ load })} />
-              </div>
-              <div className="mt-5">
-                <TagPicker value={day?.tags ?? []} onChange={(tags) => mark({ tags })} />
+              <div data-tour-id="diary-state">
+                <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                  <EnergyBars
+                    value={day?.energy ?? null}
+                    mood={day?.mood ?? null}
+                    onChange={(energy) => mark({ energy })}
+                  />
+                  <SleepStepper
+                    value={day?.sleepHours ?? null}
+                    onChange={(sleepHours) => mark({ sleepHours })}
+                  />
+                </div>
+                <div className="mt-5">
+                  <LoadPicker value={day?.load ?? null} onChange={(load) => mark({ load })} />
+                </div>
+                <div className="mt-5">
+                  <TagPicker value={day?.tags ?? []} onChange={(tags) => mark({ tags })} />
+                </div>
               </div>
               {save.isError && !save.isPending ? (
                 <p className="mt-3 text-xs text-red-500" role="alert">
@@ -110,23 +126,27 @@ export function DiaryPage() {
               ) : null}
             </section>
 
-            <DiaryWriting
-              key={date}
-              date={date}
-              initial={{
-                text: day?.text ?? '',
-                wins: day?.wins ?? '',
-                blockers: day?.blockers ?? '',
-                tomorrow: day?.tomorrow ?? '',
-              }}
-              onSave={(saveDate, payload) => save.mutateAsync({ date: saveDate, payload })}
-              saving={save.isPending}
-              failed={save.isError && !save.isPending}
-            />
+            <div data-tour-id="diary-writing">
+              <DiaryWriting
+                key={date}
+                date={date}
+                initial={{
+                  text: day?.text ?? '',
+                  wins: day?.wins ?? '',
+                  blockers: day?.blockers ?? '',
+                  tomorrow: day?.tomorrow ?? '',
+                }}
+                onSave={(saveDate, payload) => save.mutateAsync({ date: saveDate, payload })}
+                saving={save.isPending}
+                failed={save.isError && !save.isPending}
+              />
+            </div>
           </div>
           <div className="min-w-0 space-y-5 lg:col-span-4">
             {isToday ? <OverloadNotice compact /> : null}
-            <DaySummaryCard summary={data.summary} />
+            <div data-tour-id="diary-summary">
+              <DaySummaryCard summary={data.summary} />
+            </div>
           </div>
         </div>
       ) : null}

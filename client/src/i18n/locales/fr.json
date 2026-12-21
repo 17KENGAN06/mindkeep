@@ -3080,8 +3080,28 @@
         },
         "notes": {
           "intro": {
-            "title": "Notes : tout ce que tu ne veux pas oublier",
-            "text": "Deux types d’entrées : « Note » avec un titre et un texte, « Pensée » en une courte phrase. Range-les dans des dossiers et retrouve-les avec la recherche."
+            "title": "Journal : ta journée et ton état",
+            "text": "Chaque jour a ici sa page : comment tu te sens, ce qui a marché et ce que tu as fait côté tâches, habitudes et alimentation. Les notes et les pensées sont aussi ici, dans l’onglet « Notes »."
+          },
+          "weather": {
+            "title": "La météo intérieure",
+            "text": "Indique comment est la journée à l’intérieur, de l’orage au soleil. Un clic et c’est enregistré. Sur un mois, ces repères forment une image visible dans l’onglet « Mois »."
+          },
+          "state": {
+            "title": "Énergie, sommeil et charge",
+            "text": "Énergie de 1 à 5, combien tu as dormi, à quel point la journée était chargée, et quelques étiquettes comme « travail » ou « sport ». Tout est facultatif : indique ce que tu veux. Grâce à ces repères, le journal te signalera plus tard quand tu en fais trop."
+          },
+          "writing": {
+            "title": "Note du jour",
+            "text": "Écris quelques lignes sur la journée : ce qui a marché, ce qui a gêné et ce qui compte demain. Elle s’enregistre toute seule, sans bouton."
+          },
+          "summary": {
+            "title": "Bilan du jour",
+            "text": "Le journal compte tout seul tes objectifs atteints : tâches, habitudes, révisions, repas, eau et pas. Touche une ligne pour ouvrir la section."
+          },
+          "stats": {
+            "title": "Statistiques",
+            "text": "Tu vois ici où tu vas : travail et énergie sur 4 semaines, le bilan de la semaine dernière et une année de météo intérieure. Si tu en fais trop plusieurs jours de suite et que ton énergie baisse, le journal te prévient doucement et propose d’alléger demain."
           },
           "page": {
             "title": "« Note » — pour écrire plus long",
@@ -3151,7 +3171,7 @@
         "tasks": "Tâches",
         "habits": "Habitudes",
         "nutrition": "Nutrition",
-        "notes": "Notes",
+        "notes": "Journal",
         "review": "Révisions",
         "finance": "Finances"
       }

@@ -3080,8 +3080,28 @@
         },
         "notes": {
           "intro": {
-            "title": "Notatki: wszystko, czego nie chcesz zapomnieć",
-            "text": "Dwa rodzaje wpisów: „Notatka” z tytułem i tekstem oraz „Myśl” — jedno krótkie zdanie. Układaj je w folderach i znajduj wyszukiwarką."
+            "title": "Dziennik: twój dzień i twój stan",
+            "text": "Każdy dzień ma tu swoją stronę: jak się czujesz, co się udało i co zrobiłeś w zadaniach, nawykach i odżywianiu. Notatki i myśli też są tutaj — w zakładce „Notatki”."
+          },
+          "weather": {
+            "title": "Pogoda w środku",
+            "text": "Zaznacz, jaki jest dziś dzień w środku: od burzy do słońca. Jedno kliknięcie i gotowe. W ciągu miesiąca te znaczniki układają się w obraz widoczny w zakładce „Miesiąc”."
+          },
+          "state": {
+            "title": "Energia, sen i obciążenie",
+            "text": "Energia od 1 do 5, ile spałeś, jak ciężki był dzień i kilka etykiet, np. „praca” albo „sport”. Wszystko jest opcjonalne — zaznacz, co chcesz. Na tej podstawie dziennik podpowie później, kiedy się przeciążasz."
+          },
+          "writing": {
+            "title": "Wpis dnia",
+            "text": "Napisz kilka zdań o dniu: co się udało, co przeszkadzało i co ważne jutro. Zapisuje się sam, bez przycisku."
+          },
+          "summary": {
+            "title": "Podsumowanie dnia",
+            "text": "Dziennik sam liczy osiągnięte cele: zadania, nawyki, powtórki, jedzenie, wodę i kroki. Kliknij wiersz, aby otworzyć sekcję."
+          },
+          "stats": {
+            "title": "Statystyki",
+            "text": "Tu widać, dokąd zmierzasz: praca i energia z 4 tygodni, podsumowanie minionego tygodnia i rok pogody w środku. Jeśli kilka dni z rzędu pracujesz za dużo, a energia spada, dziennik łagodnie ostrzeże i zaproponuje odciążenie jutra."
           },
           "page": {
             "title": "„Notatka” — do dłuższych zapisków",
@@ -3151,7 +3171,7 @@
         "tasks": "Zadania",
         "habits": "Nawyki",
         "nutrition": "Żywienie",
-        "notes": "Notatki",
+        "notes": "Dziennik",
         "review": "Powtórki",
         "finance": "Finanse"
       }
