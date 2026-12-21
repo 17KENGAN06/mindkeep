@@ -3085,7 +3085,7 @@
           },
           "weather": {
             "title": "El tiempo por dentro",
-            "text": "Marca cómo es hoy por dentro, de tormenta a sol. Un toque y queda guardado. En un mes estas marcas forman una imagen que ves en la pestaña «Mes»."
+            "text": "Marca cómo es hoy por dentro, de lo más gris a lo más soleado. Un toque y queda guardado. En un mes estas marcas forman una imagen que ves en la pestaña «Mes»."
           },
           "state": {
             "title": "Energía, sueño y carga",
@@ -3262,6 +3262,8 @@
       "cloudy": "Nublado",
       "clear": "Despejado",
       "sunny": "Soleado",
+      "snow": "Nieve",
+      "blizzard": "Ventisca",
       "stormLine": "Un día duro. Trátate con cariño.",
       "rainLine": "Un día pesado: descansar también cuenta.",
       "cloudyLine": "Un día normal, ni bueno ni malo.",

@@ -3085,7 +3085,7 @@
           },
           "weather": {
             "title": "Pogoda w środku",
-            "text": "Zaznacz, jaki jest dziś dzień w środku: od burzy do słońca. Jedno kliknięcie i gotowe. W ciągu miesiąca te znaczniki układają się w obraz widoczny w zakładce „Miesiąc”."
+            "text": "Zaznacz, jaki jest dziś dzień w środku: od najbardziej pochmurnego do słonecznego. Jedno kliknięcie i gotowe. W ciągu miesiąca te znaczniki układają się w obraz widoczny w zakładce „Miesiąc”."
           },
           "state": {
             "title": "Energia, sen i obciążenie",
@@ -3262,6 +3262,8 @@
       "cloudy": "Pochmurno",
       "clear": "Pogodnie",
       "sunny": "Słonecznie",
+      "snow": "Śnieg",
+      "blizzard": "Zamieć",
       "stormLine": "Ciężki dzień. Bądź dla siebie łagodny.",
       "rainLine": "Trudny dzień — odpoczynek też się liczy.",
       "cloudyLine": "Zwykły dzień, ani dobry, ani zły.",

@@ -63,10 +63,10 @@ export function LoadEnergyChart({ days, normMinutes }: { days: DiaryDayFact[]; n
       {hasData ? (
         <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 h-auto w-full" role="img" aria-label={t('diary.stats.chartTitle')}>
           {days.map((day, i) => {
-            const weather = weatherFor(day.mood);
+            const weather = weatherFor(day.mood, day.date);
             const top = yMinutes(day.minutes);
             const label = `${formatDayMonth(day.date, language)}: ${hoursLabel(day.minutes, t)}${
-              weather ? ` · ${t(`diary.weather.${weather.key}`)}` : ''
+              weather ? ` · ${t(`diary.weather.${weather.label}`)}` : ''
             }${day.energy ? ` · ${t('diary.energy.value', { value: day.energy })}` : ''}`;
             return (
               <g key={day.date}>

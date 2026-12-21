@@ -63,7 +63,7 @@ export function WeekSummaryCard({
         <>
           <div className="mt-4 grid grid-cols-7 gap-1.5">
             {weekDays.map((key) => {
-              const weather = weatherFor(byDate.get(key)?.mood);
+              const weather = weatherFor(byDate.get(key)?.mood, key);
               const Icon = weather?.Icon;
               return (
                 <Link

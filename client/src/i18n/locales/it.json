@@ -3085,7 +3085,7 @@
           },
           "weather": {
             "title": "Il tempo interiore",
-            "text": "Segna com’è oggi dentro di te, dal temporale al sole. Un tocco ed è salvato. In un mese questi segni formano un quadro che vedi nella scheda «Mese»."
+            "text": "Segna com’è oggi dentro di te, dal più cupo al più soleggiato. Un tocco ed è salvato. In un mese questi segni formano un quadro che vedi nella scheda «Mese»."
           },
           "state": {
             "title": "Energia, sonno e carico",
@@ -3262,6 +3262,8 @@
       "cloudy": "Nuvoloso",
       "clear": "Sereno",
       "sunny": "Soleggiato",
+      "snow": "Neve",
+      "blizzard": "Bufera",
       "stormLine": "Una giornata dura. Sii gentile con te stesso.",
       "rainLine": "Una giornata pesante: anche riposare conta.",
       "cloudyLine": "Una giornata normale, né buona né cattiva.",

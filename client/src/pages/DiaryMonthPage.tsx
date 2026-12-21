@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Loader } from '@/components/ui/Loader';
 import { useDiaryRange } from '@/features/diary/useDiary';
-import { WEATHER, moodColor, moodSoft, weatherFor } from '@/features/diary/weather';
+import { moodColor, moodSoft, weatherFor, weatherScale } from '@/features/diary/weather';
 import { useAccountToday } from '@/features/time/useAccountToday';
 import type { AppLanguage } from '@/i18n';
 import type { DiaryRangeDay } from '@/types/diary';
@@ -47,7 +47,9 @@ export function DiaryMonthPage() {
     () => (data ?? []).filter((day) => day.date.startsWith(shown) && day.mood !== null),
     [data, shown],
   );
-  const counts = WEATHER.map((item) => ({ ...item, count: inMonth.filter((day) => day.mood === item.value).length }));
+  // Names follow the season of the month shown (snow and blizzard in winter).
+  const scale = weatherScale(`${shown}-01`);
+  const counts = scale.map((item) => ({ ...item, count: inMonth.filter((day) => day.mood === item.value).length }));
   const energyDays = (data ?? []).filter((day) => day.date.startsWith(shown) && day.energy !== null);
   const energyAvg =
     energyDays.length > 0 ? energyDays.reduce((sum, day) => sum + (day.energy ?? 0), 0) / energyDays.length : null;
@@ -105,10 +107,10 @@ export function DiaryMonthPage() {
                 ))}
               </div>
               <div className="mx-auto mt-5 flex max-w-lg flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
-                {[...WEATHER].reverse().map(({ value, key, Icon }) => (
+                {[...scale].reverse().map(({ value, key, label, Icon }) => (
                   <span key={key} className="inline-flex items-center gap-1.5">
                     <Icon className="h-3.5 w-3.5" style={{ color: moodColor(value) }} aria-hidden />
-                    {t(`diary.weather.${key}`)}
+                    {t(`diary.weather.${label}`)}
                   </span>
                 ))}
               </div>
@@ -137,7 +139,7 @@ export function DiaryMonthPage() {
                 )}
               </div>
               <ul className="mt-4 space-y-1.5">
-                {[...counts].reverse().map(({ value, key, Icon, count }) => (
+                {[...counts].reverse().map(({ value, key, label, Icon, count }) => (
                   <li key={key} className="flex items-center gap-2.5 text-sm">
                     <span
                       className="inline-flex h-7 w-7 items-center justify-center rounded-full"
@@ -145,7 +147,7 @@ export function DiaryMonthPage() {
                     >
                       <Icon className="h-4 w-4" aria-hidden />
                     </span>
-                    <span className="flex-1 text-muted">{t(`diary.weather.${key}`)}</span>
+                    <span className="flex-1 text-muted">{t(`diary.weather.${label}`)}</span>
                     <span className="font-semibold tabular-nums text-ink">{count}</span>
                   </li>
                 ))}
@@ -179,7 +181,7 @@ function DayCircle({
   future: boolean;
 }) {
   const { t } = useTranslation();
-  const weather = weatherFor(entry?.mood);
+  const weather = weatherFor(entry?.mood, date);
   const base = `relative flex aspect-square w-full items-center justify-center rounded-full text-xs font-semibold tabular-nums transition ${
     inMonth ? '' : 'opacity-35'
   } ${isToday ? 'ring-2 ring-brand-500 ring-offset-2 ring-offset-panel' : ''}`;
@@ -191,7 +193,7 @@ function DayCircle({
       ) : null}
     </>
   );
-  const label = weather ? `${date}: ${t(`diary.weather.${weather.key}`)}` : date;
+  const label = weather ? `${date}: ${t(`diary.weather.${weather.label}`)}` : date;
 
   if (future) {
     return <span className={`${base} text-muted/60`}>{day}</span>;

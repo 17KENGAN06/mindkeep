@@ -3085,7 +3085,7 @@
           },
           "weather": {
             "title": "Das Wetter in dir",
-            "text": "Markiere, wie sich der Tag innen anfühlt – von Gewitter bis Sonne. Ein Tipp, und es ist gespeichert. Über einen Monat ergibt das ein Bild, das du im Tab „Monat“ siehst."
+            "text": "Markiere, wie sich der Tag innen anfühlt – von ganz trüb bis sonnig. Ein Tipp, und es ist gespeichert. Über einen Monat ergibt das ein Bild, das du im Tab „Monat“ siehst."
           },
           "state": {
             "title": "Energie, Schlaf und Belastung",
@@ -3262,6 +3262,8 @@
       "cloudy": "Bewölkt",
       "clear": "Heiter",
       "sunny": "Sonnig",
+      "snow": "Schnee",
+      "blizzard": "Schneesturm",
       "stormLine": "Ein schwerer Tag. Sei sanft zu dir.",
       "rainLine": "Ein mühsamer Tag – Erholung zählt auch.",
       "cloudyLine": "Ein gewöhnlicher Tag, weder gut noch schlecht.",

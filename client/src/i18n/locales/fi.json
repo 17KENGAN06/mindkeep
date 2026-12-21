@@ -3085,7 +3085,7 @@
           },
           "weather": {
             "title": "Sisäinen sää",
-            "text": "Merkitse, millainen päivä on sisältä, ukkosesta aurinkoon. Yksi napautus, ja se on tallessa. Kuukaudessa merkinnöistä muodostuu kuva, jonka näet välilehdellä ”Kuukausi”."
+            "text": "Merkitse, millainen päivä on sisältä, synkimmästä aurinkoiseen. Yksi napautus, ja se on tallessa. Kuukaudessa merkinnöistä muodostuu kuva, jonka näet välilehdellä ”Kuukausi”."
           },
           "state": {
             "title": "Energia, uni ja kuorma",
@@ -3262,6 +3262,8 @@
       "cloudy": "Pilvistä",
       "clear": "Selkeää",
       "sunny": "Aurinkoista",
+      "snow": "Lumisade",
+      "blizzard": "Lumimyräkkä",
       "stormLine": "Raskas päivä. Ole itsellesi lempeä.",
       "rainLine": "Vaikea päivä – lepokin lasketaan.",
       "cloudyLine": "Tavallinen päivä, ei hyvä eikä huono.",

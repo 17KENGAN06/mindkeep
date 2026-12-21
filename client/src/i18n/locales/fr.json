@@ -3085,7 +3085,7 @@
           },
           "weather": {
             "title": "La météo intérieure",
-            "text": "Indique comment est la journée à l’intérieur, de l’orage au soleil. Un clic et c’est enregistré. Sur un mois, ces repères forment une image visible dans l’onglet « Mois »."
+            "text": "Indique comment est la journée à l’intérieur, du plus sombre au plus ensoleillé. Un clic et c’est enregistré. Sur un mois, ces repères forment une image visible dans l’onglet « Mois »."
           },
           "state": {
             "title": "Énergie, sommeil et charge",
@@ -3262,6 +3262,8 @@
       "cloudy": "Nuageux",
       "clear": "Éclaircie",
       "sunny": "Ensoleillé",
+      "snow": "Neige",
+      "blizzard": "Blizzard",
       "stormLine": "Une journée difficile. Soyez doux avec vous-même.",
       "rainLine": "Une journée lourde : le repos compte aussi.",
       "cloudyLine": "Une journée ordinaire, ni bonne ni mauvaise.",

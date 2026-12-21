@@ -27,7 +27,7 @@ export function TodayWeatherCard({ today, timeZone }: { today: string; timeZone:
   const { data } = useDiaryDay(today);
   const save = useSaveDiaryDay();
   const mood = data?.day?.mood ?? null;
-  const weather = weatherFor(mood);
+  const weather = weatherFor(mood, today);
   const evening = hourInZone(timeZone) >= EVENING_HOUR;
 
   if (!data) return null;
@@ -35,11 +35,11 @@ export function TodayWeatherCard({ today, timeZone }: { today: string; timeZone:
   return (
     <section className="dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5">
       <div className="flex items-center gap-3">
-        <WeatherOrb mood={mood} size="sm" />
+        <WeatherOrb mood={mood} date={today} size="sm" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold leading-snug text-ink">
             {weather
-              ? t('diary.card.marked', { weather: t(`diary.weather.${weather.key}`) })
+              ? t('diary.card.marked', { weather: t(`diary.weather.${weather.label}`) })
               : evening
                 ? t('diary.card.evening')
                 : t('diary.weather.question')}
@@ -54,7 +54,7 @@ export function TodayWeatherCard({ today, timeZone }: { today: string; timeZone:
       </div>
       {weather ? null : (
         <div className="mt-3">
-          <WeatherPicker compact value={mood} onChange={(next) => save.mutate({ date: today, payload: { mood: next } })} />
+          <WeatherPicker compact date={today} value={mood} onChange={(next) => save.mutate({ date: today, payload: { mood: next } })} />
         </div>
       )}
     </section>

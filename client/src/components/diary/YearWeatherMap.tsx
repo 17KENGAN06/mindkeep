@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CalendarRange } from 'lucide-react';
 import { useDiaryRange } from '@/features/diary/useDiary';
-import { WEATHER, moodColor, weatherFor } from '@/features/diary/weather';
+import { moodColor, weatherFor, weatherScale } from '@/features/diary/weather';
 import type { AppLanguage } from '@/i18n';
 import { formatMonthShort, shiftDateKey } from '@/utils/date';
 
@@ -61,8 +61,8 @@ export function YearWeatherMap({ today }: { today: string }) {
                   ? Array.from({ length: mondayIndex(week[0]!) }, (_, i) => <span key={i} className="aspect-square w-full" />)
                   : null}
                 {week.map((key) => {
-                  const weather = weatherFor(byDate.get(key)?.mood);
-                  const title = weather ? `${key}: ${t(`diary.weather.${weather.key}`)}` : key;
+                  const weather = weatherFor(byDate.get(key)?.mood, key);
+                  const title = weather ? `${key}: ${t(`diary.weather.${weather.label}`)}` : key;
                   return (
                     <Link
                       key={key}
@@ -82,10 +82,10 @@ export function YearWeatherMap({ today }: { today: string }) {
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted">
-        {[...WEATHER].reverse().map(({ value, key }) => (
+        {[...weatherScale(today)].reverse().map(({ value, key, label }) => (
           <span key={key} className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: moodColor(value) }} aria-hidden />
-            {t(`diary.weather.${key}`)}
+            {t(`diary.weather.${label}`)}
           </span>
         ))}
       </div>

@@ -38,7 +38,7 @@ export function DiaryPage() {
     else setSearchParams({ date: key });
   };
   const mark = (payload: DiaryDayPayload) => save.mutate({ date, payload });
-  const weather = weatherFor(day?.mood);
+  const weather = weatherFor(day?.mood, date);
 
   return (
     <div className="space-y-5">
@@ -86,10 +86,10 @@ export function DiaryPage() {
             <section className="dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-6">
               <div data-tour-id="diary-weather">
                 <div className="flex items-center gap-4">
-                  <WeatherOrb mood={day?.mood ?? null} />
+                  <WeatherOrb mood={day?.mood ?? null} date={date} />
                   <div className="min-w-0">
                     <p className="text-lg font-semibold text-ink">
-                      {weather ? t(`diary.weather.${weather.key}`) : t('diary.weather.question')}
+                      {weather ? t(`diary.weather.${weather.label}`) : t('diary.weather.question')}
                     </p>
                     <p className="mt-0.5 text-sm text-muted">
                       {weather ? t(`diary.weather.${weather.key}Line`) : t('diary.weather.hint')}
@@ -97,7 +97,7 @@ export function DiaryPage() {
                   </div>
                 </div>
                 <div className="mt-5">
-                  <WeatherPicker value={day?.mood ?? null} onChange={(mood) => mark({ mood })} />
+                  <WeatherPicker value={day?.mood ?? null} date={date} onChange={(mood) => mark({ mood })} />
                 </div>
               </div>
               <div data-tour-id="diary-state">

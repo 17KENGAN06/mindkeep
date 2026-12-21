@@ -3085,7 +3085,7 @@
           },
           "weather": {
             "title": "The weather inside",
-            "text": "Mark what today feels like inside, from storm to sunny. One tap and it’s saved. Over a month these marks add up to a picture you can see in the “Month” tab."
+            "text": "Mark what today feels like inside, from the gloomiest to sunny. One tap and it’s saved. Over a month these marks add up to a picture you can see in the “Month” tab."
           },
           "state": {
             "title": "Energy, sleep and load",
@@ -3262,6 +3262,8 @@
       "cloudy": "Cloudy",
       "clear": "Clear",
       "sunny": "Sunny",
+      "snow": "Snow",
+      "blizzard": "Blizzard",
       "stormLine": "A hard day. Be gentle with yourself.",
       "rainLine": "A heavy day — rest counts too.",
       "cloudyLine": "An ordinary day, neither good nor bad.",
