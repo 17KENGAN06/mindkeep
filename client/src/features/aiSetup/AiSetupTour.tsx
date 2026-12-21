@@ -7,6 +7,7 @@ import {
   ListChecks,
   NotebookPen,
   Repeat,
+  SkipForward,
   Sparkles,
   Utensils,
   Wallet,
@@ -285,7 +286,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
         ) : null}
 
         <div className="flex items-start justify-between gap-3">
-          <p className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-300">
+          <p className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-brand-500">
             <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden />
             <span className="truncate">
               {spot.module
@@ -330,9 +331,10 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
         {spot.module && nextSectionStart >= 0 ? (
           <button
             type="button"
-            className="mt-3 inline-flex items-center rounded-full border border-brand-500/45 bg-brand-500/12 px-3.5 py-1.5 text-xs font-semibold text-brand-700 transition hover:border-brand-500/70 hover:bg-brand-500/20 dark:text-brand-200"
+            className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-brand-500/15 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-brand-500/55 transition hover:bg-brand-500/25 hover:ring-brand-500"
             onClick={() => go(nextSectionStart)}
           >
+            <SkipForward className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
             {nextModule
               ? t('aiSetup.tour.skipSection', { section: moduleLabel(nextModule) })
               : t('aiSetup.tour.skipToEnd')}

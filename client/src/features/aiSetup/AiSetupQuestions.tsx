@@ -211,7 +211,7 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
           {rows.length < AI_SETUP_MAX_HABITS ? (
             <button
               type="button"
-              className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-semibold text-brand-600 transition hover:bg-brand-500/20 dark:text-brand-300"
+              className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-semibold text-brand-500 transition hover:bg-brand-500/20"
               onClick={() => setRows([...rows, { title: '', timesPerWeek: 7, time: '' }])}
             >
               <Plus className="h-3.5 w-3.5" aria-hidden />
