@@ -2,7 +2,7 @@
   BookOpen,
   CalendarCheck,
   CalendarDays,
-  ChartColumn,
+  Gauge,
   Check,
   CheckCircle2,
   ChevronRight,
@@ -562,7 +562,7 @@ export function DashboardPage() {
         {(showTasks || showReview) && (
         <article className="min-w-0 overflow-hidden dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5">
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-            <h2 className="min-w-0 dash-title"><ChartColumn className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
+            <h2 className="min-w-0 dash-title"><Gauge className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
               {t('dashboard.weekTitle')}</h2>
             {showTasks && showReview ? (
             <div className="flex flex-wrap gap-0.5 rounded-full bg-brand-500/[0.07] p-1 ring-1 ring-line/50">
@@ -604,78 +604,60 @@ export function DashboardPage() {
             ) : null}
           </div>
 
-          <div className="relative mt-4 min-w-0">
-            {/* Faint guide lines at the busiest day, half of it, and the base of the bars. */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40">
-              {[18, 59, 100].map((line) => (
-                <div
-                  key={line}
-                  className={`absolute inset-x-0 border-t ${line === 100 ? 'border-line' : 'border-dashed border-line/50'}`}
-                  style={{ top: `${line}%` }}
-                />
+          {weekTabId === 'tasks' && weekPlanned > 0 ? (
+            <div className="relative mt-4 h-3 overflow-hidden rounded-full bg-brand-500/[0.12]" aria-hidden>
+              <div
+                className="absolute inset-y-0 left-0 rounded-full bg-linear-to-r from-brand-500/55 to-brand-500 transition-[width] duration-700"
+                style={{ width: `${clampPercent((weekDone / weekPlanned) * 100)}%` }}
+              />
+              {[25, 50, 75].map((mark) => (
+                <span key={mark} className="absolute inset-y-0 w-0.5 bg-panel/80" style={{ left: `${mark}%` }} />
               ))}
             </div>
-            <div className="relative flex min-w-0 gap-1 sm:gap-2">
-              {weekSeries.map((day) => {
-                const isTasks = weekTabId === 'tasks';
-                const done = isTasks ? day.tasksDone : day.reviewsDone;
-                const total = isTasks ? Math.max(day.tasksPlanned, day.tasksDone) : day.reviewsDone;
-                const isToday = day.date === today;
-                const label = isTasks ? (total > 0 ? `${done}/${total}` : '') : done > 0 ? String(done) : '';
+          ) : null}
 
-                return (
-                  <div
-                    key={day.date}
-                    title={label ? `${formatDate(day.date, language)}: ${label}` : formatDate(day.date, language)}
-                    className={`flex min-w-0 flex-1 flex-col items-center rounded-xl pb-2 ${
-                      isToday ? 'bg-brand-500/[0.06]' : ''
+          {/* The week as a scale: one short track per day, filled by what was done. */}
+          <ol className="mt-5 grid min-w-0 grid-cols-7 gap-1 sm:gap-2">
+            {weekSeries.map((day) => {
+              const isTasks = weekTabId === 'tasks';
+              const done = isTasks ? day.tasksDone : day.reviewsDone;
+              const total = isTasks ? Math.max(day.tasksPlanned, day.tasksDone) : chartMax;
+              const share = total > 0 ? Math.min(done / total, 1) : 0;
+              const isToday = day.date === today;
+              const label = isTasks ? (total > 0 ? `${done}/${total}` : '') : done > 0 ? String(done) : '';
+              const complete = isTasks && total > 0 && done >= total;
+
+              return (
+                <li
+                  key={day.date}
+                  title={label ? `${formatDate(day.date, language)}: ${label}` : formatDate(day.date, language)}
+                  className={`min-w-0 rounded-2xl px-1 py-2.5 text-center sm:px-2 ${
+                    isToday ? 'bg-brand-500/[0.07] ring-1 ring-brand-500/30' : ''
+                  }`}
+                >
+                  <span
+                    className={`block truncate text-xs capitalize ${isToday ? 'font-semibold text-brand-500' : 'text-ink/80'}`}
+                  >
+                    {weekdayFormat.format(new Date(`${day.date}T12:00:00Z`))}
+                  </span>
+                  <span className="block text-[10px] tabular-nums text-muted">{day.date.slice(8)}</span>
+                  <span className="mt-2.5 block h-2 overflow-hidden rounded-full bg-brand-500/[0.12]" aria-hidden>
+                    <span
+                      className="block h-full rounded-full bg-brand-500 transition-[width] duration-700"
+                      style={{ width: `${share * 100}%` }}
+                    />
+                  </span>
+                  <span
+                    className={`mt-2 block truncate text-[11px] font-semibold tabular-nums ${
+                      complete ? 'text-brand-500' : label ? 'text-ink' : 'text-muted/60'
                     }`}
                   >
-                    <div className="flex h-40 w-full flex-col items-center justify-end">
-                      {total > 0 ? (
-                        <>
-                          <span className="mb-1 text-[11px] font-semibold tabular-nums text-ink">{label}</span>
-                          <div
-                            className="relative w-[58%] max-w-10 overflow-hidden rounded-lg bg-brand-500/[0.13]"
-                            style={{ height: `${Math.max((total / chartMax) * 82, 6)}%` }}
-                          >
-                            <div
-                              className="absolute inset-x-0 bottom-0 rounded-lg bg-brand-500"
-                              style={{ height: `${(done / total) * 100}%` }}
-                            />
-                          </div>
-                        </>
-                      ) : (
-                        <span className="mb-1 h-1.5 w-1.5 rounded-full bg-line" />
-                      )}
-                    </div>
-                    <span
-                      className={`mt-2 w-full truncate text-center text-xs capitalize ${
-                        isToday ? 'font-semibold text-brand-500' : 'text-ink/80'
-                      }`}
-                    >
-                      {weekdayFormat.format(new Date(`${day.date}T12:00:00Z`))}
-                    </span>
-                    <span className="w-full truncate text-center text-[10px] tabular-nums text-muted">
-                      {day.date.slice(8)}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted">
-            <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-500" />
-              {t('dashboard.legendDone')}
-            </span>
-            {weekTabId === 'tasks' ? (
-              <span className="inline-flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-brand-500/25" />
-                {t('dashboard.legendPlanned')}
-              </span>
-            ) : null}
-          </div>
+                    {label || '—'}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
         </article>
         )}
           </div>
