@@ -3223,6 +3223,7 @@
     "tabs": {
       "days": "Days",
       "month": "Month",
+      "stats": "Statistics",
       "notes": "Notes"
     },
     "today": "Today",
@@ -3326,6 +3327,56 @@
       "goals": "Goals closed: {{done}} of {{total}}",
       "open": "Open",
       "write": "Diary"
+    },
+    "stats": {
+      "title": "Where you are heading",
+      "subtitle": "Work, energy and the weather inside, over weeks and the year",
+      "chartTitle": "Work and energy, 4 weeks",
+      "legendWork": "Hours of tasks",
+      "legendEnergy": "Energy",
+      "legendNorm": "Usual day: {{time}}",
+      "chartEmpty": "Close tasks and mark your energy: the chart fills up day by day.",
+      "yearTitle": "A year of inner weather",
+      "yearMarked": "Days marked: {{count}}",
+      "weekTitle": "Last week",
+      "weekEmpty": "Last week is empty for now. Mark your days and close tasks: the summary appears on Monday.",
+      "goalsClosed": "Goals closed",
+      "work": "Work",
+      "tasksDone": "Tasks done",
+      "energy": "Energy",
+      "bestDay": "Best day: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Looks like you are getting tired",
+      "titleHeavy": "You have been working a lot",
+      "done": "Days in a row: {{days}} · tasks done: {{tasks}} · {{time}} of work",
+      "above": "{{percent}}% more than your usual day",
+      "energy": "Energy: usually {{from}}, now {{to}} of 5",
+      "adviceTired": "It's a signal, not a weakness. Plan a light day and some time to rest.",
+      "adviceHeavy": "Mark your energy tonight — it will show whether it is time to slow down.",
+      "lightenTomorrow": "Make tomorrow light",
+      "lightened": "Tomorrow is lighter now",
+      "alreadyLight": "Tomorrow is already a light day",
+      "lightenError": "Couldn't move the tasks. Try again.",
+      "confirmTitle": "Make tomorrow light?",
+      "confirmText": "Move to {{date}}: {{tasks}} ({{count}} tasks, {{time}}). Tomorrow keeps {{left}}. Important tasks stay where they are.",
+      "confirm": "Move"
+    },
+    "advice": {
+      "title": "From your diary",
+      "apply": "Apply",
+      "keep": "Keep as is",
+      "lowEnergy": "{{day}} is usually harder for you: energy {{energy}} of 5, while your usual is {{usual}}. Move tasks off this day?",
+      "fullDay": "{{day}} gets {{time}} in this plan, and your usual day is {{norm}}. Make it lighter?"
+    },
+    "hint": {
+      "title": "Hint for today",
+      "why": "Why? See statistics",
+      "close": "Hide for today",
+      "afterHeavy": "Yesterday was a heavy day: {{time}} of work. Start today with something light.",
+      "afterHeavyNorm": "Yesterday was a heavy day: {{time}} of work, while your usual day is {{norm}}. Start today with something light.",
+      "lowEnergyDay": "It’s {{day}}: on this day your energy is usually lower — {{energy}} of 5, while your usual is {{usual}}. Don’t plan too much for today.",
+      "goodDay": "It’s {{day}}: usually one of your best days. A good time for something important."
     }
   }
 }

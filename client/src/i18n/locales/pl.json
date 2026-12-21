@@ -3223,6 +3223,7 @@
     "tabs": {
       "days": "Dni",
       "month": "Miesiąc",
+      "stats": "Statystyki",
       "notes": "Notatki"
     },
     "today": "Dziś",
@@ -3326,6 +3327,56 @@
       "goals": "Osiągnięte cele: {{done}} z {{total}}",
       "open": "Otwórz",
       "write": "Dziennik"
+    },
+    "stats": {
+      "title": "Dokąd zmierzasz",
+      "subtitle": "Praca, energia i pogoda w środku — w tygodniach i w całym roku",
+      "chartTitle": "Praca i energia, 4 tygodnie",
+      "legendWork": "Godziny zadań",
+      "legendEnergy": "Energia",
+      "legendNorm": "Zwykły dzień: {{time}}",
+      "chartEmpty": "Zamykaj zadania i zaznaczaj energię — wykres będzie się wypełniał dzień po dniu.",
+      "yearTitle": "Rok pogody w środku",
+      "yearMarked": "Zaznaczone dni: {{count}}",
+      "weekTitle": "Miniony tydzień",
+      "weekEmpty": "Miniony tydzień jest jeszcze pusty. Zaznaczaj dni i zamykaj zadania — podsumowanie pojawi się w poniedziałek.",
+      "goalsClosed": "Osiągnięte cele",
+      "work": "Praca",
+      "tasksDone": "Wykonane zadania",
+      "energy": "Energia",
+      "bestDay": "Najlepszy dzień: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Wygląda na to, że się męczysz",
+      "titleHeavy": "Dużo ostatnio pracujesz",
+      "done": "Dni z rzędu: {{days}} · wykonane zadania: {{tasks}} · {{time}} pracy",
+      "above": "O {{percent}}% więcej niż twój zwykły dzień",
+      "energy": "Energia: zwykle {{from}}, teraz {{to}} z 5",
+      "adviceTired": "To nie słabość, tylko sygnał. Zaplanuj lekki dzień i czas na odpoczynek.",
+      "adviceHeavy": "Zaznacz energię dziś wieczorem — będzie widać, czy pora zwolnić.",
+      "lightenTomorrow": "Odciąż jutro",
+      "lightened": "Jutro jest teraz lżejsze",
+      "alreadyLight": "Jutro i tak jest lekkim dniem",
+      "lightenError": "Nie udało się przenieść zadań. Spróbuj ponownie.",
+      "confirmTitle": "Odciążyć jutro?",
+      "confirmText": "Przenieść na {{date}}: {{tasks}} (zadania: {{count}}, {{time}}). Na jutro zostanie {{left}}. Ważne zadania zostają na miejscu.",
+      "confirm": "Przenieś"
+    },
+    "advice": {
+      "title": "Z twojego dziennika",
+      "apply": "Zastosuj",
+      "keep": "Zostaw tak",
+      "lowEnergy": "{{day}} zwykle jest dla ciebie trudniejszy: energia {{energy}} z 5, a zwykle {{usual}}. Przenieść zadania z tego dnia?",
+      "fullDay": "{{day}} ma w tym planie {{time}}, a twój zwykły dzień to {{norm}}. Odciążyć go?"
+    },
+    "hint": {
+      "title": "Wskazówka na dziś",
+      "why": "Dlaczego? Zobacz statystyki",
+      "close": "Ukryj na dziś",
+      "afterHeavy": "Wczoraj był ciężki dzień: {{time}} pracy. Zacznij dziś od czegoś lekkiego.",
+      "afterHeavyNorm": "Wczoraj był ciężki dzień: {{time}} pracy, a twój zwykły dzień to {{norm}}. Zacznij dziś od czegoś lekkiego.",
+      "lowEnergyDay": "Dziś {{day}}: tego dnia zwykle masz mniej energii — {{energy}} z 5, a zwykle {{usual}}. Nie planuj na dziś zbyt wiele.",
+      "goodDay": "Dziś {{day}} — zwykle jeden z twoich najlepszych dni. Dobry czas na coś ważnego."
     }
   }
 }

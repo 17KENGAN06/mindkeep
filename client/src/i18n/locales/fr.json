@@ -3223,6 +3223,7 @@
     "tabs": {
       "days": "Jours",
       "month": "Mois",
+      "stats": "Statistiques",
       "notes": "Notes"
     },
     "today": "Aujourd'hui",
@@ -3326,6 +3327,56 @@
       "goals": "Objectifs atteints : {{done}} sur {{total}}",
       "open": "Ouvrir",
       "write": "Journal"
+    },
+    "stats": {
+      "title": "Où vous allez",
+      "subtitle": "Travail, énergie et météo intérieure, sur les semaines et l’année",
+      "chartTitle": "Travail et énergie, 4 semaines",
+      "legendWork": "Heures de tâches",
+      "legendEnergy": "Énergie",
+      "legendNorm": "Journée habituelle : {{time}}",
+      "chartEmpty": "Terminez des tâches et indiquez votre énergie : le graphique se remplira jour après jour.",
+      "yearTitle": "Une année de météo intérieure",
+      "yearMarked": "Jours indiqués : {{count}}",
+      "weekTitle": "La semaine dernière",
+      "weekEmpty": "La semaine dernière est encore vide. Indiquez vos jours et terminez des tâches : le bilan arrivera lundi.",
+      "goalsClosed": "Objectifs atteints",
+      "work": "Travail",
+      "tasksDone": "Tâches faites",
+      "energy": "Énergie",
+      "bestDay": "Meilleur jour : {{day}}"
+    },
+    "overload": {
+      "titleTired": "Vous semblez fatigué",
+      "titleHeavy": "Vous travaillez beaucoup",
+      "done": "Jours d’affilée : {{days}} · tâches faites : {{tasks}} · {{time}} de travail",
+      "above": "{{percent}} % de plus que votre journée habituelle",
+      "energy": "Énergie : d’habitude {{from}}, maintenant {{to}} sur 5",
+      "adviceTired": "Ce n’est pas une faiblesse, c’est un signal. Prévoyez une journée légère et du temps pour vous reposer.",
+      "adviceHeavy": "Indiquez votre énergie ce soir : on verra s’il est temps de ralentir.",
+      "lightenTomorrow": "Alléger demain",
+      "lightened": "Demain est plus léger",
+      "alreadyLight": "Demain est déjà une journée légère",
+      "lightenError": "Impossible de déplacer les tâches. Réessayez.",
+      "confirmTitle": "Alléger demain ?",
+      "confirmText": "Déplacer au {{date}} : {{tasks}} ({{count}} tâches, {{time}}). Il restera {{left}} demain. Les tâches importantes restent en place.",
+      "confirm": "Déplacer"
+    },
+    "advice": {
+      "title": "D’après votre journal",
+      "apply": "Appliquer",
+      "keep": "Laisser tel quel",
+      "lowEnergy": "Le {{day}} est souvent plus difficile pour vous : énergie {{energy}} sur 5, contre {{usual}} d’habitude. Déplacer des tâches de ce jour ?",
+      "fullDay": "Le {{day}} compte {{time}} dans ce plan, et votre journée habituelle est de {{norm}}. L’alléger ?"
+    },
+    "hint": {
+      "title": "Conseil du jour",
+      "why": "Pourquoi ? Voir les statistiques",
+      "close": "Masquer pour aujourd’hui",
+      "afterHeavy": "Hier a été une journée chargée : {{time}} de travail. Commencez aujourd’hui par quelque chose de léger.",
+      "afterHeavyNorm": "Hier a été une journée chargée : {{time}} de travail, contre {{norm}} d’habitude. Commencez aujourd’hui par quelque chose de léger.",
+      "lowEnergyDay": "Nous sommes {{day}} : ce jour-là, vous avez souvent moins d’énergie, {{energy}} sur 5 contre {{usual}} d’habitude. N’en prévoyez pas trop aujourd’hui.",
+      "goodDay": "Nous sommes {{day}} : souvent l’un de vos meilleurs jours. Un bon moment pour l’important."
     }
   }
 }

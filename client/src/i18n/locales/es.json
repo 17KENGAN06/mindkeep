@@ -3223,6 +3223,7 @@
     "tabs": {
       "days": "Días",
       "month": "Mes",
+      "stats": "Estadísticas",
       "notes": "Notas"
     },
     "today": "Hoy",
@@ -3326,6 +3327,56 @@
       "goals": "Metas cumplidas: {{done}} de {{total}}",
       "open": "Abrir",
       "write": "Diario"
+    },
+    "stats": {
+      "title": "Hacia dónde vas",
+      "subtitle": "Trabajo, energía y el tiempo por dentro, por semanas y en el año",
+      "chartTitle": "Trabajo y energía, 4 semanas",
+      "legendWork": "Horas de tareas",
+      "legendEnergy": "Energía",
+      "legendNorm": "Día habitual: {{time}}",
+      "chartEmpty": "Completa tareas y marca tu energía: el gráfico se llenará día a día.",
+      "yearTitle": "Un año de tiempo por dentro",
+      "yearMarked": "Días marcados: {{count}}",
+      "weekTitle": "La semana pasada",
+      "weekEmpty": "La semana pasada aún está vacía. Marca tus días y completa tareas: el resumen aparecerá el lunes.",
+      "goalsClosed": "Metas cumplidas",
+      "work": "Trabajo",
+      "tasksDone": "Tareas hechas",
+      "energy": "Energía",
+      "bestDay": "Mejor día: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Parece que te estás cansando",
+      "titleHeavy": "Estás trabajando mucho",
+      "done": "Días seguidos: {{days}} · tareas hechas: {{tasks}} · {{time}} de trabajo",
+      "above": "{{percent}} % más que tu día habitual",
+      "energy": "Energía: normalmente {{from}}, ahora {{to}} de 5",
+      "adviceTired": "No es debilidad, es una señal. Planea un día ligero y tiempo para descansar.",
+      "adviceHeavy": "Marca tu energía esta noche: así se verá si es hora de bajar el ritmo.",
+      "lightenTomorrow": "Hacer mañana ligero",
+      "lightened": "Mañana ya es más ligero",
+      "alreadyLight": "Mañana ya es un día ligero",
+      "lightenError": "No se pudieron mover las tareas. Inténtalo de nuevo.",
+      "confirmTitle": "¿Hacer mañana ligero?",
+      "confirmText": "Mover al {{date}}: {{tasks}} ({{count}} tareas, {{time}}). Para mañana quedan {{left}}. Las tareas importantes se quedan donde están.",
+      "confirm": "Mover"
+    },
+    "advice": {
+      "title": "De tu diario",
+      "apply": "Aplicar",
+      "keep": "Dejar como está",
+      "lowEnergy": "El {{day}} suele costarte más: energía {{energy}} de 5, cuando lo habitual es {{usual}}. ¿Mover tareas de este día?",
+      "fullDay": "El {{day}} tiene {{time}} en este plan, y tu día habitual es de {{norm}}. ¿Aligerarlo?"
+    },
+    "hint": {
+      "title": "Consejo para hoy",
+      "why": "¿Por qué? Ver estadísticas",
+      "close": "Ocultar por hoy",
+      "afterHeavy": "Ayer fue un día duro: {{time}} de trabajo. Empieza hoy con algo ligero.",
+      "afterHeavyNorm": "Ayer fue un día duro: {{time}} de trabajo, cuando tu día habitual es de {{norm}}. Empieza hoy con algo ligero.",
+      "lowEnergyDay": "Hoy es {{day}}: ese día sueles tener menos energía, {{energy}} de 5 cuando lo habitual es {{usual}}. No planees demasiado para hoy.",
+      "goodDay": "Hoy es {{day}}: suele ser uno de tus mejores días. Buen momento para algo importante."
     }
   }
 }

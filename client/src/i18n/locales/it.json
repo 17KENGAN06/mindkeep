@@ -3223,6 +3223,7 @@
     "tabs": {
       "days": "Giorni",
       "month": "Mese",
+      "stats": "Statistiche",
       "notes": "Note"
     },
     "today": "Oggi",
@@ -3326,6 +3327,56 @@
       "goals": "Obiettivi raggiunti: {{done}} su {{total}}",
       "open": "Apri",
       "write": "Diario"
+    },
+    "stats": {
+      "title": "Dove stai andando",
+      "subtitle": "Lavoro, energia e tempo interiore, per settimane e nell’anno",
+      "chartTitle": "Lavoro ed energia, 4 settimane",
+      "legendWork": "Ore di attività",
+      "legendEnergy": "Energia",
+      "legendNorm": "Giornata abituale: {{time}}",
+      "chartEmpty": "Completa attività e segna la tua energia: il grafico si riempirà giorno dopo giorno.",
+      "yearTitle": "Un anno di tempo interiore",
+      "yearMarked": "Giorni segnati: {{count}}",
+      "weekTitle": "La settimana scorsa",
+      "weekEmpty": "La settimana scorsa è ancora vuota. Segna i tuoi giorni e completa attività: il riepilogo arriverà lunedì.",
+      "goalsClosed": "Obiettivi raggiunti",
+      "work": "Lavoro",
+      "tasksDone": "Attività fatte",
+      "energy": "Energia",
+      "bestDay": "Giorno migliore: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Sembra che ti stia stancando",
+      "titleHeavy": "Stai lavorando molto",
+      "done": "Giorni di fila: {{days}} · attività fatte: {{tasks}} · {{time}} di lavoro",
+      "above": "{{percent}}% in più della tua giornata abituale",
+      "energy": "Energia: di solito {{from}}, ora {{to}} su 5",
+      "adviceTired": "Non è debolezza, è un segnale. Pianifica una giornata leggera e del tempo per riposare.",
+      "adviceHeavy": "Segna la tua energia stasera: si vedrà se è ora di rallentare.",
+      "lightenTomorrow": "Alleggerisci domani",
+      "lightened": "Domani ora è più leggero",
+      "alreadyLight": "Domani è già una giornata leggera",
+      "lightenError": "Impossibile spostare le attività. Riprova.",
+      "confirmTitle": "Alleggerire domani?",
+      "confirmText": "Sposta al {{date}}: {{tasks}} ({{count}} attività, {{time}}). Per domani restano {{left}}. Le attività importanti restano al loro posto.",
+      "confirm": "Sposta"
+    },
+    "advice": {
+      "title": "Dal tuo diario",
+      "apply": "Applica",
+      "keep": "Lascia così",
+      "lowEnergy": "Il {{day}} di solito è più pesante per te: energia {{energy}} su 5, contro il solito {{usual}}. Spostare attività da questo giorno?",
+      "fullDay": "Il {{day}} in questo piano ha {{time}}, e la tua giornata abituale è di {{norm}}. Alleggerirlo?"
+    },
+    "hint": {
+      "title": "Consiglio per oggi",
+      "why": "Perché? Vedi le statistiche",
+      "close": "Nascondi per oggi",
+      "afterHeavy": "Ieri è stata una giornata pesante: {{time}} di lavoro. Inizia oggi con qualcosa di leggero.",
+      "afterHeavyNorm": "Ieri è stata una giornata pesante: {{time}} di lavoro, contro il solito {{norm}}. Inizia oggi con qualcosa di leggero.",
+      "lowEnergyDay": "Oggi è {{day}}: in questo giorno di solito hai meno energia, {{energy}} su 5 contro il solito {{usual}}. Non pianificare troppo per oggi.",
+      "goodDay": "Oggi è {{day}}: di solito uno dei tuoi giorni migliori. Un buon momento per le cose importanti."
     }
   }
 }

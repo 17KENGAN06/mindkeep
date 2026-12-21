@@ -3223,6 +3223,7 @@
     "tabs": {
       "days": "Päivät",
       "month": "Kuukausi",
+      "stats": "Tilastot",
       "notes": "Muistiinpanot"
     },
     "today": "Tänään",
@@ -3326,6 +3327,56 @@
       "goals": "Tavoitteita saavutettu: {{done}}/{{total}}",
       "open": "Avaa",
       "write": "Päiväkirja"
+    },
+    "stats": {
+      "title": "Mihin olet menossa",
+      "subtitle": "Työ, energia ja sisäinen sää viikkojen ja vuoden mittaan",
+      "chartTitle": "Työ ja energia, 4 viikkoa",
+      "legendWork": "Tehtävätunnit",
+      "legendEnergy": "Energia",
+      "legendNorm": "Tavallinen päivä: {{time}}",
+      "chartEmpty": "Tee tehtäviä ja merkitse energiasi – kaavio täyttyy päivä päivältä.",
+      "yearTitle": "Vuosi sisäistä säätä",
+      "yearMarked": "Merkittyjä päiviä: {{count}}",
+      "weekTitle": "Viime viikko",
+      "weekEmpty": "Viime viikko on vielä tyhjä. Merkitse päiviäsi ja tee tehtäviä – yhteenveto tulee maanantaina.",
+      "goalsClosed": "Tavoitteita saavutettu",
+      "work": "Työ",
+      "tasksDone": "Tehtyjä tehtäviä",
+      "energy": "Energia",
+      "bestDay": "Paras päivä: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Näyttää siltä, että väsyt",
+      "titleHeavy": "Olet tehnyt paljon töitä",
+      "done": "Päiviä peräkkäin: {{days}} · tehtyjä tehtäviä: {{tasks}} · {{time}} työtä",
+      "above": "{{percent}} % enemmän kuin tavallinen päiväsi",
+      "energy": "Energia: yleensä {{from}}, nyt {{to}}/5",
+      "adviceTired": "Se ei ole heikkoutta vaan merkki. Suunnittele kevyt päivä ja aikaa levolle.",
+      "adviceHeavy": "Merkitse energiasi tänä iltana – silloin näkyy, onko aika hidastaa.",
+      "lightenTomorrow": "Kevennä huomista",
+      "lightened": "Huominen on nyt kevyempi",
+      "alreadyLight": "Huominen on jo kevyt päivä",
+      "lightenError": "Tehtäviä ei voitu siirtää. Yritä uudelleen.",
+      "confirmTitle": "Kevennetäänkö huomista?",
+      "confirmText": "Siirrä päivälle {{date}}: {{tasks}} ({{count}} tehtävää, {{time}}). Huomiselle jää {{left}}. Tärkeät tehtävät pysyvät paikallaan.",
+      "confirm": "Siirrä"
+    },
+    "advice": {
+      "title": "Päiväkirjastasi",
+      "apply": "Käytä",
+      "keep": "Jätä ennalleen",
+      "lowEnergy": "{{day}} on sinulle yleensä raskaampi: energia {{energy}}/5, kun tavallisesti {{usual}}. Siirretäänkö tehtäviä tältä päivältä?",
+      "fullDay": "{{day}} vie tässä suunnitelmassa {{time}}, ja tavallinen päiväsi on {{norm}}. Kevennetäänkö sitä?"
+    },
+    "hint": {
+      "title": "Vinkki tälle päivälle",
+      "why": "Miksi? Katso tilastot",
+      "close": "Piilota tältä päivältä",
+      "afterHeavy": "Eilen oli raskas päivä: {{time}} työtä. Aloita tänään jollain kevyellä.",
+      "afterHeavyNorm": "Eilen oli raskas päivä: {{time}} työtä, kun tavallinen päiväsi on {{norm}}. Aloita tänään jollain kevyellä.",
+      "lowEnergyDay": "Tänään on {{day}}: silloin energiaa on yleensä vähemmän – {{energy}}/5, kun tavallisesti {{usual}}. Älä suunnittele tälle päivälle liikaa.",
+      "goodDay": "Tänään on {{day}} – yleensä yksi parhaista päivistäsi. Hyvä hetki tärkeille asioille."
     }
   }
 }

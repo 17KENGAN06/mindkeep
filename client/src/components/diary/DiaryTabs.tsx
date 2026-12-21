@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next';
 const TABS = [
   { to: '/diary', key: 'days', end: true },
   { to: '/diary/month', key: 'month', end: true },
+  { to: '/diary/stats', key: 'stats', end: true },
   { to: '/notes', key: 'notes', end: false },
 ] as const;
 
-/** The diary section: days, the month of inner weather, and the notes (kept as they were). */
+/** The diary section: days, the month of inner weather, the statistics, and the notes (kept as they were). */
 export function DiaryTabs({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
   return (

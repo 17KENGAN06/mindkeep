@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { PlanAdviceList } from '@/components/diary/PlanAdviceList';
 import type { AppLanguage } from '@/i18n';
 import type {
   AiSetupDraft,
@@ -215,6 +216,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
       {draft.tasks.length > 0 ? (
         <Group Icon={ListChecks} title={t('aiSetup.sections.tasks.label')} count={totalTasks}>
           <p className="-mt-1 text-xs text-muted">{t('aiSetup.review.tasksHint')}</p>
+          <PlanAdviceList tasks={draft.tasks} onTasksChange={(tasks) => onChange({ ...draft, tasks })} />
           <ul className="space-y-2">
             {draft.tasks.map((task, index) => {
               const mode = task.dates.length > 0 ? 'dates' : task.everyDay ? 'daily' : 'weekdays';

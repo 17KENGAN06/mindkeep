@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { diaryService } from '@/services/diary.service.js';
 import { AppError } from '@/utils/AppError.js';
-import type { DiaryRangeQuery, UpsertDiaryDayInput } from '@/validations/diary.schemas.js';
+import type { DiaryInsightsQuery, DiaryRangeQuery, UpsertDiaryDayInput } from '@/validations/diary.schemas.js';
 
 function requireUserId(req: Request): string {
   if (!req.user) {
@@ -34,6 +34,14 @@ export class DiaryController {
       req.query as unknown as DiaryRangeQuery,
     );
     res.status(200).json({ days });
+  }
+
+  async insights(req: Request, res: Response): Promise<void> {
+    const data = await diaryService.getInsights(
+      requireUserId(req),
+      req.query as unknown as DiaryInsightsQuery,
+    );
+    res.status(200).json(data);
   }
 }
 

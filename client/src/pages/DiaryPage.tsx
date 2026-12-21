@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DaySummaryCard } from '@/components/diary/DaySummaryCard';
 import { DiaryTabs } from '@/components/diary/DiaryTabs';
 import { DiaryWriting } from '@/components/diary/DiaryWriting';
+import { OverloadNotice } from '@/components/diary/OverloadNotice';
 import { EnergyBars, LoadPicker, SleepStepper, TagPicker } from '@/components/diary/StateControls';
 import { WeatherOrb, WeatherPicker } from '@/components/diary/WeatherPicker';
 import { Button } from '@/components/ui/Button';
@@ -123,7 +124,8 @@ export function DiaryPage() {
               failed={save.isError && !save.isPending}
             />
           </div>
-          <div className="min-w-0 lg:col-span-4">
+          <div className="min-w-0 space-y-5 lg:col-span-4">
+            {isToday ? <OverloadNotice compact /> : null}
             <DaySummaryCard summary={data.summary} />
           </div>
         </div>

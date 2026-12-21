@@ -2,15 +2,8 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, CalendarCheck, Droplets, Flame, Footprints, Repeat, Scale, Target, type LucideIcon } from 'lucide-react';
+import { hoursLabel } from '@/features/diary/format';
 import type { DiarySummary } from '@/types/diary';
-
-function hoursLabel(minutes: number, t: (key: string, options?: Record<string, unknown>) => string): string {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (h === 0) return t('diary.summary.minutes', { m });
-  if (m === 0) return t('diary.summary.hours', { h });
-  return t('diary.summary.hoursMinutes', { h, m });
-}
 
 /** Ring of goals closed that day. */
 function GoalsRing({ done, total }: { done: number; total: number }) {

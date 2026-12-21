@@ -67,5 +67,8 @@ export const diaryRangeQuerySchema = z
     { message: `Range is limited to ${DIARY_MAX_RANGE_DAYS} days`, path: ['to'] },
   );
 
+export const diaryInsightsQuerySchema = z.object({ date: dateOnly.optional() });
+
+export type DiaryInsightsQuery = z.infer<typeof diaryInsightsQuerySchema>;
 export type UpsertDiaryDayInput = z.infer<typeof upsertDiaryDaySchema>;
 export type DiaryRangeQuery = z.infer<typeof diaryRangeQuerySchema>;

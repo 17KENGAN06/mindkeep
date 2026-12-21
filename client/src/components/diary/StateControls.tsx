@@ -66,9 +66,7 @@ export function LoadPicker({ value, onChange }: { value: number | null; onChange
               onClick={() => onChange(level)}
               className={`min-h-9 truncate rounded-full px-2 text-xs font-semibold transition ${
                 active
-                  ? level === 4
-                    ? 'bg-expense-soft text-expense'
-                    : 'bg-brand-500 text-on-brand'
+                  ? 'bg-brand-500 text-on-brand'
                   : 'text-muted hover:text-ink'
               }`}
             >

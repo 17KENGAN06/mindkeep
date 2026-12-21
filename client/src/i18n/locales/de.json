@@ -3223,6 +3223,7 @@
     "tabs": {
       "days": "Tage",
       "month": "Monat",
+      "stats": "Statistik",
       "notes": "Notizen"
     },
     "today": "Heute",
@@ -3326,6 +3327,56 @@
       "goals": "Ziele erreicht: {{done}} von {{total}}",
       "open": "Öffnen",
       "write": "Tagebuch"
+    },
+    "stats": {
+      "title": "Wohin du dich bewegst",
+      "subtitle": "Arbeit, Energie und das Wetter in dir – über Wochen und das Jahr",
+      "chartTitle": "Arbeit und Energie, 4 Wochen",
+      "legendWork": "Stunden Aufgaben",
+      "legendEnergy": "Energie",
+      "legendNorm": "Üblicher Tag: {{time}}",
+      "chartEmpty": "Erledige Aufgaben und markiere deine Energie – das Diagramm füllt sich Tag für Tag.",
+      "yearTitle": "Ein Jahr Wetter in dir",
+      "yearMarked": "Markierte Tage: {{count}}",
+      "weekTitle": "Letzte Woche",
+      "weekEmpty": "Die letzte Woche ist noch leer. Markiere deine Tage und erledige Aufgaben – der Überblick kommt am Montag.",
+      "goalsClosed": "Ziele erreicht",
+      "work": "Arbeit",
+      "tasksDone": "Aufgaben erledigt",
+      "energy": "Energie",
+      "bestDay": "Bester Tag: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Du wirkst erschöpft",
+      "titleHeavy": "Du arbeitest gerade viel",
+      "done": "Tage in Folge: {{days}} · Aufgaben erledigt: {{tasks}} · {{time}} Arbeit",
+      "above": "{{percent}} % mehr als dein üblicher Tag",
+      "energy": "Energie: sonst {{from}}, jetzt {{to}} von 5",
+      "adviceTired": "Das ist keine Schwäche, sondern ein Signal. Plane einen leichten Tag und Zeit zum Erholen.",
+      "adviceHeavy": "Markiere heute Abend deine Energie – dann sieht man, ob es Zeit ist, langsamer zu machen.",
+      "lightenTomorrow": "Morgen leicht machen",
+      "lightened": "Morgen ist jetzt leichter",
+      "alreadyLight": "Morgen ist schon ein leichter Tag",
+      "lightenError": "Die Aufgaben konnten nicht verschoben werden. Versuche es noch einmal.",
+      "confirmTitle": "Morgen leicht machen?",
+      "confirmText": "Auf {{date}} verschieben: {{tasks}} ({{count}} Aufgaben, {{time}}). Für morgen bleiben {{left}}. Wichtige Aufgaben bleiben, wo sie sind.",
+      "confirm": "Verschieben"
+    },
+    "advice": {
+      "title": "Aus deinem Tagebuch",
+      "apply": "Übernehmen",
+      "keep": "So lassen",
+      "lowEnergy": "{{day}} fällt dir meist schwerer: Energie {{energy}} von 5, sonst {{usual}}. Aufgaben von diesem Tag verschieben?",
+      "fullDay": "{{day}} hat in diesem Plan {{time}}, dein üblicher Tag sind {{norm}}. Ihn leichter machen?"
+    },
+    "hint": {
+      "title": "Hinweis für heute",
+      "why": "Warum? Zur Statistik",
+      "close": "Für heute ausblenden",
+      "afterHeavy": "Gestern war ein schwerer Tag: {{time}} Arbeit. Beginne heute mit etwas Leichtem.",
+      "afterHeavyNorm": "Gestern war ein schwerer Tag: {{time}} Arbeit, dein üblicher Tag sind {{norm}}. Beginne heute mit etwas Leichtem.",
+      "lowEnergyDay": "Heute ist {{day}}: an diesem Tag hast du meist weniger Energie – {{energy}} von 5, sonst {{usual}}. Plane heute nicht zu viel.",
+      "goodDay": "Heute ist {{day}} – meist einer deiner besten Tage. Eine gute Zeit für Wichtiges."
     }
   }
 }

@@ -64,6 +64,7 @@ import { firstName } from '@/utils/name';
 import { buttonClasses } from '@/components/ui/Button';
 import { AiSetupCard } from '@/features/aiSetup/AiSetupCard';
 import { TodayWeatherCard } from '@/components/diary/TodayWeatherCard';
+import { OverloadNotice } from '@/components/diary/OverloadNotice';
 
 type WeekTab = 'tasks' | 'reviews';
 
@@ -742,7 +743,10 @@ export function DashboardPage() {
         <div className="contents lg:col-span-4 lg:block lg:space-y-5">
           {showDiary ? (
             <div className="min-w-0 max-lg:order-2">
-              <TodayWeatherCard today={today} timeZone={timeZone} />
+              <div className="space-y-4">
+                <OverloadNotice compact hint />
+                <TodayWeatherCard today={today} timeZone={timeZone} />
+              </div>
             </div>
           ) : null}
           <div className="min-w-0 max-lg:order-1">

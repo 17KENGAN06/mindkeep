@@ -5,6 +5,7 @@ import { requireAuth } from '@/middleware/auth.middleware.js';
 import { validate } from '@/middleware/validate.js';
 import {
   diaryDateParamsSchema,
+  diaryInsightsQuerySchema,
   diaryRangeQuerySchema,
   upsertDiaryDaySchema,
 } from '@/validations/diary.schemas.js';
@@ -17,6 +18,12 @@ diaryRouter.get(
   '/range',
   validate(diaryRangeQuerySchema, 'query'),
   asyncHandler((req, res) => diaryController.listRange(req, res)),
+);
+
+diaryRouter.get(
+  '/insights',
+  validate(diaryInsightsQuerySchema, 'query'),
+  asyncHandler((req, res) => diaryController.insights(req, res)),
 );
 
 diaryRouter.get(

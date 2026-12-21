@@ -1244,19 +1244,19 @@ form.rounded-3xl.bg-panel {
    with transparent (features/diary/weather.ts), so one colour per state covers both themes. */
 :root,
 html[data-theme='dark'] {
-  --mood-1: #a596f5;
-  --mood-2: #6fa8ec;
-  --mood-3: #9aa5a8;
-  --mood-4: #8fe6c0;
-  --mood-5: #f4c45c;
+  --mood-1: #69726f;
+  --mood-2: #84928d;
+  --mood-3: #5d8d78;
+  --mood-4: #6fc59f;
+  --mood-5: var(--app-brand-500);
 }
 
 html[data-theme='light'] {
-  --mood-1: #5b4bc4;
-  --mood-2: #1f6fb8;
-  --mood-3: #6b7477;
-  --mood-4: #0b7a55;
-  --mood-5: #a86f0c;
+  --mood-1: #b4bcba;
+  --mood-2: #8e9a96;
+  --mood-3: var(--app-brand-300);
+  --mood-4: var(--app-brand-400);
+  --mood-5: var(--app-brand-500);
 }
 
 @keyframes diary-pop {

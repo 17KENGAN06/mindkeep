@@ -9,6 +9,16 @@ export function useDiaryDay(date: string) {
   });
 }
 
+/** Load norm, overload signal, last two weeks and the four-week chart (account today). */
+export function useDiaryInsights(enabled = true) {
+  return useQuery({
+    queryKey: ['diary', 'insights'],
+    queryFn: () => diaryApi.getInsights(),
+    enabled,
+    staleTime: 60_000,
+  });
+}
+
 export function useDiaryRange(from: string, to: string) {
   return useQuery({
     queryKey: ['diary', 'range', from, to],
@@ -66,6 +76,7 @@ export function useSaveDiaryDay() {
         );
       }
       void queryClient.invalidateQueries({ queryKey: ['diary', 'range'] });
+      void queryClient.invalidateQueries({ queryKey: ['diary', 'insights'] });
     },
   });
 }

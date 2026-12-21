@@ -2,7 +2,8 @@ import { prisma } from '@/config/prisma.js';
 import { ALL_APP_MODULES, normalizeAppModules, type AppModule } from '@/config/appModules.js';
 import { AppError } from '@/utils/AppError.js';
 import { getDayBoundsForDateKey, todayKeyInTimeZone } from '@/utils/timezone.js';
-import type { DiaryRangeQuery, UpsertDiaryDayInput } from '@/validations/diary.schemas.js';
+import type { DiaryInsightsQuery, DiaryRangeQuery, UpsertDiaryDayInput } from '@/validations/diary.schemas.js';
+import { buildInsights, insightsFrom, patternsFrom, type DayFact } from '@/services/diaryInsights.js';
 
 /**
  * Diary: one page per day. The page keeps what the user marks by hand (inner weather, energy,
@@ -162,64 +163,114 @@ async function loadAccount(userId: string) {
   return user;
 }
 
-async function summaryFor(userId: string, dateKey: string, timezone: string, modules: Set<AppModule>) {
-  const day = parseDateOnly(dateKey);
-  const next = addUtcDays(day, 1);
-  const bounds = getDayBoundsForDateKey(dateKey, timezone);
-  const sameDay = { gte: day, lt: next };
+/** Every day key from `from` to `to` (inclusive). */
+function dayKeys(from: string, to: string): string[] {
+  const keys: string[] = [];
+  for (let day = parseDateOnly(from); toDateKey(day) <= to; day = addUtcDays(day, 1)) keys.push(toDateKey(day));
+  return keys;
+}
+
+/**
+ * Summary inputs for each day of a range, with one query per table. The day page (one day) and
+ * the insights (six weeks) both read through here, so they count the same way.
+ */
+async function loadSummaryInputs(
+  userId: string,
+  from: string,
+  to: string,
+  timezone: string,
+  modules: Set<AppModule>,
+): Promise<Map<string, DiarySummaryInput>> {
+  const range = { gte: parseDateOnly(from), lt: addUtcDays(parseDateOnly(to), 1) };
+  const startUtc = getDayBoundsForDateKey(from, timezone).startUtc;
+  const endUtc = getDayBoundsForDateKey(to, timezone).endUtc;
+  const localKey = (at: Date) => todayKeyInTimeZone(timezone, at);
 
   const [tasks, habits, logs, reviewsDone, reviewsDue, settings, meals, water, steps, weight] =
     await Promise.all([
       prisma.dailyTask.findMany({
-        where: { userId, date: sameDay },
-        select: { completed: true, minutes: true, important: true, splitCount: true, splitDone: true },
+        where: { userId, date: range },
+        select: { date: true, completed: true, minutes: true, important: true, splitCount: true, splitDone: true },
       }),
       prisma.habit.findMany({
-        where: { userId, isActive: true, createdAt: { lte: bounds.endUtc } },
-        select: { id: true, targetPerWeek: true },
+        where: { userId, isActive: true, createdAt: { lte: endUtc } },
+        select: { id: true, targetPerWeek: true, createdAt: true },
       }),
       prisma.habitLog.findMany({
-        where: { userId, date: sameDay, completed: true },
-        select: { habitId: true },
+        where: { userId, date: range, completed: true },
+        select: { habitId: true, date: true },
       }),
-      prisma.reviewReminder.count({
-        where: { userId, status: 'COMPLETED', completedAt: { gte: bounds.startUtc, lte: bounds.endUtc } },
+      prisma.reviewReminder.findMany({
+        where: { userId, status: 'COMPLETED', completedAt: { gte: startUtc, lte: endUtc } },
+        select: { completedAt: true },
       }),
-      prisma.reviewReminder.count({
-        where: { userId, scheduledAt: { gte: bounds.startUtc, lte: bounds.endUtc } },
+      prisma.reviewReminder.findMany({
+        where: { userId, scheduledAt: { gte: startUtc, lte: endUtc } },
+        select: { scheduledAt: true },
       }),
       prisma.nutritionSettings.findUnique({
         where: { userId },
         select: { calorieGoal: true, waterGoal: true, stepsGoal: true },
       }),
-      prisma.meal.findMany({ where: { userId, date: sameDay }, select: { calories: true } }),
-      prisma.waterDay.findFirst({ where: { userId, date: sameDay }, select: { glasses: true } }),
-      prisma.stepsDay.findFirst({
-        where: { userId, date: sameDay },
-        select: { done: true, deviceCount: true, extraSteps: true },
+      prisma.meal.findMany({ where: { userId, date: range }, select: { date: true, calories: true } }),
+      prisma.waterDay.findMany({ where: { userId, date: range }, select: { date: true, glasses: true } }),
+      prisma.stepsDay.findMany({
+        where: { userId, date: range },
+        select: { date: true, done: true, deviceCount: true, extraSteps: true },
       }),
-      prisma.weightDay.findFirst({ where: { userId, date: sameDay }, select: { kg: true } }),
+      prisma.weightDay.findMany({ where: { userId, date: range }, select: { date: true, kg: true } }),
     ]);
 
-  const doneHabits = new Set(logs.map((log) => log.habitId));
-
-  return buildDiarySummary({
-    modules,
-    tasks,
-    habits: habits.map((habit) => ({ targetPerWeek: habit.targetPerWeek, done: doneHabits.has(habit.id) })),
-    reviews: { done: reviewsDone, due: reviewsDue },
-    nutrition: {
-      calories: meals.reduce((sum, meal) => sum + meal.calories, 0),
-      meals: meals.length,
-      calorieGoal: settings?.calorieGoal ?? 2000,
-      water: water?.glasses ?? 0,
-      waterGoal: settings?.waterGoal ?? 8,
-      steps: (steps?.deviceCount ?? 0) + (steps?.extraSteps ?? 0),
-      stepsGoal: settings?.stepsGoal ?? 10000,
-      stepsDone: steps?.done ?? false,
-      weightKg: weight ? Math.round(weight.kg * 10) / 10 : null,
-    },
+  const count = (keys: string[]) => {
+    const map = new Map<string, number>();
+    keys.forEach((key) => map.set(key, (map.get(key) ?? 0) + 1));
+    return map;
+  };
+  const reviewsDoneBy = count(reviewsDone.map((row) => localKey(row.completedAt!)));
+  const reviewsDueBy = count(reviewsDue.map((row) => localKey(row.scheduledAt)));
+  const logsBy = new Map<string, Set<string>>();
+  logs.forEach((log) => {
+    const key = toDateKey(log.date);
+    if (!logsBy.has(key)) logsBy.set(key, new Set());
+    logsBy.get(key)!.add(log.habitId);
   });
+  const waterBy = new Map(water.map((row) => [toDateKey(row.date), row.glasses]));
+  const stepsBy = new Map(steps.map((row) => [toDateKey(row.date), row]));
+  const weightBy = new Map(weight.map((row) => [toDateKey(row.date), row.kg]));
+  const habitStart = habits.map((habit) => ({ ...habit, since: localKey(habit.createdAt) }));
+
+  const result = new Map<string, DiarySummaryInput>();
+  for (const key of dayKeys(from, to)) {
+    const dayMeals = meals.filter((meal) => toDateKey(meal.date) === key);
+    const done = logsBy.get(key) ?? new Set<string>();
+    const stepsRow = stepsBy.get(key);
+    const kg = weightBy.get(key);
+    result.set(key, {
+      modules,
+      tasks: tasks.filter((task) => toDateKey(task.date) === key),
+      habits: habitStart
+        .filter((habit) => habit.since <= key)
+        .map((habit) => ({ targetPerWeek: habit.targetPerWeek, done: done.has(habit.id) })),
+      reviews: { done: reviewsDoneBy.get(key) ?? 0, due: reviewsDueBy.get(key) ?? 0 },
+      nutrition: {
+        calories: dayMeals.reduce((sum, meal) => sum + meal.calories, 0),
+        meals: dayMeals.length,
+        calorieGoal: settings?.calorieGoal ?? 2000,
+        water: waterBy.get(key) ?? 0,
+        waterGoal: settings?.waterGoal ?? 8,
+        steps: (stepsRow?.deviceCount ?? 0) + (stepsRow?.extraSteps ?? 0),
+        stepsGoal: settings?.stepsGoal ?? 10000,
+        stepsDone: stepsRow?.done ?? false,
+        weightKg: kg !== undefined ? Math.round(kg * 10) / 10 : null,
+      },
+    });
+  }
+  return result;
+}
+
+async function summaryFor(userId: string, dateKey: string, timezone: string, modules: Set<AppModule>) {
+  const inputs = await loadSummaryInputs(userId, dateKey, dateKey, timezone, modules);
+  return buildDiarySummary(inputs.get(dateKey)!);
 }
 
 const diarySelect = {
@@ -286,5 +337,55 @@ export const diaryService = {
       load: row.load,
       hasText: row.text.trim().length > 0 || row.wins.trim().length > 0,
     }));
+  },
+
+  /**
+   * Load norm, overload signal, last two weeks and the four-week chart. Days after today are
+   * never read: a date ahead is answered as today.
+   */
+  async getInsights(userId: string, query: DiaryInsightsQuery) {
+    const account = await loadAccount(userId);
+    const today = todayKeyInTimeZone(account.timezone);
+    const date = query.date && query.date < today ? query.date : today;
+    const from = insightsFrom(date);
+    const [inputs, rows, history] = await Promise.all([
+      loadSummaryInputs(userId, from, date, account.timezone, enabledModules(account.enabledModules)),
+      prisma.diaryDay.findMany({
+        where: { userId, date: { gte: parseDateOnly(from), lt: addUtcDays(parseDateOnly(date), 1) } },
+        select: { date: true, mood: true, energy: true, load: true },
+      }),
+      prisma.diaryDay.findMany({
+        where: {
+          userId,
+          date: { gte: parseDateOnly(patternsFrom(date)), lt: addUtcDays(parseDateOnly(date), 1) },
+        },
+        select: { date: true, mood: true, energy: true },
+      }),
+    ]);
+    const marks = new Map(rows.map((row) => [toDateKey(row.date), row]));
+    const facts = new Map<string, DayFact>();
+    for (const [key, input] of inputs) {
+      const summary = buildDiarySummary(input);
+      const mark = marks.get(key);
+      facts.set(key, {
+        date: key,
+        minutes: summary.tasks?.minutesDone ?? 0,
+        minutesPlanned: summary.tasks?.minutesPlanned ?? 0,
+        tasksDone: summary.tasks?.done ?? 0,
+        goalsDone: summary.goals.done,
+        goalsTotal: summary.goals.total,
+        mood: mark?.mood ?? null,
+        energy: mark?.energy ?? null,
+        load: mark?.load ?? null,
+      });
+    }
+    return {
+      today,
+      ...buildInsights(
+        facts,
+        date,
+        history.map((mark) => ({ date: toDateKey(mark.date), mood: mark.mood, energy: mark.energy })),
+      ),
+    };
   },
 };
