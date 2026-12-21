@@ -60,7 +60,8 @@
     "account": "Konto",
     "plans": "Pläne vergleichen",
     "plansShort": "Pläne",
-    "app": "App"
+    "app": "App",
+    "diary": "Tagebuch"
   },
   "placeholders": {
     "comingSoon": "Dieser Bereich ist noch in Arbeit",
@@ -1578,7 +1579,8 @@
       "refund": "Abo und Erstattung · Mindkeep",
       "plans": "Pläne · Mindkeep",
       "deleteAccount": "Konto löschen · Mindkeep",
-      "app": "App für iPhone und Android: Planer und Gewohnheiten · Mindkeep"
+      "app": "App für iPhone und Android: Planer und Gewohnheiten · Mindkeep",
+      "diary": "Tagebuch · Mindkeep"
     },
     "descriptions": {
       "home": "Tagesplaner, To-do-Liste und Habit Tracker mit Wiederholung an Tag 3, 7 und 30, Kalorien, Wasser und Budget. Im Web, auf iPhone und Android. Kostenlos starten.",
@@ -3215,6 +3217,115 @@
         "obstacles": "Was kam bisher dazwischen?",
         "obstaclesPlaceholder": "Die Abende verschwinden im Handy"
       }
+    }
+  },
+  "diary": {
+    "tabs": {
+      "days": "Tage",
+      "month": "Monat",
+      "notes": "Notizen"
+    },
+    "today": "Heute",
+    "toToday": "Heute",
+    "prevDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "loadError": "Das Tagebuch konnte nicht geladen werden. Versuche es noch einmal.",
+    "saveError": "Nicht gespeichert. Prüfe die Verbindung und versuche es noch einmal.",
+    "notMarked": "Nicht markiert",
+    "clear": "Zurücksetzen",
+    "weather": {
+      "question": "Wie ist heute das Wetter in dir?",
+      "hint": "Tippe auf einen Zustand – das dauert eine Sekunde.",
+      "storm": "Gewitter",
+      "rain": "Regen",
+      "cloudy": "Bewölkt",
+      "clear": "Heiter",
+      "sunny": "Sonnig",
+      "stormLine": "Ein schwerer Tag. Sei sanft zu dir.",
+      "rainLine": "Ein mühsamer Tag – Erholung zählt auch.",
+      "cloudyLine": "Ein gewöhnlicher Tag, weder gut noch schlecht.",
+      "clearLine": "Ein guter, ruhiger Tag.",
+      "sunnyLine": "Ein strahlender Tag – merk dir, was ihn so gemacht hat."
+    },
+    "energy": {
+      "label": "Energie",
+      "value": "{{value}} von 5"
+    },
+    "load": {
+      "label": "Belastung",
+      "light": "Leicht",
+      "normal": "Normal",
+      "heavy": "Viel",
+      "tooMuch": "Zu viel"
+    },
+    "sleep": {
+      "label": "Schlaf",
+      "hours": "{{value}} Std.",
+      "less": "Weniger Schlaf",
+      "more": "Mehr Schlaf"
+    },
+    "tags": {
+      "label": "Was den Tag geprägt hat",
+      "add": "Eigenen Tag hinzufügen",
+      "addPlaceholder": "+ eigener Tag",
+      "remove": "„{{tag}}“ entfernen",
+      "work": "Arbeit",
+      "study": "Lernen",
+      "sport": "Sport",
+      "sleep": "Schlaf",
+      "family": "Familie",
+      "friends": "Freunde",
+      "rest": "Erholung",
+      "travel": "Reise",
+      "stress": "Stress",
+      "illness": "Krankheit"
+    },
+    "writing": {
+      "title": "Wie der Tag war",
+      "placeholder": "Schreib frei: was passiert ist, wie es dir ging, was dich beschäftigt…",
+      "wins": "Was gut lief",
+      "winsPlaceholder": "Auch ein kleiner Erfolg zählt",
+      "blockers": "Was im Weg stand",
+      "blockersPlaceholder": "Müdigkeit, Ablenkung, Menschen…",
+      "tomorrow": "Das Wichtigste für morgen",
+      "tomorrowPlaceholder": "Eine Sache reicht",
+      "saving": "Wird gespeichert…",
+      "saved": "Gespeichert",
+      "failed": "Nicht gespeichert"
+    },
+    "summary": {
+      "title": "Der Tag im Überblick",
+      "goalsShort": "Ziele",
+      "noGoals": "Für diesen Tag gibt es noch keine Ziele: Aufgaben, Gewohnheiten und Ernährungsziele erscheinen hier.",
+      "allGoals": "Alle Ziele erreicht. Starker Tag!",
+      "goalsLine": "{{done}} von {{total}} Zielen erreicht",
+      "tasks": "Aufgaben · {{time}} Arbeit",
+      "habits": "Gewohnheiten",
+      "reviews": "Wiederholungen erledigt",
+      "calories": "Kalorien",
+      "water": "Wasser, Gläser",
+      "steps": "Schritte",
+      "weight": "Gewicht",
+      "kg": "{{value}} kg",
+      "minutes": "{{m}} Min.",
+      "hours": "{{h}} Std.",
+      "hoursMinutes": "{{h}} Std. {{m}} Min."
+    },
+    "month": {
+      "subtitle": "Jeder Kreis ist ein Tag, seine Farbe dein Zustand",
+      "prev": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "climate": "Klima des Monats",
+      "empty": "Diesen Monat gibt es noch keine markierten Tage. Markiere das heutige Wetter im Tab „Tage“.",
+      "brightLine": "Heiter und sonnig: {{bright}} von {{total}} markierten Tagen",
+      "energyAvg": "Durchschnittliche Energie: {{value}} von 5"
+    },
+    "card": {
+      "marked": "Heute: {{weather}}",
+      "evening": "Wie war dein Tag?",
+      "goals": "Ziele erreicht: {{done}} von {{total}}",
+      "open": "Öffnen",
+      "write": "Tagebuch"
     }
   }
 }

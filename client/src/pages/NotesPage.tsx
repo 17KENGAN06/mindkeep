@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FileText, Quote } from 'lucide-react';
+import { DiaryTabs } from '@/components/diary/DiaryTabs';
 import { NoteCard } from '@/components/notes/NoteCard';
 import { SnippetComposer } from '@/components/notes/SnippetComposer';
 import { NoteFolderBar } from '@/components/notes/NoteFolderBar';
@@ -57,6 +58,7 @@ export function NotesPage() {
 
   return (
     <div className="space-y-6">
+      <DiaryTabs />
       <section className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-ink">{t('notes.title')}</h1>

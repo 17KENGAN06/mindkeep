@@ -60,7 +60,8 @@
     "account": "Konto",
     "plans": "Porównaj plany",
     "plansShort": "Plany",
-    "app": "Aplikacja"
+    "app": "Aplikacja",
+    "diary": "Dziennik"
   },
   "placeholders": {
     "comingSoon": "Ta sekcja jest w trakcie rozwoju",
@@ -1578,7 +1579,8 @@
       "refund": "Subskrypcja i zwroty · Mindkeep",
       "plans": "Plany · Mindkeep",
       "deleteAccount": "Usuwanie konta · Mindkeep",
-      "app": "Aplikacja na iPhone’a i Androida: planer i nawyki · Mindkeep"
+      "app": "Aplikacja na iPhone’a i Androida: planer i nawyki · Mindkeep",
+      "diary": "Dziennik · Mindkeep"
     },
     "descriptions": {
       "home": "Planer dnia, lista zadań i tracker nawyków z powtórkami w 3., 7. i 30. dniu, kaloriami, wodą i budżetem. W przeglądarce, na iPhonie i Androidzie. Start za darmo.",
@@ -3215,6 +3217,115 @@
         "obstacles": "Co przeszkadzało wcześniej?",
         "obstaclesPlaceholder": "Wieczory znikają w telefonie"
       }
+    }
+  },
+  "diary": {
+    "tabs": {
+      "days": "Dni",
+      "month": "Miesiąc",
+      "notes": "Notatki"
+    },
+    "today": "Dziś",
+    "toToday": "Dziś",
+    "prevDay": "Poprzedni dzień",
+    "nextDay": "Następny dzień",
+    "loadError": "Nie udało się wczytać dziennika. Spróbuj ponownie.",
+    "saveError": "Nie zapisano. Sprawdź połączenie i spróbuj ponownie.",
+    "notMarked": "Nie zaznaczono",
+    "clear": "Wyczyść",
+    "weather": {
+      "question": "Jaka jest dziś pogoda w środku?",
+      "hint": "Wybierz stan — to jedna sekunda.",
+      "storm": "Burza",
+      "rain": "Deszcz",
+      "cloudy": "Pochmurno",
+      "clear": "Pogodnie",
+      "sunny": "Słonecznie",
+      "stormLine": "Ciężki dzień. Bądź dla siebie łagodny.",
+      "rainLine": "Trudny dzień — odpoczynek też się liczy.",
+      "cloudyLine": "Zwykły dzień, ani dobry, ani zły.",
+      "clearLine": "Dobry, spokojny dzień.",
+      "sunnyLine": "Jasny dzień — zapamiętaj, co go takim uczyniło."
+    },
+    "energy": {
+      "label": "Energia",
+      "value": "{{value}} z 5"
+    },
+    "load": {
+      "label": "Obciążenie",
+      "light": "Lekko",
+      "normal": "Normalnie",
+      "heavy": "Dużo",
+      "tooMuch": "Za dużo"
+    },
+    "sleep": {
+      "label": "Sen",
+      "hours": "{{value}} godz.",
+      "less": "Mniej snu",
+      "more": "Więcej snu"
+    },
+    "tags": {
+      "label": "Co wpłynęło na dzień",
+      "add": "Dodaj własny tag",
+      "addPlaceholder": "+ własny tag",
+      "remove": "Usuń „{{tag}}”",
+      "work": "Praca",
+      "study": "Nauka",
+      "sport": "Sport",
+      "sleep": "Sen",
+      "family": "Rodzina",
+      "friends": "Przyjaciele",
+      "rest": "Odpoczynek",
+      "travel": "Podróż",
+      "stress": "Stres",
+      "illness": "Choroba"
+    },
+    "writing": {
+      "title": "Jak minął dzień",
+      "placeholder": "Pisz swobodnie: co się wydarzyło, co czułeś, o czym myślisz…",
+      "wins": "Co się udało",
+      "winsPlaceholder": "Nawet małe zwycięstwo się liczy",
+      "blockers": "Co przeszkadzało",
+      "blockersPlaceholder": "Zmęczenie, rozproszenia, ludzie…",
+      "tomorrow": "Najważniejsze na jutro",
+      "tomorrowPlaceholder": "Wystarczy jedna rzecz",
+      "saving": "Zapisywanie…",
+      "saved": "Zapisano",
+      "failed": "Nie zapisano"
+    },
+    "summary": {
+      "title": "Podsumowanie dnia",
+      "goalsShort": "celów",
+      "noGoals": "Na ten dzień nie ma jeszcze celów: pojawią się tu zadania, nawyki i cele żywieniowe.",
+      "allGoals": "Wszystkie cele osiągnięte. Świetny dzień!",
+      "goalsLine": "Osiągnięto {{done}} z {{total}} celów",
+      "tasks": "Zadania · {{time}} pracy",
+      "habits": "Nawyki",
+      "reviews": "Wykonane powtórki",
+      "calories": "Kalorie",
+      "water": "Woda, szklanki",
+      "steps": "Kroki",
+      "weight": "Waga",
+      "kg": "{{value}} kg",
+      "minutes": "{{m}} min",
+      "hours": "{{h}} godz.",
+      "hoursMinutes": "{{h}} godz. {{m}} min"
+    },
+    "month": {
+      "subtitle": "Każde kółko to dzień, jego kolor to twój stan",
+      "prev": "Poprzedni miesiąc",
+      "next": "Następny miesiąc",
+      "climate": "Klimat miesiąca",
+      "empty": "W tym miesiącu nie ma jeszcze zaznaczonych dni. Zaznacz dzisiejszą pogodę w karcie „Dni”.",
+      "brightLine": "Pogodnie i słonecznie: {{bright}} z {{total}} zaznaczonych dni",
+      "energyAvg": "Średnia energia: {{value}} z 5"
+    },
+    "card": {
+      "marked": "Dziś: {{weather}}",
+      "evening": "Jak minął twój dzień?",
+      "goals": "Osiągnięte cele: {{done}} z {{total}}",
+      "open": "Otwórz",
+      "write": "Dziennik"
     }
   }
 }

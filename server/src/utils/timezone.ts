@@ -22,6 +22,15 @@ export function getDayBoundsInTimeZone(timezone: string, at: Date = new Date()):
   };
 }
 
+/** Bounds of the calendar day `dateKey` (YYYY-MM-DD) in a user timezone, as UTC Date values. */
+export function getDayBoundsForDateKey(dateKey: string, timezone: string): DayBounds {
+  const startUtc = fromZonedTime(`${dateKey}T00:00:00`, timezone);
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const next = new Date(Date.UTC(y!, m! - 1, d! + 1)).toISOString().slice(0, 10);
+  const nextStart = fromZonedTime(`${next}T00:00:00`, timezone);
+  return { startUtc, endUtc: new Date(nextStart.getTime() - 1) };
+}
+
 /** Whole calendar days between scheduledAt and "today" in the user timezone. */
 export function getCalendarDaysOverdue(
   scheduledAt: Date,

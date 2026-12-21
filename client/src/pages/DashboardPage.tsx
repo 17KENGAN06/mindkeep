@@ -63,6 +63,7 @@ import { formatDate, lastNKeysFrom } from '@/utils/date';
 import { firstName } from '@/utils/name';
 import { buttonClasses } from '@/components/ui/Button';
 import { AiSetupCard } from '@/features/aiSetup/AiSetupCard';
+import { TodayWeatherCard } from '@/components/diary/TodayWeatherCard';
 
 type WeekTab = 'tasks' | 'reviews';
 
@@ -197,13 +198,14 @@ export function DashboardPage() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
-  const { today } = useAccountToday();
+  const { today, timeZone } = useAccountToday();
   const period = currentPeriodDefaults(today);
   const showTasks = userHasModule(user, 'tasks');
   const showReview = userHasModule(user, 'review');
   const showHabits = userHasModule(user, 'habits');
   const showNutrition = userHasModule(user, 'nutrition');
   const showFinance = userHasModule(user, 'finance');
+  const showDiary = userHasModule(user, 'notes');
   const [weekTab, setWeekTab] = useState<WeekTab>(showTasks ? 'tasks' : 'reviews');
   const weekTabId: WeekTab =
     showTasks && (!showReview || weekTab === 'tasks') ? 'tasks' : 'reviews';
@@ -738,6 +740,11 @@ export function DashboardPage() {
           </div>
         </div>
         <div className="contents lg:col-span-4 lg:block lg:space-y-5">
+          {showDiary ? (
+            <div className="min-w-0 max-lg:order-2">
+              <TodayWeatherCard today={today} timeZone={timeZone} />
+            </div>
+          ) : null}
           <div className="min-w-0 max-lg:order-1">
       {(showTasks || showReview || showHabits) && (
       <section

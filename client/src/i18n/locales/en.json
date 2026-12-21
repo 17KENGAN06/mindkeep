@@ -60,7 +60,8 @@
     "account": "Account",
     "plans": "Compare plans",
     "plansShort": "Plans",
-    "app": "App"
+    "app": "App",
+    "diary": "Diary"
   },
   "placeholders": {
     "comingSoon": "This section is under development",
@@ -1578,7 +1579,8 @@
       "settings": "Settings · Mindkeep",
       "billingReturn": "Back to MindKeep · Mindkeep",
       "deleteAccount": "Delete account · Mindkeep",
-      "app": "iPhone and Android app: planner, habits and budget · Mindkeep"
+      "app": "iPhone and Android app: planner, habits and budget · Mindkeep",
+      "diary": "Diary · Mindkeep"
     },
     "descriptions": {
       "home": "Daily planner, to-do list and habit tracker with spaced repetition on days 3, 7 and 30, calories, water and a budget. On the web, iPhone and Android. Free to start.",
@@ -3215,6 +3217,115 @@
         "obstacles": "What got in the way before?",
         "obstaclesPlaceholder": "Evenings disappear into the phone"
       }
+    }
+  },
+  "diary": {
+    "tabs": {
+      "days": "Days",
+      "month": "Month",
+      "notes": "Notes"
+    },
+    "today": "Today",
+    "toToday": "Today",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "loadError": "Couldn't load the diary. Try again.",
+    "saveError": "Not saved. Check the connection and try again.",
+    "notMarked": "Not marked",
+    "clear": "Clear",
+    "weather": {
+      "question": "What's the weather inside today?",
+      "hint": "Tap a state — it takes a second.",
+      "storm": "Storm",
+      "rain": "Rain",
+      "cloudy": "Cloudy",
+      "clear": "Clear",
+      "sunny": "Sunny",
+      "stormLine": "A hard day. Be gentle with yourself.",
+      "rainLine": "A heavy day — rest counts too.",
+      "cloudyLine": "An ordinary day, neither good nor bad.",
+      "clearLine": "A good, even day.",
+      "sunnyLine": "A bright day — remember what made it so."
+    },
+    "energy": {
+      "label": "Energy",
+      "value": "{{value}} of 5"
+    },
+    "load": {
+      "label": "Load",
+      "light": "Light",
+      "normal": "Normal",
+      "heavy": "A lot",
+      "tooMuch": "Too much"
+    },
+    "sleep": {
+      "label": "Sleep",
+      "hours": "{{value}} h",
+      "less": "Less sleep",
+      "more": "More sleep"
+    },
+    "tags": {
+      "label": "What affected the day",
+      "add": "Add your own tag",
+      "addPlaceholder": "+ own tag",
+      "remove": "Remove {{tag}}",
+      "work": "Work",
+      "study": "Study",
+      "sport": "Sport",
+      "sleep": "Sleep",
+      "family": "Family",
+      "friends": "Friends",
+      "rest": "Rest",
+      "travel": "Travel",
+      "stress": "Stress",
+      "illness": "Illness"
+    },
+    "writing": {
+      "title": "How the day went",
+      "placeholder": "Write freely: what happened, how you felt, what is on your mind…",
+      "wins": "What went well",
+      "winsPlaceholder": "Even a small win counts",
+      "blockers": "What got in the way",
+      "blockersPlaceholder": "Tiredness, distractions, people…",
+      "tomorrow": "Main thing for tomorrow",
+      "tomorrowPlaceholder": "One thing is enough",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "failed": "Not saved"
+    },
+    "summary": {
+      "title": "Day at a glance",
+      "goalsShort": "goals",
+      "noGoals": "No goals for this day yet: tasks, habits and nutrition goals show up here.",
+      "allGoals": "Every goal closed. Great day!",
+      "goalsLine": "{{done}} of {{total}} goals closed",
+      "tasks": "Tasks · {{time}} of work",
+      "habits": "Habits",
+      "reviews": "Reviews done",
+      "calories": "Calories",
+      "water": "Water, glasses",
+      "steps": "Steps",
+      "weight": "Weight",
+      "kg": "{{value}} kg",
+      "minutes": "{{m}} min",
+      "hours": "{{h}} h",
+      "hoursMinutes": "{{h}} h {{m}} min"
+    },
+    "month": {
+      "subtitle": "Each circle is a day, its colour is your state",
+      "prev": "Previous month",
+      "next": "Next month",
+      "climate": "Month's climate",
+      "empty": "No marked days this month yet. Mark today's weather on the Days tab.",
+      "brightLine": "Clear and sunny: {{bright}} of {{total}} marked days",
+      "energyAvg": "Average energy: {{value}} of 5"
+    },
+    "card": {
+      "marked": "Today: {{weather}}",
+      "evening": "How was your day?",
+      "goals": "Goals closed: {{done}} of {{total}}",
+      "open": "Open",
+      "write": "Diary"
     }
   }
 }

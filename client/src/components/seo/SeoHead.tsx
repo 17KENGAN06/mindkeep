@@ -20,6 +20,8 @@ const routeTitleKeys: Record<string, string> = {
   '/calendar': 'seo.titles.calendar',
   '/month-plan': 'seo.titles.monthPlan',
   '/notes': 'seo.titles.notes',
+  '/diary': 'seo.titles.diary',
+  '/diary/month': 'seo.titles.diary',
   '/nutrition': 'seo.titles.calories',
   '/calories': 'seo.titles.calories',
   '/habits': 'seo.titles.rhythm',

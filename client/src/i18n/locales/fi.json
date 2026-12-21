@@ -60,7 +60,8 @@
     "account": "Tili",
     "plans": "Vertaa suunnitelmia",
     "plansShort": "Tilaukset",
-    "app": "Sovellus"
+    "app": "Sovellus",
+    "diary": "Päiväkirja"
   },
   "placeholders": {
     "comingSoon": "Osio on kehitteillä",
@@ -1578,7 +1579,8 @@
       "refund": "Tilaus ja palautukset · Mindkeep",
       "plans": "Paketit · Mindkeep",
       "deleteAccount": "Tilin poistaminen · Mindkeep",
-      "app": "iPhone- ja Android-sovellus: suunnittelu ja tavat · Mindkeep"
+      "app": "iPhone- ja Android-sovellus: suunnittelu ja tavat · Mindkeep",
+      "diary": "Päiväkirja · Mindkeep"
     },
     "descriptions": {
       "home": "Päiväsuunnittelija, tehtävälista ja tapaseuranta, kertaus päivinä 3, 7 ja 30, kalorit, vesi ja budjetti. Verkossa, iPhonessa ja Androidissa. Aloita ilmaiseksi.",
@@ -3215,6 +3217,115 @@
         "obstacles": "Mikä on ollut esteenä?",
         "obstaclesPlaceholder": "Illat katoavat puhelimeen"
       }
+    }
+  },
+  "diary": {
+    "tabs": {
+      "days": "Päivät",
+      "month": "Kuukausi",
+      "notes": "Muistiinpanot"
+    },
+    "today": "Tänään",
+    "toToday": "Tänään",
+    "prevDay": "Edellinen päivä",
+    "nextDay": "Seuraava päivä",
+    "loadError": "Päiväkirjaa ei voitu ladata. Yritä uudelleen.",
+    "saveError": "Ei tallennettu. Tarkista yhteys ja yritä uudelleen.",
+    "notMarked": "Ei merkitty",
+    "clear": "Tyhjennä",
+    "weather": {
+      "question": "Millainen sää sisälläsi on tänään?",
+      "hint": "Valitse tila – se vie sekunnin.",
+      "storm": "Ukkonen",
+      "rain": "Sade",
+      "cloudy": "Pilvistä",
+      "clear": "Selkeää",
+      "sunny": "Aurinkoista",
+      "stormLine": "Raskas päivä. Ole itsellesi lempeä.",
+      "rainLine": "Vaikea päivä – lepokin lasketaan.",
+      "cloudyLine": "Tavallinen päivä, ei hyvä eikä huono.",
+      "clearLine": "Hyvä, tasainen päivä.",
+      "sunnyLine": "Kirkas päivä – muista, mikä teki siitä sellaisen."
+    },
+    "energy": {
+      "label": "Energia",
+      "value": "{{value}}/5"
+    },
+    "load": {
+      "label": "Kuormitus",
+      "light": "Kevyt",
+      "normal": "Tavallinen",
+      "heavy": "Paljon",
+      "tooMuch": "Liikaa"
+    },
+    "sleep": {
+      "label": "Uni",
+      "hours": "{{value}} h",
+      "less": "Vähemmän unta",
+      "more": "Enemmän unta"
+    },
+    "tags": {
+      "label": "Mikä vaikutti päivään",
+      "add": "Lisää oma tunniste",
+      "addPlaceholder": "+ oma tunniste",
+      "remove": "Poista ”{{tag}}”",
+      "work": "Työ",
+      "study": "Opiskelu",
+      "sport": "Urheilu",
+      "sleep": "Uni",
+      "family": "Perhe",
+      "friends": "Ystävät",
+      "rest": "Lepo",
+      "travel": "Matka",
+      "stress": "Stressi",
+      "illness": "Sairaus"
+    },
+    "writing": {
+      "title": "Miten päivä meni",
+      "placeholder": "Kirjoita vapaasti: mitä tapahtui, miltä tuntui, mitä mietit…",
+      "wins": "Mikä onnistui",
+      "winsPlaceholder": "Pienikin voitto lasketaan",
+      "blockers": "Mikä haittasi",
+      "blockersPlaceholder": "Väsymys, häiriöt, ihmiset…",
+      "tomorrow": "Tärkein huomiselle",
+      "tomorrowPlaceholder": "Yksi asia riittää",
+      "saving": "Tallennetaan…",
+      "saved": "Tallennettu",
+      "failed": "Ei tallennettu"
+    },
+    "summary": {
+      "title": "Päivä lyhyesti",
+      "goalsShort": "tavoitetta",
+      "noGoals": "Tälle päivälle ei ole vielä tavoitteita: tehtävät, tavat ja ravintotavoitteet näkyvät tässä.",
+      "allGoals": "Kaikki tavoitteet saavutettu. Upea päivä!",
+      "goalsLine": "Saavutettu {{done}}/{{total}} tavoitetta",
+      "tasks": "Tehtävät · {{time}} työtä",
+      "habits": "Tavat",
+      "reviews": "Kertauksia tehty",
+      "calories": "Kalorit",
+      "water": "Vesi, lasit",
+      "steps": "Askeleet",
+      "weight": "Paino",
+      "kg": "{{value}} kg",
+      "minutes": "{{m}} min",
+      "hours": "{{h}} h",
+      "hoursMinutes": "{{h}} h {{m}} min"
+    },
+    "month": {
+      "subtitle": "Jokainen ympyrä on päivä, sen väri on tilasi",
+      "prev": "Edellinen kuukausi",
+      "next": "Seuraava kuukausi",
+      "climate": "Kuukauden ilmasto",
+      "empty": "Tässä kuussa ei ole vielä merkittyjä päiviä. Merkitse tämän päivän sää Päivät-välilehdellä.",
+      "brightLine": "Selkeää ja aurinkoista: {{bright}}/{{total}} merkitystä päivästä",
+      "energyAvg": "Keskimääräinen energia: {{value}}/5"
+    },
+    "card": {
+      "marked": "Tänään: {{weather}}",
+      "evening": "Miten päiväsi meni?",
+      "goals": "Tavoitteita saavutettu: {{done}}/{{total}}",
+      "open": "Avaa",
+      "write": "Päiväkirja"
     }
   }
 }

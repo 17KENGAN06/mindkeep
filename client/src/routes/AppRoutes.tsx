@@ -87,6 +87,8 @@ const NoteCreatePage = lazyNamed(() => import('@/pages/NoteCreatePage'), 'NoteCr
 const NoteDetailPage = lazyNamed(() => import('@/pages/NoteDetailPage'), 'NoteDetailPage');
 const NoteEditPage = lazyNamed(() => import('@/pages/NoteEditPage'), 'NoteEditPage');
 const NotesPage = lazyNamed(() => import('@/pages/NotesPage'), 'NotesPage');
+const DiaryPage = lazyNamed(() => import('@/pages/DiaryPage'), 'DiaryPage');
+const DiaryMonthPage = lazyNamed(() => import('@/pages/DiaryMonthPage'), 'DiaryMonthPage');
 const NotFoundPage = lazyNamed(() => import('@/pages/NotFoundPage'), 'NotFoundPage');
 const NotificationsPage = lazyNamed(() => import('@/pages/NotificationsPage'), 'NotificationsPage');
 const PrivacyPolicyPage = lazyNamed(() => import('@/pages/PrivacyPolicyPage'), 'PrivacyPolicyPage');
@@ -283,6 +285,22 @@ export function AppRoutes() {
               }
             />
             <Route path="/rhythm" element={<Navigate to="/habits" replace />} />
+            <Route
+              path="/diary"
+              element={
+                <RequireModule module="notes">
+                  <DiaryPage />
+                </RequireModule>
+              }
+            />
+            <Route
+              path="/diary/month"
+              element={
+                <RequireModule module="notes">
+                  <DiaryMonthPage />
+                </RequireModule>
+              }
+            />
             <Route
               path="/notes"
               element={

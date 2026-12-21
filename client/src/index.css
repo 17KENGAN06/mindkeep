@@ -1239,3 +1239,39 @@ form.rounded-3xl.bg-panel {
     animation: none;
   }
 }
+
+/* Diary "inner weather": 1 storm, 2 rain, 3 cloudy, 4 clear, 5 sunny. Soft fills mix these
+   with transparent (features/diary/weather.ts), so one colour per state covers both themes. */
+:root,
+html[data-theme='dark'] {
+  --mood-1: #a596f5;
+  --mood-2: #6fa8ec;
+  --mood-3: #9aa5a8;
+  --mood-4: #8fe6c0;
+  --mood-5: #f4c45c;
+}
+
+html[data-theme='light'] {
+  --mood-1: #5b4bc4;
+  --mood-2: #1f6fb8;
+  --mood-3: #6b7477;
+  --mood-4: #0b7a55;
+  --mood-5: #a86f0c;
+}
+
+@keyframes diary-pop {
+  from {
+    transform: scale(0.6) rotate(-8deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[diary-pop'] {
+    animation: none !important;
+  }
+}

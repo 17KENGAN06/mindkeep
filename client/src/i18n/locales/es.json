@@ -60,7 +60,8 @@
     "account": "Cuenta",
     "plans": "Comparar planes",
     "plansShort": "Planes",
-    "app": "App"
+    "app": "App",
+    "diary": "Diario"
   },
   "placeholders": {
     "comingSoon": "Esta sección está en desarrollo",
@@ -1578,7 +1579,8 @@
       "refund": "Suscripción y reembolsos · Mindkeep",
       "plans": "Planes · Mindkeep",
       "deleteAccount": "Eliminar cuenta · Mindkeep",
-      "app": "App para iPhone y Android: planificador y hábitos · Mindkeep"
+      "app": "App para iPhone y Android: planificador y hábitos · Mindkeep",
+      "diary": "Diario · Mindkeep"
     },
     "descriptions": {
       "home": "Agenda diaria, lista de tareas y tracker de hábitos con repasos los días 3, 7 y 30, calorías, agua y presupuesto. En la web, iPhone y Android. Empieza gratis.",
@@ -3215,6 +3217,115 @@
         "obstacles": "¿Qué te frenó antes?",
         "obstaclesPlaceholder": "Las tardes se me van en el móvil"
       }
+    }
+  },
+  "diary": {
+    "tabs": {
+      "days": "Días",
+      "month": "Mes",
+      "notes": "Notas"
+    },
+    "today": "Hoy",
+    "toToday": "Hoy",
+    "prevDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "loadError": "No se pudo cargar el diario. Inténtalo de nuevo.",
+    "saveError": "No se guardó. Revisa la conexión e inténtalo de nuevo.",
+    "notMarked": "Sin marcar",
+    "clear": "Borrar",
+    "weather": {
+      "question": "¿Qué tiempo hace hoy por dentro?",
+      "hint": "Toca un estado: es un segundo.",
+      "storm": "Tormenta",
+      "rain": "Lluvia",
+      "cloudy": "Nublado",
+      "clear": "Despejado",
+      "sunny": "Soleado",
+      "stormLine": "Un día duro. Trátate con cariño.",
+      "rainLine": "Un día pesado: descansar también cuenta.",
+      "cloudyLine": "Un día normal, ni bueno ni malo.",
+      "clearLine": "Un día bueno y tranquilo.",
+      "sunnyLine": "Un día luminoso: recuerda qué lo hizo así."
+    },
+    "energy": {
+      "label": "Energía",
+      "value": "{{value}} de 5"
+    },
+    "load": {
+      "label": "Carga",
+      "light": "Ligera",
+      "normal": "Normal",
+      "heavy": "Mucha",
+      "tooMuch": "Demasiada"
+    },
+    "sleep": {
+      "label": "Sueño",
+      "hours": "{{value}} h",
+      "less": "Menos sueño",
+      "more": "Más sueño"
+    },
+    "tags": {
+      "label": "Qué influyó en el día",
+      "add": "Añadir etiqueta propia",
+      "addPlaceholder": "+ etiqueta propia",
+      "remove": "Quitar «{{tag}}»",
+      "work": "Trabajo",
+      "study": "Estudio",
+      "sport": "Deporte",
+      "sleep": "Sueño",
+      "family": "Familia",
+      "friends": "Amigos",
+      "rest": "Descanso",
+      "travel": "Viaje",
+      "stress": "Estrés",
+      "illness": "Enfermedad"
+    },
+    "writing": {
+      "title": "Cómo fue el día",
+      "placeholder": "Escribe libremente: qué pasó, cómo te sentiste, qué tienes en mente…",
+      "wins": "Qué salió bien",
+      "winsPlaceholder": "Hasta un logro pequeño cuenta",
+      "blockers": "Qué estorbó",
+      "blockersPlaceholder": "Cansancio, distracciones, gente…",
+      "tomorrow": "Lo principal para mañana",
+      "tomorrowPlaceholder": "Basta con una cosa",
+      "saving": "Guardando…",
+      "saved": "Guardado",
+      "failed": "No guardado"
+    },
+    "summary": {
+      "title": "Resumen del día",
+      "goalsShort": "metas",
+      "noGoals": "Aún no hay metas para este día: aquí aparecerán tareas, hábitos y metas de nutrición.",
+      "allGoals": "Todas las metas cumplidas. ¡Gran día!",
+      "goalsLine": "{{done}} de {{total}} metas cumplidas",
+      "tasks": "Tareas · {{time}} de trabajo",
+      "habits": "Hábitos",
+      "reviews": "Repasos hechos",
+      "calories": "Calorías",
+      "water": "Agua, vasos",
+      "steps": "Pasos",
+      "weight": "Peso",
+      "kg": "{{value}} kg",
+      "minutes": "{{m}} min",
+      "hours": "{{h}} h",
+      "hoursMinutes": "{{h}} h {{m}} min"
+    },
+    "month": {
+      "subtitle": "Cada círculo es un día; su color, tu estado",
+      "prev": "Mes anterior",
+      "next": "Mes siguiente",
+      "climate": "Clima del mes",
+      "empty": "Aún no hay días marcados este mes. Marca el tiempo de hoy en la pestaña Días.",
+      "brightLine": "Despejado y soleado: {{bright}} de {{total}} días marcados",
+      "energyAvg": "Energía media: {{value}} de 5"
+    },
+    "card": {
+      "marked": "Hoy: {{weather}}",
+      "evening": "¿Qué tal tu día?",
+      "goals": "Metas cumplidas: {{done}} de {{total}}",
+      "open": "Abrir",
+      "write": "Diario"
     }
   }
 }

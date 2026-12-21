@@ -33,10 +33,11 @@ export const dashboardNav: DashboardNavEntry[] = [
   {
     type: 'link',
     id: 'notes',
-    labelKey: 'nav.notes',
-    to: '/notes',
+    // The diary section: days, month and the notes as tabs (same module key as before).
+    labelKey: 'nav.diary',
+    to: '/diary',
     module: 'notes',
-    matchPrefixes: ['/notes'],
+    matchPrefixes: ['/diary', '/notes'],
   },
   {
     type: 'link',
