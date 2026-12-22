@@ -10,6 +10,7 @@ import type {
   CreateDailyTaskInput,
   DailyTaskPeriodQuery,
   TaskPlannerInput,
+  TaskToHabitInput,
   UpdateDailyTaskInput,
 } from '@/validations/dailyTask.schemas.js';
 
@@ -88,6 +89,15 @@ export class DailyTaskController {
       locale,
     );
     res.status(200).json({ task });
+  }
+
+  async toHabit(req: Request, res: Response): Promise<void> {
+    const result = await dailyTaskService.toHabit(
+      requireUserId(req),
+      req.params.id as string,
+      req.body as TaskToHabitInput,
+    );
+    res.status(201).json(result);
   }
 
   async remove(req: Request, res: Response): Promise<void> {

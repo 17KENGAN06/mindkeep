@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowRightLeft,
   ChevronDown,
-  Lightbulb,
   ListChecks,
   NotebookPen,
   Repeat,
@@ -12,6 +11,8 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+import { userHasModule } from '@/config/appModules';
+import { useAuth } from '@/features/auth/useAuth';
 import { PlanAdviceList } from '@/components/diary/PlanAdviceList';
 import type { AppLanguage } from '@/i18n';
 import type {
@@ -23,6 +24,7 @@ import type {
   AiSetupTask,
 } from '@/types/aiSetup';
 import { formatDayMonth, weekdayShort } from '@/utils/date';
+import { AI_SETUP_MAX_HABITS } from '@/features/aiSetup/aiSetupAnswers';
 import {
   daysOf,
   habitToTask,
@@ -32,6 +34,8 @@ import {
   roundKg,
   type NutritionNumberKey,
   savedModules,
+  taskRepeats,
+  taskToHabit,
   taskOccurrences,
 } from '@/features/aiSetup/aiSetupPlan';
 
@@ -87,6 +91,7 @@ function PlanRow({
   onToggle,
   removeLabel,
   onRemove,
+  action,
   children,
 }: {
   title: string;
@@ -97,6 +102,8 @@ function PlanRow({
   onToggle: () => void;
   removeLabel: string;
   onRemove: () => void;
+  /** A quiet link under the row, seen without opening it. */
+  action?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -120,6 +127,7 @@ function PlanRow({
         </button>
         <RemoveButton label={removeLabel} onClick={onRemove} />
       </div>
+      {action ? <div className="-mt-1 px-1.5 pb-1.5">{action}</div> : null}
       {open ? <div className="space-y-2 px-2.5 pb-2.5">{children}</div> : null}
     </li>
   );
@@ -136,6 +144,7 @@ type AiSetupReviewProps = {
 
 export function AiSetupReview({ draft, language, onChange, enable, onEnableChange }: AiSetupReviewProps) {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const weekdayLabel = (day: number) => weekdayShort(2024, 1, day, language); // 2024-01-01 is a Monday.
   const days = daysOf(draft.from, draft.to);
   const [openRow, setOpenRow] = useState<string | null>(null);
@@ -196,9 +205,20 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
       tasks: [...draft.tasks, habitToTask(draft.habits[index]!)],
     });
   };
-  const allHabitsAsTasks = () => {
+  const taskAsHabit = (index: number) => {
     setOpenRow(null);
-    onChange({ ...draft, habits: [], tasks: [...draft.tasks, ...draft.habits.map(habitToTask)] });
+    // Asking for a habit is also asking for the Habits section.
+    const needsSection = !userHasModule(user, 'habits');
+    onChange({
+      ...draft,
+      habits: [...draft.habits, taskToHabit(draft.tasks[index]!)],
+      tasks: draft.tasks.filter((_, i) => i !== index),
+      modulesToEnable:
+        needsSection && !draft.modulesToEnable.includes('habits')
+          ? [...draft.modulesToEnable, 'habits']
+          : draft.modulesToEnable,
+    });
+    if (needsSection && !enable.includes('habits')) onEnableChange([...enable, 'habits']);
   };
   const removeHabit = (index: number) => {
     setOpenRow(null);
@@ -219,21 +239,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
     <div className="space-y-6">
       {draft.habits.length > 0 ? (
         <Group Icon={Repeat} title={t('aiSetup.sections.habits.label')} count={draft.habits.length}>
-          {draft.habitsSuggested ? (
-            <div className="flex flex-wrap items-start gap-2 rounded-xl bg-brand-500/[0.07] p-3 text-xs text-ink ring-1 ring-brand-500/25">
-              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
-              <p className="min-w-0 flex-1 basis-56">{t('aiSetup.review.habitsSuggested')}</p>
-              <button
-                type="button"
-                className="rounded-full bg-panel px-3 py-1 font-semibold text-ink ring-1 ring-line transition hover:ring-brand-400"
-                onClick={allHabitsAsTasks}
-              >
-                {t('aiSetup.review.allAsTasks')}
-              </button>
-            </div>
-          ) : (
-            <p className="-mt-1 text-xs text-muted">{t('aiSetup.review.habitsHint')}</p>
-          )}
+          <p className="-mt-1 text-xs text-muted">{t('aiSetup.review.habitsHint')}</p>
           <ul className="space-y-2">
             {draft.habits.map((habit, index) => (
               <PlanRow
@@ -314,6 +320,18 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                   onToggle={() => toggleRow(`task-${index}`)}
                   removeLabel={t('aiSetup.review.remove')}
                   onRemove={() => removeTask(index)}
+                  action={
+                    taskRepeats(task) && task.title.trim() && draft.habits.length < AI_SETUP_MAX_HABITS ? (
+                      <button
+                        type="button"
+                        className="inline-flex min-h-8 items-center gap-1.5 rounded-full px-2 text-xs font-semibold text-brand-500 transition hover:bg-brand-500/10"
+                        onClick={() => taskAsHabit(index)}
+                      >
+                        <Repeat className="h-3.5 w-3.5" aria-hidden />
+                        {t('aiSetup.review.asHabit')}
+                      </button>
+                    ) : null
+                  }
                 >
                   <div className="flex items-center gap-2">
                     <input

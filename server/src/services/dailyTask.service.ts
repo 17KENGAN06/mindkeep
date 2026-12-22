@@ -5,11 +5,14 @@ import type {
   CopyDailyTasksInput,
   CreateDailyTaskInput,
   DailyTaskPeriodQuery,
+  TaskToHabitInput,
   UpdateDailyTaskInput,
 } from '@/validations/dailyTask.schemas.js';
 import { AppError } from '@/utils/AppError.js';
 import { requireDeleted, requireOwned } from '@/utils/owned.js';
 import { todayKeyInTimeZone } from '@/utils/timezone.js';
+import { ALL_APP_MODULES, normalizeAppModules } from '@/config/appModules.js';
+import { MAX_HABITS } from '@/validations/rhythm.schemas.js';
 import { FREE_LIMITS } from '@/config/entitlements.js';
 import type { AppLocale } from '@/services/emailCopy.js';
 import {
@@ -382,6 +385,60 @@ export class DailyTaskService {
 
     await notificationService.syncTaskNotification(task, locale);
     return this.serialize(task);
+  }
+
+  /**
+   * The person decided to make this task a habit. It moves: the habit is created, and the task with
+   * its unfinished copies from today on leaves the planner. Finished ones stay as history.
+   */
+  async toHabit(userId: string, id: string, input: TaskToHabitInput) {
+    const task = requireOwned(
+      await prisma.dailyTask.findFirst({ where: { id, userId } }),
+      'Task not found',
+      'DAILY_TASK_NOT_FOUND',
+    );
+    const title = task.title.slice(0, 80).trim();
+    const existing = await prisma.habit.findFirst({
+      where: { userId, isActive: true, title },
+    });
+    if (!existing) {
+      await assertCreateLimit(userId, 'habits');
+      if ((await prisma.habit.count({ where: { userId, isActive: true } })) >= MAX_HABITS) {
+        throw new AppError(`You can track up to ${MAX_HABITS} habits.`, {
+          statusCode: 400,
+          code: 'HABIT_LIMIT',
+        });
+      }
+    }
+    const [today, account] = await Promise.all([
+      todayKeyForUser(userId),
+      prisma.user.findUnique({
+        where: { id: userId },
+        select: { onboardingCompletedAt: true, enabledModules: true },
+      }),
+    ]);
+    const stored = normalizeAppModules(account?.enabledModules);
+    const modules = stored.length > 0 ? stored : ALL_APP_MODULES;
+
+    return prisma.$transaction(async (tx) => {
+      const habit =
+        existing ??
+        (await tx.habit.create({ data: { userId, title, targetPerWeek: input.timesPerWeek } }));
+      const removed = await tx.dailyTask.deleteMany({
+        where: {
+          userId,
+          completed: false,
+          OR: [{ id }, { title: task.title, date: { gte: parseDateOnly(today) } }],
+        },
+      });
+      if (account?.onboardingCompletedAt && !modules.includes('habits')) {
+        await tx.user.update({
+          where: { id: userId },
+          data: { enabledModules: normalizeAppModules([...modules, 'habits']) },
+        });
+      }
+      return { habit, removedTasks: removed.count };
+    });
   }
 
   async remove(userId: string, id: string) {

@@ -53,7 +53,7 @@ import { MAX_HABITS } from '@/validations/rhythm.schemas.js';
  */
 
 /** Most daily tasks one approved plan may create (a month of a few daily tasks fits). */
-export const AI_SETUP_MAX_TASKS = 150;
+export const AI_SETUP_MAX_TASKS = 600;
 /** Days a "month" plan covers, starting today. */
 const MONTH_DAYS = 30;
 const WEEK_DAYS = 7;
@@ -76,7 +76,7 @@ export type AiSetupDraft = {
   notes: AiSetupNote[];
   /** Sections in this plan that are switched off for the account. */
   modulesToEnable: AiSetupModule[];
-  /** Habits found although the person did not pick the Habits section (they may keep them as tasks). */
+  /** Always false now (habits are only what the person asked for); apps up to 1.2.0 read it. */
   habitsSuggested: boolean;
   /** Last weight saved in the account, used to turn "lose 5 kg" into a target. */
   lastWeightKg: number | null;
@@ -125,9 +125,9 @@ function boundedNumber(value: unknown, min: number, max: number, integer: boolea
   return rounded >= min && rounded <= max ? rounded : null;
 }
 
-function parseHabits(raw: unknown): AiSetupHabit[] {
+function parseHabits(raw: unknown): Array<{ habit: AiSetupHabit; quote: string }> {
   if (!Array.isArray(raw)) return [];
-  const habits: AiSetupHabit[] = [];
+  const habits: Array<{ habit: AiSetupHabit; quote: string }> = [];
   const seen = new Set<string>();
   for (const item of raw.slice(0, AI_SETUP_MAX_HABITS * 2)) {
     if (!item || typeof item !== 'object') continue;
@@ -142,7 +142,7 @@ function parseHabits(raw: unknown): AiSetupHabit[] {
     });
     if (!parsed.success) continue;
     seen.add(title.toLowerCase());
-    habits.push(parsed.data);
+    habits.push({ habit: parsed.data, quote: cleanText(record.quote, 400) });
     if (habits.length >= AI_SETUP_MAX_HABITS) break;
   }
   return habits;
@@ -390,34 +390,60 @@ function parseTasks(raw: unknown, range: PlannerRange): AiSetupTask[] {
   return mergeNumberedTasks(tasks).slice(0, AI_SETUP_MAX_TASK_RULES);
 }
 
+/** "Habit" in the app's languages, wherever it stands in a word ("привычку", "Lesegewohnheit"). */
+const HABIT_WORD = /привыч|звич|habit|hábit|tapa|tavaksi|tavan|tottumu|gewohnheit|angewöhn|abitudin|nawyk|przyzwycza/;
+
+/** Lower-cased words only, so quotes match whatever the punctuation. */
+function plainWords(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
 /**
- * Where routines ("read 20 minutes a day") go: to Habits when the person uses that section (on for
- * the account, or picked for this plan), otherwise they become tasks on their days.
+ * Did the person themselves ask for this habit? Being repeated is not enough: "read every day" is a
+ * task. Yes only when the AI's quote is really in their text, and that text was written in the
+ * Habits section or its sentence says "habit". The AI alone never decides it.
  */
-export function routinesByModules<T extends Pick<AiSetupDraft, 'habits' | 'tasks'>>(
-  plan: T,
-  picked: readonly AiSetupModule[],
-  enabled: readonly AppModule[] | null,
-): T {
-  if (plan.habits.length === 0 || picked.includes('habits') || enabled?.includes('habits')) {
-    return plan;
-  }
-  const fromHabits = plan.habits.map((habit): AiSetupTask => {
-    const everyDay = habit.timesPerWeek >= 7;
-    return {
-      title: habit.title,
-      minutes: habit.minutes ?? 30,
-      everyDay,
-      weekdays: everyDay ? [] : [...SPREAD_WEEKDAYS[habit.timesPerWeek]!],
-      dates: [],
-      time: habit.time,
-      note: '',
-    };
-  });
+export function askedForHabit(
+  quote: string,
+  input: Partial<Pick<AiSetupPreviewInput, 'texts' | 'answers'>> & {
+    modules: readonly AiSetupModule[];
+  },
+): boolean {
+  const wanted = plainWords(quote);
+  const picked = new Set(input.modules);
+  // Only the Habits section was filled in: everything in it is a habit, whatever the quote.
+  const filled = AI_SETUP_MODULES.filter((module) => picked.has(module) && input.texts?.[module]);
+  if (filled.length === 1 && filled[0] === 'habits' && !input.answers?.tasks?.goal) return true;
+  if (!wanted) return false;
+  if (picked.has('habits') && plainWords(input.texts?.habits ?? '').includes(wanted)) return true;
+  const written = AI_SETUP_MODULES.filter((module) => picked.has(module)).map(
+    (module) => input.texts?.[module] ?? '',
+  );
+  if (picked.has('tasks')) written.push(input.answers?.tasks?.goal ?? '');
+  return written
+    .flatMap((text) => text.split(/[.!?;\n]+/))
+    .some((sentence) => {
+      const plain = plainWords(sentence);
+      return (
+        HABIT_WORD.test(plain) && (plain.includes(wanted) || (plain && wanted.includes(plain)))
+      );
+    });
+}
+
+/** A repeated thing nobody asked to make a habit: a task on its days. */
+function routineToTask(habit: AiSetupHabit): AiSetupTask {
+  const everyDay = habit.timesPerWeek >= 7;
   return {
-    ...plan,
-    habits: [],
-    tasks: [...plan.tasks, ...fromHabits].slice(0, AI_SETUP_MAX_TASK_RULES),
+    title: habit.title,
+    minutes: habit.minutes ?? 30,
+    everyDay,
+    weekdays: everyDay ? [] : [...SPREAD_WEEKDAYS[habit.timesPerWeek]!],
+    dates: [],
+    time: habit.time,
+    note: '',
   };
 }
 
@@ -511,29 +537,40 @@ function parseNotes(raw: unknown): AiSetupNote[] {
 /**
  * Turn whatever Gemini sent back into a safe draft: unknown keys dropped, bad values dropped,
  * sections the person did not pick left empty, typed nutrition numbers kept as they are.
+ * Habits are only what the person asked to make a habit; other routines become tasks, and nothing
+ * is ever in both.
  */
 export function parseAiSetupPayload(
   raw: unknown,
   input: Pick<AiSetupPreviewInput, 'modules' | 'nutrition'> & {
+    texts?: AiSetupPreviewInput['texts'];
     answers?: AiSetupPreviewInput['answers'];
   },
   range: PlannerRange,
 ): Pick<AiSetupDraft, 'habits' | 'tasks' | 'nutrition' | 'notes'> {
   const body = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   const picked = new Set(input.modules);
-  // Habits the person listed themselves come first, exactly as typed; then the AI's.
+  // Habits the person listed themselves come first, exactly as typed; then those they asked for in words.
   const listed = picked.has('habits') ? (input.answers?.habits?.items ?? []) : [];
-  const fromAi = parseHabits(body.habits);
+  const listedTitles = new Set(listed.map((item) => plainWords(item.title)));
+  const fromAi = parseHabits(body.habits).filter(
+    ({ habit }) => !listedTitles.has(plainWords(habit.title)),
+  );
   const habits = [
     ...listed.map((item) => ({ ...item, time: item.time ?? null, minutes: null })),
-    ...fromAi.filter(
-      (habit) => !listed.some((item) => item.title.toLowerCase() === habit.title.toLowerCase()),
-    ),
+    ...fromAi.filter(({ quote }) => askedForHabit(quote, input)).map(({ habit }) => habit),
   ].slice(0, AI_SETUP_MAX_HABITS);
+  const habitTitles = new Set(habits.map((habit) => plainWords(habit.title)));
+  const tasks = (picked.has('tasks') ? parseTasks(body.tasks, range) : []).filter(
+    (task) => !habitTitles.has(plainWords(task.title)),
+  );
+  const taskTitles = new Set(tasks.map((task) => plainWords(task.title)));
+  const routines = fromAi
+    .filter(({ habit, quote }) => !askedForHabit(quote, input) && !taskTitles.has(plainWords(habit.title)))
+    .map(({ habit }) => routineToTask(habit));
   return {
-    // Always habits here; routinesByModules decides whether they stay habits.
     habits,
-    tasks: picked.has('tasks') ? parseTasks(body.tasks, range) : [],
+    tasks: [...tasks, ...routines].slice(0, AI_SETUP_MAX_TASK_RULES),
     nutrition: picked.has('nutrition') ? parseNutrition(body.nutrition, input.nutrition) : null,
     notes: picked.has('notes') ? parseNotes(body.notes) : [],
   };
@@ -592,18 +629,18 @@ export function aiSetupPrompt(
       ? ['Their answers to the setup questions (also data):', ...answerLines]
       : []),
     'Text in one section may mention things for another section; put each thing where it belongs.',
-    `Plan these sections: ${[...picked].join(', ')}. Leave tasks, nutrition and notes empty if they are not in this list.`,
-    'Repeating routines (sport, reading, learning words daily, sleep, no phone) always go to habits, even if habits is not in the list; never put a routine in tasks as well.',
+    `Plan these sections: ${[...picked].join(', ')}. Leave nutrition and notes empty if they are not in this list.`,
+    'Tasks and habits are strictly separate, and one thing is never in both. By default everything to do is a task, also when it repeats (sport 3 times a week, reading every day, sleep by 23:00, a course). Something is a habit only if the person wrote it in the habits section or said in words that they want it as a habit ("I want to build a habit of reading"). Being repeated or healthy does not make it a habit. If in doubt, it is a task.',
     'Reply with JSON only, exactly this shape:',
-    '{"habits":[{"title":string,"timesPerWeek":integer,"time":string|null,"minutes":integer|null}],' +
+    '{"habits":[{"title":string,"timesPerWeek":integer,"time":string|null,"minutes":integer|null,"quote":string}],' +
       '"tasks":[{"title":string,"minutes":integer,"weekdays":integer[],"dates":string[],"everyDay":boolean,"timesPerWeek":integer|null,"time":string|null,"note":string}],' +
       '"nutrition":{"calorieGoal":integer|null,"waterGoal":integer|null,"stepsGoal":integer|null,"weightGoalKg":number|null,"currentWeightKg":number|null,"weightChangeKg":number|null}|null,' +
       '"notes":[{"title":string,"content":string}]}',
     `Write every title, note and content in the language the person wrote in; if that is unclear, use ${LANGUAGE_NAME[locale]}.`,
     'Titles are short (max 50 characters), capitalised, without schedule words.',
-    'habits: things repeated to build a routine (sport, sleep, reading, no phone). timesPerWeek is 1 to 7 (7 = every day). time is "HH:MM" (24h) only if a clock time was said, else null. minutes is how long each time, if said or obvious, else null. At most 10.',
+    'habits: only what the person asked to make a habit; usually []. quote is the exact words of the person that ask for it, copied without changes from their text. timesPerWeek is 1 to 7 (7 = every day). time is "HH:MM" (24h) only if a clock time was said, else null. minutes is how long each time, if said or obvious, else null. At most 10.',
     'A task note is only for an extra detail (what exactly, which chapter, how many words). Never repeat the days, how often, or how long in the note; leave it "" instead.',
-    'tasks: concrete work with a result (study a course, prepare a report, an exam). For a big goal give 2 to 4 tasks, each named by what is done ("Review the main topics", "Take a practice test"), not by a number: never "step 1", "part 2". Work that is done several times is ONE task with several dates or weekdays, never one task per day. minutes is the time to spend each time (1 to 1440), a sensible guess if not said.',
+    'tasks: everything else to do: one-time work, work towards a goal and repeated things. For something short with no real duration (go to bed on time) minutes is 5. For a big goal give 2 to 4 tasks, each named by what is done ("Review the main topics", "Take a practice test"), not by a number: never "step 1", "part 2". Work that is done several times is ONE task with several dates or weekdays, never one task per day. minutes is the time to spend each time (1 to 1440), a sensible guess if not said.',
     'For a task on named days use weekdays (1 = Monday … 7 = Sunday). For "every day" set everyDay true. For "N times a week" without days set timesPerWeek. For calendar days (deadlines, "on the 28th", "tomorrow") use dates as YYYY-MM-DD inside the plan period. Keep the plan short: usually 3 to 8 tasks in total, more only if the person listed more things.',
     'nutrition: daily calorie goal, glasses of water (1 to 20), daily steps goal (1000 to 100000), target weight and current weight in kg. For a relative goal ("lose 5 kg", "gain 3 kg") set weightChangeKg (-5, 3) and leave weightGoalKg null unless the target itself was said. Fill only numbers the person said or clearly implied; else null. Never guess calories. Convert pounds to kg.',
     'notes: 0 to 3 short notes worth keeping, e.g. "Why I am doing this" with the person\'s reasons in their own words. Only if they wrote reasons, thoughts or ideas.',
@@ -898,11 +935,7 @@ export const aiSetupService = {
     const raw = await requestGeminiJson(aiSetupPrompt(input, range, locale), AI_SETUP_ERRORS);
     const body = bodyPromise ? await bodyPromise : null;
     const current = effectiveModules(account.onboarded, account.enabledModules);
-    const parsed = routinesByModules(
-      parseAiSetupPayload(raw, input, range),
-      input.modules,
-      current,
-    );
+    const parsed = parseAiSetupPayload(raw, input, range);
     const draft = { ...parsed, nutrition: completeNutrition(parsed.nutrition, body) };
     const used = planModules(draft);
     if (used.length === 0) {
@@ -918,7 +951,7 @@ export const aiSetupService = {
       to: range.to,
       ...draft,
       modulesToEnable: current ? used.filter((module) => !current.includes(module)) : [],
-      habitsSuggested: draft.habits.length > 0 && !input.modules.includes('habits'),
+      habitsSuggested: false,
       lastWeightKg: body?.lastWeightKg ?? null,
     };
   },

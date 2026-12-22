@@ -388,6 +388,11 @@
       "done": "Done",
       "left": "Left",
       "hint": "Press on a box and drag across the others to tick several at once. Drag a task onto another day to move it. Click a day to open it with all actions."
+    },
+    "toHabit": {
+      "action": "Build a habit",
+      "text": "It appears in Habits, where you tick off days. This task and its unfinished repeats from today on leave your tasks. Finished ones stay.",
+      "confirm": "Make it a habit"
     }
   },
   "notes": {
@@ -1544,7 +1549,7 @@
     "addPlaceholder": "e.g. water after waking up",
     "addHint": "One row is one habit. The cycle is 30 days.",
     "add": "Add",
-    "empty": "No habits yet. Add the first row and the grid will start filling in.",
+    "empty": "No habits yet. Add what you want to build over 30 days. Ordinary to-dos belong in tasks.",
     "habit": "Habit",
     "monthCol": "Month",
     "formed": "30 days",
@@ -2342,7 +2347,7 @@
       "tasks": "Plan your day, week and month",
       "review": "Reviews on day 3, 7 and 30",
       "notes": "How you feel, your day and notes",
-      "habits": "Tick them off every day",
+      "habits": "What you want to build",
       "finance": "Income and spending in any currency",
       "nutrition": "Calories, water, steps and weight"
     },
@@ -2365,7 +2370,7 @@
       },
       "habits": {
         "title": "Habits",
-        "text": "A list of things you want to do every day. Once a day you mark “done”. The month calendar shows which days you kept and which you missed."
+        "text": "Things you decided to turn into a habit. Once a day you mark “done” and see your streak and the month. Ordinary to-dos, even daily ones, stay in tasks."
       },
       "finance": {
         "title": "Budget",
@@ -2947,13 +2952,12 @@
       "edit": "Edit",
       "approve": "Approve",
       "habitsHint": "Tick them off every day you do them; the streak grows.",
-      "habitsSuggested": "These look like habits, so they go to Habits. Prefer them as tasks on your days?",
-      "allAsTasks": "Keep all as tasks",
       "asTask": "Make it a task",
       "weightChangeHint": "Goal: {{change}} kg. Type your weight now and the target is counted.",
       "weightChangeDone": "Target: {{change}} kg from {{from}} kg.",
       "caloriesHint": "No calorie goal yet: fill in sex, age, height, activity and weight in the questions and it is counted for you.",
-      "caloriesNeedWeight": "Type your weight now and the calorie goal is counted from your profile."
+      "caloriesNeedWeight": "Type your weight now and the calorie goal is counted from your profile.",
+      "asHabit": "Build a habit"
     },
     "errors": {
       "tooShort": "Write a bit more: at least 10 characters in the picked sections.",
@@ -2984,8 +2988,8 @@
       "spots": {
         "tasks": {
           "intro": {
-            "title": "Tasks: a plan for every day",
-            "text": "All your to-dos, placed on days. Today’s are right in front of you, later ones wait on their days. Here is how it works."
+            "title": "Tasks: what you need to do",
+            "text": "All your to-dos, placed on days. Today’s are right in front of you, later ones wait on their days. Here is how it works. Things that repeat are here too."
           },
           "board": {
             "title": "Days and tasks",
@@ -3006,8 +3010,8 @@
         },
         "habits": {
           "intro": {
-            "title": "Habits: things you do regularly",
-            "text": "Sport, reading, sleep, new words — anything you want to turn into a habit. You tick off days and see your streak: how many days in a row you made it."
+            "title": "Habits: what you want to build",
+            "text": "Only what you decided to turn into a habit lives here: sport, reading, sleep. You tick off days and see your streak: how many days in a row you made it."
           },
           "add": {
             "title": "New habit",
@@ -3200,7 +3204,7 @@
         "daysHint": "Tasks without a set day go on these days. Leave empty for any day."
       },
       "habits": {
-        "list": "What do you want to do regularly?",
+        "list": "Which habits do you want to build?",
         "name": "Habit",
         "namePlaceholder": "Workout",
         "often": "How often",
@@ -3247,7 +3251,7 @@
     },
     "quick": {
       "title": "What do you want?",
-      "hint": "Tap ideas or write in your own words. AI makes the plan.",
+      "hint": "Tap ideas or write in your own words. AI makes the plan. To-dos go to tasks. Want a habit? Say so: “I want a reading habit”.",
       "placeholder": "For example: get ready for my exam by 20 January",
       "detailed": "Answer questions by section",
       "ideas": [

@@ -7,7 +7,7 @@ import {
   completeNutrition,
   mergeNumberedTasks,
   parseAiSetupPayload,
-  routinesByModules,
+  askedForHabit,
   scheduleOnlyNote,
   planModules,
   writeAiSetup,
@@ -22,6 +22,8 @@ import {
 // 2026-12-16 is a Wednesday.
 const week = aiSetupRange('week', '2026-12-16');
 const month = aiSetupRange('month', '2026-12-16');
+/** The Habits section filled in: what the AI finds there are habits. */
+const habitsText = { tasks: '', habits: 'My habits', nutrition: '', notes: '' };
 const allModules = {
   modules: ['tasks', 'habits', 'nutrition', 'notes'] as const,
   nutrition: undefined,
@@ -148,7 +150,7 @@ test('the example plan: run Mon/Wed/Fri, phone off daily at 23:00, a course and 
       notes: [{ title: 'Why', content: 'To finish what I start.' }],
       extra: 'ignored',
     },
-    allModules,
+    { ...allModules, texts: habitsText },
     month,
   );
   assert.deepEqual(draft.habits, [
@@ -173,7 +175,7 @@ test('bad habit values are fixed or dropped', () => {
         { title: 'Stretch', timesPerWeek: '4', time: '7:30' },
       ],
     },
-    { modules: ['habits'], nutrition: undefined },
+    { modules: ['habits'], nutrition: undefined, texts: habitsText },
     week,
   );
   assert.deepEqual(draft.habits, [
@@ -207,21 +209,20 @@ test('task rules become explicit days: N times a week spreads, past dates drop, 
   );
 });
 
-test('sections that were not picked stay empty, but routines still come back as habits', () => {
+test('sections that were not picked stay empty; a routine nobody called a habit is a task', () => {
   const draft = parseAiSetupPayload(
     {
       habits: [{ title: 'Run', timesPerWeek: 3 }],
       tasks: [{ title: 'Course', minutes: 60, everyDay: true }],
       nutrition: { calorieGoal: 2000 },
     },
-    { modules: ['habits'], nutrition: undefined },
+    { modules: ['habits'], nutrition: undefined, texts: habitsText },
     week,
   );
   assert.equal(draft.habits.length, 1);
   assert.deepEqual(draft.tasks, []);
   assert.equal(draft.nutrition, null);
 
-  // Habits off: sport three times a week is still offered as a habit; the person decides.
   const tasksOnly = parseAiSetupPayload(
     {
       habits: [{ title: 'Спорт', timesPerWeek: 3, minutes: 60 }],
@@ -230,10 +231,14 @@ test('sections that were not picked stay empty, but routines still come back as 
     { modules: ['tasks'], nutrition: undefined },
     week,
   );
-  assert.deepEqual(tasksOnly.habits, [
-    { title: 'Спорт', timesPerWeek: 3, time: null, minutes: 60 },
-  ]);
-  assert.equal(tasksOnly.tasks.length, 1);
+  assert.deepEqual(tasksOnly.habits, []);
+  assert.deepEqual(
+    tasksOnly.tasks.map((task) => [task.title, task.minutes, task.everyDay, task.weekdays]),
+    [
+      ['Курс', 30, true, []],
+      ['Спорт', 60, false, [1, 3, 5]],
+    ],
+  );
 });
 
 test('habits typed in the questions come first, exactly as typed, without AI duplicates', () => {
@@ -247,6 +252,7 @@ test('habits typed in the questions come first, exactly as typed, without AI dup
     {
       modules: ['habits'],
       nutrition: undefined,
+      texts: habitsText,
       answers: { habits: { items: [{ title: 'Run', timesPerWeek: 3, time: '07:00' }] } },
     },
     week,
@@ -405,7 +411,7 @@ test('the prompt carries the section answers and the routine rule', () => {
   assert.match(prompt, /Move to Helsinki/);
   // Habits were not picked, so the listed habit answers are not sent.
   assert.doesNotMatch(prompt, /Hidden habit/);
-  assert.match(prompt, /always go to habits/);
+  assert.match(prompt, /strictly separate/);
   assert.match(prompt, /weightChangeKg/);
 });
 
@@ -597,35 +603,78 @@ test('saving skips the parts the plan does not have', async () => {
   });
 });
 
-test('routines go to Habits when that section is used, otherwise to tasks', () => {
-  const plan = parseAiSetupPayload(
+test('a habit is only what the person asked to make a habit; the rest are tasks', () => {
+  const text =
+    'Бег 3 раза в неделю. Чтение 20 минут в день. Хочу выработать привычку медитировать утром.';
+  const input = {
+    ...allModules,
+    texts: { tasks: text, habits: '', nutrition: '', notes: '' },
+  };
+  const draft = parseAiSetupPayload(
     {
+      // The AI put everything into habits, one of them twice.
       habits: [
-        { title: 'Reading', timesPerWeek: 7, minutes: 20, time: '21:00' },
-        { title: 'Running', timesPerWeek: 3 },
+        { title: 'Бег', timesPerWeek: 3, quote: 'Бег 3 раза в неделю' },
+        { title: 'Чтение', timesPerWeek: 7, minutes: 20, quote: 'привычка чтения' },
+        { title: 'Медитация', timesPerWeek: 7, quote: 'выработать привычку медитировать утром' },
+        { title: 'Вода', timesPerWeek: 7 },
       ],
-      tasks: [{ title: 'Finish the book', minutes: 60, dates: ['2026-12-20'] }],
+      tasks: [
+        { title: 'медитация', minutes: 10, everyDay: true },
+        { title: 'бег', minutes: 40, weekdays: [2, 4] },
+      ],
     },
-    allModules,
+    input,
     week,
   );
-  const off = ['tasks', 'notes'] as const;
-
-  assert.equal(routinesByModules(plan, ['tasks'], ['tasks', 'habits']), plan);
-  assert.equal(routinesByModules(plan, ['tasks', 'habits'], off), plan);
-
-  const moved = routinesByModules(plan, ['tasks', 'notes'], off);
-  assert.deepEqual(moved.habits, []);
   assert.deepEqual(
-    moved.tasks.map((task) => [task.title, task.minutes, task.everyDay, task.weekdays, task.time]),
+    draft.habits.map((habit) => habit.title),
+    ['Медитация'],
+  );
+  assert.deepEqual(
+    draft.tasks.map((task) => [task.title, task.minutes, task.everyDay, task.weekdays]),
     [
-      ['Finish the book', 60, false, [], null],
-      ['Reading', 20, true, [], '21:00'],
-      ['Running', 30, false, [1, 3, 5], null],
+      ['бег', 40, false, [2, 4]],
+      ['Чтение', 20, true, []],
+      ['Вода', 30, true, []],
     ],
   );
-  // Before onboarding nothing is switched on yet: only the picked sections count.
-  assert.deepEqual(routinesByModules(plan, ['tasks'], null).habits, []);
+});
+
+test('asking for a habit is recognised in every app language and never guessed', () => {
+  const asked = (text: string, quote = text) =>
+    askedForHabit(quote, {
+      modules: ['tasks'],
+      texts: { tasks: text, habits: '', nutrition: '', notes: '' },
+    });
+  for (const text of [
+    'Хочу привычку читать каждый день',
+    'Хочу звичку читати щодня',
+    'I want to build a reading habit',
+    'Haluan lukemisesta tavan',
+    'Ich will mir das Lesen angewöhnen',
+    'Quiero crear el hábito de leer',
+    "Je veux prendre l'habitude de lire",
+    "Voglio prendere l'abitudine di leggere",
+    'Chcę wyrobić nawyk czytania',
+    'Lesen soll zur Gewohnheit werden',
+    "je veux l’habitude de lire",
+    'voglio l’abitudine di leggere',
+  ]) {
+    assert.equal(asked(text), true, text);
+  }
+  assert.equal(asked('Читать каждый день'), false);
+  assert.equal(asked('Read every day. Build a habit of running', 'Read every day'), false);
+  assert.equal(asked('Read every day', 'I want a habit of reading'), false);
+  assert.equal(asked('Read every day', ''), false);
+
+  // The Habits section counts by itself, next to other sections too.
+  const both = {
+    modules: ['tasks', 'habits'] as const,
+    texts: { tasks: 'Run on Mondays', habits: 'Read before bed', nutrition: '', notes: '' },
+  };
+  assert.equal(askedForHabit('read before bed', both), true);
+  assert.equal(askedForHabit('Run on Mondays', both), false);
 });
 
 test('numbered steps on separate dates become one task; real names stay apart', () => {

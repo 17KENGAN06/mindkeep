@@ -388,6 +388,11 @@
       "done": "Hechas",
       "left": "Quedan",
       "hint": "Pulsa una casilla y arrastra sobre las demás para marcar varias a la vez. Arrastra una tarea a otro día para moverla. Haz clic en un día para abrirlo con todas las acciones."
+    },
+    "toHabit": {
+      "action": "Crear un hábito",
+      "text": "Aparecerá en Hábitos, donde marcarás los días. Esta tarea y sus repeticiones sin hacer desde hoy desaparecerán de las tareas. Las hechas se quedan.",
+      "confirm": "Convertir en hábito"
     }
   },
   "notes": {
@@ -1544,7 +1549,7 @@
     "addPlaceholder": "p. ej. agua al despertar",
     "addHint": "Una fila es un hábito. El ciclo dura 30 días.",
     "add": "Añadir",
-    "empty": "Aún no hay hábitos. Añade la primera fila y la cuadrícula empezará a llenarse.",
+    "empty": "Aún no hay hábitos. Añade lo que quieres adquirir en 30 días. Lo demás va en las tareas.",
     "habit": "Hábito",
     "monthCol": "Mes",
     "formed": "30 días",
@@ -2160,7 +2165,7 @@
       "tasks": "Plan del día, la semana y el mes",
       "review": "Repaso el día 3, 7 y 30",
       "notes": "Cómo estás, tu día y tus notas",
-      "habits": "Márcalos cada día",
+      "habits": "Lo que quieres adquirir",
       "finance": "Ingresos y gastos en cualquier moneda",
       "nutrition": "Calorías, agua, pasos y peso"
     },
@@ -2179,7 +2184,7 @@
       },
       "habits": {
         "title": "Hábitos",
-        "text": "Una lista de cosas que quieres hacer cada día. Una vez al día marcas «hecho». En el calendario del mes se ve qué días salieron y cuáles no."
+        "text": "Lo que tú decides convertir en hábito. Una vez al día marcas «hecho» y ves tu racha y el mes. Las cosas normales, aunque sean diarias, se quedan en las tareas."
       },
       "finance": {
         "title": "Presupuesto",
@@ -2947,13 +2952,12 @@
       "edit": "Editar",
       "approve": "Aprobar",
       "habitsHint": "Márcalos cada día que los hagas; la racha crece.",
-      "habitsSuggested": "Parecen hábitos, así que irán a Hábitos. ¿Prefieres dejarlos como tareas en tus días?",
-      "allAsTasks": "Dejar todo como tareas",
       "asTask": "Convertir en tarea",
       "weightChangeHint": "Meta: {{change}} kg. Escribe tu peso actual y el objetivo se calcula.",
       "weightChangeDone": "Objetivo: {{change}} kg desde {{from}} kg.",
       "caloriesHint": "Aún no hay meta de calorías: indica en las preguntas sexo, edad, altura, actividad y peso y se calculará.",
-      "caloriesNeedWeight": "Escribe tu peso actual y la meta de calorías se calcula con tu perfil."
+      "caloriesNeedWeight": "Escribe tu peso actual y la meta de calorías se calcula con tu perfil.",
+      "asHabit": "Crear un hábito"
     },
     "errors": {
       "tooShort": "Escribe un poco más: al menos 10 caracteres en las secciones elegidas.",
@@ -2984,8 +2988,8 @@
       "spots": {
         "tasks": {
           "intro": {
-            "title": "Tareas: un plan para cada día",
-            "text": "Todas tus tareas, repartidas por días. Las de hoy las ves enseguida, las siguientes esperan en su día. Así funciona."
+            "title": "Tareas: lo que hay que hacer",
+            "text": "Todas tus tareas, repartidas por días. Las de hoy las ves enseguida, las siguientes esperan en su día. Así funciona. Lo que se repite también está aquí."
           },
           "board": {
             "title": "Días y tareas",
@@ -3006,8 +3010,8 @@
         },
         "habits": {
           "intro": {
-            "title": "Hábitos: lo que haces con regularidad",
-            "text": "Deporte, lectura, sueño, vocabulario: todo lo que quieras convertir en hábito. Marcas los días y ves tu racha: cuántos días seguidos lo lograste."
+            "title": "Hábitos: lo que quieres adquirir",
+            "text": "Aquí solo está lo que tú decides convertir en hábito: deporte, lectura, sueño. Marcas los días y ves tu racha: cuántos días seguidos lo lograste."
           },
           "add": {
             "title": "Nuevo hábito",
@@ -3200,7 +3204,7 @@
         "daysHint": "Las tareas sin día fijo irán a estos días. Vacío = cualquier día."
       },
       "habits": {
-        "list": "¿Qué quieres hacer con regularidad?",
+        "list": "¿Qué hábitos quieres adquirir?",
         "name": "Hábito",
         "namePlaceholder": "Deporte",
         "often": "Con qué frecuencia",
@@ -3247,7 +3251,7 @@
     },
     "quick": {
       "title": "¿Qué quieres?",
-      "hint": "Toca ideas o escribe con tus palabras. La IA hará el plan.",
+      "hint": "Toca ideas o escribe con tus palabras. La IA hará el plan. Todo va a las tareas. ¿Quieres un hábito? Escríbelo así: «quiero el hábito de leer».",
       "placeholder": "Por ejemplo: preparar mi examen para el 20 de enero",
       "detailed": "Responder preguntas por sección",
       "ideas": [

@@ -388,6 +388,11 @@
       "done": "Fatte",
       "left": "Restano",
       "hint": "Premi su una casella e trascina sulle altre per spuntarne diverse insieme. Trascina un’attività su un altro giorno per spostarla. Fai clic su un giorno per aprirlo con tutte le azioni."
+    },
+    "toHabit": {
+      "action": "Crea un’abitudine",
+      "text": "Comparirà in Abitudini, dove spunti i giorni. Questa attività e le sue ripetizioni non fatte da oggi in poi spariranno dalle attività. Quelle fatte restano.",
+      "confirm": "Rendi abitudine"
     }
   },
   "notes": {
@@ -1544,7 +1549,7 @@
     "addPlaceholder": "es. acqua al risveglio",
     "addHint": "Una riga è un'abitudine. Il ciclo dura 30 giorni.",
     "add": "Aggiungi",
-    "empty": "Nessuna abitudine per ora. Aggiungi la prima riga e la griglia inizierà a riempirsi.",
+    "empty": "Nessuna abitudine per ora. Aggiungi ciò che vuoi acquisire in 30 giorni. Il resto va nelle attività.",
     "habit": "Abitudine",
     "monthCol": "Mese",
     "formed": "30 giorni",
@@ -2160,7 +2165,7 @@
       "tasks": "Piano del giorno, della settimana e del mese",
       "review": "Ripasso al giorno 3, 7 e 30",
       "notes": "Come stai, la giornata e le note",
-      "habits": "Da spuntare ogni giorno",
+      "habits": "Ciò che vuoi acquisire",
       "finance": "Entrate e spese in qualsiasi valuta",
       "nutrition": "Calorie, acqua, passi e peso"
     },
@@ -2179,7 +2184,7 @@
       },
       "habits": {
         "title": "Abitudini",
-        "text": "Una lista di cose che vuoi fare ogni giorno. Una volta al giorno segni «fatto». Sul calendario del mese vedi quali giorni sono andati e quali no."
+        "text": "Ciò che hai deciso di trasformare in abitudine. Una volta al giorno segni «fatto» e vedi la serie e il mese. Le cose normali, anche quotidiane, restano nelle attività."
       },
       "finance": {
         "title": "Budget",
@@ -2947,13 +2952,12 @@
       "edit": "Modifica",
       "approve": "Approva",
       "habitsHint": "Spuntale ogni giorno in cui le fai; la serie cresce.",
-      "habitsSuggested": "Sembrano abitudini, quindi andranno in Abitudini. Preferisci tenerle come attività nei tuoi giorni?",
-      "allAsTasks": "Tieni tutto come attività",
       "asTask": "Rendi attività",
       "weightChangeHint": "Obiettivo: {{change}} kg. Inserisci il peso attuale e il traguardo verrà calcolato.",
       "weightChangeDone": "Traguardo: {{change}} kg da {{from}} kg.",
       "caloriesHint": "Ancora nessun obiettivo calorie: indica nelle domande sesso, età, altezza, attività e peso e verrà calcolato.",
-      "caloriesNeedWeight": "Inserisci il peso attuale e l’obiettivo calorie verrà calcolato dal tuo profilo."
+      "caloriesNeedWeight": "Inserisci il peso attuale e l’obiettivo calorie verrà calcolato dal tuo profilo.",
+      "asHabit": "Crea un’abitudine"
     },
     "errors": {
       "tooShort": "Scrivi un po’ di più: almeno 10 caratteri nelle sezioni scelte.",
@@ -2984,8 +2988,8 @@
       "spots": {
         "tasks": {
           "intro": {
-            "title": "Attività: un piano per ogni giorno",
-            "text": "Tutte le tue cose da fare, distribuite sui giorni. Quelle di oggi le vedi subito, le altre aspettano nel loro giorno. Ecco come funziona."
+            "title": "Attività: cosa c’è da fare",
+            "text": "Tutte le tue cose da fare, distribuite sui giorni. Quelle di oggi le vedi subito, le altre aspettano nel loro giorno. Ecco come funziona. Anche ciò che si ripete è qui."
           },
           "board": {
             "title": "Giorni e attività",
@@ -3006,8 +3010,8 @@
         },
         "habits": {
           "intro": {
-            "title": "Abitudini: ciò che fai con regolarità",
-            "text": "Sport, lettura, sonno, parole nuove: tutto ciò che vuoi trasformare in abitudine. Spunti i giorni e vedi la serie: quanti giorni di fila ci sei riuscito."
+            "title": "Abitudini: cosa vuoi acquisire",
+            "text": "Qui c’è solo ciò che hai deciso di trasformare in abitudine: sport, lettura, sonno. Spunti i giorni e vedi la serie: quanti giorni di fila ci sei riuscito."
           },
           "add": {
             "title": "Nuova abitudine",
@@ -3200,7 +3204,7 @@
         "daysHint": "Le attività senza un giorno preciso andranno in questi giorni. Vuoto = qualsiasi giorno."
       },
       "habits": {
-        "list": "Cosa vuoi fare regolarmente?",
+        "list": "Quali abitudini vuoi acquisire?",
         "name": "Abitudine",
         "namePlaceholder": "Sport",
         "often": "Quanto spesso",
@@ -3247,7 +3251,7 @@
     },
     "quick": {
       "title": "Cosa vuoi?",
-      "hint": "Tocca le idee o scrivi con parole tue. L’IA fa il piano.",
+      "hint": "Tocca le idee o scrivi con parole tue. L’IA fa il piano. Tutto va nelle attività. Vuoi un’abitudine? Scrivilo: «voglio l’abitudine di leggere».",
       "placeholder": "Per esempio: prepararmi all’esame entro il 20 gennaio",
       "detailed": "Rispondi alle domande per sezione",
       "ideas": [

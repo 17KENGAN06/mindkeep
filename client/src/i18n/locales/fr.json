@@ -388,6 +388,11 @@
       "done": "Fait",
       "left": "Reste",
       "hint": "Appuyez sur une case et glissez sur les autres pour en cocher plusieurs à la fois. Faites glisser une tâche sur un autre jour pour la déplacer. Cliquez sur un jour pour l’ouvrir avec toutes les actions."
+    },
+    "toHabit": {
+      "action": "Prendre l’habitude",
+      "text": "Elle apparaîtra dans Habitudes, où tu coches les jours. Cette tâche et ses répétitions non faites à partir d’aujourd’hui quitteront les tâches. Celles déjà faites restent.",
+      "confirm": "En faire une habitude"
     }
   },
   "notes": {
@@ -1544,7 +1549,7 @@
     "addPlaceholder": "ex. un verre d'eau au réveil",
     "addHint": "Une ligne = une habitude. Le cycle dure 30 jours.",
     "add": "Ajouter",
-    "empty": "Aucune habitude pour l'instant. Ajoute la première ligne et la grille commencera à se remplir.",
+    "empty": "Aucune habitude pour l’instant. Ajoute ce que tu veux ancrer en 30 jours. Le reste va dans les tâches.",
     "habit": "Habitude",
     "monthCol": "Mois",
     "formed": "30 jours",
@@ -2160,7 +2165,7 @@
       "tasks": "Plan du jour, de la semaine et du mois",
       "review": "Révisions aux jours 3, 7 et 30",
       "notes": "Ton état, ta journée et tes notes",
-      "habits": "À cocher chaque jour",
+      "habits": "Ce que tu veux ancrer",
       "finance": "Revenus et dépenses dans toute devise",
       "nutrition": "Calories, eau, pas et poids"
     },
@@ -2179,7 +2184,7 @@
       },
       "habits": {
         "title": "Habitudes",
-        "text": "Une liste de choses que tu veux faire chaque jour. Une fois par jour, tu marques « fait ». Le calendrier du mois montre les jours tenus et les jours manqués."
+        "text": "Ce que tu as décidé de transformer en habitude. Une fois par jour, tu marques « fait » et tu vois ta série et le mois. Le reste, même quotidien, demeure dans les tâches."
       },
       "finance": {
         "title": "Budget",
@@ -2947,13 +2952,12 @@
       "edit": "Modifier",
       "approve": "Valider",
       "habitsHint": "Coche-les chaque jour où tu les fais ; la série grandit.",
-      "habitsSuggested": "Cela ressemble à des habitudes : elles iront dans Habitudes. Tu préfères les garder comme tâches sur tes jours ?",
-      "allAsTasks": "Tout garder en tâches",
       "asTask": "En faire une tâche",
       "weightChangeHint": "Objectif : {{change}} kg. Saisis ton poids actuel et la cible sera calculée.",
       "weightChangeDone": "Cible : {{change}} kg depuis {{from}} kg.",
       "caloriesHint": "Pas encore d’objectif calories : indique sexe, âge, taille, activité et poids dans les questions et il sera calculé.",
-      "caloriesNeedWeight": "Saisis ton poids actuel et l’objectif calories sera calculé à partir de ton profil."
+      "caloriesNeedWeight": "Saisis ton poids actuel et l’objectif calories sera calculé à partir de ton profil.",
+      "asHabit": "Prendre l’habitude"
     },
     "errors": {
       "tooShort": "Écris un peu plus : au moins 10 caractères dans les sections choisies.",
@@ -2984,8 +2988,8 @@
       "spots": {
         "tasks": {
           "intro": {
-            "title": "Tâches : un plan pour chaque jour",
-            "text": "Toutes tes tâches, réparties sur les jours. Celles d’aujourd’hui sont devant toi, les suivantes attendent leur jour. Voici comment ça marche."
+            "title": "Tâches : ce qu’il faut faire",
+            "text": "Toutes tes tâches, réparties sur les jours. Celles d’aujourd’hui sont devant toi, les suivantes attendent leur jour. Voici comment ça marche. Ce qui se répète est ici aussi."
           },
           "board": {
             "title": "Jours et tâches",
@@ -3006,8 +3010,8 @@
         },
         "habits": {
           "intro": {
-            "title": "Habitudes : ce que tu fais régulièrement",
-            "text": "Sport, lecture, sommeil, vocabulaire : tout ce que tu veux transformer en habitude. Tu coches les jours et vois ta série : combien de jours d’affilée tu as tenu."
+            "title": "Habitudes : ce que tu veux ancrer",
+            "text": "Ici, seulement ce que tu as décidé de transformer en habitude : sport, lecture, sommeil. Tu coches les jours et vois ta série : combien de jours d’affilée tu as tenu."
           },
           "add": {
             "title": "Nouvelle habitude",
@@ -3200,7 +3204,7 @@
         "daysHint": "Les tâches sans jour précis iront sur ces jours. Vide = n’importe quel jour."
       },
       "habits": {
-        "list": "Que veux-tu faire régulièrement ?",
+        "list": "Quelles habitudes veux-tu prendre ?",
         "name": "Habitude",
         "namePlaceholder": "Sport",
         "often": "Fréquence",
@@ -3247,7 +3251,7 @@
     },
     "quick": {
       "title": "Que veux-tu ?",
-      "hint": "Touche des idées ou écris avec tes mots. L’IA fait le plan.",
+      "hint": "Touche des idées ou écris avec tes mots. L’IA fait le plan. Tout va dans les tâches. Tu veux une habitude ? Écris-le : « je veux l’habitude de lire ».",
       "placeholder": "Par exemple : préparer mon examen pour le 20 janvier",
       "detailed": "Répondre aux questions par section",
       "ideas": [

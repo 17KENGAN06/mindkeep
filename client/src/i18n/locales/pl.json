@@ -388,6 +388,11 @@
       "done": "Zrobione",
       "left": "Zostało",
       "hint": "Przytrzymaj pole i przeciągnij po pozostałych, aby zaznaczyć kilka naraz. Przeciągnij zadanie na inny dzień, aby je przenieść. Kliknij dzień, aby otworzyć go ze wszystkimi akcjami."
+    },
+    "toHabit": {
+      "action": "Wyrób nawyk",
+      "text": "Pojawi się w Nawykach, gdzie odhaczasz dni. To zadanie i jego niewykonane powtórki od dziś znikną z zadań. Wykonane zostaną.",
+      "confirm": "Zrób nawykiem"
     }
   },
   "notes": {
@@ -1544,7 +1549,7 @@
     "addPlaceholder": "np. woda po wstaniu",
     "addHint": "Jeden wiersz to jeden nawyk. Cykl trwa 30 dni.",
     "add": "Dodaj",
-    "empty": "Nie ma jeszcze nawyków. Dodaj pierwszy wiersz, a siatka zacznie się wypełniać.",
+    "empty": "Nie ma jeszcze nawyków. Dodaj to, co chcesz wyrobić w 30 dni. Zwykłe sprawy zapisuj w zadaniach.",
     "habit": "Nawyk",
     "monthCol": "Miesiąc",
     "formed": "30 dni",
@@ -2160,7 +2165,7 @@
       "tasks": "Plan na dzień, tydzień i miesiąc",
       "review": "Powtórki w 3., 7. i 30. dniu",
       "notes": "Samopoczucie, wpis dnia i notatki",
-      "habits": "Odhaczane codziennie",
+      "habits": "Co chcesz wyrobić",
       "finance": "Przychody i wydatki w dowolnej walucie",
       "nutrition": "Kalorie, woda, kroki i waga"
     },
@@ -2179,7 +2184,7 @@
       },
       "habits": {
         "title": "Nawyki",
-        "text": "Lista rzeczy, które chcesz robić codziennie. Raz dziennie odhaczasz „zrobione”. Na kalendarzu miesiąca widać, które dni wyszły, a które nie."
+        "text": "To, z czego chcesz zrobić nawyk. Raz dziennie odhaczasz „zrobione” i widzisz serię oraz dni miesiąca. Zwykłe sprawy, nawet codzienne, zostają w zadaniach."
       },
       "finance": {
         "title": "Budżet",
@@ -2947,13 +2952,12 @@
       "edit": "Edytuj",
       "approve": "Zatwierdź",
       "habitsHint": "Odhaczaj je każdego dnia, gdy je zrobisz; seria rośnie.",
-      "habitsSuggested": "To wygląda na nawyki, więc trafią do Nawyków. Wolisz zostawić je jako zadania w twoje dni?",
-      "allAsTasks": "Zostaw jako zadania",
       "asTask": "Zrób zadaniem",
       "weightChangeHint": "Cel: {{change}} kg. Wpisz obecną wagę, a docelowa się policzy.",
       "weightChangeDone": "Docelowo: {{change}} kg od {{from}} kg.",
       "caloriesHint": "Brak celu kalorii: podaj w pytaniach płeć, wiek, wzrost, aktywność i wagę, a policzy się sam.",
-      "caloriesNeedWeight": "Wpisz obecną wagę, a cel kalorii policzy się z twojego profilu."
+      "caloriesNeedWeight": "Wpisz obecną wagę, a cel kalorii policzy się z twojego profilu.",
+      "asHabit": "Wyrób nawyk"
     },
     "errors": {
       "tooShort": "Napisz trochę więcej: co najmniej 10 znaków w wybranych sekcjach.",
@@ -2984,8 +2988,8 @@
       "spots": {
         "tasks": {
           "intro": {
-            "title": "Zadania: plan na każdy dzień",
-            "text": "Wszystkie twoje sprawy rozłożone na dni. Dzisiejsze widać od razu, kolejne czekają w swoich dniach. Pokażę, jak to działa."
+            "title": "Zadania: co trzeba zrobić",
+            "text": "Wszystkie twoje sprawy rozłożone na dni. Dzisiejsze widać od razu, kolejne czekają w swoich dniach. Pokażę, jak to działa. To, co się powtarza, też jest tutaj."
           },
           "board": {
             "title": "Dni i zadania",
@@ -3006,8 +3010,8 @@
         },
         "habits": {
           "intro": {
-            "title": "Nawyki: to, co robisz regularnie",
-            "text": "Sport, czytanie, sen, nowe słówka — wszystko, co chcesz zamienić w nawyk. Odhaczasz dni i widzisz serię: ile dni z rzędu się udało."
+            "title": "Nawyki: co chcesz wyrobić",
+            "text": "Tu jest tylko to, z czego chcesz zrobić nawyk: sport, czytanie, sen. Odhaczasz dni i widzisz serię: ile dni z rzędu się udało."
           },
           "add": {
             "title": "Nowy nawyk",
@@ -3200,7 +3204,7 @@
         "daysHint": "Zadania bez konkretnego dnia trafią na te dni. Puste = dowolne dni."
       },
       "habits": {
-        "list": "Co chcesz robić regularnie?",
+        "list": "Jakie nawyki chcesz wyrobić?",
         "name": "Nawyk",
         "namePlaceholder": "Sport",
         "often": "Jak często",
@@ -3247,7 +3251,7 @@
     },
     "quick": {
       "title": "Czego chcesz?",
-      "hint": "Dotknij pomysłów albo napisz własnymi słowami. AI ułoży plan.",
+      "hint": "Dotknij pomysłów albo napisz własnymi słowami. AI ułoży plan. Sprawy trafią do zadań. Chcesz nawyk? Napisz to: „chcę nawyk czytania”.",
       "placeholder": "Na przykład: przygotować się do egzaminu do 20 stycznia",
       "detailed": "Odpowiedz na pytania według sekcji",
       "ideas": [

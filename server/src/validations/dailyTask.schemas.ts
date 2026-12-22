@@ -44,6 +44,11 @@ export const dailyTaskIdParamsSchema = z.object({
   id: z.string().min(1),
 });
 
+/** "Make it a habit": how often the person wants to do it. */
+export const taskToHabitSchema = z.object({
+  timesPerWeek: z.number().int().min(1).max(7).default(7),
+});
+
 const bulkTaskItemSchema = z.object({
   title: z.string().trim().min(1).max(200),
   minutes: z.coerce.number().int().min(1).max(24 * 60),
@@ -101,6 +106,7 @@ export type TaskPlannerInput = z.infer<typeof taskPlannerSchema>;
 export type BatchCreateDailyTasksInput = z.infer<typeof batchCreateDailyTasksSchema>;
 export type DailyTaskPeriodQuery = z.infer<typeof dailyTaskPeriodQuerySchema>;
 export type CreateDailyTaskInput = z.infer<typeof createDailyTaskSchema>;
+export type TaskToHabitInput = z.infer<typeof taskToHabitSchema>;
 export type UpdateDailyTaskInput = z.infer<typeof updateDailyTaskSchema>;
 export type BulkCreateDailyTasksInput = z.infer<typeof bulkCreateDailyTasksSchema>;
 export type CopyDailyTasksInput = z.infer<typeof copyDailyTasksSchema>;

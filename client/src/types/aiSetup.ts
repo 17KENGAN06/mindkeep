@@ -80,8 +80,6 @@ export type AiSetupDraft = {
   nutrition: AiSetupNutrition | null;
   notes: AiSetupNote[];
   modulesToEnable: AiSetupModule[];
-  /** Habits found although Habits was not picked (older servers leave it out). */
-  habitsSuggested?: boolean;
   /** Last weight saved in the account (older servers leave it out). */
   lastWeightKg?: number | null;
 };

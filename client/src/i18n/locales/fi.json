@@ -388,6 +388,11 @@
       "done": "Tehty",
       "left": "Jäljellä",
       "hint": "Paina ruutua ja vedä muiden yli merkitäksesi useita kerralla. Siirrä tehtävä toiseen päivään vetämällä se sen päälle. Avaa päivä kaikkine toimintoineen klikkaamalla sitä."
+    },
+    "toHabit": {
+      "action": "Tee tästä tapa",
+      "text": "Se ilmestyy Tapoihin, jossa kuittaat päiviä. Tämä tehtävä ja sen tekemättömät toistot tästä päivästä alkaen poistuvat tehtävistä. Tehdyt jäävät.",
+      "confirm": "Muuta tavaksi"
     }
   },
   "notes": {
@@ -1544,7 +1549,7 @@
     "addPlaceholder": "esim. vesi herättyä",
     "addHint": "Yksi rivi on yksi tapa. Jakso on 30 päivää.",
     "add": "Lisää",
-    "empty": "Ei vielä tapoja. Lisää ensimmäinen rivi, niin taulukko alkaa täyttyä.",
+    "empty": "Ei vielä tapoja. Lisää se, mistä haluat tavan 30 päivässä. Tavalliset asiat kuuluvat tehtäviin.",
     "habit": "Tapa",
     "monthCol": "Kk",
     "formed": "30 pv",
@@ -2160,7 +2165,7 @@
       "tasks": "Päivän, viikon ja kuukauden suunnitelma",
       "review": "Kertaus päivinä 3, 7 ja 30",
       "notes": "Vointi, päivän merkintä ja muistiinpanot",
-      "habits": "Merkitse joka päivä",
+      "habits": "Mistä haluat tavan",
       "finance": "Tulot ja menot missä valuutassa tahansa",
       "nutrition": "Kalorit, vesi, askeleet ja paino"
     },
@@ -2179,7 +2184,7 @@
       },
       "habits": {
         "title": "Tavat",
-        "text": "Lista asioista, joita haluat tehdä joka päivä. Kerran päivässä merkitset «tehty». Kuukausikalenterista näet, mitkä päivät onnistuivat ja mitkä eivät."
+        "text": "Asiat, joista olet itse päättänyt tehdä tavan. Kerran päivässä merkitset ”tehty” ja näet putken ja kuukauden päivät. Tavalliset asiat, myös päivittäiset, pysyvät tehtävissä."
       },
       "finance": {
         "title": "Budjetti",
@@ -2947,13 +2952,12 @@
       "edit": "Muokkaa",
       "approve": "Hyväksy",
       "habitsHint": "Kuittaa ne joka päivä, kun teet ne; putki kasvaa.",
-      "habitsSuggested": "Nämä näyttävät tavoilta, joten ne menevät Tapoihin. Haluatko pitää ne tehtävinä valitsemillasi päivillä?",
-      "allAsTasks": "Pidä kaikki tehtävinä",
       "asTask": "Tee tehtäväksi",
       "weightChangeHint": "Tavoite: {{change}} kg. Kirjoita nykyinen painosi, niin tavoitepaino lasketaan.",
       "weightChangeDone": "Tavoitepaino: {{change}} kg painosta {{from}} kg.",
       "caloriesHint": "Kaloritavoitetta ei vielä ole: kerro kysymyksissä sukupuoli, ikä, pituus, aktiivisuus ja paino, niin se lasketaan.",
-      "caloriesNeedWeight": "Kirjoita nykyinen painosi, niin kaloritavoite lasketaan profiilistasi."
+      "caloriesNeedWeight": "Kirjoita nykyinen painosi, niin kaloritavoite lasketaan profiilistasi.",
+      "asHabit": "Tee tästä tapa"
     },
     "errors": {
       "tooShort": "Kirjoita vähän enemmän: vähintään 10 merkkiä valituissa osioissa.",
@@ -2984,8 +2988,8 @@
       "spots": {
         "tasks": {
           "intro": {
-            "title": "Tehtävät: suunnitelma joka päivälle",
-            "text": "Kaikki tekemisesi päiville jaettuna. Tämän päivän tehtävät näet heti, myöhemmät odottavat omina päivinään. Näin se toimii."
+            "title": "Tehtävät: mitä pitää tehdä",
+            "text": "Kaikki tekemisesi päiville jaettuna. Tämän päivän tehtävät näet heti, myöhemmät odottavat omina päivinään. Näin se toimii. Myös toistuvat asiat ovat täällä."
           },
           "board": {
             "title": "Päivät ja tehtävät",
@@ -3006,8 +3010,8 @@
         },
         "habits": {
           "intro": {
-            "title": "Tavat: asiat, joita teet säännöllisesti",
-            "text": "Liikunta, lukeminen, uni, uudet sanat — kaikki, mistä haluat tavan. Kuittaat päiviä ja näet putken: montako päivää peräkkäin onnistuit."
+            "title": "Tavat: mitä haluat oppia tavaksi",
+            "text": "Täällä on vain se, mistä olet itse päättänyt tehdä tavan: liikunta, lukeminen, uni. Kuittaat päiviä ja näet putken: montako päivää peräkkäin onnistuit."
           },
           "add": {
             "title": "Uusi tapa",
@@ -3200,7 +3204,7 @@
         "daysHint": "Tehtävät ilman päivää tulevat näille päiville. Tyhjä = mikä tahansa päivä."
       },
       "habits": {
-        "list": "Mitä haluat tehdä säännöllisesti?",
+        "list": "Mitä tapoja haluat oppia?",
         "name": "Tapa",
         "namePlaceholder": "Treeni",
         "often": "Kuinka usein",
@@ -3247,7 +3251,7 @@
     },
     "quick": {
       "title": "Mitä haluat?",
-      "hint": "Napauta ideoita tai kirjoita omin sanoin. AI tekee suunnitelman.",
+      "hint": "Napauta ideoita tai kirjoita omin sanoin. AI tekee suunnitelman. Asiat menevät tehtäviin. Haluatko tavan? Kirjoita niin: ”haluan lukemisesta tavan”.",
       "placeholder": "Esimerkiksi: valmistaudu kokeeseen 20. tammikuuta mennessä",
       "detailed": "Vastaa kysymyksiin osioittain",
       "ideas": [

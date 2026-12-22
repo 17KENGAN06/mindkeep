@@ -13,6 +13,7 @@ import {
   dailyTaskIdParamsSchema,
   dailyTaskPeriodQuerySchema,
   taskPlannerSchema,
+  taskToHabitSchema,
   updateDailyTaskSchema,
 } from '@/validations/dailyTask.schemas.js';
 
@@ -61,6 +62,13 @@ dailyTaskRouter.post(
   '/copy',
   validate(copyDailyTasksSchema),
   asyncHandler((req, res) => dailyTaskController.copyDay(req, res)),
+);
+
+dailyTaskRouter.post(
+  '/:id/habit',
+  validate(dailyTaskIdParamsSchema, 'params'),
+  validate(taskToHabitSchema),
+  asyncHandler((req, res) => dailyTaskController.toHabit(req, res)),
 );
 
 dailyTaskRouter.patch(
