@@ -702,7 +702,10 @@ export function TodayScreen() {
             <Text style={[styles.error, { color: colors.danger }]}>{t('today.error')}</Text>
           ) : null}
 
-          <AiSetupCard hero={freshAccount} />
+          {/* The card has no outer margin of its own: Sections and Settings space it with gap. */}
+          <View style={styles.aiSetup}>
+            <AiSetupCard hero={freshAccount} />
+          </View>
 
           {layout.isWide ? (
             // iPad landscape: the day's rings and shortcuts on the left, what to do now on the right.
@@ -775,5 +778,6 @@ const styles = StyleSheet.create({
     letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
+  aiSetup: { marginBottom: 14 },
   error: { fontFamily: fonts.medium, marginBottom: 12 },
 });
