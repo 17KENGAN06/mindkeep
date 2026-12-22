@@ -29,7 +29,7 @@
       "requireFullScreen": false,
       "bundleIdentifier": "cloud.mindkeep.app",
       "usesAppleSignIn": true,
-      "buildNumber": "28",
+      "buildNumber": "29",
       "infoPlist": {
         "CFBundleDisplayName": "MindKeep",
         "CFBundleDevelopmentRegion": "en",
@@ -63,7 +63,7 @@
     },
     "android": {
       "package": "cloud.mindkeep.app",
-      "versionCode": 26,
+      "versionCode": 27,
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#090c0e",
