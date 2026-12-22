@@ -1322,7 +1322,19 @@
     "recentTitle": "Recent materials",
     "viewAllMaterials": "All materials",
     "planPro": "Pro",
-    "planFree": "Free plan"
+    "planFree": "Free plan",
+    "start": {
+      "title": "Where shall we start?",
+      "hint": "Pick one step. The rest appears on its own once there is something to show.",
+      "aiTitle": "Make a plan with AI",
+      "aiText": "Answer a few questions and AI suggests a plan for the month. Nothing is saved until you approve.",
+      "taskTitle": "Add your first task",
+      "taskText": "Write down one thing for today, however small.",
+      "taskPlaceholder": "For example, a 30-minute walk",
+      "habitTitle": "Add your first habit",
+      "habitText": "Start with one: reading, walking or going to bed earlier.",
+      "sections": "Or look around your sections"
+    }
   },
   "categories": {
     "title": "Categories",
@@ -2325,7 +2337,7 @@
     "short": {
       "tasks": "Plan your day, week and month",
       "review": "Reviews on day 3, 7 and 30",
-      "notes": "Ideas, drafts, lists",
+      "notes": "How you feel, your day and notes",
       "habits": "Tick them off every day",
       "finance": "Income and spending in any currency",
       "nutrition": "Calories, water, steps and weight"
@@ -2344,7 +2356,7 @@
         "text": "Save what you do not want to forget: a note, a link, your own words. The workspace sets returns on day 3, 7, and 30 — while the knowledge is still there. You can group materials by topic, open a review calendar, and see a list of what to repeat today. Missed days stay visible too."
       },
       "notes": {
-        "title": "Notes",
+        "title": "Diary",
         "text": "Ordinary writing next to the work: an idea, a draft, a list. It is not a study card and not a task — just a place to jot something down and find it later."
       },
       "habits": {
@@ -2979,15 +2991,7 @@
     "card": {
       "title": "Set up your week with AI",
       "text": "Describe what you want, and AI makes habits, tasks, nutrition goals and notes from it.",
-      "heroTitle": "Set up your month with AI in 2 minutes",
-      "heroText": "Tell it what you want: AI drafts your tasks, habits, nutrition goals and notes. Nothing is saved until you approve.",
-      "steps": {
-        "describe": "Answer a few questions",
-        "check": "Check the plan",
-        "tour": "Take a short tour"
-      },
-      "month": "Plan my month",
-      "week": "Just this week"
+      "month": "Plan my month"
     },
     "tour": {
       "saved": "Saved:",
@@ -3174,16 +3178,39 @@
         "notes": "Diary",
         "review": "Reviews",
         "finance": "Finance"
+      },
+      "hintBadge": "{{section}} · hint {{step}} of {{steps}}",
+      "hints": {
+        "tasks": {
+          "board": "Each column is a day. Add a task to the day you want and tick it off when it is done.",
+          "views": "Switch the view here: day, week or month.",
+          "ai": "Write in your own words what you want to get done, and AI spreads the tasks over the days."
+        },
+        "habits": {
+          "add": "Type a habit, such as “Read for 20 minutes”, and press Enter. Then mark each day with one click."
+        },
+        "nutrition": {
+          "goals": "Set your calories, water and steps. If you don’t know your number, the calculator works it out.",
+          "add": "Enter what you ate and the calories. The day’s total adds up by itself.",
+          "water": "Had a glass of water? Click it."
+        },
+        "notes": {
+          "weather": "Mark what kind of day it is inside. One click is enough.",
+          "writing": "Write a couple of lines about your day. The text saves by itself.",
+          "stats": "Over time, this shows how your energy and workload change."
+        },
+        "review": {
+          "add": "Add something you have learned. MindKeep reminds you to review it after 3, 7 and 30 days.",
+          "tabs": "“Today” shows what to review now. The other tabs hold the calendar and all your materials."
+        },
+        "finance": {
+          "add": "Record an expense or income: amount, category and date.",
+          "budgets": "Here is the total for each currency. You can set a monthly limit."
+        }
       }
     },
     "menu": "AI setup",
     "moreText": "Anything else? In your own words (optional)",
-    "welcome": {
-      "step": "step 2 of 2",
-      "title": "Let's set up your month",
-      "hint": "Answer a few questions for the sections you picked. AI drafts a plan, you check it, and a short tour shows where everything lives.",
-      "skip": "Skip, I'll set it up myself"
-    },
     "questions": {
       "tasks": {
         "goal": "Main goal for this period",

@@ -1322,7 +1322,19 @@
     "recentTitle": "Fiches récentes",
     "viewAllMaterials": "Toutes les fiches",
     "planPro": "Pro",
-    "planFree": "Offre Free"
+    "planFree": "Offre Free",
+    "start": {
+      "title": "Par quoi on commence ?",
+      "hint": "Choisis une étape. Le reste apparaîtra tout seul dès qu’il y aura quelque chose à montrer.",
+      "aiTitle": "Créer un plan avec l’IA",
+      "aiText": "Réponds à quelques questions et l’IA te propose un plan pour le mois. Rien n’est enregistré avant ton accord.",
+      "taskTitle": "Ajouter ta première tâche",
+      "taskText": "Note une chose pour aujourd’hui, même toute petite.",
+      "taskPlaceholder": "Par exemple, 30 minutes de marche",
+      "habitTitle": "Ajouter ta première habitude",
+      "habitText": "Commence par une seule : lire, marcher ou te coucher plus tôt.",
+      "sections": "Ou parcours tes sections"
+    }
   },
   "categories": {
     "title": "Catégories",
@@ -2143,7 +2155,7 @@
     "short": {
       "tasks": "Plan du jour, de la semaine et du mois",
       "review": "Révisions aux jours 3, 7 et 30",
-      "notes": "Idées, brouillons, listes",
+      "notes": "Ton état, ta journée et tes notes",
       "habits": "À cocher chaque jour",
       "finance": "Revenus et dépenses dans toute devise",
       "nutrition": "Calories, eau, pas et poids"
@@ -2158,7 +2170,7 @@
         "text": "Tu gardes ce que tu ne veux pas oublier : une note, un lien, tes mots. Le bureau pose les retours au 3e, 7e et 30e jour — tant que le savoir est encore là. Tu peux ranger les fiches par thème, ouvrir le calendrier des révisions et la liste « réviser aujourd’hui ». Les jours manqués restent visibles."
       },
       "notes": {
-        "title": "Notes",
+        "title": "Journal",
         "text": "Des écritures ordinaires à côté du travail : une idée, un brouillon, une liste. Ce n’est pas une fiche d’étude et ce n’est pas une tâche — juste un endroit pour noter vite et retrouver plus tard."
       },
       "habits": {
@@ -2979,15 +2991,7 @@
     "card": {
       "title": "Configure ta semaine avec l’IA",
       "text": "Décris ce que tu veux, et l’IA en fait des habitudes, des tâches, des objectifs nutrition et des notes.",
-      "heroTitle": "Prépare ton mois avec l’IA en 2 minutes",
-      "heroText": "Dis ce que tu veux : l’IA propose tâches, habitudes, objectifs nutrition et notes. Rien n’est enregistré avant ton accord.",
-      "steps": {
-        "describe": "Réponds à quelques questions",
-        "check": "Vérifie le plan",
-        "tour": "Fais une courte visite"
-      },
-      "month": "Planifier mon mois",
-      "week": "Juste cette semaine"
+      "month": "Planifier mon mois"
     },
     "tour": {
       "saved": "Enregistré :",
@@ -3174,16 +3178,39 @@
         "notes": "Journal",
         "review": "Révisions",
         "finance": "Finances"
+      },
+      "hintBadge": "{{section}} · astuce {{step}} sur {{steps}}",
+      "hints": {
+        "tasks": {
+          "board": "Chaque colonne est un jour. Ajoute une tâche au jour voulu et coche-la une fois terminée.",
+          "views": "Change la vue ici : jour, semaine ou mois.",
+          "ai": "Écris avec tes mots ce que tu veux faire, et l’IA répartit les tâches sur les jours."
+        },
+        "habits": {
+          "add": "Écris une habitude, par exemple « Lire 20 minutes », et appuie sur Entrée. Ensuite, coche chaque jour d’un clic."
+        },
+        "nutrition": {
+          "goals": "Fixe tes calories, ton eau et tes pas. Si tu ne connais pas ton besoin, le calculateur le trouve.",
+          "add": "Note ce que tu as mangé et les calories. Le total du jour se fait tout seul.",
+          "water": "Un verre d’eau bu ? Clique dessus."
+        },
+        "notes": {
+          "weather": "Indique quel temps il fait en toi aujourd’hui. Un clic suffit.",
+          "writing": "Écris quelques lignes sur ta journée. Le texte s’enregistre tout seul.",
+          "stats": "Avec le temps, tu verras ici comment évoluent ton énergie et ta charge."
+        },
+        "review": {
+          "add": "Ajoute ce que tu as appris. MindKeep te rappelle de le réviser après 3, 7 et 30 jours.",
+          "tabs": "« Aujourd’hui » montre quoi réviser maintenant. Les autres onglets contiennent le calendrier et tous tes supports."
+        },
+        "finance": {
+          "add": "Note une dépense ou un revenu : montant, catégorie et date.",
+          "budgets": "Voici le total par devise. Tu peux fixer une limite mensuelle."
+        }
       }
     },
     "menu": "Config IA",
     "moreText": "Autre chose ? Avec tes mots (facultatif)",
-    "welcome": {
-      "step": "étape 2 sur 2",
-      "title": "Préparons ton mois",
-      "hint": "Réponds à quelques questions pour les sections choisies. L’IA prépare un plan, tu le vérifies, puis une courte visite te montre où tout se trouve.",
-      "skip": "Passer, je le fais moi-même"
-    },
     "questions": {
       "tasks": {
         "goal": "Objectif principal de la période",

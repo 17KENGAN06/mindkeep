@@ -1322,7 +1322,19 @@
     "recentTitle": "Viimeisimmät materiaalit",
     "viewAllMaterials": "Kaikki materiaalit",
     "planPro": "Pro",
-    "planFree": "Free-paketti"
+    "planFree": "Free-paketti",
+    "start": {
+      "title": "Mistä aloitetaan?",
+      "hint": "Valitse yksi askel. Loput ilmestyvät itsestään, kun on jotain näytettävää.",
+      "aiTitle": "Tee suunnitelma AI:n kanssa",
+      "aiText": "Vastaa muutamaan kysymykseen, niin AI ehdottaa suunnitelmaa kuukaudeksi. Mitään ei tallenneta ennen hyväksyntääsi.",
+      "taskTitle": "Lisää ensimmäinen tehtävä",
+      "taskText": "Kirjoita yksi asia tälle päivälle, vaikka pienikin.",
+      "taskPlaceholder": "Esimerkiksi 30 minuutin kävely",
+      "habitTitle": "Lisää ensimmäinen tapa",
+      "habitText": "Aloita yhdestä: lukeminen, kävely tai aikaisempi nukkumaanmeno.",
+      "sections": "Tai tutustu osioihisi"
+    }
   },
   "categories": {
     "title": "Kategoriat",
@@ -2143,7 +2155,7 @@
     "short": {
       "tasks": "Päivän, viikon ja kuukauden suunnitelma",
       "review": "Kertaus päivinä 3, 7 ja 30",
-      "notes": "Ideat, luonnokset, listat",
+      "notes": "Vointi, päivän merkintä ja muistiinpanot",
       "habits": "Merkitse joka päivä",
       "finance": "Tulot ja menot missä valuutassa tahansa",
       "nutrition": "Kalorit, vesi, askeleet ja paino"
@@ -2158,7 +2170,7 @@
         "text": "Tallennat sen, mitä et halua unohtaa: muistiinpanon, linkin, omat sanat. Tila asettaa paluut 3., 7. ja 30. päivälle — kun tieto on vielä tallella. Materiaaleja voi järjestää aiheittain, avata kertauskalenterin ja listan «kertaa tänään». Ohitetut päivät näkyvät myös."
       },
       "notes": {
-        "title": "Muistiinpanot",
+        "title": "Päiväkirja",
         "text": "Tavallisia merkintöjä työn vieressä: idea, luonnos, lista. Tämä ei ole oppimateriaali eikä tehtävä — vain paikka kirjoittaa nopeasti ja löytää myöhemmin."
       },
       "habits": {
@@ -2979,15 +2991,7 @@
     "card": {
       "title": "Aseta viikkosi AI:n avulla",
       "text": "Kerro mitä haluat, niin AI tekee siitä tapoja, tehtäviä, ravintotavoitteita ja muistiinpanoja.",
-      "heroTitle": "Suunnittele kuukausi AI:n kanssa 2 minuutissa",
-      "heroText": "Kerro mitä haluat: AI laatii tehtävät, tavat, ravintotavoitteet ja muistiinpanot. Mitään ei tallenneta ennen hyväksyntääsi.",
-      "steps": {
-        "describe": "Vastaa kysymyksiin",
-        "check": "Tarkista suunnitelma",
-        "tour": "Lyhyt kierros"
-      },
-      "month": "Suunnittele kuukausi",
-      "week": "Vain tämä viikko"
+      "month": "Suunnittele kuukausi"
     },
     "tour": {
       "saved": "Tallennettu:",
@@ -3174,16 +3178,39 @@
         "notes": "Päiväkirja",
         "review": "Kertaukset",
         "finance": "Talous"
+      },
+      "hintBadge": "{{section}} · vinkki {{step}}/{{steps}}",
+      "hints": {
+        "tasks": {
+          "board": "Jokainen sarake on yksi päivä. Lisää tehtävä haluamallesi päivälle ja merkitse se, kun se on tehty.",
+          "views": "Vaihda näkymä tästä: päivä, viikko tai kuukausi.",
+          "ai": "Kirjoita omin sanoin, mitä haluat saada tehtyä, niin AI jakaa tehtävät päiville."
+        },
+        "habits": {
+          "add": "Kirjoita tapa, esimerkiksi ”Lue 20 minuuttia”, ja paina Enter. Merkitse sitten päivät yhdellä napsautuksella."
+        },
+        "nutrition": {
+          "goals": "Aseta kalorit, vesi ja askeleet. Jos et tiedä tarvettasi, laskuri laskee sen.",
+          "add": "Kirjaa, mitä söit, ja kalorit. Päivän summa lasketaan itsestään.",
+          "water": "Joitko lasillisen vettä? Napsauta sitä."
+        },
+        "notes": {
+          "weather": "Merkitse, millainen päivä sisälläsi on. Yksi napsautus riittää.",
+          "writing": "Kirjoita pari riviä päivästäsi. Teksti tallentuu itsestään.",
+          "stats": "Ajan myötä näet täällä, miten voimasi ja kuormituksesi muuttuvat."
+        },
+        "review": {
+          "add": "Lisää jotain oppimaasi. MindKeep muistuttaa kertaamaan 3, 7 ja 30 päivän päästä.",
+          "tabs": "”Tänään” näyttää, mitä kerrata nyt. Muissa välilehdissä ovat kalenteri ja kaikki materiaalit."
+        },
+        "finance": {
+          "add": "Kirjaa meno tai tulo: summa, luokka ja päivä.",
+          "budgets": "Tässä on summa valuutoittain. Voit asettaa kuukausirajan."
+        }
       }
     },
     "menu": "AI-asetus",
     "moreText": "Jotain muuta? Omin sanoin (valinnainen)",
-    "welcome": {
-      "step": "vaihe 2/2",
-      "title": "Laaditaan kuukautesi",
-      "hint": "Vastaa muutamaan kysymykseen valituista osioista. AI tekee suunnitelman, tarkistat sen, ja lyhyt kierros näyttää, missä mikin on.",
-      "skip": "Ohita, teen itse"
-    },
     "questions": {
       "tasks": {
         "goal": "Jakson päätavoite",

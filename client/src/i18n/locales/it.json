@@ -1322,7 +1322,19 @@
     "recentTitle": "Materiali recenti",
     "viewAllMaterials": "Tutti i materiali",
     "planPro": "Pro",
-    "planFree": "Piano Free"
+    "planFree": "Piano Free",
+    "start": {
+      "title": "Da dove iniziamo?",
+      "hint": "Scegli un passo. Il resto apparirà da solo quando ci sarà qualcosa da mostrare.",
+      "aiTitle": "Crea un piano con l’IA",
+      "aiText": "Rispondi a qualche domanda e l’IA ti propone un piano per il mese. Nulla viene salvato finché non approvi.",
+      "taskTitle": "Aggiungi la prima attività",
+      "taskText": "Scrivi una cosa per oggi, anche piccolissima.",
+      "taskPlaceholder": "Per esempio, una passeggiata di 30 minuti",
+      "habitTitle": "Aggiungi la prima abitudine",
+      "habitText": "Inizia con una: leggere, camminare o andare a letto prima.",
+      "sections": "Oppure dai un’occhiata alle tue sezioni"
+    }
   },
   "categories": {
     "title": "Categorie",
@@ -2143,7 +2155,7 @@
     "short": {
       "tasks": "Piano del giorno, della settimana e del mese",
       "review": "Ripasso al giorno 3, 7 e 30",
-      "notes": "Idee, bozze, liste",
+      "notes": "Come stai, la giornata e le note",
       "habits": "Da spuntare ogni giorno",
       "finance": "Entrate e spese in qualsiasi valuta",
       "nutrition": "Calorie, acqua, passi e peso"
@@ -2158,7 +2170,7 @@
         "text": "Salvi ciò che non vuoi dimenticare: un appunto, un link, le tue parole. Lo spazio imposta i ritorni al 3°, 7° e 30° giorno — finché la conoscenza c’è ancora. Puoi ordinare i materiali per tema, aprire il calendario dei ripassi e la lista «ripassa oggi». I giorni saltati restano visibili."
       },
       "notes": {
-        "title": "Note",
+        "title": "Diario",
         "text": "Appunti normali accanto al lavoro: un’idea, una bozza, una lista. Non è materiale di studio e non è un compito — solo un posto per scrivere in fretta e ritrovare dopo."
       },
       "habits": {
@@ -2979,15 +2991,7 @@
     "card": {
       "title": "Imposta la tua settimana con l’IA",
       "text": "Descrivi cosa vuoi e l’IA crea abitudini, attività, obiettivi di alimentazione e note.",
-      "heroTitle": "Prepara il tuo mese con l’IA in 2 minuti",
-      "heroText": "Dì cosa vuoi: l’IA prepara attività, abitudini, obiettivi di nutrizione e note. Nulla viene salvato finché non approvi.",
-      "steps": {
-        "describe": "Rispondi a qualche domanda",
-        "check": "Controlla il piano",
-        "tour": "Fai un breve tour"
-      },
-      "month": "Pianifica il mio mese",
-      "week": "Solo questa settimana"
+      "month": "Pianifica il mio mese"
     },
     "tour": {
       "saved": "Salvato:",
@@ -3174,16 +3178,39 @@
         "notes": "Diario",
         "review": "Ripassi",
         "finance": "Finanze"
+      },
+      "hintBadge": "{{section}} · suggerimento {{step}} di {{steps}}",
+      "hints": {
+        "tasks": {
+          "board": "Ogni colonna è un giorno. Aggiungi un’attività al giorno che vuoi e spuntala quando è fatta.",
+          "views": "Qui cambi la vista: giorno, settimana o mese.",
+          "ai": "Scrivi con parole tue cosa vuoi fare e l’IA distribuisce le attività nei giorni."
+        },
+        "habits": {
+          "add": "Scrivi un’abitudine, per esempio «Leggere 20 minuti», e premi Invio. Poi segna ogni giorno con un clic."
+        },
+        "nutrition": {
+          "goals": "Imposta calorie, acqua e passi. Se non sai quante calorie ti servono, le calcola il calcolatore.",
+          "add": "Scrivi cosa hai mangiato e le calorie. Il totale del giorno si calcola da solo.",
+          "water": "Hai bevuto un bicchiere d’acqua? Fai clic su di esso."
+        },
+        "notes": {
+          "weather": "Segna che giornata è dentro di te. Basta un clic.",
+          "writing": "Scrivi un paio di righe sulla giornata. Il testo si salva da solo.",
+          "stats": "Col tempo qui vedrai come cambiano la tua energia e il tuo carico."
+        },
+        "review": {
+          "add": "Aggiungi qualcosa che hai imparato. MindKeep ti ricorda di ripassarlo dopo 3, 7 e 30 giorni.",
+          "tabs": "«Oggi» mostra cosa ripassare adesso. Nelle altre schede trovi il calendario e tutti i materiali."
+        },
+        "finance": {
+          "add": "Annota una spesa o un’entrata: importo, categoria e data.",
+          "budgets": "Qui c’è il totale per ogni valuta. Puoi impostare un limite mensile."
+        }
       }
     },
     "menu": "Configurazione IA",
     "moreText": "Altro? Con parole tue (facoltativo)",
-    "welcome": {
-      "step": "passo 2 di 2",
-      "title": "Prepariamo il tuo mese",
-      "hint": "Rispondi a qualche domanda sulle sezioni scelte. L’IA prepara un piano, tu lo controlli e un breve tour ti mostra dove si trova tutto.",
-      "skip": "Salta, faccio da solo"
-    },
     "questions": {
       "tasks": {
         "goal": "Obiettivo principale del periodo",

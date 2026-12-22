@@ -63,10 +63,13 @@ import { formatDate, lastNKeysFrom } from '@/utils/date';
 import { firstName } from '@/utils/name';
 import { buttonClasses } from '@/components/ui/Button';
 import { AiSetupCard } from '@/features/aiSetup/AiSetupCard';
+import { StartCard } from '@/components/dashboard/StartCard';
 import { TodayWeatherCard } from '@/components/diary/TodayWeatherCard';
 import { OverloadNotice } from '@/components/diary/OverloadNotice';
 
 type WeekTab = 'tasks' | 'reviews';
+
+const NEW_ACCOUNT_MS = 14 * 24 * 60 * 60 * 1000;
 
 const MEAL_ICONS: Record<NonNullable<Meal['kind']>, LucideIcon> = {
   breakfast: Coffee,
@@ -166,8 +169,8 @@ function TodayProgressRow({
         {icon}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="truncate text-sm text-muted">{title}</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <p className="text-sm text-muted">{title}</p>
           <p className="shrink-0 text-sm font-semibold tabular-nums text-ink">{valueText}</p>
         </div>
         <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
@@ -242,6 +245,7 @@ export function DashboardPage() {
     dashboardQuery.isLoading ||
     activityQuery.isLoading ||
     (showTasks && tasksQuery.isLoading) ||
+    (showHabits && rhythmQuery.isLoading) ||
     (showFinance && financeQuery.isLoading) ||
     (showNutrition && nutritionQuery.isLoading);
 
@@ -285,11 +289,20 @@ export function DashboardPage() {
   const currencyBuckets = summarizeByCurrency(financeQuery.data?.operations ?? []);
 
   const rhythmHabits = rhythmQuery.data?.habits ?? [];
-  // Nothing planned yet: AI setup is the first thing to see.
+  // Nothing planned yet: the start card is the first thing to see.
   const freshAccount =
     (showTasks || showHabits) &&
     (!showTasks || (tasksQuery.data !== undefined && tasksQuery.data.tasks.length === 0)) &&
     (!showHabits || (rhythmQuery.data !== undefined && rhythmHabits.length === 0));
+  // While the account is new, a block joins the dashboard only once it has something to show.
+  const isNewAccount = Date.parse(today) - Date.parse(user?.createdAt ?? '') < NEW_ACCOUNT_MS;
+  const hasReviewData = !isNewAccount || stats.activeMaterials > 0 || reviewsPlanned > 0;
+  const hasHabitData = !isNewAccount || rhythmHabits.length > 0;
+  const hasFinanceData = !isNewAccount || (financeQuery.data?.operations ?? []).length > 0;
+  const hasNutritionData = !isNewAccount || (nutrition?.meals ?? []).length > 0 || todayWater > 0;
+  // Nothing recorded anywhere: only the start card.
+  const isStarting =
+    freshAccount && !hasReviewData && !hasHabitData && !hasFinanceData && !hasNutritionData;
   const rhythmToday = rhythmQuery.data?.today ?? today;
   const rhythmDone = rhythmHabits.filter((habit) => habit.checks.includes(rhythmToday)).length;
   const rhythmTotal = rhythmHabits.length;
@@ -370,7 +383,7 @@ export function DashboardPage() {
               </h1>
               <PlanChip user={user} />
             </div>
-            {showTasks ? (
+            {showTasks && !freshAccount ? (
               <p className="mt-1 text-sm text-muted">
                 {todayTotal === 0
                   ? t('dashboard.dayLineEmpty')
@@ -384,7 +397,7 @@ export function DashboardPage() {
             ) : null}
           </div>
           {/* Quick shortcuts from tablet width up (they were desktop-only). */}
-          <div className="hidden flex-wrap items-center gap-2 sm:flex">
+          <div className={isStarting ? 'hidden' : 'hidden flex-wrap items-center gap-2 sm:flex'}>
             {(
               [
                 showTasks ? { to: '/tasks', label: t('dashboard.quick.task'), Icon: CalendarCheck } : null,
@@ -411,13 +424,14 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <AiSetupCard hero={freshAccount} />
+      {freshAccount ? <StartCard today={today} withSections={isStarting} /> : null}
 
       {/* Desktop: today's tasks and the week on the left, the rest in a side column.
           Phones: one column in the order below (the column wrappers drop out). */}
+      {isStarting ? null : (
       <div className="grid min-w-0 gap-4 sm:gap-5 lg:grid-cols-12 lg:items-start">
         <div className="contents lg:col-span-8 lg:block lg:space-y-5">
-          <div className="min-w-0 max-lg:order-3">
+          <div className="min-w-0 empty:hidden max-lg:order-3">
         {showTasks ? (
         <article className="min-w-0 overflow-hidden dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5">
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
@@ -558,8 +572,8 @@ export function DashboardPage() {
         </article>
         ) : null}
           </div>
-          <div className="min-w-0 max-lg:order-4">
-        {(showTasks || showReview) && (
+          <div className="min-w-0 empty:hidden max-lg:order-4">
+        {(showTasks || showReview) && (!isNewAccount || weekPlanned > 0 || hasReviewData) && (
         <article className="min-w-0 overflow-hidden dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5">
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
             <h2 className="min-w-0 dash-title"><Gauge className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
@@ -661,8 +675,8 @@ export function DashboardPage() {
         </article>
         )}
           </div>
-          <div className="min-w-0 max-lg:order-5">
-        {showReview ? (
+          <div className="min-w-0 empty:hidden max-lg:order-5">
+        {showReview && hasReviewData ? (
         <article className="dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <h2 className="dash-title"><BookOpen className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
@@ -724,15 +738,15 @@ export function DashboardPage() {
         </div>
         <div className="contents lg:col-span-4 lg:block lg:space-y-5">
           {showDiary ? (
-            <div className="min-w-0 max-lg:order-2">
+            <div className="min-w-0 empty:hidden max-lg:order-2">
               <div className="space-y-4">
                 <OverloadNotice compact hint />
                 <TodayWeatherCard today={today} timeZone={timeZone} />
               </div>
             </div>
           ) : null}
-          <div className="min-w-0 max-lg:order-1">
-      {(showTasks || showReview || showHabits) && (
+          <div className="min-w-0 empty:hidden max-lg:order-1">
+      {(showTasks || (showReview && hasReviewData) || (showHabits && hasHabitData)) && (
       <section
         className={`dash-card rounded-3xl bg-panel px-4 py-4 shadow-sm ring-1 ring-line sm:px-5 ${
           showNutrition ? 'min-[1400px]:col-span-5' : 'min-[1400px]:col-span-12'
@@ -748,7 +762,7 @@ export function DashboardPage() {
             to="/tasks"
           />
           ) : null}
-          {showReview ? (
+          {showReview && hasReviewData ? (
           <TodayProgressRow
             icon={<GraduationCap className="h-5 w-5" aria-hidden />}
             title={t('dashboard.cards.reviews')}
@@ -760,7 +774,7 @@ export function DashboardPage() {
             to="/review"
           />
           ) : null}
-          {showHabits ? (
+          {showHabits && hasHabitData ? (
           <TodayProgressRow
             icon={<Repeat className="h-5 w-5" aria-hidden />}
             title={t('dashboard.cards.rhythmToday')}
@@ -777,8 +791,8 @@ export function DashboardPage() {
       </section>
       )}
           </div>
-          <div className="min-w-0 max-lg:order-2">
-      {showNutrition ? (
+          <div className="min-w-0 empty:hidden max-lg:order-2">
+      {showNutrition && hasNutritionData ? (
       <section
         className={`dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5 ${
           showTasks || showReview || showHabits ? 'min-[1400px]:col-span-7' : 'min-[1400px]:col-span-12'
@@ -863,8 +877,8 @@ export function DashboardPage() {
       </section>
       ) : null}
           </div>
-          <div className="min-w-0 max-lg:order-6">
-        {showFinance ? (
+          <div className="min-w-0 empty:hidden max-lg:order-6">
+        {showFinance && hasFinanceData ? (
         <article className="dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <h2 className="dash-title"><Wallet className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
@@ -917,6 +931,9 @@ export function DashboardPage() {
           </div>
         </div>
       </div>
+      )}
+      {/* The side menu (AI setup, the tour) is hidden on narrow screens. */}
+      {freshAccount ? null : <AiSetupCard className="min-[1200px]:hidden" />}
     </div>
   );
 }

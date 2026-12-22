@@ -76,8 +76,6 @@ type AiSetupDialogProps = {
   open: boolean;
   focus?: AiSetupModule;
   initialPeriod?: AiSetupPeriod;
-  /** Right after sign-up: full screen, as step 2 of the onboarding quiz. */
-  welcome?: boolean;
   onClose: () => void;
   /** Called after Approve saved the plan. */
   onSaved: (result: AiSetupApplyResult, modules: AiSetupModule[]) => void;
@@ -116,7 +114,7 @@ function defaultModules(
   return focus && !picked.includes(focus) ? [...picked, focus] : picked;
 }
 
-export function AiSetupDialog({ open, focus, initialPeriod, welcome = false, onClose, onSaved }: AiSetupDialogProps) {
+export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: AiSetupDialogProps) {
   const { t, i18n } = useTranslation();
   const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
   const { user } = useAuth();
@@ -310,42 +308,31 @@ export function AiSetupDialog({ open, focus, initialPeriod, welcome = false, onC
         from: formatDayMonth(draft.from, language),
         to: formatDayMonth(draft.to, language),
       })}`
-    : welcome
-      ? t('aiSetup.welcome.title')
-      : period === 'week'
-        ? t('aiSetup.titleWeek')
-        : t('aiSetup.titleMonth');
+    : period === 'week'
+      ? t('aiSetup.titleWeek')
+      : t('aiSetup.titleMonth');
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-[90] flex justify-center overscroll-none ${
-        welcome
-          ? 'bg-surface md:items-center md:bg-ink/55 md:p-6 md:backdrop-blur-sm'
-          : 'items-end bg-ink/40 p-4 sm:items-center'
-      }`}
+      className="fixed inset-0 z-[90] flex items-end justify-center overscroll-none bg-ink/40 p-4 sm:items-center"
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="ai-setup-title"
-        className={`flex w-full flex-col overflow-hidden bg-panel ${
-          welcome
-            ? 'h-dvh md:h-auto md:max-h-[94dvh] md:max-w-4xl md:rounded-[2rem] md:border md:border-line md:shadow-[0_28px_80px_rgba(0,0,0,0.28)]'
-            : 'max-h-[92vh] max-w-3xl rounded-3xl shadow-lg ring-1 ring-line'
-        }`}
+        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-panel shadow-lg ring-1 ring-line"
       >
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line/60 px-5 pt-5 pb-4 sm:px-6">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-2.5 py-1 text-xs font-semibold text-brand-500">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
               {t('aiSetup.badge')}
-              {welcome ? <span className="font-normal opacity-80">· {t('aiSetup.welcome.step')}</span> : null}
             </p>
             <h2 id="ai-setup-title" className="mt-2 text-xl font-semibold text-ink">
               {title}
             </h2>
             <p className="mt-1 text-sm text-muted">
-              {draft ? t('aiSetup.review.hint') : welcome ? t('aiSetup.welcome.hint') : t('aiSetup.hint')}
+              {draft ? t('aiSetup.review.hint') : t('aiSetup.hint')}
             </p>
           </div>
           <button
@@ -579,7 +566,7 @@ export function AiSetupDialog({ open, focus, initialPeriod, welcome = false, onC
                 {t('aiSetup.counter', { count: pickedTextLength, max: TEXT_MAX })}
               </span>
               <Button type="button" variant="secondary" onClick={onClose} disabled={busy}>
-                {welcome ? t('aiSetup.welcome.skip') : t('common.cancel')}
+                {t('common.cancel')}
               </Button>
               <Button type="button" isLoading={building} disabled={!canBuild} onClick={() => void onBuild()}>
                 <Sparkles className="h-4 w-4" aria-hidden />

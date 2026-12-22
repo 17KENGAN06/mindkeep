@@ -129,7 +129,7 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
           type="button"
           data-tour-id="ai-setup"
           onClick={() => openAiSetup()}
-          className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-brand-500/[0.09] px-3 text-left text-sm font-semibold text-brand-600 ring-1 ring-brand-500/25 transition hover:bg-brand-500/[0.15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:text-brand-300"
+          className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-brand-500/[0.09] px-3 text-left text-sm font-semibold text-brand-500 ring-1 ring-brand-500/25 transition hover:bg-brand-500/[0.15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
         >
           <Sparkles className="h-[18px] w-[18px] shrink-0" aria-hidden />
           <span className="min-w-0 truncate">{t('aiSetup.menu')}</span>

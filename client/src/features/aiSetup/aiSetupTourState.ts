@@ -1,7 +1,10 @@
 import type { AppModule } from '@/config/appModules';
 import type { AiSetupApplyResult } from '@/types/aiSetup';
 
-const TOURED_KEY = 'mindkeep.aiSetup.toured';
+/** Sections whose first-visit hints this account has seen in this browser. */
+const HINTS_KEY = 'mindkeep.hints.seen.';
+/** Only accounts created since the hints exist: earlier ones got the full tour at sign-up. */
+const HINTS_SINCE = Date.parse('2026-12-22T00:00:00Z');
 
 /** One stop of the tour: a page and the element on it the hint points at. */
 export type AiSetupTourSpot = {
@@ -90,20 +93,37 @@ const CLOSING_SPOT: AiSetupTourSpot = {
   targets: [tour('ai-setup'), tour('tasks-ai'), tour('ai-setup-card')],
 };
 
+/** First-visit hints: at most three per section, only things that are on an empty page too. */
+const HINT_SPOTS: Record<AppModule, string[]> = {
+  tasks: ['board', 'views', 'ai'],
+  habits: ['add'],
+  nutrition: ['goals', 'add', 'water'],
+  notes: ['weather', 'writing', 'stats'],
+  review: ['add', 'tabs'],
+  finance: ['add', 'budgets'],
+};
+
 export type AiSetupTourState = {
   /** Sections explained in this tour, in menu order. */
   steps: AppModule[];
-  /** Index into tourSpots(steps). */
+  /** Index into tourSpots(tour). */
   index: number;
   /** What Approve saved (null when the tour was started from the menu). */
   created: AiSetupApplyResult['created'] | null;
-  /** "welcome": a brand-new account; AI setup opens when the tour ends or is closed. */
-  then?: 'welcome';
+  /** Short hints of one section, shown on its first visit (texts: `aiSetup.tour.hints`). */
+  hints?: boolean;
 };
 
-export function tourSpots(modules: AppModule[]): AiSetupTourSpot[] {
+export function tourSpots({ steps, hints }: Pick<AiSetupTourState, 'steps' | 'hints'>): AiSetupTourSpot[] {
+  if (hints) {
+    return steps.flatMap((module) =>
+      SECTION_SPOTS[module]
+        .filter((spot) => HINT_SPOTS[module].includes(spot.key))
+        .map((spot) => ({ ...spot, module, path: MODULE_PATH[module] })),
+    );
+  }
   return [
-    ...modules.flatMap((module) => [
+    ...steps.flatMap((module) => [
       { module, key: 'intro', path: MODULE_PATH[module], targets: [tour(MENU_ID[module])] },
       ...SECTION_SPOTS[module].map((spot) => ({ ...spot, module, path: spot.path ?? MODULE_PATH[module] })),
     ]),
@@ -115,39 +135,52 @@ function inMenuOrder(modules: AppModule[]): AppModule[] {
   return TOUR_MODULES.filter((module) => modules.includes(module));
 }
 
-function touredModules(): AppModule[] {
+function hintsSeen(userId: string): AppModule[] | null {
   try {
-    const raw = JSON.parse(window.localStorage.getItem(TOURED_KEY) ?? '[]') as unknown;
+    const raw = JSON.parse(window.localStorage.getItem(HINTS_KEY + userId) ?? '[]') as unknown;
     return Array.isArray(raw) ? (raw.filter((item) => typeof item === 'string') as AppModule[]) : [];
   } catch {
-    return [];
+    return null;
   }
 }
 
-export function markToured(modules: AppModule[]) {
+export function markHintsSeen(userId: string, modules: AppModule[]) {
   try {
-    const all = [...new Set([...touredModules(), ...modules])];
-    window.localStorage.setItem(TOURED_KEY, JSON.stringify(all));
+    const all = [...new Set([...(hintsSeen(userId) ?? []), ...modules])];
+    window.localStorage.setItem(HINTS_KEY + userId, JSON.stringify(all));
   } catch {
-    // Private mode: the tour may show again, nothing else breaks.
+    // Storage blocked: hintsSeen returns null there, so the hints never start.
   }
+}
+
+/** The section whose hints are due on this page: a new account opening it for the first time. */
+export function hintsDue(
+  user: { id: string; createdAt: string } | null,
+  pathname: string,
+  enabledModules: AppModule[],
+): AppModule | null {
+  if (!user || !(Date.parse(user.createdAt) >= HINTS_SINCE)) return null;
+  const module = enabledModules.find((item) => MODULE_PATH[item] === pathname);
+  if (!module) return null;
+  const seen = hintsSeen(user.id);
+  return seen && !seen.includes(module) ? module : null;
+}
+
+export function hintTour(module: AppModule): AiSetupTourState {
+  return { steps: [module], index: 0, created: null, hints: true };
+}
+
+/** Hints belong to one page: leaving it closes them. */
+export function hintsLeft(tour: AiSetupTourState | null, pathname: string): boolean {
+  return Boolean(tour?.hints && MODULE_PATH[tour.steps[0]!] !== pathname);
 }
 
 /**
- * The tour after Approve: every section switched on for the account that was not explained yet,
- * whether or not the plan put data there. Already explained sections are skipped; if all were,
- * only the summary and the closing stop remain.
+ * After Approve: one card with what was saved and where to find AI setup again. The sections
+ * explain themselves on the first visit.
  */
-export function tourAfterSetup(
-  result: AiSetupApplyResult,
-  enabledModules: AppModule[],
-): AiSetupTourState {
-  const seen = touredModules();
-  return {
-    steps: inMenuOrder(enabledModules.filter((module) => !seen.includes(module))),
-    index: 0,
-    created: result.created,
-  };
+export function tourAfterSetup(result: AiSetupApplyResult): AiSetupTourState {
+  return { steps: [], index: 0, created: result.created };
 }
 
 /** The full tour of every switched-on section (from the menu or settings). */

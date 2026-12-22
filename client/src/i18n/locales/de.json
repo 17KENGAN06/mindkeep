@@ -1322,7 +1322,19 @@
     "recentTitle": "Letzte Materialien",
     "viewAllMaterials": "Alle Materialien",
     "planPro": "Pro",
-    "planFree": "Free-Plan"
+    "planFree": "Free-Plan",
+    "start": {
+      "title": "Womit fangen wir an?",
+      "hint": "Wähle einen Schritt. Der Rest erscheint von selbst, sobald es etwas zu zeigen gibt.",
+      "aiTitle": "Plan mit KI erstellen",
+      "aiText": "Beantworte ein paar Fragen, und die KI schlägt einen Monatsplan vor. Gespeichert wird erst, wenn du zustimmst.",
+      "taskTitle": "Erste Aufgabe hinzufügen",
+      "taskText": "Schreib eine Sache für heute auf, egal wie klein.",
+      "taskPlaceholder": "Zum Beispiel 30 Minuten spazieren",
+      "habitTitle": "Erste Gewohnheit hinzufügen",
+      "habitText": "Fang mit einer an: lesen, spazieren oder früher schlafen gehen.",
+      "sections": "Oder schau dir deine Bereiche an"
+    }
   },
   "categories": {
     "title": "Kategorien",
@@ -2143,7 +2155,7 @@
     "short": {
       "tasks": "Plan für Tag, Woche und Monat",
       "review": "Wiederholen an Tag 3, 7 und 30",
-      "notes": "Ideen, Entwürfe, Listen",
+      "notes": "Befinden, Tageseintrag und Notizen",
       "habits": "Jeden Tag abhaken",
       "finance": "Einnahmen und Ausgaben in jeder Währung",
       "nutrition": "Kalorien, Wasser, Schritte und Gewicht"
@@ -2158,7 +2170,7 @@
         "text": "Du speicherst, was du nicht vergessen willst: Notiz, Link, eigene Worte. Der Schreibtisch setzt Rückkehren auf den 3., 7. und 30. Tag — solange das Wissen noch da ist. Materialien lassen sich nach Themen ordnen, es gibt einen Wiederholungskalender und die Liste „heute wiederholen“. Verpasste Tage bleiben sichtbar."
       },
       "notes": {
-        "title": "Notizen",
+        "title": "Tagebuch",
         "text": "Normale Aufzeichnungen neben der Arbeit: Idee, Entwurf, Liste. Das ist keine Lernkarte und keine Aufgabe — nur ein Ort, um schnell etwas festzuhalten und später wiederzufinden."
       },
       "habits": {
@@ -2979,15 +2991,7 @@
     "card": {
       "title": "Richte deine Woche mit KI ein",
       "text": "Beschreib, was du willst, und die KI macht daraus Gewohnheiten, Aufgaben, Ernährungsziele und Notizen.",
-      "heroTitle": "Richte deinen Monat in 2 Minuten mit KI ein",
-      "heroText": "Sag, was du willst: Die KI entwirft Aufgaben, Gewohnheiten, Ernährungsziele und Notizen. Gespeichert wird erst, wenn du zustimmst.",
-      "steps": {
-        "describe": "Ein paar Fragen beantworten",
-        "check": "Plan prüfen",
-        "tour": "Kurze Tour machen"
-      },
-      "month": "Meinen Monat planen",
-      "week": "Nur diese Woche"
+      "month": "Meinen Monat planen"
     },
     "tour": {
       "saved": "Gespeichert:",
@@ -3174,16 +3178,39 @@
         "notes": "Tagebuch",
         "review": "Wiederholungen",
         "finance": "Finanzen"
+      },
+      "hintBadge": "{{section}} · Tipp {{step}} von {{steps}}",
+      "hints": {
+        "tasks": {
+          "board": "Jede Spalte ist ein Tag. Füge am passenden Tag eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist.",
+          "views": "Hier wechselst du die Ansicht: Tag, Woche oder Monat.",
+          "ai": "Schreib in deinen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage."
+        },
+        "habits": {
+          "add": "Gib eine Gewohnheit ein, etwa „20 Minuten lesen“, und drück Enter. Danach markierst du die Tage mit einem Klick."
+        },
+        "nutrition": {
+          "goals": "Lege Kalorien, Wasser und Schritte fest. Kennst du deinen Bedarf nicht, berechnet ihn der Rechner.",
+          "add": "Trag ein, was du gegessen hast, und die Kalorien. Die Tagessumme ergibt sich von selbst.",
+          "water": "Ein Glas Wasser getrunken? Klick es an."
+        },
+        "notes": {
+          "weather": "Markiere, wie der Tag in dir aussieht. Ein Klick genügt.",
+          "writing": "Schreib ein paar Zeilen über deinen Tag. Der Text wird automatisch gespeichert.",
+          "stats": "Hier siehst du mit der Zeit, wie sich deine Energie und Belastung verändern."
+        },
+        "review": {
+          "add": "Füge etwas Gelerntes hinzu. MindKeep erinnert dich nach 3, 7 und 30 Tagen ans Wiederholen.",
+          "tabs": "„Heute“ zeigt, was jetzt dran ist. In den anderen Tabs findest du den Kalender und alle Materialien."
+        },
+        "finance": {
+          "add": "Trag eine Ausgabe oder Einnahme ein: Betrag, Kategorie und Datum.",
+          "budgets": "Hier steht die Summe je Währung. Du kannst ein Monatslimit setzen."
+        }
       }
     },
     "menu": "KI-Einrichtung",
     "moreText": "Sonst noch etwas? In deinen Worten (optional)",
-    "welcome": {
-      "step": "Schritt 2 von 2",
-      "title": "Lass uns deinen Monat einrichten",
-      "hint": "Beantworte ein paar Fragen zu den gewählten Bereichen. Die KI erstellt einen Plan, du prüfst ihn, und eine kurze Tour zeigt, wo alles ist.",
-      "skip": "Überspringen, ich mache es selbst"
-    },
     "questions": {
       "tasks": {
         "goal": "Hauptziel für diesen Zeitraum",

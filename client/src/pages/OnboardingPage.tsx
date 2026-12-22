@@ -1,5 +1,4 @@
 import { Check, CheckSquare, GraduationCap, NotebookPen, Repeat, Utensils, Wallet } from 'lucide-react';
-import { AI_SETUP_QUERY, AI_SETUP_WELCOME, setWelcomePending } from '@/features/aiSetup/aiSetupContext';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -48,14 +47,11 @@ export function OnboardingPage() {
     }
     setBusy(true);
     setError(null);
-    // Before saving: the guard may redirect to the dashboard before the navigate below runs.
-    setWelcomePending(true);
     try {
       await completeOnboarding(picked, picked.includes('nutrition') ? macros : undefined);
-      // New accounts get the tour of the picked sections, then AI setup (they can close both).
-      void navigate(`/dashboard?${AI_SETUP_QUERY}=${AI_SETUP_WELCOME}`, { replace: true });
+      // Straight to the dashboard: its start card offers the first step.
+      void navigate('/dashboard', { replace: true });
     } catch (caught) {
-      setWelcomePending(false);
       setError(mapAuthError(caught, t));
     } finally {
       setBusy(false);
@@ -82,7 +78,7 @@ export function OnboardingPage() {
         </div>
 
         <p className="mt-7 font-display text-xs tracking-[0.24em] text-brand-500 uppercase">
-          {t('onboarding.eyebrow')} · {t('onboarding.progress', { current: 1, total: 2 })}
+          {t('onboarding.eyebrow')}
         </p>
         <h1
           id="onboarding-title"

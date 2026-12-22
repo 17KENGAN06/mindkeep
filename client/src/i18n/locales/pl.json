@@ -1322,7 +1322,19 @@
     "recentTitle": "Ostatnie materiały",
     "viewAllMaterials": "Wszystkie materiały",
     "planPro": "Pro",
-    "planFree": "Plan Free"
+    "planFree": "Plan Free",
+    "start": {
+      "title": "Od czego zaczniemy?",
+      "hint": "Wybierz jeden krok. Reszta pojawi się sama, gdy będzie co pokazać.",
+      "aiTitle": "Ułóż plan z AI",
+      "aiText": "Odpowiedz na kilka pytań, a AI zaproponuje plan na miesiąc. Nic nie zostanie zapisane, dopóki nie zatwierdzisz.",
+      "taskTitle": "Dodaj pierwsze zadanie",
+      "taskText": "Wpisz jedną rzecz na dziś, nawet najmniejszą.",
+      "taskPlaceholder": "Na przykład spacer 30 minut",
+      "habitTitle": "Dodaj pierwszy nawyk",
+      "habitText": "Zacznij od jednego: czytanie, spacer albo wcześniejszy sen.",
+      "sections": "Albo zajrzyj do swoich sekcji"
+    }
   },
   "categories": {
     "title": "Kategorie",
@@ -2143,7 +2155,7 @@
     "short": {
       "tasks": "Plan na dzień, tydzień i miesiąc",
       "review": "Powtórki w 3., 7. i 30. dniu",
-      "notes": "Pomysły, szkice, listy",
+      "notes": "Samopoczucie, wpis dnia i notatki",
       "habits": "Odhaczane codziennie",
       "finance": "Przychody i wydatki w dowolnej walucie",
       "nutrition": "Kalorie, woda, kroki i waga"
@@ -2158,7 +2170,7 @@
         "text": "Zapisujesz to, czego nie chcesz zapomnieć: notatkę, link, własne słowa. Gabinet sam ustawia powroty na 3., 7. i 30. dzień — zanim wiedza zblednie. Materiały można poukładać w tematy, otworzyć kalendarz powtórek i listę „powtórz dzisiaj”. Pominięte dni też są widoczne."
       },
       "notes": {
-        "title": "Notatki",
+        "title": "Dziennik",
         "text": "Zwykłe zapiski obok pracy: pomysł, szkic, lista. To nie materiał do nauki i nie zadanie — po prostu miejsce, by szybko coś zapisać i potem znaleźć."
       },
       "habits": {
@@ -2979,15 +2991,7 @@
     "card": {
       "title": "Ustaw swój tydzień z AI",
       "text": "Opisz, czego chcesz, a AI zrobi z tego nawyki, zadania, cele żywieniowe i notatki.",
-      "heroTitle": "Ustaw miesiąc z AI w 2 minuty",
-      "heroText": "Powiedz, czego chcesz: AI przygotuje zadania, nawyki, cele żywieniowe i notatki. Nic nie zostanie zapisane, dopóki nie zatwierdzisz.",
-      "steps": {
-        "describe": "Odpowiedz na pytania",
-        "check": "Sprawdź plan",
-        "tour": "Krótka wycieczka"
-      },
-      "month": "Zaplanuj mój miesiąc",
-      "week": "Tylko ten tydzień"
+      "month": "Zaplanuj mój miesiąc"
     },
     "tour": {
       "saved": "Zapisano:",
@@ -3174,16 +3178,39 @@
         "notes": "Dziennik",
         "review": "Powtórki",
         "finance": "Finanse"
+      },
+      "hintBadge": "{{section}} · wskazówka {{step}} z {{steps}}",
+      "hints": {
+        "tasks": {
+          "board": "Każda kolumna to dzień. Dodaj zadanie w wybranym dniu i odhacz je, gdy będzie zrobione.",
+          "views": "Tutaj zmienisz widok: dzień, tydzień albo miesiąc.",
+          "ai": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni."
+        },
+        "habits": {
+          "add": "Wpisz nawyk, na przykład „Czytać 20 minut”, i naciśnij Enter. Potem zaznaczaj dni jednym kliknięciem."
+        },
+        "nutrition": {
+          "goals": "Ustaw kalorie, wodę i kroki. Jeśli nie znasz swojej normy, policzy ją kalkulator.",
+          "add": "Wpisz, co jesz, i kalorie. Suma dnia policzy się sama.",
+          "water": "Szklanka wody wypita? Kliknij ją."
+        },
+        "notes": {
+          "weather": "Zaznacz, jaki dziś dzień masz w środku. Wystarczy jedno kliknięcie.",
+          "writing": "Napisz parę linijek o swoim dniu. Tekst zapisuje się sam.",
+          "stats": "Z czasem zobaczysz tu, jak zmieniają się twoja energia i obciążenie."
+        },
+        "review": {
+          "add": "Dodaj coś, czego się uczysz. MindKeep przypomni o powtórce po 3, 7 i 30 dniach.",
+          "tabs": "„Dzisiaj” pokazuje, co powtórzyć teraz. W pozostałych kartach są kalendarz i wszystkie materiały."
+        },
+        "finance": {
+          "add": "Zapisz wydatek lub dochód: kwota, kategoria i data.",
+          "budgets": "Tu jest suma dla każdej waluty. Możesz ustawić limit na miesiąc."
+        }
       }
     },
     "menu": "Konfiguracja AI",
     "moreText": "Coś jeszcze? Własnymi słowami (opcjonalnie)",
-    "welcome": {
-      "step": "krok 2 z 2",
-      "title": "Ustawmy twój miesiąc",
-      "hint": "Odpowiedz na kilka pytań o wybrane sekcje. AI przygotuje plan, ty go sprawdzisz, a krótka wycieczka pokaże, gdzie co jest.",
-      "skip": "Pomiń, ustawię sam"
-    },
     "questions": {
       "tasks": {
         "goal": "Główny cel na ten okres",

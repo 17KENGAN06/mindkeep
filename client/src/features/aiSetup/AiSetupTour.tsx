@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { markToured, tourSpots, type AiSetupTourState } from '@/features/aiSetup/aiSetupTourState';
+import { tourSpots, type AiSetupTourState } from '@/features/aiSetup/aiSetupTourState';
 import type { AppModule } from '@/config/appModules';
 
 const MODULE_ICONS: Record<AppModule, LucideIcon> = {
@@ -125,7 +125,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const spots = tourSpots(tour.steps);
+  const spots = tourSpots(tour);
   const index = Math.min(tour.index, spots.length - 1);
   const spot = spots[index]!;
   const last = index >= spots.length - 1;
@@ -206,10 +206,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
     return () => observer.disconnect();
   }, []);
 
-  const finish = () => {
-    markToured(tour.steps);
-    onChange(null);
-  };
+  const finish = () => onChange(null);
   const go = (next: number) => onChange({ ...tour, index: Math.max(0, Math.min(spots.length - 1, next)) });
 
   // Keyboard: Escape closes, arrows move between stops.
@@ -241,6 +238,8 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
   const place = placeCard(hole, cardHeight);
   const Icon = spot.module ? MODULE_ICONS[spot.module] : Sparkles;
   const textKey = spot.module ? `aiSetup.tour.spots.${spot.module}.${spot.key}` : 'aiSetup.tour.spots.again';
+  // Hints share the tour's titles but have shorter texts.
+  const text = tour.hints ? t(`aiSetup.tour.hints.${spot.module}.${spot.key}`) : t(`${textKey}.text`);
   const moduleLabel = (module: AppModule) => t(`aiSetup.tour.sections.${module}`);
 
   const { created } = tour;
@@ -289,7 +288,9 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
           <p className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-brand-500">
             <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden />
             <span className="truncate">
-              {spot.module
+              {tour.hints && spot.module
+                ? t('aiSetup.tour.hintBadge', { section: moduleLabel(spot.module), step: index + 1, steps: spots.length })
+                : spot.module
                 ? t('aiSetup.tour.sectionBadge', {
                     section: moduleLabel(spot.module),
                     current: sectionIndex + 1,
@@ -321,7 +322,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
           {t(`${textKey}.title`)}
         </h2>
         <p id="ai-tour-text" className="mt-1.5 text-sm leading-relaxed text-muted">
-          {t(`${textKey}.text`)}
+          {text}
         </p>
         {gaveUp && !hole && spot.key !== 'intro' && spot.module ? (
           <p className="mt-2 rounded-lg bg-brand-500/[0.07] px-2.5 py-1.5 text-xs text-muted">
@@ -343,7 +344,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
           <div className="flex flex-wrap items-center gap-1" aria-hidden>
-            {tour.steps.map((module, position) => {
+            {(tour.hints ? [] : tour.steps).map((module, position) => {
               const ModuleIcon = MODULE_ICONS[module];
               return (
                 <span
@@ -366,7 +367,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
               <Button type="button" variant="ghost" size="sm" className="!w-auto whitespace-nowrap" onClick={() => go(index - 1)}>
                 {t('aiSetup.tour.back')}
               </Button>
-            ) : (
+            ) : last ? null : (
               <Button type="button" variant="ghost" size="sm" className="!w-auto whitespace-nowrap" onClick={finish}>
                 {t('aiSetup.tour.skip')}
               </Button>
