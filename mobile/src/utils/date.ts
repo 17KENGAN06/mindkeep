@@ -208,10 +208,12 @@ export function formatMonthShort(year: number, month: number, language: AppLangu
 }
 
 export function formatMonthTitle(year: number, month: number, language: AppLanguage = 'en'): string {
-  return new Intl.DateTimeFormat(intlLocales[language], {
+  // Always used as a title: only the first letter is raised, so Russian "г." stays small.
+  const title = new Intl.DateTimeFormat(intlLocales[language], {
     month: 'long',
     year: 'numeric',
   }).format(new Date(year, month - 1, 1));
+  return title.charAt(0).toUpperCase() + title.slice(1);
 }
 
 export function weekdayLabels(language: AppLanguage = 'en'): string[] {

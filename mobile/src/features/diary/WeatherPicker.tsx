@@ -96,7 +96,7 @@ export function WeatherPicker({ value, date, onChange, compact = false }: Weathe
                 style={[styles.optionLabel, { color: active ? colors.ink : colors.muted }]}
                 numberOfLines={1}
                 adjustsFontSizeToFit
-                minimumFontScale={0.75}
+                minimumFontScale={0.7}
               >
                 {t(`diary.weather.${label}`)}
               </Text>
@@ -110,7 +110,7 @@ export function WeatherPicker({ value, date, onChange, compact = false }: Weathe
 
 const styles = StyleSheet.create({
   orb: { alignItems: 'center', justifyContent: 'center' },
-  row: { flexDirection: 'row', gap: 6 },
+  row: { flexDirection: 'row', gap: 5 },
   option: {
     alignItems: 'center',
     borderRadius: 16,
@@ -119,10 +119,10 @@ const styles = StyleSheet.create({
     gap: 6,
     justifyContent: 'center',
     minHeight: 68,
-    paddingHorizontal: 3,
+    paddingHorizontal: 1,
     paddingVertical: 10,
   },
   optionCompact: { minHeight: 48, paddingVertical: 8 },
-  optionLabel: { fontFamily: fonts.medium, fontSize: 11.5, maxWidth: '100%' },
+  optionLabel: { fontFamily: fonts.medium, fontSize: 10.5, maxWidth: '100%' },
   pressed: { transform: [{ scale: 0.95 }] },
 });

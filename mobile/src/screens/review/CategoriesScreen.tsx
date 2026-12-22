@@ -203,7 +203,6 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     borderWidth: 1,
     flexDirection: 'row',
-    gap: 12,
     paddingLeft: 14,
     paddingRight: 6,
     paddingVertical: 12,
@@ -211,7 +210,7 @@ const styles = StyleSheet.create({
   letter: { alignItems: 'center', borderRadius: 16, height: 44, justifyContent: 'center', width: 44 },
   letterText: { fontFamily: fonts.semibold, fontSize: 17 },
   icon: { alignItems: 'center', height: 44, justifyContent: 'center', width: 40 },
-  cardText: { flex: 1, gap: 2 },
+  cardText: { flex: 1, gap: 2, marginLeft: 12, marginRight: 4 },
   cardTitle: { fontSize: 16, fontFamily: fonts.bold },
   meta: { fontFamily: fonts.regular, fontSize: 13 },
 });

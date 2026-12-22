@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
   lead: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20 },
   monthRow: { alignItems: 'center', flexDirection: 'row', gap: 10, justifyContent: 'space-between' },
   monthBtn: { borderRadius: 12, borderWidth: 1, padding: 8 },
-  monthTitle: { flex: 1, fontSize: 16, fontFamily: fonts.bold, textAlign: 'center', textTransform: 'capitalize' },
+  monthTitle: { flex: 1, fontSize: 16, fontFamily: fonts.bold, textAlign: 'center' },
   input: { borderRadius: 14, borderWidth: 1, fontFamily: fonts.regular, fontSize: 16, paddingHorizontal: 12, paddingVertical: 12 },
   error: { fontFamily: fonts.regular, fontSize: 13 },
   muted: { fontFamily: fonts.regular, fontSize: 13 },

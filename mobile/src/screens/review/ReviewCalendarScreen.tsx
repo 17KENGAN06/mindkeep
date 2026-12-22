@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 16,
   },
-  cardHead: { flexDirection: 'row', gap: 8, justifyContent: 'space-between' },
+  cardHead: { alignItems: 'flex-start', flexDirection: 'row', gap: 8, justifyContent: 'space-between' },
   cardText: { flex: 1 },
   cardTitle: { fontSize: 16, fontFamily: fonts.bold },
   meta: { fontFamily: fonts.regular, fontSize: 13, marginTop: 4 },

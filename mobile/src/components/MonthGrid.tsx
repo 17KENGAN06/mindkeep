@@ -69,11 +69,13 @@ export function MonthGrid({
   };
   const summaryByDate = new Map(days.map((day) => [day.date, day]));
   const showImportantLegend = days.some((day) => (day.important ?? 0) > 0);
-  const statusColor: Record<Exclude<DayStatus, 'none'>, string> = {
-    overdue: `${colors.ink}73`,
-    pending: colors.warn,
-    completed: colors.brand,
+  // As on the site: overdue is a neutral ring, waiting a green ring, done a solid green dot.
+  const statusDot: Record<Exclude<DayStatus, 'none'>, DotLook> = {
+    overdue: { borderColor: `${colors.ink}99` },
+    pending: { borderColor: colors.brand },
+    completed: { backgroundColor: colors.brand, borderColor: colors.brand },
   };
+  const importantDot: DotLook = { backgroundColor: colors.warn, borderColor: colors.warn };
 
   const prev = () => {
     if (weekOnly) {
@@ -160,10 +162,10 @@ export function MonthGrid({
               {status !== 'none' || (summary?.important ?? 0) > 0 ? (
                 <View style={styles.dots}>
                   {status !== 'none' ? (
-                    <View style={[styles.dot, { backgroundColor: statusColor[status] }]} />
+                    <View style={[styles.dot, statusDot[status]]} />
                   ) : null}
                   {(summary?.important ?? 0) > 0 ? (
-                    <View style={[styles.dot, { backgroundColor: colors.warn }]} />
+                    <View style={[styles.dot, importantDot]} />
                   ) : null}
                 </View>
               ) : (
@@ -176,11 +178,11 @@ export function MonthGrid({
 
       {weekOnly ? null : (
       <View style={styles.legend}>
-        <LegendDot color={`${colors.ink}73`} label={t('calendar.legend.overdue')} />
-        <LegendDot color={colors.warn} label={t('calendar.legend.pending')} />
-        <LegendDot color={colors.brand} label={t('calendar.legend.completed')} />
+        <LegendDot look={statusDot.overdue} label={t('calendar.legend.overdue')} />
+        <LegendDot look={statusDot.pending} label={t('calendar.legend.pending')} />
+        <LegendDot look={statusDot.completed} label={t('calendar.legend.completed')} />
         {showImportantLegend ? (
-          <LegendDot color={colors.warn} label={t('calendar.legend.important')} />
+          <LegendDot look={importantDot} label={t('calendar.legend.important')} />
         ) : null}
       </View>
       )}
@@ -188,11 +190,13 @@ export function MonthGrid({
   );
 }
 
-function LegendDot({ color, label }: { color: string; label: string }) {
+type DotLook = { backgroundColor?: string; borderColor: string };
+
+function LegendDot({ look, label }: { look: DotLook; label: string }) {
   const { colors } = useTheme();
   return (
     <View style={styles.legendItem}>
-      <View style={[styles.legendDot, { backgroundColor: color }]} />
+      <View style={[styles.legendDot, look]} />
       <Text style={[styles.legendText, { color: colors.muted }]}>{label}</Text>
     </View>
   );
@@ -207,7 +211,7 @@ const styles = StyleSheet.create({
   nav: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
   navBtn: { height: 40, justifyContent: 'center', width: 40 },
   navText: { fontFamily: fonts.regular, fontSize: 28, textAlign: 'center' },
-  title: { fontSize: 16, fontFamily: fonts.bold, textTransform: 'capitalize' },
+  title: { fontSize: 16, fontFamily: fonts.bold },
   titleButton: { alignItems: 'center', flexDirection: 'row', gap: 6, minHeight: 40 },
   weekRow: { flexDirection: 'row' },
   weekday: { flex: 1, fontSize: 11, fontFamily: fonts.semibold, textAlign: 'center' },
@@ -220,11 +224,11 @@ const styles = StyleSheet.create({
   },
   cellOutside: { opacity: 0.4 },
   day: { fontSize: 14, fontFamily: fonts.semibold },
-  dots: { flexDirection: 'row', gap: 3, height: 6, marginTop: 4 },
-  dot: { borderRadius: 3, height: 6, width: 6 },
+  dots: { flexDirection: 'row', gap: 3, height: 7, marginTop: 3 },
+  dot: { borderRadius: 3.5, borderWidth: 1.5, height: 7, width: 7 },
   dotSpacer: { height: 10 },
   legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 8, paddingHorizontal: 4 },
   legendItem: { alignItems: 'center', flexDirection: 'row', gap: 6 },
-  legendDot: { borderRadius: 4, height: 8, width: 8 },
+  legendDot: { borderRadius: 4.5, borderWidth: 1.5, height: 9, width: 9 },
   legendText: { fontFamily: fonts.regular, fontSize: 12 },
 });
