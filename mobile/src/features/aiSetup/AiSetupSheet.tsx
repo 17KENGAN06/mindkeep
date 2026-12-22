@@ -183,10 +183,8 @@ function AiSetupContent({ visible, focus, initialPeriod, onClose, onSaved }: AiS
     .map((part) => part.replace(/[.!?]?$/, '.'))
     .join(' ');
   // The quick way lets the AI use every section; switched-off ones are offered in the review.
-  // Without Habits, routines come back as tasks instead.
-  const sections = quick
-    ? ALL_SECTIONS.filter((module) => module !== 'habits' || userHasModule(user, module))
-    : modules;
+  // Repeated things come back as tasks; habits are only what the person asks to make a habit.
+  const sections = quick ? ALL_SECTIONS : modules;
   const pickedTextLength = quick
     ? wish.length
     : modules.reduce((sum, module) => sum + texts[module].trim().length, 0) + answersLength(answers, modules);

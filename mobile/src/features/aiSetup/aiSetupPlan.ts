@@ -73,6 +73,21 @@ export function habitToTask(habit: AiSetupHabit): AiSetupTask {
   };
 }
 
+/** Only a task that repeats can become a habit; one on calendar dates is finished and gone. */
+export function taskRepeats(task: AiSetupTask): boolean {
+  return task.dates.length === 0 && (task.everyDay || task.weekdays.length > 0);
+}
+
+/** The person decided to build a habit from a repeated task. */
+export function taskToHabit(task: AiSetupTask): AiSetupHabit {
+  return {
+    title: task.title.trim().slice(0, 70),
+    timesPerWeek: task.everyDay ? 7 : task.weekdays.length,
+    time: task.time,
+    minutes: task.minutes,
+  };
+}
+
 export function roundKg(value: number): number {
   return Math.round(value * 10) / 10;
 }

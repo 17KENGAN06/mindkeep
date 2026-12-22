@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { AppIcon, type AppIconName } from '../../components/AppIcon';
 import { ChoiceChip } from '../../components/ui';
 import { fonts } from '../../config/fonts';
+import { userHasModule } from '../../config/appModules';
+import { useAuth } from '../auth/useAuth';
 import { isReduceMotion } from '../a11y/reduceMotion';
 import { PlanAdviceList } from '../diary/PlanAdviceList';
 import { useTheme } from '../theme/useTheme';
@@ -17,6 +19,7 @@ import type {
   AiSetupTask,
 } from '../../types/aiSetup';
 import { weekdayLabels } from '../../utils/date';
+import { AI_SETUP_MAX_HABITS } from './aiSetupAnswers';
 import {
   daysOf,
   habitToTask,
@@ -26,6 +29,8 @@ import {
   roundKg,
   savedModules,
   taskOccurrences,
+  taskRepeats,
+  taskToHabit,
   type NutritionNumberKey,
 } from './aiSetupPlan';
 import { formatDayMonth } from './aiSetupDates';
@@ -83,6 +88,7 @@ function PlanRow({
   open,
   onToggle,
   onRemove,
+  action,
   children,
 }: {
   title: string;
@@ -92,6 +98,8 @@ function PlanRow({
   open: boolean;
   onToggle: () => void;
   onRemove: () => void;
+  /** A quiet link under the row, seen without opening it. */
+  action?: ReactNode;
   children: ReactNode;
 }) {
   const { t } = useTranslation();
@@ -132,6 +140,7 @@ function PlanRow({
           <AppIcon name="trash-outline" size={17} color={colors.muted} />
         </Pressable>
       </View>
+      {action ? <View style={styles.planAction}>{action}</View> : null}
       {open ? <View style={styles.planBody}>{children}</View> : null}
     </View>
   );
@@ -189,6 +198,7 @@ type AiSetupReviewProps = {
 export function AiSetupReview({ draft, language, onChange, enable, onEnableChange, wide }: AiSetupReviewProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const { user } = useAuth();
   const weekdayNames = weekdayLabels(language);
   const weekdayLabel = (day: number) => weekdayNames[day - 1] ?? String(day);
   const days = daysOf(draft.from, draft.to);
@@ -258,9 +268,20 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
       tasks: [...draft.tasks, habitToTask(draft.habits[index]!)],
     });
   };
-  const allHabitsAsTasks = () => {
+  const taskAsHabit = (index: number) => {
     showRow(null);
-    onChange({ ...draft, habits: [], tasks: [...draft.tasks, ...draft.habits.map(habitToTask)] });
+    // Asking for a habit is also asking for the Habits section.
+    const needsSection = !userHasModule(user, 'habits');
+    onChange({
+      ...draft,
+      habits: [...draft.habits, taskToHabit(draft.tasks[index]!)],
+      tasks: draft.tasks.filter((_, i) => i !== index),
+      modulesToEnable:
+        needsSection && !draft.modulesToEnable.includes('habits')
+          ? [...draft.modulesToEnable, 'habits']
+          : draft.modulesToEnable,
+    });
+    if (needsSection && !enable.includes('habits')) onEnableChange([...enable, 'habits']);
   };
   const removeHabit = (index: number) => {
     showRow(null);
@@ -284,19 +305,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
     <View style={styles.root}>
       {draft.habits.length > 0 ? (
         <Group icon="repeat-outline" title={t('aiSetup.sections.habits.label')} count={draft.habits.length}>
-          {draft.habitsSuggested ? (
-            <View style={[styles.banner, { backgroundColor: `${colors.brand}12`, borderColor: `${colors.brand}40` }]}>
-              <View style={styles.bannerRow}>
-                <AppIcon name="bulb-outline" size={18} color={colors.brand} />
-                <Text style={[styles.bannerText, { color: colors.ink }]}>{t('aiSetup.review.habitsSuggested')}</Text>
-              </View>
-              <View style={styles.bannerAction}>
-                <ChoiceChip label={t('aiSetup.review.allAsTasks')} selected={false} onPress={allHabitsAsTasks} />
-              </View>
-            </View>
-          ) : (
-            <Hint>{t('aiSetup.review.habitsHint')}</Hint>
-          )}
+          <Hint>{t('aiSetup.review.habitsHint')}</Hint>
           {draft.habits.map((habit, index) => (
             <PlanRow
               key={index}
@@ -369,6 +378,21 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                 open={openRow === `task-${index}`}
                 onToggle={() => toggleRow(`task-${index}`)}
                 onRemove={() => removeTask(index)}
+                action={
+                  taskRepeats(task) && task.title.trim() && draft.habits.length < AI_SETUP_MAX_HABITS ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      hitSlop={6}
+                      onPress={() => taskAsHabit(index)}
+                      style={({ pressed }) => [styles.textAction, pressed && { opacity: 0.6 }]}
+                    >
+                      <AppIcon name="repeat-outline" size={16} color={colors.brand} />
+                      <Text style={[styles.textActionLabel, { color: colors.brand }]}>
+                        {t('aiSetup.review.asHabit')}
+                      </Text>
+                    </Pressable>
+                  ) : null
+                }
               >
                 <Field
                   value={task.title}
@@ -617,6 +641,7 @@ const styles = StyleSheet.create({
   planTitle: { fontFamily: fonts.semibold, fontSize: 14.5, lineHeight: 19 },
   planSummary: { fontFamily: fonts.regular, fontSize: 12.5, lineHeight: 17 },
   planRemove: { alignItems: 'center', height: 46, justifyContent: 'center', width: 46 },
+  planAction: { alignItems: 'flex-start', marginTop: -4, paddingBottom: 6, paddingHorizontal: 12 },
   planBody: { gap: 10, paddingBottom: 12, paddingHorizontal: 12 },
   turned: { transform: [{ rotate: '180deg' }] },
   row: { alignItems: 'center', flexDirection: 'row', gap: 8 },
@@ -624,10 +649,6 @@ const styles = StyleSheet.create({
   actions: { alignItems: 'center', flexDirection: 'row', gap: 8, justifyContent: 'space-between' },
   textAction: { alignItems: 'center', flexDirection: 'row', gap: 6, minHeight: 38 },
   textActionLabel: { fontFamily: fonts.semibold, fontSize: 14 },
-  banner: { borderRadius: 16, borderWidth: 1, gap: 10, padding: 12 },
-  bannerRow: { flexDirection: 'row', gap: 8 },
-  bannerText: { flex: 1, fontFamily: fonts.regular, fontSize: 13.5, lineHeight: 19 },
-  bannerAction: { alignItems: 'flex-start' },
   minutes: { width: 76 },
   unit: { fontFamily: fonts.medium, fontSize: 14 },
   count: { flex: 1, fontFamily: fonts.medium, fontSize: 13, textAlign: 'right' },

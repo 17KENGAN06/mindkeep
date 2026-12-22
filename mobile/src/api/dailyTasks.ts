@@ -19,6 +19,9 @@ export const dailyTasksApi = {
   update: (id: string, payload: UpdateDailyTaskPayload) =>
     apiClient.patch<{ task: DailyTask }>(`/api/tasks/${id}`, payload),
   remove: (id: string) => apiClient.delete<{ success: boolean }>(`/api/tasks/${id}`),
+  /** Moves the task to Habits; its unfinished copies from today on are removed. */
+  toHabit: (id: string, timesPerWeek: number) =>
+    apiClient.post<{ removedTasks: number }>(`/api/tasks/${id}/habit`, { timesPerWeek }),
   bulkCreate: (payload: { date: string; tasks: { title: string; minutes: number }[] }) =>
     apiClient.post<{ created: number }>('/api/tasks/bulk', payload),
   copyDay: (payload: { from: string; to: string[] }) =>

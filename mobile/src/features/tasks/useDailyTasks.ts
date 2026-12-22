@@ -132,6 +132,17 @@ export function useCopyTasks() {
   });
 }
 
+/** "Make it a habit": the task leaves the planner, the habit appears in Habits (switched on if off). */
+export function useTaskToHabit() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, timesPerWeek }: { id: string; timesPerWeek: number }) =>
+      dailyTasksApi.toHabit(id, timesPerWeek),
+    // Tasks, habits, usage counters, the bell and the account's sections can all change.
+    onSuccess: () => queryClient.invalidateQueries(),
+  });
+}
+
 export function useDeleteTask() {
   const queryClient = useQueryClient();
   return useMutation({

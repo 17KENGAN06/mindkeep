@@ -510,7 +510,12 @@
     "copySubmit": "Auf {{count}} Tage kopieren",
     "copyNone": "Füge zuerst Aufgaben für diesen Tag hinzu",
     "copyPrevMonth": "Vorheriger Monat",
-    "copyNextMonth": "Nächster Monat"
+    "copyNextMonth": "Nächster Monat",
+    "toHabit": {
+      "action": "Gewohnheit aufbauen",
+      "text": "Sie erscheint unter „Gewohnheiten“, wo du Tage abhakst. Diese Aufgabe und ihre offenen Wiederholungen ab heute verschwinden aus den Aufgaben. Erledigte bleiben.",
+      "confirm": "Zur Gewohnheit machen"
+    }
   },
   "rhythm": {
     "title": "Gewohnheiten",
@@ -518,7 +523,7 @@
     "menuHint": "Ein 30-Tage-Gewohnheitsraster.",
     "addPlaceholder": "z. B. Wasser nach dem Aufstehen",
     "add": "Hinzufügen",
-    "empty": "Noch keine Gewohnheiten. Füge die erste Zeile hinzu.",
+    "empty": "Noch keine Gewohnheiten. Füge hinzu, was du dir in 30 Tagen angewöhnen willst. Gewöhnliches gehört in die Aufgaben.",
     "formed": "30 Tage",
     "streak": "{{count}}-Tage-Serie",
     "errors": {
@@ -1222,7 +1227,7 @@
       "tasks": "Plan für Tag, Woche und Monat",
       "review": "Wiederholen an Tag 3, 7 und 30",
       "notes": "Befinden, Tageseintrag und Notizen",
-      "habits": "Jeden Tag abhaken",
+      "habits": "Was du dir angewöhnen willst",
       "finance": "Einnahmen und Ausgaben in jeder Währung",
       "nutrition": "Kalorien, Wasser, Schritte und Gewicht"
     },
@@ -1241,7 +1246,7 @@
       },
       "habits": {
         "title": "Gewohnheiten",
-        "text": "Eine Liste von Dingen, die du jeden Tag tun willst. Einmal am Tag hakst du „erledigt“ ab. Im Monatskalender siehst du, welche Tage geklappt haben und welche nicht."
+        "text": "Was du dir selbst angewöhnen willst. Einmal am Tag hakst du „erledigt“ ab und siehst deine Serie und den Monat. Gewöhnliche Aufgaben, auch tägliche, bleiben bei den Aufgaben."
       },
       "finance": {
         "title": "Budget",
@@ -1690,13 +1695,12 @@
       "edit": "Bearbeiten",
       "approve": "Bestätigen",
       "habitsHint": "Hake sie an jedem Tag ab, an dem du sie machst; die Serie wächst.",
-      "habitsSuggested": "Das sieht nach Gewohnheiten aus, deshalb kommen sie zu Gewohnheiten. Lieber als Aufgaben an deinen Tagen?",
-      "allAsTasks": "Alle als Aufgaben behalten",
       "asTask": "Als Aufgabe",
       "weightChangeHint": "Ziel: {{change}} kg. Gib dein aktuelles Gewicht ein, dann wird das Zielgewicht berechnet.",
       "weightChangeDone": "Zielgewicht: {{change}} kg von {{from}} kg.",
       "caloriesHint": "Noch kein Kalorienziel: Gib bei den Fragen Geschlecht, Alter, Größe, Aktivität und Gewicht an, dann wird es berechnet.",
-      "caloriesNeedWeight": "Gib dein aktuelles Gewicht ein, dann wird das Kalorienziel aus deinem Profil berechnet."
+      "caloriesNeedWeight": "Gib dein aktuelles Gewicht ein, dann wird das Kalorienziel aus deinem Profil berechnet.",
+      "asHabit": "Gewohnheit aufbauen"
     },
     "errors": {
       "tooShort": "Schreib etwas mehr: mindestens 10 Zeichen in den gewählten Bereichen.",
@@ -1799,8 +1803,8 @@
         },
         "habits": {
           "intro": {
-            "title": "Gewohnheiten: was du regelmäßig tust",
-            "text": "Sport, Lesen, Schlaf, neue Wörter – alles, was zur Gewohnheit werden soll. Du hakst Tage ab und siehst deine Serie wachsen."
+            "title": "Gewohnheiten: was du dir angewöhnen willst",
+            "text": "Hier steht nur, was du selbst zur Gewohnheit machen willst: Sport, Lesen, Schlaf. Du hakst Tage ab und siehst deine Serie: wie viele Tage am Stück es geklappt hat."
           },
           "month": {
             "title": "Monat",
@@ -1817,8 +1821,8 @@
         },
         "tasks": {
           "intro": {
-            "title": "Aufgaben: ein Plan für jeden Tag",
-            "text": "Alle deine Aufgaben, nach Tagen geordnet. Die von heute siehst du sofort, künftige warten an ihren Tagen. So funktioniert es."
+            "title": "Aufgaben: was zu tun ist",
+            "text": "Alle deine Aufgaben, nach Tagen geordnet. Die von heute siehst du sofort, künftige warten an ihren Tagen. So funktioniert es. Auch was sich wiederholt, steht hier."
           },
           "calendar": {
             "title": "Kalender",
@@ -1934,7 +1938,7 @@
         "daysHint": "Aufgaben ohne festen Tag kommen auf diese Tage. Leer lassen für jeden Tag."
       },
       "habits": {
-        "list": "Was möchtest du regelmäßig tun?",
+        "list": "Welche Gewohnheiten möchtest du aufbauen?",
         "name": "Gewohnheit",
         "namePlaceholder": "Sport",
         "often": "Wie oft",
@@ -1986,7 +1990,7 @@
     },
     "quick": {
       "title": "Was möchtest du?",
-      "hint": "Tippe auf Ideen oder schreib in deinen Worten. Die KI macht den Plan.",
+      "hint": "Tippe auf Ideen oder schreib in deinen Worten. Die KI macht den Plan. Alles kommt in die Aufgaben. Willst du eine Gewohnheit, schreib es so: „Lesen soll zur Gewohnheit werden“.",
       "placeholder": "Zum Beispiel: bis 20. Januar auf die Prüfung vorbereiten",
       "detailed": "Fragen nach Bereich beantworten",
       "ideas": [

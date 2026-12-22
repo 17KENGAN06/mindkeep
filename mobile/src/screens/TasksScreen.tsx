@@ -736,6 +736,11 @@ export function TasksScreen() {
         error={editError}
         onClose={() => setEditingId(null)}
         onSave={(values) => void onSaveEdit(values)}
+        onMadeHabit={() => {
+          setEditingId(null);
+          // Show where it went.
+          navigation.navigate('Rhythm');
+        }}
       />
       <TaskImportModal
         visible={importOpen}
