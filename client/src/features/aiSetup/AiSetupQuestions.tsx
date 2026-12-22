@@ -6,7 +6,6 @@ import type { AiSetupModule } from '@/types/aiSetup';
 import type { BodyActivity } from '@/types/nutrition';
 import { weekdayShort } from '@/utils/date';
 import {
-  AI_SETUP_GOAL_MAX,
   AI_SETUP_MAX_HABITS,
   TASK_MINUTES_OPTIONS,
   type AnswersState,
@@ -54,7 +53,7 @@ function DayToggles({
   label: string;
 }) {
   return (
-    <div className="flex flex-wrap gap-1" role="group" aria-label={label}>
+    <div className="flex gap-1" role="group" aria-label={label}>
       {WEEKDAYS.map((day) => {
         const on = value.includes(day);
         return (
@@ -62,10 +61,14 @@ function DayToggles({
             key={day}
             type="button"
             aria-pressed={on}
-            className={`h-9 min-w-10 rounded-full px-2 text-xs font-semibold transition ${
-              on ? 'bg-brand-500 text-on-brand' : 'bg-panel text-muted ring-1 ring-line hover:ring-brand-400'
+            className={`h-10 min-w-0 flex-1 rounded-full text-xs font-semibold transition ${
+              on
+                ? 'bg-brand-500 text-on-brand'
+                : 'bg-panel text-muted ring-1 ring-line hover:ring-brand-400'
             }`}
-            onClick={() => onChange(on ? value.filter((item) => item !== day) : [...value, day].sort())}
+            onClick={() =>
+              onChange(on ? value.filter((item) => item !== day) : [...value, day].sort())
+            }
           >
             {weekdayShort(2024, 1, day, language)}
           </button>
@@ -77,6 +80,8 @@ function DayToggles({
 
 type AiSetupQuestionsProps = {
   module: AiSetupModule;
+  /** "main": the one thing asked first. "more": the optional details. */
+  part: 'main' | 'more';
   answers: AnswersState;
   onChange: (answers: AnswersState) => void;
   language: AppLanguage;
@@ -84,28 +89,26 @@ type AiSetupQuestionsProps = {
   today: string;
 };
 
-/** Short, concrete questions for one section; the free text below them stays optional. */
-export function AiSetupQuestions({ module, answers, onChange, language, today }: AiSetupQuestionsProps) {
+/** Short, concrete questions for one section, split into the main one and the optional rest. */
+export function AiSetupQuestions({
+  module,
+  part,
+  answers,
+  onChange,
+  language,
+  today,
+}: AiSetupQuestionsProps) {
   const { t } = useTranslation();
-  const q = (key: string, options?: Record<string, unknown>) => t(`aiSetup.questions.${module}.${key}`, options);
+  const q = (key: string, options?: Record<string, unknown>) =>
+    t(`aiSetup.questions.${module}.${key}`, options);
 
   if (module === 'tasks') {
+    if (part === 'main') return null;
     const tasks = answers.tasks;
     const set = (change: Partial<AnswersState['tasks']>) =>
       onChange({ ...answers, tasks: { ...tasks, ...change } });
     return (
       <div className="grid gap-3 sm:grid-cols-2">
-        <Question label={q('goal')} hint={q('goalHint')} htmlFor="ai-q-goal" className="sm:col-span-2">
-          <textarea
-            id="ai-q-goal"
-            rows={4}
-            className={`${questionInputClass} min-h-28 resize-y leading-relaxed`}
-            value={tasks.goal}
-            maxLength={AI_SETUP_GOAL_MAX}
-            placeholder={q('goalPlaceholder')}
-            onChange={(event) => set({ goal: event.target.value })}
-          />
-        </Question>
         <Question label={q('deadline')} htmlFor="ai-q-deadline">
           <input
             id="ai-q-deadline"
@@ -146,25 +149,29 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
   }
 
   if (module === 'habits') {
+    if (part === 'more') return null;
     const rows = answers.habits;
     const setRows = (habits: AnswersState['habits']) => onChange({ ...answers, habits });
     const suggestions = t('aiSetup.questions.habits.suggestions', { returnObjects: true });
     const taken = new Set(rows.map((row) => row.title.trim().toLowerCase()));
     return (
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-ink">{q('list')}</p>
         {rows.length > 0 ? (
           <ul className="space-y-2">
             {rows.map((row, index) => (
               <li key={index} className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                 <input
                   aria-label={q('name')}
-                  className={`${questionInputClass} min-w-0 flex-1`}
+                  className={`${questionInputClass} min-w-0 flex-1 basis-full sm:basis-0`}
                   value={row.title}
                   maxLength={70}
                   placeholder={q('namePlaceholder')}
                   onChange={(event) =>
-                    setRows(rows.map((item, i) => (i === index ? { ...item, title: event.target.value } : item)))
+                    setRows(
+                      rows.map((item, i) =>
+                        i === index ? { ...item, title: event.target.value } : item,
+                      ),
+                    )
                   }
                 />
                 <select
@@ -181,7 +188,9 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
                 >
                   {WEEKDAYS.map((count) => (
                     <option key={count} value={count}>
-                      {count === 7 ? t('aiSetup.review.everyDay') : t('aiSetup.review.timesPerWeek', { count })}
+                      {count === 7
+                        ? t('aiSetup.review.everyDay')
+                        : t('aiSetup.review.timesPerWeek', { count })}
                     </option>
                   ))}
                 </select>
@@ -192,7 +201,11 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
                   className={`${questionInputClass} !w-auto`}
                   value={row.time}
                   onChange={(event) =>
-                    setRows(rows.map((item, i) => (i === index ? { ...item, time: event.target.value } : item)))
+                    setRows(
+                      rows.map((item, i) =>
+                        i === index ? { ...item, time: event.target.value } : item,
+                      ),
+                    )
                   }
                 />
                 <button
@@ -227,7 +240,9 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
                     type="button"
                     disabled={rows.length >= AI_SETUP_MAX_HABITS}
                     className="inline-flex items-center gap-1 rounded-full bg-panel px-2.5 py-1 text-xs text-ink ring-1 ring-line transition hover:ring-brand-400 disabled:opacity-50"
-                    onClick={() => setRows([...rows, { title: item.title, timesPerWeek: item.times, time: '' }])}
+                    onClick={() =>
+                      setRows([...rows, { title: item.title, timesPerWeek: item.times, time: '' }])
+                    }
                   >
                     <Plus className="h-3 w-3 text-brand-500" aria-hidden />
                     {item.title}
@@ -235,19 +250,24 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
                 ))
             : null}
         </div>
-        <p className="text-[11px] leading-snug text-muted">{q('hint')}</p>
       </div>
     );
   }
 
   if (module === 'nutrition') {
+    if (part === 'main') return null;
     const body = answers.body;
-    const set = (change: Partial<AnswersState['body']>) => onChange({ ...answers, body: { ...body, ...change } });
+    const set = (change: Partial<AnswersState['body']>) =>
+      onChange({ ...answers, body: { ...body, ...change } });
     return (
       <div className="space-y-2">
         <p className="text-xs font-semibold text-ink">{q('body')}</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-[auto_5.5rem_6rem_minmax(0,1fr)]">
-          <div className="col-span-2 flex gap-1 sm:col-span-1" role="group" aria-label={t('calories.helper.sex')}>
+          <div
+            className="col-span-2 flex gap-1 sm:col-span-1"
+            role="group"
+            aria-label={t('calories.helper.sex')}
+          >
             {(['female', 'male'] as const).map((sex) => (
               <button
                 key={sex}
@@ -306,19 +326,23 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
   }
 
   const notes = answers.notes;
-  const set = (change: Partial<AnswersState['notes']>) => onChange({ ...answers, notes: { ...notes, ...change } });
+  const set = (change: Partial<AnswersState['notes']>) =>
+    onChange({ ...answers, notes: { ...notes, ...change } });
+  if (part === 'main') {
+    return (
+      <textarea
+        aria-label={q('why')}
+        rows={4}
+        className={`${questionInputClass} min-h-28 resize-y`}
+        value={notes.why}
+        maxLength={600}
+        placeholder={q('whyPlaceholder')}
+        onChange={(event) => set({ why: event.target.value })}
+      />
+    );
+  }
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      <Question label={q('why')} htmlFor="ai-q-why">
-        <textarea
-          id="ai-q-why"
-          className={`${questionInputClass} min-h-16`}
-          value={notes.why}
-          maxLength={600}
-          placeholder={q('whyPlaceholder')}
-          onChange={(event) => set({ why: event.target.value })}
-        />
-      </Question>
+    <div>
       <Question label={q('obstacles')} htmlFor="ai-q-obstacles">
         <textarea
           id="ai-q-obstacles"

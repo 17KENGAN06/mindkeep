@@ -14,9 +14,14 @@ function getInitialTheme(): ThemeMode {
   return 'dark';
 }
 
+/** Browser bar colour per theme: --app-surface in index.css. */
+const BAR_COLOR: Record<ThemeMode, string> = { dark: '#090c0e', light: '#fafbfb' };
+
 function applyTheme(theme: ThemeMode) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLOR[theme]);
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme);
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

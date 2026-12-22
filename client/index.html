@@ -8,9 +8,9 @@
     <title>Mindkeep</title>
     <meta name="description" content="Mindkeep — daily tasks, spaced repetition, notes, habits, a calorie tracker and a budget in one place." />
     <!-- seo:end -->
-    <meta name="theme-color" content="#090c0e" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fafbfb" media="(prefers-color-scheme: light)" />
-    <meta name="color-scheme" content="dark light" />
+    <!-- Dark unless the person picked light on the site; the device's own theme does not matter. -->
+    <meta name="theme-color" content="#090c0e" />
+    <meta name="color-scheme" content="dark" />
     <!-- Safari on iPhone shows its own "Open in the App Store" banner for the iOS app. -->
     <meta name="apple-itunes-app" content="app-id=6821462960" />
 
@@ -40,9 +40,13 @@
       (function () {
         try {
           var saved = localStorage.getItem('lr_theme');
-          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var theme = saved === 'light' ? 'light' : 'dark';
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
+          if (theme === 'light') {
+            document.querySelector('meta[name="theme-color"]').content = '#fafbfb';
+            document.querySelector('meta[name="color-scheme"]').content = 'light';
+          }
         } catch (e) {
           document.documentElement.dataset.theme = 'dark';
         }

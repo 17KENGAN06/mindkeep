@@ -286,7 +286,7 @@ export function TaskDemoPlayer({ today, onFocusDay }: TaskDemoPlayerProps) {
                 ))}
               </div>
             </div>
-            {message ? <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">{message}</p> : null}
+            {message ? <p className="mt-3 text-xs text-ink">{message}</p> : null}
             <button
               type="button"
               disabled={!from || !to || busy}

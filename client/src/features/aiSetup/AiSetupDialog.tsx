@@ -3,6 +3,10 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  ChevronRight,
   ListChecks,
   Lock,
   Mic,
@@ -23,6 +27,7 @@ import { useAuth } from '@/features/auth/useAuth';
 import { userHasModule } from '@/config/appModules';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
+import { useVisibleArea } from '@/hooks/useVisibleArea';
 import { formatDayMonth } from '@/utils/date';
 import type { AppLanguage } from '@/i18n';
 import type {
@@ -57,6 +62,8 @@ const AI_SETUP_SECTIONS: { module: AiSetupModule; Icon: LucideIcon }[] = [
 ];
 
 const FIELD_MAX = AI_SETUP_FIELD_MAX;
+/** Leaves room for the tapped ideas within the server's limit for one field. */
+const QUICK_MAX = 2500;
 const TEXT_MIN = AI_SETUP_TEXT_MIN;
 const TEXT_MAX = AI_SETUP_TEXT_MAX;
 
@@ -71,6 +78,16 @@ const NUMBER_FIELDS: { key: NumberField; min: number; max: number; step: number 
   { key: 'stepsGoal', min: 1000, max: 100000, step: 500 },
   { key: 'waterGoal', min: 1, max: 20, step: 1 },
 ];
+/** Asked first in the nutrition step; the other numbers are under "details". */
+const MAIN_NUMBERS: NumberField[] = ['currentWeightKg', 'weightGoalKg'];
+
+/** The one question each section asks. */
+const ASK_KEY: Record<AiSetupModule, string> = {
+  tasks: 'aiSetup.ask.tasks',
+  habits: 'aiSetup.questions.habits.list',
+  nutrition: 'aiSetup.ask.nutrition',
+  notes: 'aiSetup.questions.notes.why',
+};
 
 type AiSetupDialogProps = {
   open: boolean;
@@ -107,14 +124,29 @@ function defaultModules(
   user: Parameters<typeof userHasModule>[0],
   focus?: AiSetupModule,
 ): AiSetupModule[] {
+  // Opened from a section: only that one. "Back" leads to the list with the others.
+  if (focus) return [focus];
   const on = AI_SETUP_SECTIONS.map((section) => section.module).filter((module) =>
     userHasModule(user, module),
   );
-  const picked = on.length > 0 ? on : ['tasks' as const, 'habits' as const];
-  return focus && !picked.includes(focus) ? [...picked, focus] : picked;
+  return on.length > 0 ? on : ['tasks', 'habits'];
 }
 
-export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: AiSetupDialogProps) {
+/** The first screen: ideas to tap and one field. The AI sorts it into sections by itself. */
+const QUICK = -1;
+const ALL_SECTIONS = AI_SETUP_SECTIONS.map((section) => section.module);
+
+/**
+ * AI setup. One screen is enough: tap ideas or write what you want, then check the plan.
+ * "Answer by section" leads to the detailed way: the sections, then one question for each.
+ */
+export function AiSetupDialog({
+  open,
+  focus,
+  initialPeriod,
+  onClose,
+  onSaved,
+}: AiSetupDialogProps) {
   const { t, i18n } = useTranslation();
   const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
   const { user } = useAuth();
@@ -123,6 +155,10 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
 
   const [period, setPeriod] = useState<AiSetupPeriod>(initialPeriod ?? 'week');
   const [modules, setModules] = useState<AiSetupModule[]>(() => defaultModules(user, focus));
+  /** QUICK, or the detailed way: 0 = sections, then 1..modules.length = one section each. */
+  const [step, setStep] = useState(QUICK);
+  const [ideas, setIdeas] = useState<string[]>([]);
+  const [quickText, setQuickText] = useState('');
   const [texts, setTexts] = useState<Texts>(EMPTY_TEXTS);
   const [numbers, setNumbers] = useState<Record<NumberField, string>>({
     currentWeightKg: '',
@@ -150,10 +186,19 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
     if (open) {
       setPeriod(initialPeriod ?? 'week');
       setModules(defaultModules(user, focus));
+      setStep(QUICK);
+      setIdeas([]);
+      setQuickText('');
       setTexts(EMPTY_TEXTS);
       setAnswers(EMPTY_ANSWERS);
       setBodyFilled(false);
-      setNumbers({ currentWeightKg: '', weightGoalKg: '', calorieGoal: '', stepsGoal: '', waterGoal: '' });
+      setNumbers({
+        currentWeightKg: '',
+        weightGoalKg: '',
+        calorieGoal: '',
+        stepsGoal: '',
+        waterGoal: '',
+      });
       setDraft(null);
       setEnable([]);
       setError(null);
@@ -161,7 +206,7 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
   }
 
   // The body profile saved for the calorie calculator fills the nutrition questions once.
-  const settings = useNutritionSettings(open && modules.includes('nutrition'));
+  const settings = useNutritionSettings(open);
   if (open && !bodyFilled && settings.data) {
     setBodyFilled(true);
     const saved = settings.data.settings;
@@ -170,7 +215,8 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
       body: {
         bodySex: current.body.bodySex || saved.bodySex || '',
         bodyAge: current.body.bodyAge || (saved.bodyAge ? String(saved.bodyAge) : ''),
-        bodyHeightCm: current.body.bodyHeightCm || (saved.bodyHeightCm ? String(saved.bodyHeightCm) : ''),
+        bodyHeightCm:
+          current.body.bodyHeightCm || (saved.bodyHeightCm ? String(saved.bodyHeightCm) : ''),
         bodyActivity: current.body.bodyActivity || saved.bodyActivity || '',
       },
     }));
@@ -181,18 +227,19 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
     if (!open) speechAbort();
   }, [open, speechAbort]);
 
-  // Focus the requested section's field when the dialog opens.
+  // Put the cursor into the step's field. Not on touch screens: the keyboard would cover the question.
   useEffect(() => {
-    if (!open || draft) return;
-    const target = focus ?? modules[0];
-    if (!target) return;
-    const timer = window.setTimeout(() => fieldRefs.current[target]?.focus(), 60);
+    const module = modules[step - 1];
+    if (!open || draft || !module || !window.matchMedia('(pointer: fine)').matches)
+      return undefined;
+    const timer = window.setTimeout(() => fieldRefs.current[module]?.focus(), 60);
     return () => window.clearTimeout(timer);
-    // Only on open: later module toggles must not steal the focus.
+    // Only when the step changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, step]);
 
   useLockBodyScroll(open);
+  const visibleArea = useVisibleArea(open);
 
   // Escape closes, unless something is being sent.
   useEffect(() => {
@@ -206,27 +253,43 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
 
   if (!open) return null;
 
-  const pickedTextLength =
-    modules.reduce((sum, module) => sum + texts[module].trim().length, 0) + answersLength(answers, modules);
+  const quick = step === QUICK;
+  const wish = [...ideas, quickText.trim()]
+    .filter(Boolean)
+    .map((part) => part.replace(/[.!?]?$/, '.'))
+    .join(' ');
+  // The quick way lets the AI use every section; switched-off ones are offered in the review.
+  const sections = quick ? ALL_SECTIONS : modules;
+  const pickedTextLength = quick
+    ? wish.length
+    : modules.reduce((sum, module) => sum + texts[module].trim().length, 0) +
+      answersLength(answers, modules);
   const typedNumbers: AiSetupNutritionNumbers = {};
-  if (modules.includes('nutrition')) {
+  if (!quick && modules.includes('nutrition')) {
     for (const field of NUMBER_FIELDS) {
       const value = Number(numbers[field.key].replace(',', '.'));
-      if (numbers[field.key].trim() && Number.isFinite(value) && value >= field.min && value <= field.max) {
+      if (
+        numbers[field.key].trim() &&
+        Number.isFinite(value) &&
+        value >= field.min &&
+        value <= field.max
+      ) {
         typedNumbers[field.key] = value;
       }
     }
   }
   // Only goal numbers count as "something to plan"; the body profile alone is not a plan.
   const hasNumbers = Object.keys(typedNumbers).length > 0;
-  if (modules.includes('nutrition')) {
+  if (sections.includes('nutrition')) {
     for (const [key, value] of Object.entries(bodyPayload(answers))) {
       if (value !== null) Object.assign(typedNumbers, { [key]: value });
     }
   }
   const sendNumbers = Object.keys(typedNumbers).length > 0;
   const canBuild =
-    modules.length > 0 && (pickedTextLength >= TEXT_MIN || hasNumbers) && pickedTextLength <= TEXT_MAX;
+    sections.length > 0 &&
+    (pickedTextLength >= TEXT_MIN || hasNumbers) &&
+    pickedTextLength <= TEXT_MAX;
 
   const toggleModule = (module: AiSetupModule) =>
     setModules((current) =>
@@ -259,13 +322,14 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
     try {
       const result = await aiSetupApi.preview({
         period,
-        modules,
-        texts: modules.reduce<Texts>(
-          (all, module) => ({ ...all, [module]: texts[module].trim() }),
-          { ...EMPTY_TEXTS },
-        ),
+        modules: sections,
+        texts: quick
+          ? { ...EMPTY_TEXTS, tasks: wish }
+          : modules.reduce<Texts>((all, module) => ({ ...all, [module]: texts[module].trim() }), {
+              ...EMPTY_TEXTS,
+            }),
         nutrition: sendNumbers ? typedNumbers : undefined,
-        answers: answersPayload(answers, modules),
+        answers: quick ? {} : answersPayload(answers, modules),
       });
       setDraft(result);
       setEnable(result.modulesToEnable);
@@ -288,7 +352,10 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
         habits: draft.habits.map((habit) => ({ ...habit, title: habit.title.trim() })),
         tasks: draft.tasks.map((task) => ({ ...task, title: task.title.trim() })),
         nutrition: draft.nutrition,
-        notes: draft.notes.map((note) => ({ title: note.title.trim(), content: note.content.trim() })),
+        notes: draft.notes.map((note) => ({
+          title: note.title.trim(),
+          content: note.content.trim(),
+        })),
         enableModules: enable.filter((module) => modulesInPlan.includes(module)),
       });
       // Tasks, habits, nutrition, notes, usage counters and the account's modules all changed.
@@ -296,57 +363,215 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
       onSaved(result, modulesInPlan);
     } catch (saveError) {
       const key = errorKey(saveError);
-      setError(key && key !== 'aiSetup.errors.tooShort' ? t(key) : mutationErrorMessage(saveError, t));
+      setError(
+        key && key !== 'aiSetup.errors.tooShort' ? t(key) : mutationErrorMessage(saveError, t),
+      );
     } finally {
       setSaving(false);
     }
   };
 
   const busy = building || saving;
+  const steps = AI_SETUP_SECTIONS.filter(({ module }) => modules.includes(module));
+  const current = step > 0 ? steps[step - 1] : undefined;
+  const lastStep = step > 0 && step >= steps.length;
+  const examples = current
+    ? t(`aiSetup.sections.${current.module}.examples`, { returnObjects: true })
+    : null;
+  const stepEmpty = current
+    ? !texts[current.module].trim() &&
+      Object.keys(answersPayload(answers, [current.module])).length === 0 &&
+      (current.module !== 'nutrition' || !hasNumbers)
+    : false;
   const title = draft
     ? `${t('aiSetup.review.title')} · ${t('aiSetup.review.period', {
         from: formatDayMonth(draft.from, language),
         to: formatDayMonth(draft.to, language),
       })}`
-    : period === 'week'
-      ? t('aiSetup.titleWeek')
-      : t('aiSetup.titleMonth');
+    : current
+      ? t(ASK_KEY[current.module])
+      : t(quick ? 'aiSetup.quick.title' : 'aiSetup.pickSections');
+
+  const goTo = (next: number) => {
+    speech.stop();
+    setError(null);
+    setStep(next);
+  };
+
+  const openDetailed = () => {
+    // Keep what was already said.
+    if (wish && !texts.tasks) setText('tasks', wish);
+    goTo(focus ? 1 : 0);
+  };
+
+  const quickIdeas = t('aiSetup.quick.ideas', { returnObjects: true });
+
+  const periodSwitch = (
+    <div
+      className="grid grid-cols-2 rounded-full bg-brand-500/[0.07] p-1 ring-1 ring-line/50"
+      role="group"
+    >
+      {(['week', 'month'] as const).map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={period === option}
+          className={`min-h-10 rounded-full px-3 text-sm font-semibold transition ${
+            period === option ? 'bg-brand-500 text-on-brand shadow-sm' : 'text-muted hover:text-ink'
+          }`}
+          onClick={() => setPeriod(option)}
+        >
+          {t(`aiSetup.periods.${option}`)}
+        </button>
+      ))}
+    </div>
+  );
+
+  const numberFields = (fields: typeof NUMBER_FIELDS) => (
+    <div className={`grid grid-cols-2 gap-3 ${fields.length > 2 ? 'sm:grid-cols-3' : ''}`}>
+      {fields.map((field) => (
+        <label key={field.key} className="flex min-w-0 flex-col justify-end gap-1">
+          <span className="block text-xs font-semibold text-ink">
+            {t(`aiSetup.numbers.${field.key}`)}
+          </span>
+          <input
+            type="number"
+            inputMode="decimal"
+            min={field.min}
+            max={field.max}
+            step={field.step}
+            value={numbers[field.key]}
+            onChange={(event) => setNumbers((all) => ({ ...all, [field.key]: event.target.value }))}
+            className="w-full rounded-xl border border-line bg-panel px-3 py-2 text-sm text-ink tabular-nums outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
+          />
+        </label>
+      ))}
+    </div>
+  );
+
+  const textField = (field: AiSetupModule | 'quick') => {
+    const isListening = speech.listening === field;
+    const value = field === 'quick' ? quickText : texts[field];
+    const change = (next: string) =>
+      field === 'quick' ? setQuickText(next.slice(0, QUICK_MAX)) : setText(field, next);
+    const placeholder =
+      field === 'quick'
+        ? t('aiSetup.quick.placeholder')
+        : t(`aiSetup.sections.${field}.placeholder`);
+    return (
+      <div>
+        <div className="relative">
+          <textarea
+            aria-label={field === 'quick' || field === 'tasks' ? title : t('aiSetup.moreText')}
+            ref={(node) => {
+              if (field !== 'quick') fieldRefs.current[field] = node;
+            }}
+            value={value}
+            maxLength={field === 'quick' ? QUICK_MAX : FIELD_MAX}
+            rows={field === 'quick' ? 3 : 4}
+            onChange={(event) => change(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                event.preventDefault();
+                void onBuild();
+              }
+            }}
+            placeholder={placeholder}
+            className="block min-h-28 w-full resize-y rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
+          />
+          {speech.supported ? (
+            <button
+              type="button"
+              aria-label={isListening ? t('aiSetup.stopVoice') : t('aiSetup.voice')}
+              aria-pressed={isListening}
+              title={isListening ? t('aiSetup.stopVoice') : t('aiSetup.voice')}
+              className={`absolute right-2.5 bottom-2.5 grid h-10 w-10 place-items-center rounded-full transition ${
+                isListening
+                  ? 'animate-pulse bg-red-500 text-white'
+                  : 'bg-brand-500/10 text-brand-500 hover:bg-brand-500/20'
+              }`}
+              onClick={() => (isListening ? speech.stop() : speech.start(field, value, change))}
+            >
+              {isListening ? (
+                <Square className="h-4 w-4" aria-hidden />
+              ) : (
+                <Mic className="h-4 w-4" aria-hidden />
+              )}
+            </button>
+          ) : null}
+        </div>
+        {isListening ? <p className="mt-1.5 text-xs text-muted">{t('aiSetup.listening')}</p> : null}
+      </div>
+    );
+  };
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[90] flex items-end justify-center overscroll-none bg-ink/40 p-4 sm:items-center"
+      className="fixed inset-x-0 top-0 z-[90] flex h-dvh justify-center overscroll-none bg-ink/40 sm:items-center sm:p-4"
+      style={visibleArea ?? undefined}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="ai-setup-title"
-        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-panel shadow-lg ring-1 ring-line"
+        className={`flex h-full w-full flex-col overflow-hidden bg-panel sm:h-auto sm:max-h-full sm:rounded-3xl sm:shadow-lg sm:ring-1 sm:ring-line ${
+          draft ? 'sm:max-w-3xl' : 'sm:min-h-[30rem] sm:max-w-xl'
+        }`}
       >
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line/60 px-5 pt-5 pb-4 sm:px-6">
-          <div className="min-w-0">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-2.5 py-1 text-xs font-semibold text-brand-500">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              {t('aiSetup.badge')}
+        <div className="shrink-0 border-b border-line/60 px-5 pt-3 pb-4 sm:px-6 sm:pt-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-brand-500">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className="truncate">
+                {current && !draft
+                  ? t(`aiSetup.sections.${current.module}.label`)
+                  : t('aiSetup.badge')}
+              </span>
             </p>
-            <h2 id="ai-setup-title" className="mt-2 text-xl font-semibold text-ink">
-              {title}
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              {draft ? t('aiSetup.review.hint') : t('aiSetup.hint')}
-            </p>
+            <button
+              type="button"
+              aria-label={t('aiSetup.close')}
+              className="-mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-brand-500/10 hover:text-ink disabled:opacity-50"
+              onClick={onClose}
+              disabled={busy}
+            >
+              <X className="h-5 w-5" aria-hidden />
+            </button>
           </div>
-          <button
-            type="button"
-            aria-label={t('aiSetup.close')}
-            className="rounded-full p-2 text-muted transition hover:bg-brand-500/10 hover:text-ink disabled:opacity-50"
-            onClick={onClose}
-            disabled={busy}
+          {draft || quick ? null : (
+            <div
+              className="mt-1 flex gap-1.5"
+              role="img"
+              aria-label={t('aiSetup.step', { current: step + 1, total: steps.length + 1 })}
+            >
+              {[null, ...steps].map((item, index) => (
+                <span
+                  key={item?.module ?? 'start'}
+                  className={`h-1 flex-1 rounded-full transition-colors ${index <= step ? 'bg-brand-500' : 'bg-brand-500/15'}`}
+                />
+              ))}
+            </div>
+          )}
+          <h2
+            id="ai-setup-title"
+            className={`${quick && !draft ? 'mt-1' : 'mt-3'} text-xl font-semibold text-ink`}
           >
-            <X className="h-5 w-5" aria-hidden />
-          </button>
+            {title}
+          </h2>
+          {draft || !current ? (
+            <p className="mt-1 text-sm text-muted">
+              {t(
+                draft ? 'aiSetup.review.hint' : quick ? 'aiSetup.quick.hint' : 'aiSetup.shortHint',
+              )}
+            </p>
+          ) : null}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6">
+        {/* A new step starts at the top. */}
+        <div
+          key={draft ? 'review' : building ? 'building' : step}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
+        >
           {draft ? (
             <AiSetupReview
               draft={draft}
@@ -356,224 +581,245 @@ export function AiSetupDialog({ open, focus, initialPeriod, onClose, onSaved }: 
               onEnableChange={setEnable}
             />
           ) : building ? (
-            <div className="flex flex-col items-center justify-center gap-3 py-16 text-center" role="status">
+            <div
+              className="flex flex-col items-center justify-center gap-3 py-16 text-center"
+              role="status"
+            >
               <Sparkles className="h-8 w-8 animate-pulse text-brand-500" aria-hidden />
               <p className="text-base font-semibold text-ink">{t('aiSetup.building')}</p>
               <p className="max-w-sm text-sm text-muted">{t('aiSetup.buildingHint')}</p>
             </div>
           ) : (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex rounded-full bg-brand-500/[0.07] p-1 ring-1 ring-line/50" role="group">
-                  {(['week', 'month'] as const).map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      aria-pressed={period === option}
-                      className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-                        period === option ? 'bg-brand-500 text-on-brand shadow-sm' : 'text-muted hover:text-ink'
-                      }`}
-                      onClick={() => setPeriod(option)}
-                    >
-                      {t(`aiSetup.periods.${option}`)}
-                    </button>
-                  ))}
-                </div>
-                <p className="text-xs text-muted">{t(`aiSetup.periodHint.${period}`)}</p>
-              </div>
+              {quick ? (
+                <>
+                  <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+                    {(Array.isArray(quickIdeas) ? (quickIdeas as string[]) : []).map((idea) => {
+                      const on = ideas.includes(idea);
+                      return (
+                        <button
+                          key={idea}
+                          type="button"
+                          aria-pressed={on}
+                          className={`inline-flex min-h-12 min-w-0 items-center gap-2 rounded-2xl px-3 py-1.5 text-left text-[13px] leading-tight font-medium transition sm:min-h-11 sm:rounded-full sm:px-4 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                            on
+                              ? 'bg-brand-500 text-on-brand'
+                              : 'bg-panel text-ink ring-1 ring-line hover:ring-brand-400'
+                          }`}
+                          onClick={() =>
+                            setIdeas((all) =>
+                              all.includes(idea)
+                                ? all.filter((item) => item !== idea)
+                                : [...all, idea],
+                            )
+                          }
+                        >
+                          {on ? (
+                            <Check className="h-4 w-4 shrink-0" aria-hidden />
+                          ) : (
+                            <Plus className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+                          )}
+                          {idea}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {textField('quick')}
+                  {periodSwitch}
+                  <button
+                    type="button"
+                    className="mx-auto flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-medium text-muted transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                    onClick={openDetailed}
+                  >
+                    {t('aiSetup.quick.detailed')}
+                    <ChevronRight className="h-4 w-4" aria-hidden />
+                  </button>
+                </>
+              ) : current ? (
+                <>
+                  {current.module === 'tasks' ? textField('tasks') : null}
+                  {current.module === 'nutrition'
+                    ? numberFields(
+                        NUMBER_FIELDS.filter((field) => MAIN_NUMBERS.includes(field.key)),
+                      )
+                    : null}
+                  <AiSetupQuestions
+                    module={current.module}
+                    part="main"
+                    answers={answers}
+                    onChange={setAnswers}
+                    language={language}
+                    today={today}
+                  />
+                  {current.module === 'tasks' && Array.isArray(examples) ? (
+                    <div className="flex flex-wrap gap-2">
+                      {(examples as string[]).map((example) => (
+                        <button
+                          key={example}
+                          type="button"
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-panel px-3 py-1 text-left text-xs text-ink ring-1 ring-line transition hover:ring-brand-400"
+                          onClick={() => addExample('tasks', example)}
+                        >
+                          <Plus className="h-3 w-3 shrink-0 text-brand-500" aria-hidden />
+                          {example}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
 
-              <div>
-                <p className="text-sm font-medium text-ink">{t('aiSetup.pickSections')}</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {AI_SETUP_SECTIONS.map(({ module, Icon }) => {
-                    const on = modules.includes(module);
-                    const off = !userHasModule(user, module);
-                    return (
-                      <button
-                        key={module}
-                        type="button"
-                        aria-pressed={on}
-                        className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition ${
-                          on
-                            ? 'bg-brand-500 text-on-brand'
-                            : 'bg-panel text-ink ring-1 ring-line hover:ring-brand-400'
-                        }`}
-                        onClick={() => toggleModule(module)}
-                      >
-                        <Icon className="h-4 w-4" aria-hidden />
-                        {t(`aiSetup.sections.${module}.label`)}
-                        {off ? (
-                          <span className={`text-xs ${on ? 'opacity-80' : 'text-muted'}`}>
-                            · {t('aiSetup.sectionOff')}
-                          </span>
-                        ) : null}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {modules.length === 0 ? (
-                <p className="rounded-2xl bg-brand-50/40 p-4 text-sm text-muted ring-1 ring-line">
-                  {t('aiSetup.pickOne')}
-                </p>
-              ) : null}
-
-              {AI_SETUP_SECTIONS.filter(({ module }) => modules.includes(module)).map(({ module, Icon }) => {
-                const examples = t(`aiSetup.sections.${module}.examples`, { returnObjects: true });
-                const fieldId = `ai-setup-${module}`;
-                const isListening = speech.listening === module;
-                return (
-                  <section key={module} className="rounded-2xl bg-brand-50/30 p-4 ring-1 ring-line">
-                    <label htmlFor={fieldId} className="flex items-center gap-2 text-sm font-semibold text-ink">
-                      <Icon className="h-4 w-4 text-brand-500" aria-hidden />
-                      {t(`aiSetup.sections.${module}.label`)}
-                    </label>
-                    <p className="mt-1 text-xs text-muted">{t(`aiSetup.sections.${module}.help`)}</p>
-                    <div className="mt-3">
+                  <details className="group rounded-2xl ring-1 ring-line">
+                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 text-sm font-medium text-ink transition hover:bg-brand-500/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 [&::-webkit-details-marker]:hidden">
+                      {t('aiSetup.details')}
+                      <ChevronDown
+                        className="h-4 w-4 shrink-0 text-muted transition group-open:rotate-180"
+                        aria-hidden
+                      />
+                    </summary>
+                    <div className="space-y-4 px-4 pt-2 pb-4">
+                      {current.module === 'nutrition'
+                        ? numberFields(
+                            NUMBER_FIELDS.filter((field) => !MAIN_NUMBERS.includes(field.key)),
+                          )
+                        : null}
                       <AiSetupQuestions
-                        module={module}
+                        module={current.module}
+                        part="more"
                         answers={answers}
                         onChange={setAnswers}
                         language={language}
                         today={today}
                       />
+                      {current.module === 'tasks' ? null : (
+                        <div className="space-y-1">
+                          <p className="text-xs font-semibold text-ink">{t('aiSetup.moreText')}</p>
+                          {textField(current.module)}
+                        </div>
+                      )}
                     </div>
-                    {module === 'nutrition' ? (
-                      <p className="mt-3 text-xs font-semibold text-ink">{t('aiSetup.questions.nutrition.goals')}</p>
-                    ) : null}
-                    {module === 'nutrition' ? (
-                      <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-5">
-                        {NUMBER_FIELDS.map((field) => (
-                          <label key={field.key} className="block min-w-0 space-y-1">
-                            <span className="block truncate text-xs text-muted">
-                              {t(`aiSetup.numbers.${field.key}`)}
-                            </span>
-                            <input
-                              type="number"
-                              inputMode="decimal"
-                              min={field.min}
-                              max={field.max}
-                              step={field.step}
-                              value={numbers[field.key]}
-                              onChange={(event) =>
-                                setNumbers((current) => ({ ...current, [field.key]: event.target.value }))
-                              }
-                              className="w-full rounded-lg border border-line bg-panel px-2.5 py-1.5 text-sm text-ink tabular-nums outline-none focus:border-brand-400"
-                            />
-                          </label>
-                        ))}
-                      </div>
-                    ) : null}
-                    <p className="mt-3 text-xs font-semibold text-ink">{t('aiSetup.moreText')}</p>
-                    <div className="relative mt-1">
-                      <textarea
-                        id={fieldId}
-                        ref={(node) => {
-                          fieldRefs.current[module] = node;
-                        }}
-                        value={texts[module]}
-                        maxLength={FIELD_MAX}
-                        rows={5}
-                        onChange={(event) => setText(module, event.target.value)}
-                        onInput={(event) => {
-                          // Grow with the text, up to about 20 lines; then it scrolls.
-                          const node = event.currentTarget;
-                          node.style.height = 'auto';
-                          node.style.height = `${Math.min(node.scrollHeight + 2, 480)}px`;
-                        }}
-                        onKeyDown={(event) => {
-                          if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-                            event.preventDefault();
-                            void onBuild();
-                          }
-                        }}
-                        placeholder={t(`aiSetup.sections.${module}.placeholder`)}
-                        className="min-h-32 w-full resize-y rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
-                      />
-                      {speech.supported ? (
+                  </details>
+
+                  {lastStep ? (
+                    <p className="flex items-start gap-1.5 text-xs text-muted">
+                      <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                      {t('aiSetup.privacy')}
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {AI_SETUP_SECTIONS.map(({ module, Icon }) => {
+                      const on = modules.includes(module);
+                      return (
                         <button
+                          key={module}
                           type="button"
-                          aria-label={isListening ? t('aiSetup.stopVoice') : t('aiSetup.voice')}
-                          aria-pressed={isListening}
-                          title={isListening ? t('aiSetup.stopVoice') : t('aiSetup.voice')}
-                          className={`absolute right-2.5 bottom-3.5 grid h-9 w-9 place-items-center rounded-full transition ${
-                            isListening
-                              ? 'animate-pulse bg-red-500 text-white'
-                              : 'bg-brand-500/10 text-brand-500 hover:bg-brand-500/20'
+                          aria-pressed={on}
+                          className={`flex min-h-14 min-w-0 items-center gap-3 rounded-2xl px-3.5 text-left text-sm font-semibold text-ink transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                            on
+                              ? 'bg-brand-500/[0.09] ring-2 ring-brand-500'
+                              : 'bg-panel ring-1 ring-line hover:ring-brand-400'
                           }`}
-                          onClick={() =>
-                            isListening
-                              ? speech.stop()
-                              : speech.start(module, texts[module], (value) => setText(module, value))
-                          }
+                          onClick={() => toggleModule(module)}
                         >
-                          {isListening ? <Square className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
+                          <Icon
+                            className={`h-5 w-5 shrink-0 ${on ? 'text-brand-500' : 'text-muted'}`}
+                            aria-hidden
+                          />
+                          <span className="min-w-0">
+                            <span className="block break-words">
+                              {t(`aiSetup.sections.${module}.label`)}
+                            </span>
+                            {userHasModule(user, module) ? null : (
+                              <span className="block text-xs font-normal text-muted">
+                                {t('aiSetup.sectionOff')}
+                              </span>
+                            )}
+                          </span>
                         </button>
-                      ) : null}
-                    </div>
-                    {Array.isArray(examples) ? (
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs text-muted">{t('aiSetup.examples')}</span>
-                        {(examples as string[]).map((example) => (
-                          <button
-                            key={example}
-                            type="button"
-                            className="inline-flex items-center gap-1 rounded-full bg-panel px-2.5 py-1 text-xs text-ink ring-1 ring-line transition hover:ring-brand-400"
-                            onClick={() => addExample(module, example)}
-                          >
-                            <Plus className="h-3 w-3 text-brand-500" aria-hidden />
-                            {example}
-                          </button>
-                        ))}
-                      </div>
-                    ) : null}
-                  </section>
-                );
-              })}
+                      );
+                    })}
+                  </div>
+                  {periodSwitch}
+                </>
+              )}
 
-              {speech.listening ? <p className="text-xs text-muted">{t('aiSetup.listening')}</p> : null}
-
-              <p className="flex items-start gap-1.5 text-xs text-muted">
-                <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-                {t('aiSetup.privacy')}
-              </p>
+              {!quick && modules.length === 0 ? (
+                <p className="rounded-2xl bg-brand-50/40 p-4 text-sm text-muted ring-1 ring-line">
+                  {t('aiSetup.pickOne')}
+                </p>
+              ) : null}
             </div>
           )}
-          <div className="mt-3">
-            <ErrorMessage message={error ?? undefined} />
-          </div>
         </div>
 
-        <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-line/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
-          {draft ? (
-            <>
-              <Button type="button" variant="secondary" onClick={() => setDraft(null)} disabled={busy}>
-                {t('aiSetup.review.edit')}
-              </Button>
-              <Button
-                type="button"
-                isLoading={saving}
-                disabled={planIsEmpty(draft)}
-                onClick={() => void onApprove()}
-              >
-                ✓ {t('aiSetup.review.approve')}
-              </Button>
-            </>
-          ) : (
-            <>
-              <span className="mr-auto hidden text-xs text-muted tabular-nums sm:inline">
-                {t('aiSetup.counter', { count: pickedTextLength, max: TEXT_MAX })}
-              </span>
-              <Button type="button" variant="secondary" onClick={onClose} disabled={busy}>
-                {t('common.cancel')}
-              </Button>
-              <Button type="button" isLoading={building} disabled={!canBuild} onClick={() => void onBuild()}>
-                <Sparkles className="h-4 w-4" aria-hidden />
-                {t('aiSetup.build')}
-              </Button>
-            </>
-          )}
+        <div className="shrink-0 border-t border-line/60 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-4 sm:pb-4">
+          {error ? (
+            <div className="mb-3">
+              <ErrorMessage message={error} />
+            </div>
+          ) : null}
+          <div className="flex items-center justify-between gap-2.5">
+            {draft ? (
+              <>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="!w-auto shrink-0"
+                  onClick={() => setDraft(null)}
+                  disabled={busy}
+                >
+                  {t('aiSetup.review.edit')}
+                </Button>
+                <Button
+                  type="button"
+                  className="flex-1 sm:flex-none"
+                  isLoading={saving}
+                  disabled={planIsEmpty(draft)}
+                  onClick={() => void onApprove()}
+                >
+                  ✓ {t('aiSetup.review.approve')}
+                </Button>
+              </>
+            ) : (
+              <>
+                {!quick ? (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="!w-auto shrink-0"
+                    onClick={() => goTo(step - 1)}
+                    disabled={busy}
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden />
+                    {t('aiSetup.tour.back')}
+                  </Button>
+                ) : null}
+                {quick || lastStep ? (
+                  <Button
+                    type="button"
+                    className="flex-1 sm:ml-auto sm:flex-none"
+                    isLoading={building}
+                    disabled={quick && !wish}
+                    onClick={() => void onBuild()}
+                  >
+                    <Sparkles className="h-4 w-4" aria-hidden />
+                    {t('aiSetup.build')}
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    variant={stepEmpty ? 'secondary' : 'primary'}
+                    className="flex-1 sm:ml-auto sm:flex-none"
+                    disabled={modules.length === 0}
+                    onClick={() => goTo(step + 1)}
+                  >
+                    {t(stepEmpty ? 'aiSetup.tour.skip' : 'aiSetup.tour.next')}
+                  </Button>
+                )}
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>,

@@ -2870,25 +2870,16 @@
     "open": "AI-asetus",
     "badge": "AI-asetus",
     "close": "Sulje",
-    "titleWeek": "Mitä haluat tällä viikolla?",
-    "titleMonth": "Mitä haluat tässä kuussa?",
-    "hint": "Vastaa muutamaan lyhyeen kysymykseen joka osiossa ja kirjoita loput omin sanoin. AI tekee niistä tapoja, tehtäviä, tavoitteita ja muistiinpanoja, ja tarkistat kaiken ennen tallennusta.",
     "periods": {
       "week": "Tämä viikko",
       "month": "Tämä kuukausi"
     },
-    "periodHint": {
-      "week": "Tänään ja seuraavat 6 päivää",
-      "month": "Tänään ja seuraavat 29 päivää"
-    },
     "pickSections": "Mitä AI:n pitää asettaa?",
     "sectionOff": "pois päältä",
     "pickOne": "Valitse vähintään yksi osio.",
-    "examples": "Ideoita:",
     "sections": {
       "tasks": {
         "label": "Tehtävät",
-        "help": "Tavoitteet, joilla on tulos: mitä saada valmiiksi, määräajat, kuinka usein ja kuinka kauan.",
         "placeholder": "Verkkokurssi valmiiksi 28. päivään mennessä, tunti lauantaisin. Raportti valmiiksi perjantaiksi.",
         "examples": [
           "Verkkokurssi valmiiksi 28. päivään mennessä",
@@ -2898,32 +2889,15 @@
       },
       "habits": {
         "label": "Tavat",
-        "help": "Mitä toistaa: kuinka monta kertaa viikossa ja halutessasi mihin aikaan.",
-        "placeholder": "Juoksu 3 kertaa viikossa. Puhelin pois klo 23:00 joka päivä. Lukeminen 20 minuuttia ennen nukkumaanmenoa.",
-        "examples": [
-          "Juoksu 3 kertaa viikossa",
-          "Puhelin pois klo 23:00",
-          "Lukeminen 20 minuuttia päivässä"
-        ]
+        "placeholder": "Juoksu 3 kertaa viikossa. Puhelin pois klo 23:00 joka päivä. Lukeminen 20 minuuttia ennen nukkumaanmenoa."
       },
       "nutrition": {
         "label": "Ravinto",
-        "help": "Paino ja tavoite, kalorit, askeleet ja vesi. Tarkat luvut voi kirjoittaa alla oleviin kenttiin.",
-        "placeholder": "Painan 82 kg ja haluan päästä 75:een. 10 000 askelta päivässä, 8 lasia vettä.",
-        "examples": [
-          "Pudottaa 5 kg",
-          "10 000 askelta päivässä",
-          "8 lasia vettä päivässä"
-        ]
+        "placeholder": "Painan 82 kg ja haluan päästä 75:een. 10 000 askelta päivässä, 8 lasia vettä."
       },
       "notes": {
         "label": "Muistiinpanot",
-        "help": "Miksi tämä on sinulle tärkeää, ajatukset ja ideat. AI tallentaa ne muistiinpanoiksi.",
-        "placeholder": "Miksi teen tämän: haluan enemmän energiaa ja viedä aloittamani loppuun.",
-        "examples": [
-          "Miksi teen tämän:",
-          "Ideoita tälle kuulle:"
-        ]
+        "placeholder": "Miksi teen tämän: haluan enemmän energiaa ja viedä aloittamani loppuun."
       }
     },
     "numbers": {
@@ -2937,7 +2911,6 @@
     "stopVoice": "Lopeta sanelu",
     "listening": "Kuuntelen… puhu ja paina sitten stop.",
     "privacy": "Tekstiäsi käytetään vain tämän suunnitelman tekemiseen, eikä sitä tallenneta.",
-    "counter": "{{count}} / {{max}}",
     "build": "Tee suunnitelma",
     "building": "Teen suunnitelmaasi…",
     "buildingHint": "Tämä vie yleensä 10–30 sekuntia.",
@@ -2979,7 +2952,7 @@
     },
     "errors": {
       "tooShort": "Kirjoita vähän enemmän: vähintään 10 merkkiä valituissa osioissa.",
-      "tooLong": "Liian pitkä: alle 4000 merkkiä.",
+      "tooLong": "Liian pitkä: alle 8000 merkkiä.",
       "dailyLimit": "Tämän päivän AI-asetuskerrat on käytetty. Kokeile huomenna tai saat lisää Plus-tilauksella.",
       "busy": "AI on juuri nyt kiireinen. Yritä minuutin päästä.",
       "unavailable": "AI-asetus ei ole juuri nyt käytettävissä.",
@@ -3213,9 +3186,6 @@
     "moreText": "Jotain muuta? Omin sanoin (valinnainen)",
     "questions": {
       "tasks": {
-        "goal": "Jakson päätavoite",
-        "goalHint": "Jotain, jolla on tulos: koe, kurssi, projekti.",
-        "goalPlaceholder": "Läpäise englannin B2-koe",
         "deadline": "Määräpäivä",
         "minutes": "Aikaa tehtäville päivässä",
         "minutesAny": "En tiedä",
@@ -3231,7 +3201,6 @@
         "often": "Kuinka usein",
         "time": "Kellonaika (valinnainen)",
         "add": "Lisää tapa",
-        "hint": "Tavat kuitataan joka päivä, ja putki kasvaa. Liikunta, lukeminen, päivän sanat, uni: kaikki tänne.",
         "suggestions": [
           {
             "title": "Treeni",
@@ -3255,8 +3224,7 @@
         "body": "Sinusta (kaloritavoitetta varten)",
         "age": "Ikä",
         "height": "Pituus, cm",
-        "bodyHint": "Kun sukupuoli, ikä, pituus, aktiivisuus ja nykyinen paino ovat tiedossa, kalorit lasketaan samalla kaavalla kuin Ravinto-osion laskurissa.",
-        "goals": "Tavoitteet (täytä vain se, minkä tiedät)"
+        "bodyHint": "Kun sukupuoli, ikä, pituus, aktiivisuus ja nykyinen paino ovat tiedossa, kalorit lasketaan samalla kaavalla kuin Ravinto-osion laskurissa."
       },
       "notes": {
         "why": "Miksi tämä on sinulle tärkeää?",
@@ -3264,6 +3232,29 @@
         "obstacles": "Mikä on ollut esteenä?",
         "obstaclesPlaceholder": "Illat katoavat puhelimeen"
       }
+    },
+    "shortHint": "Muutama lyhyt kysymys. Tarkistat suunnitelman ennen tallennusta.",
+    "details": "Lisää tarkennuksia (valinnainen)",
+    "step": "Vaihe {{current}}/{{total}}",
+    "ask": {
+      "tasks": "Mitä haluat saada tehtyä?",
+      "nutrition": "Mikä on painotavoitteesi?"
+    },
+    "quick": {
+      "title": "Mitä haluat?",
+      "hint": "Napauta ideoita tai kirjoita omin sanoin. AI tekee suunnitelman.",
+      "placeholder": "Esimerkiksi: valmistaudu kokeeseen 20. tammikuuta mennessä",
+      "detailed": "Vastaa kysymyksiin osioittain",
+      "ideas": [
+        "Juoksu 3 kertaa viikossa",
+        "Lukeminen 20 minuuttia päivässä",
+        "Nukkumaan ennen 23:00",
+        "8 lasia vettä päivässä",
+        "10 000 askelta päivässä",
+        "Pudottaa 5 kg",
+        "Tunti englantia arkisin",
+        "Siivous joka lauantai"
+      ]
     }
   },
   "diary": {

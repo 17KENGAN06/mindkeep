@@ -2870,25 +2870,16 @@
     "open": "Konfiguracja AI",
     "badge": "Konfiguracja AI",
     "close": "Zamknij",
-    "titleWeek": "Czego chcesz w tym tygodniu?",
-    "titleMonth": "Czego chcesz w tym miesiącu?",
-    "hint": "Odpowiedz na kilka krótkich pytań w każdej sekcji i dopisz resztę własnymi słowami. AI zamieni to w nawyki, zadania, cele i notatki, a ty sprawdzisz wszystko przed zapisaniem.",
     "periods": {
       "week": "Ten tydzień",
       "month": "Ten miesiąc"
     },
-    "periodHint": {
-      "week": "Dziś i kolejne 6 dni",
-      "month": "Dziś i kolejne 29 dni"
-    },
     "pickSections": "Co ma skonfigurować AI?",
     "sectionOff": "wyłączona",
     "pickOne": "Wybierz co najmniej jedną sekcję.",
-    "examples": "Pomysły:",
     "sections": {
       "tasks": {
         "label": "Zadania",
-        "help": "Cele z rezultatem: co skończyć, terminy, jak często i ile czasu.",
         "placeholder": "Skończyć kurs online do 28., godzina w soboty. Przygotować raport na piątek.",
         "examples": [
           "Skończyć kurs online do 28.",
@@ -2898,32 +2889,15 @@
       },
       "habits": {
         "label": "Nawyki",
-        "help": "Co powtarzać: ile razy w tygodniu i, jeśli chcesz, o której.",
-        "placeholder": "Bieganie 3 razy w tygodniu. Telefon off o 23:00 codziennie. Czytanie 20 minut przed snem.",
-        "examples": [
-          "Bieganie 3 razy w tygodniu",
-          "Telefon off o 23:00",
-          "Czytanie 20 minut dziennie"
-        ]
+        "placeholder": "Bieganie 3 razy w tygodniu. Telefon off o 23:00 codziennie. Czytanie 20 minut przed snem."
       },
       "nutrition": {
         "label": "Odżywianie",
-        "help": "Waga i cel, kalorie, kroki i woda. Dokładne liczby wpisz w pola poniżej.",
-        "placeholder": "Ważę 82 kg i chcę dojść do 75. 10 000 kroków dziennie, 8 szklanek wody.",
-        "examples": [
-          "Schudnąć 5 kg",
-          "10 000 kroków dziennie",
-          "8 szklanek wody dziennie"
-        ]
+        "placeholder": "Ważę 82 kg i chcę dojść do 75. 10 000 kroków dziennie, 8 szklanek wody."
       },
       "notes": {
         "label": "Notatki",
-        "help": "Dlaczego to dla ciebie ważne, myśli i pomysły. AI zapisze je jako notatki.",
-        "placeholder": "Dlaczego to robię: chcę mieć więcej energii i kończyć to, co zaczynam.",
-        "examples": [
-          "Dlaczego to robię:",
-          "Pomysły na ten miesiąc:"
-        ]
+        "placeholder": "Dlaczego to robię: chcę mieć więcej energii i kończyć to, co zaczynam."
       }
     },
     "numbers": {
@@ -2937,7 +2911,6 @@
     "stopVoice": "Zatrzymaj dyktowanie",
     "listening": "Słucham… mów, potem naciśnij stop.",
     "privacy": "Twój tekst służy tylko do stworzenia tego planu i nie jest zapisywany.",
-    "counter": "{{count}} / {{max}}",
     "build": "Stwórz mój plan",
     "building": "Tworzę twój plan…",
     "buildingHint": "Zwykle trwa to 10–30 sekund.",
@@ -2979,7 +2952,7 @@
     },
     "errors": {
       "tooShort": "Napisz trochę więcej: co najmniej 10 znaków w wybranych sekcjach.",
-      "tooLong": "To za długie: zmieść się w 4000 znaków.",
+      "tooLong": "To za długie: zmieść się w 8000 znaków.",
       "dailyLimit": "Wykorzystano dzisiejsze próby konfiguracji AI. Spróbuj jutro albo zdobądź więcej z Plus.",
       "busy": "AI jest teraz zajęte. Spróbuj za minutę.",
       "unavailable": "Konfiguracja AI jest teraz niedostępna.",
@@ -3213,9 +3186,6 @@
     "moreText": "Coś jeszcze? Własnymi słowami (opcjonalnie)",
     "questions": {
       "tasks": {
-        "goal": "Główny cel na ten okres",
-        "goalHint": "Coś z rezultatem: egzamin, kurs, projekt.",
-        "goalPlaceholder": "Zdać egzamin z angielskiego na B2",
         "deadline": "Termin",
         "minutes": "Czas na zadania dziennie",
         "minutesAny": "Nie wiem",
@@ -3231,7 +3201,6 @@
         "often": "Jak często",
         "time": "Godzina (opcjonalnie)",
         "add": "Dodaj nawyk",
-        "hint": "Nawyki odhacza się codziennie, a seria rośnie. Sport, czytanie, słówka codziennie, sen: wszystko tutaj.",
         "suggestions": [
           {
             "title": "Sport",
@@ -3255,8 +3224,7 @@
         "body": "O tobie (do celu kalorii)",
         "age": "Wiek",
         "height": "Wzrost, cm",
-        "bodyHint": "Znając płeć, wiek, wzrost, aktywność i obecną wagę, kalorie policzą się same, tym samym wzorem co kalkulator w sekcji Żywienie.",
-        "goals": "Cele (wpisz tylko to, co wiesz)"
+        "bodyHint": "Znając płeć, wiek, wzrost, aktywność i obecną wagę, kalorie policzą się same, tym samym wzorem co kalkulator w sekcji Żywienie."
       },
       "notes": {
         "why": "Dlaczego to dla ciebie ważne?",
@@ -3264,6 +3232,29 @@
         "obstacles": "Co przeszkadzało wcześniej?",
         "obstaclesPlaceholder": "Wieczory znikają w telefonie"
       }
+    },
+    "shortHint": "Kilka krótkich pytań. Plan sprawdzisz przed zapisaniem.",
+    "details": "Dodaj szczegóły (opcjonalnie)",
+    "step": "Krok {{current}} z {{total}}",
+    "ask": {
+      "tasks": "Co chcesz zrobić?",
+      "nutrition": "Jaki masz cel wagowy?"
+    },
+    "quick": {
+      "title": "Czego chcesz?",
+      "hint": "Dotknij pomysłów albo napisz własnymi słowami. AI ułoży plan.",
+      "placeholder": "Na przykład: przygotować się do egzaminu do 20 stycznia",
+      "detailed": "Odpowiedz na pytania według sekcji",
+      "ideas": [
+        "Bieganie 3 razy w tygodniu",
+        "Czytanie 20 minut dziennie",
+        "Spać przed 23:00",
+        "8 szklanek wody dziennie",
+        "10 000 kroków dziennie",
+        "Schudnąć 5 kg",
+        "Godzina angielskiego w dni robocze",
+        "Sprzątanie w każdą sobotę"
+      ]
     }
   },
   "diary": {

@@ -2870,25 +2870,16 @@
     "open": "Configuration IA",
     "badge": "Configuration IA",
     "close": "Fermer",
-    "titleWeek": "Que veux-tu cette semaine ?",
-    "titleMonth": "Que veux-tu ce mois-ci ?",
-    "hint": "Réponds à quelques questions courtes par section et ajoute le reste avec tes mots. L’IA en fait des habitudes, des tâches, des objectifs et des notes, et tu vérifies tout avant l’enregistrement.",
     "periods": {
       "week": "Cette semaine",
       "month": "Ce mois-ci"
     },
-    "periodHint": {
-      "week": "Aujourd’hui et les 6 jours suivants",
-      "month": "Aujourd’hui et les 29 jours suivants"
-    },
     "pickSections": "Que doit configurer l’IA ?",
     "sectionOff": "désactivée",
     "pickOne": "Choisis au moins une section.",
-    "examples": "Idées :",
     "sections": {
       "tasks": {
         "label": "Tâches",
-        "help": "Des objectifs avec un résultat : quoi terminer, les échéances, à quelle fréquence et combien de temps.",
         "placeholder": "Terminer mon cours en ligne avant le 28, 1 heure le samedi. Préparer le rapport pour vendredi.",
         "examples": [
           "Terminer mon cours en ligne avant le 28",
@@ -2898,32 +2889,15 @@
       },
       "habits": {
         "label": "Habitudes",
-        "help": "Ce que tu veux répéter : combien de fois par semaine et, si tu veux, à quelle heure.",
-        "placeholder": "Courir 3 fois par semaine. Téléphone coupé à 23:00 tous les jours. Lire 20 minutes avant de dormir.",
-        "examples": [
-          "Courir 3 fois par semaine",
-          "Téléphone coupé à 23:00",
-          "Lire 20 minutes par jour"
-        ]
+        "placeholder": "Courir 3 fois par semaine. Téléphone coupé à 23:00 tous les jours. Lire 20 minutes avant de dormir."
       },
       "nutrition": {
         "label": "Nutrition",
-        "help": "Ton poids et ton objectif, les calories, les pas et l’eau. Les chiffres exacts vont dans les cases ci-dessous.",
-        "placeholder": "Je pèse 82 kg et je veux arriver à 75. 10 000 pas par jour, 8 verres d’eau.",
-        "examples": [
-          "Perdre 5 kg",
-          "10 000 pas par jour",
-          "8 verres d’eau par jour"
-        ]
+        "placeholder": "Je pèse 82 kg et je veux arriver à 75. 10 000 pas par jour, 8 verres d’eau."
       },
       "notes": {
         "label": "Notes",
-        "help": "Pourquoi c’est important pour toi, tes pensées et idées. L’IA les garde en notes.",
-        "placeholder": "Pourquoi je le fais : je veux plus d’énergie et aller au bout de ce que je commence.",
-        "examples": [
-          "Pourquoi je le fais :",
-          "Idées pour ce mois :"
-        ]
+        "placeholder": "Pourquoi je le fais : je veux plus d’énergie et aller au bout de ce que je commence."
       }
     },
     "numbers": {
@@ -2937,7 +2911,6 @@
     "stopVoice": "Arrêter la dictée",
     "listening": "J’écoute… parle, puis appuie sur stop.",
     "privacy": "Ton texte sert uniquement à créer ce plan et n’est pas enregistré.",
-    "counter": "{{count}} / {{max}}",
     "build": "Créer mon plan",
     "building": "Création de ton plan…",
     "buildingHint": "Cela prend en général 10 à 30 secondes.",
@@ -2979,7 +2952,7 @@
     },
     "errors": {
       "tooShort": "Écris un peu plus : au moins 10 caractères dans les sections choisies.",
-      "tooLong": "C’est trop long : reste sous 4000 caractères.",
+      "tooLong": "C’est trop long : reste sous 8000 caractères.",
       "dailyLimit": "Tu as utilisé tes essais de configuration IA du jour. Réessaie demain ou obtiens-en plus avec Plus.",
       "busy": "L’IA est occupée. Réessaie dans une minute.",
       "unavailable": "La configuration IA n’est pas disponible pour le moment.",
@@ -3213,9 +3186,6 @@
     "moreText": "Autre chose ? Avec tes mots (facultatif)",
     "questions": {
       "tasks": {
-        "goal": "Objectif principal de la période",
-        "goalHint": "Quelque chose avec un résultat : un examen, un cours, un projet.",
-        "goalPlaceholder": "Réussir l’examen d’anglais B2",
         "deadline": "Échéance",
         "minutes": "Temps pour les tâches par jour",
         "minutesAny": "Je ne sais pas",
@@ -3231,7 +3201,6 @@
         "often": "Fréquence",
         "time": "Heure (facultatif)",
         "add": "Ajouter une habitude",
-        "hint": "Les habitudes se cochent chaque jour et font grandir ta série. Sport, lecture, mots du jour, sommeil : tout va ici.",
         "suggestions": [
           {
             "title": "Sport",
@@ -3255,8 +3224,7 @@
         "body": "À propos de toi (pour l’objectif calories)",
         "age": "Âge",
         "height": "Taille, cm",
-        "bodyHint": "Avec le sexe, l’âge, la taille, l’activité et ton poids actuel, les calories sont calculées pour toi avec la même formule que le calculateur de Nutrition.",
-        "goals": "Objectifs (remplis seulement ce que tu sais)"
+        "bodyHint": "Avec le sexe, l’âge, la taille, l’activité et ton poids actuel, les calories sont calculées pour toi avec la même formule que le calculateur de Nutrition."
       },
       "notes": {
         "why": "Pourquoi est-ce important pour toi ?",
@@ -3264,6 +3232,29 @@
         "obstacles": "Qu’est-ce qui t’a bloqué avant ?",
         "obstaclesPlaceholder": "Mes soirées disparaissent dans le téléphone"
       }
+    },
+    "shortHint": "Quelques questions courtes. Tu vérifies le plan avant de l’enregistrer.",
+    "details": "Préciser (facultatif)",
+    "step": "Étape {{current}} sur {{total}}",
+    "ask": {
+      "tasks": "Que veux-tu accomplir ?",
+      "nutrition": "Quel est ton objectif de poids ?"
+    },
+    "quick": {
+      "title": "Que veux-tu ?",
+      "hint": "Touche des idées ou écris avec tes mots. L’IA fait le plan.",
+      "placeholder": "Par exemple : préparer mon examen pour le 20 janvier",
+      "detailed": "Répondre aux questions par section",
+      "ideas": [
+        "Courir 3 fois par semaine",
+        "Lire 20 minutes par jour",
+        "Dormir avant 23:00",
+        "8 verres d’eau par jour",
+        "10 000 pas par jour",
+        "Perdre 5 kg",
+        "1 heure d’anglais en semaine",
+        "Ménage chaque samedi"
+      ]
     }
   },
   "diary": {

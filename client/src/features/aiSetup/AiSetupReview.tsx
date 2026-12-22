@@ -150,7 +150,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
           {draft.habitsSuggested ? (
             <div className="flex flex-wrap items-start gap-2 rounded-xl bg-brand-500/[0.07] p-3 text-xs text-ink ring-1 ring-brand-500/25">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
-              <p className="min-w-0 flex-1">{t('aiSetup.review.habitsSuggested')}</p>
+              <p className="min-w-0 flex-1 basis-56">{t('aiSetup.review.habitsSuggested')}</p>
               <button
                 type="button"
                 className="rounded-full bg-panel px-3 py-1 font-semibold text-ink ring-1 ring-line transition hover:ring-brand-400"
@@ -170,14 +170,14 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
               >
                 <input
                   aria-label={t('aiSetup.review.name')}
-                  className={`${inputClass} min-w-0 flex-1`}
+                  className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-0`}
                   value={habit.title}
                   maxLength={70}
                   onChange={(event) => setHabit(index, { title: event.target.value })}
                 />
                 <select
                   aria-label={t('aiSetup.review.howOften')}
-                  className={`${inputClass} !w-auto`}
+                  className={`${inputClass} min-w-0 !w-auto flex-[1.4] !px-2 sm:flex-none`}
                   value={habit.timesPerWeek}
                   onChange={(event) => setHabit(index, { timesPerWeek: Number(event.target.value) })}
                 >
@@ -190,7 +190,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                 <input
                   type="time"
                   aria-label={t('aiSetup.review.time')}
-                  className={`${inputClass} !w-auto`}
+                  className={`${inputClass} min-w-0 !w-auto flex-1 !px-2 sm:flex-none`}
                   value={habit.time ?? ''}
                   onChange={(event) => setHabit(index, { time: event.target.value || null })}
                 />
@@ -226,7 +226,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                   <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                     <input
                       aria-label={t('aiSetup.review.name')}
-                      className={`${inputClass} min-w-0 flex-1`}
+                      className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-0`}
                       value={task.title}
                       maxLength={200}
                       onChange={(event) => setTask(index, { title: event.target.value })}

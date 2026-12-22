@@ -2870,25 +2870,16 @@
     "open": "Configurazione IA",
     "badge": "Configurazione IA",
     "close": "Chiudi",
-    "titleWeek": "Cosa vuoi questa settimana?",
-    "titleMonth": "Cosa vuoi questo mese?",
-    "hint": "Rispondi a qualche breve domanda per ogni sezione e aggiungi il resto con parole tue. L’IA lo trasforma in abitudini, attività, obiettivi e note, e tu controlli tutto prima di salvare.",
     "periods": {
       "week": "Questa settimana",
       "month": "Questo mese"
     },
-    "periodHint": {
-      "week": "Oggi e i prossimi 6 giorni",
-      "month": "Oggi e i prossimi 29 giorni"
-    },
     "pickSections": "Cosa deve configurare l’IA?",
     "sectionOff": "disattivata",
     "pickOne": "Scegli almeno una sezione.",
-    "examples": "Idee:",
     "sections": {
       "tasks": {
         "label": "Attività",
-        "help": "Obiettivi con un risultato: cosa finire, scadenze, quanto spesso e per quanto tempo.",
         "placeholder": "Finire il corso online entro il 28, 1 ora il sabato. Preparare il report per venerdì.",
         "examples": [
           "Finire il corso online entro il 28",
@@ -2898,32 +2889,15 @@
       },
       "habits": {
         "label": "Abitudini",
-        "help": "Cosa ripetere: quante volte a settimana e, se vuoi, a che ora.",
-        "placeholder": "Correre 3 volte a settimana. Telefono spento alle 23:00 ogni giorno. Leggere 20 minuti prima di dormire.",
-        "examples": [
-          "Correre 3 volte a settimana",
-          "Telefono spento alle 23:00",
-          "Leggere 20 minuti al giorno"
-        ]
+        "placeholder": "Correre 3 volte a settimana. Telefono spento alle 23:00 ogni giorno. Leggere 20 minuti prima di dormire."
       },
       "nutrition": {
         "label": "Alimentazione",
-        "help": "Peso e obiettivo, calorie, passi e acqua. I numeri esatti vanno nelle caselle qui sotto.",
-        "placeholder": "Peso 82 kg e voglio arrivare a 75. 10.000 passi al giorno, 8 bicchieri d’acqua.",
-        "examples": [
-          "Perdere 5 kg",
-          "10.000 passi al giorno",
-          "8 bicchieri d’acqua al giorno"
-        ]
+        "placeholder": "Peso 82 kg e voglio arrivare a 75. 10.000 passi al giorno, 8 bicchieri d’acqua."
       },
       "notes": {
         "label": "Note",
-        "help": "Perché per te è importante, pensieri e idee. L’IA li salva come note.",
-        "placeholder": "Perché lo faccio: voglio più energia e portare a termine ciò che inizio.",
-        "examples": [
-          "Perché lo faccio:",
-          "Idee per questo mese:"
-        ]
+        "placeholder": "Perché lo faccio: voglio più energia e portare a termine ciò che inizio."
       }
     },
     "numbers": {
@@ -2937,7 +2911,6 @@
     "stopVoice": "Interrompi dettatura",
     "listening": "Ti ascolto… parla, poi premi stop.",
     "privacy": "Il tuo testo serve solo a creare questo piano e non viene salvato.",
-    "counter": "{{count}} / {{max}}",
     "build": "Crea il mio piano",
     "building": "Sto creando il tuo piano…",
     "buildingHint": "Di solito ci vogliono 10–30 secondi.",
@@ -2979,7 +2952,7 @@
     },
     "errors": {
       "tooShort": "Scrivi un po’ di più: almeno 10 caratteri nelle sezioni scelte.",
-      "tooLong": "È troppo lungo: resta sotto i 4000 caratteri.",
+      "tooLong": "È troppo lungo: resta sotto i 8000 caratteri.",
       "dailyLimit": "Hai usato i tentativi di configurazione IA di oggi. Riprova domani o ottienine di più con Plus.",
       "busy": "L’IA è occupata. Riprova tra un minuto.",
       "unavailable": "La configurazione IA non è disponibile al momento.",
@@ -3213,9 +3186,6 @@
     "moreText": "Altro? Con parole tue (facoltativo)",
     "questions": {
       "tasks": {
-        "goal": "Obiettivo principale del periodo",
-        "goalHint": "Qualcosa con un risultato: un esame, un corso, un progetto.",
-        "goalPlaceholder": "Superare l’esame di inglese B2",
         "deadline": "Scadenza",
         "minutes": "Tempo per le attività al giorno",
         "minutesAny": "Non so",
@@ -3231,7 +3201,6 @@
         "often": "Quanto spesso",
         "time": "Ora (facoltativo)",
         "add": "Aggiungi abitudine",
-        "hint": "Le abitudini si spuntano ogni giorno e fanno crescere la serie. Sport, lettura, parole quotidiane, sonno: tutto qui.",
         "suggestions": [
           {
             "title": "Sport",
@@ -3255,8 +3224,7 @@
         "body": "Su di te (per l’obiettivo calorie)",
         "age": "Età",
         "height": "Altezza, cm",
-        "bodyHint": "Con sesso, età, altezza, attività e il tuo peso attuale, le calorie vengono calcolate per te con la stessa formula del calcolatore in Nutrizione.",
-        "goals": "Obiettivi (compila solo ciò che sai)"
+        "bodyHint": "Con sesso, età, altezza, attività e il tuo peso attuale, le calorie vengono calcolate per te con la stessa formula del calcolatore in Nutrizione."
       },
       "notes": {
         "why": "Perché è importante per te?",
@@ -3264,6 +3232,29 @@
         "obstacles": "Cosa ti ha fermato prima?",
         "obstaclesPlaceholder": "Le serate spariscono nel telefono"
       }
+    },
+    "shortHint": "Qualche breve domanda. Controlli il piano prima di salvarlo.",
+    "details": "Aggiungi dettagli (facoltativo)",
+    "step": "Passo {{current}} di {{total}}",
+    "ask": {
+      "tasks": "Cosa vuoi portare a termine?",
+      "nutrition": "Qual è il tuo obiettivo di peso?"
+    },
+    "quick": {
+      "title": "Cosa vuoi?",
+      "hint": "Tocca le idee o scrivi con parole tue. L’IA fa il piano.",
+      "placeholder": "Per esempio: prepararmi all’esame entro il 20 gennaio",
+      "detailed": "Rispondi alle domande per sezione",
+      "ideas": [
+        "Correre 3 volte a settimana",
+        "Leggere 20 minuti al giorno",
+        "A letto entro le 23:00",
+        "8 bicchieri d’acqua al giorno",
+        "10.000 passi al giorno",
+        "Perdere 5 kg",
+        "1 ora di inglese nei giorni feriali",
+        "Pulire casa ogni sabato"
+      ]
     }
   },
   "diary": {

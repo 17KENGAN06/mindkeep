@@ -2870,25 +2870,16 @@
     "open": "AI setup",
     "badge": "AI setup",
     "close": "Close",
-    "titleWeek": "What do you want this week?",
-    "titleMonth": "What do you want this month?",
-    "hint": "Answer a few short questions for each section and add anything else in your own words. AI turns it into habits, tasks, goals and notes, and you check everything before it is saved.",
     "periods": {
       "week": "This week",
       "month": "This month"
     },
-    "periodHint": {
-      "week": "Today and the next 6 days",
-      "month": "Today and the next 29 days"
-    },
     "pickSections": "What should AI set up?",
     "sectionOff": "off",
     "pickOne": "Pick at least one section.",
-    "examples": "Ideas:",
     "sections": {
       "tasks": {
         "label": "Tasks",
-        "help": "Goals with a result: what to finish, deadlines, how often and for how long.",
         "placeholder": "Finish my online course by the 28th, 1 hour on Saturdays. Prepare the report on Friday.",
         "examples": [
           "Finish my online course by the 28th",
@@ -2898,32 +2889,15 @@
       },
       "habits": {
         "label": "Habits",
-        "help": "Things to repeat: how many times a week and, if you like, at what time.",
-        "placeholder": "Run 3 times a week. Phone off at 23:00 every day. Read 20 minutes before bed.",
-        "examples": [
-          "Run 3 times a week",
-          "Phone off at 23:00",
-          "Read 20 minutes a day"
-        ]
+        "placeholder": "Run 3 times a week. Phone off at 23:00 every day. Read 20 minutes before bed."
       },
       "nutrition": {
         "label": "Nutrition",
-        "help": "Your weight and goal, calories, steps and water. Exact numbers go in the boxes below.",
-        "placeholder": "I weigh 82 kg and want to get to 75. 10,000 steps a day, 8 glasses of water.",
-        "examples": [
-          "Lose 5 kg",
-          "10,000 steps a day",
-          "8 glasses of water a day"
-        ]
+        "placeholder": "I weigh 82 kg and want to get to 75. 10,000 steps a day, 8 glasses of water."
       },
       "notes": {
         "label": "Notes",
-        "help": "Why it matters to you, thoughts and ideas. AI keeps them as notes.",
-        "placeholder": "Why I am doing this: I want more energy and to finish what I start.",
-        "examples": [
-          "Why I am doing this:",
-          "Ideas for this month:"
-        ]
+        "placeholder": "Why I am doing this: I want more energy and to finish what I start."
       }
     },
     "numbers": {
@@ -2937,7 +2911,6 @@
     "stopVoice": "Stop dictation",
     "listening": "Listening… speak, then press stop.",
     "privacy": "Your text is only used to build this plan and is not saved.",
-    "counter": "{{count}} / {{max}}",
     "build": "Build my plan",
     "building": "Building your plan…",
     "buildingHint": "This usually takes 10–30 seconds.",
@@ -2979,7 +2952,7 @@
     },
     "errors": {
       "tooShort": "Write a bit more: at least 10 characters in the picked sections.",
-      "tooLong": "That is too long: keep it under 4000 characters.",
+      "tooLong": "That is too long: keep it under 8000 characters.",
       "dailyLimit": "You have used today’s AI setup tries. Try again tomorrow, or get more with Plus.",
       "busy": "The AI is busy right now. Try again in a minute.",
       "unavailable": "AI setup is not available right now.",
@@ -3213,9 +3186,6 @@
     "moreText": "Anything else? In your own words (optional)",
     "questions": {
       "tasks": {
-        "goal": "Main goal for this period",
-        "goalHint": "Something with a result: an exam, a course, a project.",
-        "goalPlaceholder": "Pass the B2 English exam",
         "deadline": "Deadline",
         "minutes": "Time for tasks a day",
         "minutesAny": "Not sure",
@@ -3231,7 +3201,6 @@
         "often": "How often",
         "time": "Time (optional)",
         "add": "Add a habit",
-        "hint": "Habits are ticked off every day and build a streak. Sport, reading, daily words, sleep: they all belong here.",
         "suggestions": [
           {
             "title": "Workout",
@@ -3255,8 +3224,7 @@
         "body": "About you (for the calorie goal)",
         "age": "Age",
         "height": "Height, cm",
-        "bodyHint": "With sex, age, height, activity and your weight now, calories are counted for you with the same formula as the calculator in Nutrition.",
-        "goals": "Goals (fill only what you know)"
+        "bodyHint": "With sex, age, height, activity and your weight now, calories are counted for you with the same formula as the calculator in Nutrition."
       },
       "notes": {
         "why": "Why does this matter to you?",
@@ -3264,6 +3232,29 @@
         "obstacles": "What got in the way before?",
         "obstaclesPlaceholder": "Evenings disappear into the phone"
       }
+    },
+    "shortHint": "A few short questions. You check the plan before it is saved.",
+    "details": "Add details (optional)",
+    "step": "Step {{current}} of {{total}}",
+    "ask": {
+      "tasks": "What do you want to get done?",
+      "nutrition": "What is your weight goal?"
+    },
+    "quick": {
+      "title": "What do you want?",
+      "hint": "Tap ideas or write in your own words. AI makes the plan.",
+      "placeholder": "For example: get ready for my exam by 20 January",
+      "detailed": "Answer questions by section",
+      "ideas": [
+        "Run 3 times a week",
+        "Read 20 minutes a day",
+        "Sleep by 23:00",
+        "8 glasses of water a day",
+        "10,000 steps a day",
+        "Lose 5 kg",
+        "1 hour of English on weekdays",
+        "Clean the flat every Saturday"
+      ]
     }
   },
   "diary": {
