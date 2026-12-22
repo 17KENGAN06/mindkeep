@@ -6,6 +6,7 @@ import {
   buildAiSetupWrites,
   completeNutrition,
   parseAiSetupPayload,
+  routinesByModules,
   scheduleOnlyNote,
   planModules,
   writeAiSetup,
@@ -593,4 +594,35 @@ test('saving skips the parts the plan does not have', async () => {
     nutrition: false,
     weight: false,
   });
+});
+
+test('routines go to Habits when that section is used, otherwise to tasks', () => {
+  const plan = parseAiSetupPayload(
+    {
+      habits: [
+        { title: 'Reading', timesPerWeek: 7, minutes: 20, time: '21:00' },
+        { title: 'Running', timesPerWeek: 3 },
+      ],
+      tasks: [{ title: 'Finish the book', minutes: 60, dates: ['2026-12-20'] }],
+    },
+    allModules,
+    week,
+  );
+  const off = ['tasks', 'notes'] as const;
+
+  assert.equal(routinesByModules(plan, ['tasks'], ['tasks', 'habits']), plan);
+  assert.equal(routinesByModules(plan, ['tasks', 'habits'], off), plan);
+
+  const moved = routinesByModules(plan, ['tasks', 'notes'], off);
+  assert.deepEqual(moved.habits, []);
+  assert.deepEqual(
+    moved.tasks.map((task) => [task.title, task.minutes, task.everyDay, task.weekdays, task.time]),
+    [
+      ['Finish the book', 60, false, [], null],
+      ['Reading', 20, true, [], '21:00'],
+      ['Running', 30, false, [1, 3, 5], null],
+    ],
+  );
+  // Before onboarding nothing is switched on yet: only the picked sections count.
+  assert.deepEqual(routinesByModules(plan, ['tasks'], null).habits, []);
 });

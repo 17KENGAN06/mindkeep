@@ -2944,7 +2944,7 @@
       "edit": "Bearbeiten",
       "approve": "Bestätigen",
       "habitsHint": "Hake sie an jedem Tag ab, an dem du sie machst; die Serie wächst.",
-      "habitsSuggested": "Das sieht nach Gewohnheiten aus, deshalb kommen sie zu Gewohnheiten, und dieser Bereich wird eingeschaltet. Lieber als Aufgaben an deinen Tagen?",
+      "habitsSuggested": "Das sieht nach Gewohnheiten aus, deshalb kommen sie zu Gewohnheiten. Lieber als Aufgaben an deinen Tagen?",
       "allAsTasks": "Alle als Aufgaben behalten",
       "asTask": "Als Aufgabe",
       "weightChangeHint": "Ziel: {{change}} kg. Gib dein aktuelles Gewicht ein, dann wird das Zielgewicht berechnet.",

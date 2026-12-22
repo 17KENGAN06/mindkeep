@@ -1696,7 +1696,7 @@
       "edit": "Editar",
       "approve": "Aprobar",
       "habitsHint": "Márcalos cada día que los hagas; la racha crece.",
-      "habitsSuggested": "Parecen hábitos, así que irán a Hábitos y esa sección se activará. ¿Prefieres dejarlos como tareas en tus días?",
+      "habitsSuggested": "Parecen hábitos, así que irán a Hábitos. ¿Prefieres dejarlos como tareas en tus días?",
       "allAsTasks": "Dejar todo como tareas",
       "asTask": "Convertir en tarea",
       "weightChangeHint": "Meta: {{change}} kg. Escribe tu peso actual y el objetivo se calcula.",

@@ -354,6 +354,37 @@ function parseTasks(raw: unknown, range: PlannerRange): AiSetupTask[] {
   return tasks;
 }
 
+/**
+ * Where routines ("read 20 minutes a day") go: to Habits when the person uses that section (on for
+ * the account, or picked for this plan), otherwise they become tasks on their days.
+ */
+export function routinesByModules<T extends Pick<AiSetupDraft, 'habits' | 'tasks'>>(
+  plan: T,
+  picked: readonly AiSetupModule[],
+  enabled: readonly AppModule[] | null,
+): T {
+  if (plan.habits.length === 0 || picked.includes('habits') || enabled?.includes('habits')) {
+    return plan;
+  }
+  const fromHabits = plan.habits.map((habit): AiSetupTask => {
+    const everyDay = habit.timesPerWeek >= 7;
+    return {
+      title: habit.title,
+      minutes: habit.minutes ?? 30,
+      everyDay,
+      weekdays: everyDay ? [] : [...SPREAD_WEEKDAYS[habit.timesPerWeek]!],
+      dates: [],
+      time: habit.time,
+      note: '',
+    };
+  });
+  return {
+    ...plan,
+    habits: [],
+    tasks: [...plan.tasks, ...fromHabits].slice(0, AI_SETUP_MAX_TASK_RULES),
+  };
+}
+
 function parseNutrition(
   raw: unknown,
   typed: AiSetupPreviewInput['nutrition'],
@@ -464,7 +495,7 @@ export function parseAiSetupPayload(
     ),
   ].slice(0, AI_SETUP_MAX_HABITS);
   return {
-    // Routines are habits even when the Habits section was not picked; the person decides.
+    // Always habits here; routinesByModules decides whether they stay habits.
     habits,
     tasks: picked.has('tasks') ? parseTasks(body.tasks, range) : [],
     nutrition: picked.has('nutrition') ? parseNutrition(body.nutrition, input.nutrition) : null,
@@ -830,7 +861,12 @@ export const aiSetupService = {
     const bodyPromise = input.modules.includes('nutrition') ? bodyContextFor(userId) : null;
     const raw = await requestGeminiJson(aiSetupPrompt(input, range, locale), AI_SETUP_ERRORS);
     const body = bodyPromise ? await bodyPromise : null;
-    const parsed = parseAiSetupPayload(raw, input, range);
+    const current = effectiveModules(account.onboarded, account.enabledModules);
+    const parsed = routinesByModules(
+      parseAiSetupPayload(raw, input, range),
+      input.modules,
+      current,
+    );
     const draft = { ...parsed, nutrition: completeNutrition(parsed.nutrition, body) };
     const used = planModules(draft);
     if (used.length === 0) {
@@ -840,7 +876,6 @@ export const aiSetupService = {
       });
     }
 
-    const current = effectiveModules(account.onboarded, account.enabledModules);
     return {
       period: input.period,
       from: range.from,

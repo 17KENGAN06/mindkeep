@@ -259,7 +259,10 @@ export function AiSetupDialog({
     .map((part) => part.replace(/[.!?]?$/, '.'))
     .join(' ');
   // The quick way lets the AI use every section; switched-off ones are offered in the review.
-  const sections = quick ? ALL_SECTIONS : modules;
+  // Without Habits, routines come back as tasks instead.
+  const sections = quick
+    ? ALL_SECTIONS.filter((module) => module !== 'habits' || userHasModule(user, module))
+    : modules;
   const pickedTextLength = quick
     ? wish.length
     : modules.reduce((sum, module) => sum + texts[module].trim().length, 0) +

@@ -2944,7 +2944,7 @@
       "edit": "Modifier",
       "approve": "Valider",
       "habitsHint": "Coche-les chaque jour où tu les fais ; la série grandit.",
-      "habitsSuggested": "Cela ressemble à des habitudes : elles iront dans Habitudes, et cette section sera activée. Tu préfères les garder comme tâches sur tes jours ?",
+      "habitsSuggested": "Cela ressemble à des habitudes : elles iront dans Habitudes. Tu préfères les garder comme tâches sur tes jours ?",
       "allAsTasks": "Tout garder en tâches",
       "asTask": "En faire une tâche",
       "weightChangeHint": "Objectif : {{change}} kg. Saisis ton poids actuel et la cible sera calculée.",

@@ -1696,7 +1696,7 @@
       "edit": "Edit",
       "approve": "Approve",
       "habitsHint": "Tick them off every day you do them; the streak grows.",
-      "habitsSuggested": "These look like habits, so they go to Habits and that section will be turned on. Prefer them as tasks on your days?",
+      "habitsSuggested": "These look like habits, so they go to Habits. Prefer them as tasks on your days?",
       "allAsTasks": "Keep all as tasks",
       "asTask": "Make it a task",
       "weightChangeHint": "Goal: {{change}} kg. Type your weight now and the target is counted.",

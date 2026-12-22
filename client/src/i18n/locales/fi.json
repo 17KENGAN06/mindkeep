@@ -2944,7 +2944,7 @@
       "edit": "Muokkaa",
       "approve": "Hyväksy",
       "habitsHint": "Kuittaa ne joka päivä, kun teet ne; putki kasvaa.",
-      "habitsSuggested": "Nämä näyttävät tavoilta, joten ne menevät Tapoihin ja osio otetaan käyttöön. Haluatko pitää ne tehtävinä valitsemillasi päivillä?",
+      "habitsSuggested": "Nämä näyttävät tavoilta, joten ne menevät Tapoihin. Haluatko pitää ne tehtävinä valitsemillasi päivillä?",
       "allAsTasks": "Pidä kaikki tehtävinä",
       "asTask": "Tee tehtäväksi",
       "weightChangeHint": "Tavoite: {{change}} kg. Kirjoita nykyinen painosi, niin tavoitepaino lasketaan.",

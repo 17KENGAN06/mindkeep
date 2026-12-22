@@ -1696,7 +1696,7 @@
       "edit": "Modifica",
       "approve": "Approva",
       "habitsHint": "Spuntale ogni giorno in cui le fai; la serie cresce.",
-      "habitsSuggested": "Sembrano abitudini, quindi andranno in Abitudini e quella sezione verrà attivata. Preferisci tenerle come attività nei tuoi giorni?",
+      "habitsSuggested": "Sembrano abitudini, quindi andranno in Abitudini. Preferisci tenerle come attività nei tuoi giorni?",
       "allAsTasks": "Tieni tutto come attività",
       "asTask": "Rendi attività",
       "weightChangeHint": "Obiettivo: {{change}} kg. Inserisci il peso attuale e il traguardo verrà calcolato.",

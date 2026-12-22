@@ -1696,7 +1696,7 @@
       "edit": "Edytuj",
       "approve": "Zatwierdź",
       "habitsHint": "Odhaczaj je każdego dnia, gdy je zrobisz; seria rośnie.",
-      "habitsSuggested": "To wygląda na nawyki, więc trafią do Nawyków, a ta sekcja zostanie włączona. Wolisz zostawić je jako zadania w twoje dni?",
+      "habitsSuggested": "To wygląda na nawyki, więc trafią do Nawyków. Wolisz zostawić je jako zadania w twoje dni?",
       "allAsTasks": "Zostaw jako zadania",
       "asTask": "Zrób zadaniem",
       "weightChangeHint": "Cel: {{change}} kg. Wpisz obecną wagę, a docelowa się policzy.",
