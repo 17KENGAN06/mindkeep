@@ -1175,16 +1175,18 @@ form.rounded-3xl.bg-panel {
 }
 
 /*
-  Primary button: solid brand fill and a thin brand ring a few pixels outside the edge (outline with
-  offset, so the gap shows whatever is behind it), the same as the app's AppButton
-  (mobile/src/components/premium.ts). Dark theme: mint with dark text. Light theme: green with white text.
+  Primary button: solid brand fill inside a thin brand ring. The ring sits exactly where the hairline
+  of a secondary button does and the fill is inset (transparent border, so the gap shows whatever is
+  behind it): buttons in one row have the same outer size. Dark theme: mint with dark text. Light theme: green with white text.
 */
 @layer components {
   .mk-primary {
     color: var(--app-on-brand);
     background-color: var(--app-brand-500);
+    background-clip: padding-box;
+    border: 3px solid transparent;
     outline: 1px solid rgba(143, 230, 192, 0.55);
-    outline-offset: 3px;
+    outline-offset: 0;
   }
   .mk-primary:hover {
     background-color: var(--app-brand-400);
