@@ -16,6 +16,7 @@ import { AppButton, Badge } from '../../components/ui';
 import { useReminderCalendar } from '../../features/reminders/useCalendar';
 import { usePullToRefresh } from '../../features/sync/usePullToRefresh';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
+import { ReviewTabs } from '../../features/reminders/ReviewTabs';
 import { useTheme } from '../../features/theme/useTheme';
 import type { AppLanguage } from '../../i18n';
 import type { ReviewStackParamList } from '../../navigation/types';
@@ -27,7 +28,7 @@ function statusTone(status: string) {
   if (status === 'OVERDUE') return 'danger' as const;
   if (status === 'COMPLETED') return 'brand' as const;
   if (status === 'SKIPPED') return 'neutral' as const;
-  return 'warn' as const;
+  return 'neutral' as const;
 }
 
 export function ReviewCalendarScreen() {
@@ -82,6 +83,7 @@ export function ReviewCalendarScreen() {
       refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.brand} />}
     >
       {calendarQuery.isError ? <InlineQueryError error={calendarQuery.error} /> : null}
+      <ReviewTabs active="ReviewCalendar" />
       <Text style={[styles.subtitle, { color: colors.muted }]}>{t('calendar.subtitle')}</Text>
       <Text style={[styles.timezone, { color: colors.muted }]}>{calendarQuery.data.timezone}</Text>
 
@@ -136,7 +138,7 @@ export function ReviewCalendarScreen() {
                 onPress={() => navigation.navigate('MaterialDetail', { id: reminder.material.id })}
               />
               {(reminder.status === 'PENDING' || reminder.status === 'OVERDUE') && (
-                <AppButton label={t('tabs.review')} onPress={() => navigation.navigate('ReviewInbox')} />
+                <AppButton label={t('tabs.review')} onPress={() => navigation.replace('ReviewInbox', { tab: true })} />
               )}
             </View>
           </View>
@@ -155,9 +157,9 @@ const styles = StyleSheet.create({
   counts: { fontFamily: fonts.regular, fontSize: 13 },
   empty: { fontFamily: fonts.regular, fontSize: 14, marginTop: 8 },
   card: {
-    borderRadius: 16,
+    borderRadius: 24,
     borderWidth: 1,
-    padding: 14,
+    padding: 16,
   },
   cardHead: { flexDirection: 'row', gap: 8, justifyContent: 'space-between' },
   cardText: { flex: 1 },

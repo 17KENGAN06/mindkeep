@@ -9,6 +9,7 @@ import { useTheme } from '../theme/useTheme';
 import { isReduceMotion } from '../a11y/reduceMotion';
 import { glow } from '../../utils/glow';
 import { onPrimary, primarySurface } from '../../components/premium';
+import { PrimaryFill } from '../../components/PrimaryFill';
 
 const DURATIONS = [15, 30, 45, 60, 90];
 const RADIUS = 20;
@@ -114,11 +115,12 @@ export function TaskComposer(props: TaskComposerProps) {
         onPress={props.onSubmit}
         style={({ pressed }) => [
           styles.submit,
-          primarySurface(theme, colors.brand, pressed),
+          primarySurface(theme, pressed),
           canSubmit ? (theme === 'light' ? glow(colors.brand, { y: 6, blur: 18, opacity: 0.4, spread: -4 }) : null) : styles.submitIdle,
           pressed && styles.submitPressed,
         ]}
       >
+        <PrimaryFill />
         {props.pending ? (
           <ActivityIndicator color={onPrimary(theme, colors.onBrand)} />
         ) : (

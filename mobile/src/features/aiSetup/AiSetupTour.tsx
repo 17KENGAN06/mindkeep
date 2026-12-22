@@ -11,14 +11,14 @@ import type { AppModule } from '../../config/appModules';
 import { fonts } from '../../config/fonts';
 import type { AppTabParamList } from '../../navigation/types';
 import { useTheme } from '../theme/useTheme';
-import { markToured, tourSpots, type AiSetupTourState } from './aiSetupTourState';
+import { tourSpots, type AiSetupTourState } from './aiSetupTourState';
 import { findTourTarget } from './TourTarget';
 
 const MODULE_ICONS: Record<AppModule, AppIconName> = {
   tasks: 'checkbox-outline',
   habits: 'repeat-outline',
   nutrition: 'restaurant-outline',
-  notes: 'document-text-outline',
+  notes: 'journal-outline',
   review: 'school-outline',
   finance: 'wallet-outline',
 };
@@ -60,7 +60,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
   const layout = useLayout();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<BottomTabNavigationProp<AppTabParamList>>();
-  const spots = tourSpots(tour.steps);
+  const spots = tourSpots(tour);
   const index = Math.min(tour.index, spots.length - 1);
   const spot = spots[index]!;
   const last = index >= spots.length - 1;
@@ -83,6 +83,8 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
 
   // Open the stop's screen. The Sections hub stays underneath, so back still works after the tour.
   useEffect(() => {
+    // Hints explain the screen the person has just opened.
+    if (tour.hints) return;
     if (spot.screen === 'MoreHome') navigation.navigate('More', { screen: 'MoreHome' } as never);
     else navigation.navigate('More', { screen: spot.screen, initial: false } as never);
     // Only when the stop changes; the person may scroll the screen meanwhile.
@@ -150,8 +152,9 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
   }, [targets, index, insets.top, size.height, size.width]);
 
   const finish = () => {
-    markToured(tour.steps);
     onChange(null);
+    // A plan was just saved: end on Home, where it shows up.
+    if (tour.created) navigation.navigate('Today');
   };
   const go = (next: number) => onChange({ ...tour, index: Math.max(0, Math.min(spots.length - 1, next)) });
 
@@ -174,6 +177,8 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
   const nextModule = nextSectionStart >= 0 ? spots[nextSectionStart]!.module : null;
   const icon: AppIconName = spot.module ? MODULE_ICONS[spot.module] : 'sparkles-outline';
   const textKey = spot.module ? `aiSetup.tour.spots.${spot.module}.${spot.key}` : 'aiSetup.tour.spots.again';
+  // Hints share the tour's titles but have shorter texts.
+  const text = tour.hints ? t(`aiSetup.tour.hints.${spot.module}.${spot.key}`) : t(`${textKey}.text`);
   const moduleLabel = (module: AppModule) => t(`aiSetup.tour.sections.${module}`);
 
   const { created } = tour;
@@ -258,7 +263,13 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
         <View style={styles.head}>
           <AppIcon name="sparkles-outline" size={14} color={colors.brand} />
           <Text style={[styles.badge, { color: colors.brand }]} numberOfLines={1}>
-            {spot.module
+            {tour.hints && spot.module
+              ? t('aiSetup.tour.hintBadge', {
+                  section: moduleLabel(spot.module),
+                  step: index + 1,
+                  steps: spots.length,
+                })
+              : spot.module
               ? t('aiSetup.tour.sectionBadge', {
                   section: moduleLabel(spot.module),
                   current: sectionIndex + 1,
@@ -285,7 +296,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
             {t(`${textKey}.title`)}
           </Text>
         </View>
-        <Text style={[styles.text, { color: colors.muted }]}>{t(`${textKey}.text`)}</Text>
+        <Text style={[styles.text, { color: colors.muted }]}>{text}</Text>
 
         {gaveUp && !hole && spot.key !== 'intro' && spot.module ? (
           <Text style={[styles.notOnScreen, { color: colors.muted, backgroundColor: `${colors.brand}12` }]}>
@@ -311,7 +322,7 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
           </Pressable>
         ) : null}
 
-        <View style={styles.progress}>
+        <View style={[styles.progress, tour.hints && styles.none]}>
           {tour.steps.map((module, position) => (
             <View
               key={module}
@@ -337,14 +348,16 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
         </View>
 
         <View style={styles.buttons}>
-          <View style={styles.flex}>
-            <AppButton
-              size="small"
-              variant="secondary"
-              label={index > 0 ? t('aiSetup.tour.back') : t('aiSetup.tour.skip')}
-              onPress={() => (index > 0 ? go(index - 1) : finish())}
-            />
-          </View>
+          {index > 0 || !last ? (
+            <View style={styles.flex}>
+              <AppButton
+                size="small"
+                variant="secondary"
+                label={index > 0 ? t('aiSetup.tour.back') : t('aiSetup.tour.skip')}
+                onPress={() => (index > 0 ? go(index - 1) : finish())}
+              />
+            </View>
+          ) : null}
           <View style={styles.flex}>
             <AppButton
               size="small"
@@ -384,6 +397,7 @@ const styles = StyleSheet.create({
   skipSection: { fontFamily: fonts.semibold, fontSize: 13.5 },
   progress: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   dot: { alignItems: 'center', borderRadius: 999, height: 26, justifyContent: 'center', width: 26 },
+  none: { display: 'none' },
   buttons: { flexDirection: 'row', gap: 10 },
   flex: { flex: 1 },
 });

@@ -17,6 +17,9 @@ import { useTheme } from '../features/theme/useTheme';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { MoreScreen } from '../screens/MoreScreen';
 import { RhythmScreen } from '../screens/RhythmScreen';
+import { DiaryMonthScreen } from '../screens/diary/DiaryMonthScreen';
+import { DiaryScreen } from '../screens/diary/DiaryScreen';
+import { DiaryStatsScreen } from '../screens/diary/DiaryStatsScreen';
 import { NoteDetailScreen } from '../screens/notes/NoteDetailScreen';
 import { NoteEditorScreen } from '../screens/notes/NoteEditorScreen';
 import { NotesScreen } from '../screens/notes/NotesScreen';
@@ -162,7 +165,9 @@ export function MoreNavigator() {
       )}
       screenOptions={({ navigation, route }) => {
         const fromHome = openedFromHome(navigation, route.key, route.name);
+        const fromTab = Boolean((route.params as { tab?: boolean } | undefined)?.tab);
         return {
+          ...(fromTab ? { animation: 'fade' as const } : {}),
           // Transparent header: no dark band; the page's light shows behind the back button and title.
           headerTransparent: true,
           headerStyle: { backgroundColor: 'transparent' },
@@ -250,16 +255,16 @@ export function MoreNavigator() {
         component={MonthPlanScreen}
         options={{ title: t('tasks.planTitle') }}
       />
-      <Stack.Screen name="ReviewInbox" component={ReviewInboxScreen} options={{ title: '' }} />
+      <Stack.Screen name="ReviewInbox" component={ReviewInboxScreen} options={{ title: t('tabs.review') }} />
       <Stack.Screen
         name="ReviewCalendar"
         component={ReviewCalendarScreen}
-        options={{ title: t('calendar.title') }}
+        options={{ title: t('tabs.review') }}
       />
       <Stack.Screen
         name="Materials"
         component={MaterialsScreen}
-        options={{ title: t('materials.title') }}
+        options={{ title: t('tabs.review') }}
       />
       <Stack.Screen
         name="MaterialCreate"
@@ -279,7 +284,7 @@ export function MoreNavigator() {
       <Stack.Screen
         name="Categories"
         component={CategoriesScreen}
-        options={{ title: t('categories.title') }}
+        options={{ title: t('tabs.review') }}
       />
       <Stack.Screen name="Fuel" component={FuelScreen} options={{ title: '' }} />
       <Stack.Screen
@@ -288,7 +293,15 @@ export function MoreNavigator() {
         options={{ title: t('settings.title') }}
       />
       <Stack.Screen name="Rhythm" component={RhythmScreen} options={{ title: t('rhythm.title') }} />
-      <Stack.Screen name="Notes" component={NotesScreen} options={{ title: t('notes.title') }} />
+      {/* The diary's four tabs share one header title, so switching tabs moves nothing on top. */}
+      <Stack.Screen
+        name="Diary"
+        component={DiaryScreen}
+        options={{ title: t('nav.diary') }}
+      />
+      <Stack.Screen name="DiaryMonth" component={DiaryMonthScreen} options={{ title: t('nav.diary') }} />
+      <Stack.Screen name="DiaryStats" component={DiaryStatsScreen} options={{ title: t('nav.diary') }} />
+      <Stack.Screen name="Notes" component={NotesScreen} options={{ title: t('nav.diary') }} />
       <Stack.Screen
         name="Notifications"
         component={NotificationsScreen}

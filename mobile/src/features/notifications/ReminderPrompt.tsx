@@ -6,6 +6,10 @@ import { AppIcon } from '../../components/AppIcon';
 import { AppButton } from '../../components/ui';
 import { GradientIcon } from '../../components/GradientIcon';
 import { fonts } from '../../config/fonts';
+import { userHasModule } from '../../config/appModules';
+import { useAuth } from '../auth/useAuth';
+import { useTasksPeriod } from '../tasks/useDailyTasks';
+import { useAccountToday } from '../time/useAccountToday';
 import { useTheme } from '../theme/useTheme';
 import { isReduceMotion } from '../a11y/reduceMotion';
 import { requestPermission } from './localReminders';
@@ -13,13 +17,18 @@ import { phoneRemindersAvailable } from './notificationsModule';
 import { updateReminderSettings, useReminderSettings } from './useLocalReminders';
 
 /**
- * Asked once after sign-in: explains the reminders first, and only "Turn on" triggers the
+ * Asked once, when the account has its first important task (before that there is nothing to remind
+ * of, and a new person is still looking around): explains the reminders first, and only "Turn on" triggers the
  * system permission dialog (Apple's recommended pattern; a refusal there is final on iOS).
  */
 export function ReminderPrompt() {
   const settings = useReminderSettings();
   const [dismissed, setDismissed] = useState(false);
-  const visible = phoneRemindersAvailable && settings !== null && !settings.asked && !dismissed;
+  const { user } = useAuth();
+  const { year, month } = useAccountToday();
+  const waiting = phoneRemindersAvailable && settings !== null && !settings.asked && !dismissed;
+  const tasks = useTasksPeriod(year, month, waiting && userHasModule(user, 'tasks'));
+  const visible = waiting && (tasks.data?.tasks.some((task) => task.important && !task.completed) ?? false);
 
   return (
     <Modal visible={visible} transparent animationType="fade" statusBarTranslucent navigationBarTranslucent>

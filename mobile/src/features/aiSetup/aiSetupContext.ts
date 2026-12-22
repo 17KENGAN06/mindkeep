@@ -5,8 +5,6 @@ export type AiSetupOpenOptions = {
   /** Section that is picked even if switched off (e.g. opened from the Tasks screen). */
   focus?: AiSetupModule;
   period?: AiSetupPeriod;
-  /** Right after onboarding: "step 2 of 2". */
-  welcome?: boolean;
 };
 
 export type AiSetupContextValue = {

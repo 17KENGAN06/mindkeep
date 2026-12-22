@@ -3,6 +3,7 @@ import { AppIcon, type AppIconName } from './AppIcon';
 import { useTheme } from '../features/theme/useTheme';
 import { fonts } from '../config/fonts';
 import { onPrimary, primarySurface } from './premium';
+import { PrimaryFill } from './PrimaryFill';
 
 type Tone = 'brand' | 'danger' | 'warn' | 'neutral' | 'expense';
 
@@ -51,7 +52,7 @@ const BUTTON_RADIUS = 999;
 
 /**
  * The app's button, drawn like the site's Button (client/src/components/ui/Button.tsx).
- * Pill shape. Primary: solid brand fill (premium.ts). Secondary: transparent with a hairline ring. Danger: red tint.
+ * Pill shape. Primary: solid brand fill inside a ring (premium.ts). Secondary: transparent with a hairline ring. Danger: red tint.
  * Ghost / link: text only. Presses shrink slightly.
  */
 export function AppButton({
@@ -85,7 +86,7 @@ export function AppButton({
         styles.button,
         buttonSize === 'large' && styles.buttonLarge,
         buttonSize === 'small' && styles.buttonSmall,
-        variant === 'primary' && primarySurface(theme, colors.brand, pressed),
+        variant === 'primary' && primarySurface(theme, pressed),
         variant === 'secondary' && {
           backgroundColor: pressed ? `${colors.brand}14` : 'transparent',
           borderWidth: 1,
@@ -105,6 +106,7 @@ export function AppButton({
         busy && styles.disabled,
       ]}
     >
+      {variant === 'primary' ? <PrimaryFill /> : null}
       {loading ? (
         <ActivityIndicator color={textColor} />
       ) : (

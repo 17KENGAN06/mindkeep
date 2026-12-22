@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
-  Platform,
+  Pressable,
   RefreshControl,
+  type ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -13,6 +14,7 @@ import { SectionScrollView } from '../../components/SectionScrollView';
 import { useTranslation } from 'react-i18next';
 import { ApiError } from '../../api/client';
 import { AppButton } from '../../components/ui';
+import { AppIcon } from '../../components/AppIcon';
 import { mapAuthError } from '../../features/auth/mapAuthError';
 import {
   useCategories,
@@ -22,6 +24,7 @@ import {
 } from '../../features/categories/useCategories';
 import { usePullToRefresh } from '../../features/sync/usePullToRefresh';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
+import { ReviewTabs } from '../../features/reminders/ReviewTabs';
 import { useTheme } from '../../features/theme/useTheme';
 import type { Category } from '../../types/category';
 import { fonts } from '../../config/fonts';
@@ -35,6 +38,7 @@ export function CategoriesScreen() {
   const createCategory = useCreateCategory();
   const updateCategory = useUpdateCategory();
   const deleteCategory = useDeleteCategory();
+  const scrollRef = useRef<ScrollView>(null);
   const [name, setName] = useState('');
   const [editing, setEditing] = useState<Category | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -86,11 +90,13 @@ export function CategoriesScreen() {
       behavior="padding"
     >
       <SectionScrollView
+        ref={scrollRef}
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.brand} />}
       >
+        <ReviewTabs active="Categories" />
         <Text style={[styles.subtitle, { color: colors.muted }]}>{t('categories.subtitle')}</Text>
         <Text style={[styles.label, { color: colors.ink }]}>
           {editing ? t('categories.editTitle') : t('categories.createTitle')}
@@ -139,24 +145,36 @@ export function CategoriesScreen() {
               key={category.id}
               style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
             >
+              <View style={[styles.letter, { backgroundColor: `${colors.brand}1a` }]}>
+                <Text style={[styles.letterText, { color: colors.brand }]}>{[...category.name][0]?.toUpperCase()}</Text>
+              </View>
               <View style={styles.cardText}>
-                <Text style={[styles.cardTitle, { color: colors.ink }]}>{category.name}</Text>
+                <Text style={[styles.cardTitle, { color: colors.ink }]} numberOfLines={2}>{category.name}</Text>
                 <Text style={[styles.meta, { color: colors.muted }]}>
                   {t('categories.materialsCount', { count: category._count.materials })}
                 </Text>
               </View>
-              <View style={styles.row}>
-                <AppButton
-                  variant="secondary"
-                  label={t('common.edit')}
-                  onPress={() => {
-                    setEditing(category);
-                    setName(category.name);
-                    setError(null);
-                  }}
-                />
-                <AppButton variant="danger" label={t('common.delete')} onPress={() => confirmDelete(category)} />
-              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`${t('common.edit')}: ${category.name}`}
+                onPress={() => {
+                  setEditing(category);
+                  setName(category.name);
+                  setError(null);
+                  scrollRef.current?.scrollTo({ y: 0, animated: true });
+                }}
+                style={({ pressed }) => [styles.icon, pressed && { opacity: 0.5 }]}
+              >
+                <AppIcon name="create-outline" size={19} color={colors.muted} />
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`${t('common.delete')}: ${category.name}`}
+                onPress={() => confirmDelete(category)}
+                style={({ pressed }) => [styles.icon, pressed && { opacity: 0.5 }]}
+              >
+                <AppIcon name="trash-outline" size={19} color={colors.muted} />
+              </Pressable>
             </View>
           ))
         )}
@@ -181,12 +199,19 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   empty: { fontFamily: fonts.regular, fontSize: 14 },
   card: {
-    borderRadius: 16,
+    alignItems: 'center',
+    borderRadius: 24,
     borderWidth: 1,
-    gap: 10,
-    padding: 14,
+    flexDirection: 'row',
+    gap: 12,
+    paddingLeft: 14,
+    paddingRight: 6,
+    paddingVertical: 12,
   },
-  cardText: { gap: 4 },
+  letter: { alignItems: 'center', borderRadius: 16, height: 44, justifyContent: 'center', width: 44 },
+  letterText: { fontFamily: fonts.semibold, fontSize: 17 },
+  icon: { alignItems: 'center', height: 44, justifyContent: 'center', width: 40 },
+  cardText: { flex: 1, gap: 2 },
   cardTitle: { fontSize: 16, fontFamily: fonts.bold },
   meta: { fontFamily: fonts.regular, fontSize: 13 },
 });

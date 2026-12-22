@@ -177,7 +177,15 @@
     "howTitle": "So funktioniert es",
     "howBody": "Füge hinzu, was du heute gelernt hast: eine Notiz, einen Link oder eigene Worte. MindKeep bringt es an Tag 3, 7 und 30 zurück, damit es bleibt.",
     "showAll": "Alle anzeigen ({{count}})",
-    "showLess": "Weniger anzeigen"
+    "showLess": "Weniger anzeigen",
+    "tabs": {
+      "today": "Heute",
+      "calendar": "Kalender",
+      "materials": "Materialien",
+      "categories": "Kategorien"
+    },
+    "queue": "Als Nächstes",
+    "step": "Schritt {{current}} von {{total}}"
   },
   "calendar": {
     "title": "Wiederholungskalender",
@@ -919,7 +927,19 @@
     "activityTitle": "Erledigte Wiederholungen (7 Tage)",
     "activitySubtitle": "Wie viele Wiederholungen du jeden Tag in deiner Zeitzone abgeschlossen hast.",
     "planPro": "Pro",
-    "planFree": "Free-Plan"
+    "planFree": "Free-Plan",
+    "start": {
+      "title": "Womit fangen wir an?",
+      "hint": "Wähle einen Schritt. Der Rest erscheint von selbst, sobald es etwas zu zeigen gibt.",
+      "aiTitle": "Plan mit KI erstellen",
+      "aiText": "Beantworte ein paar Fragen, und die KI schlägt einen Monatsplan vor. Gespeichert wird erst, wenn du zustimmst.",
+      "taskTitle": "Erste Aufgabe hinzufügen",
+      "taskText": "Schreib eine Sache für heute auf, egal wie klein.",
+      "taskPlaceholder": "Zum Beispiel 30 Minuten spazieren",
+      "habitTitle": "Erste Gewohnheit hinzufügen",
+      "habitText": "Fang mit einer an: lesen, spazieren oder früher schlafen gehen.",
+      "sections": "Oder schau dir deine Bereiche an"
+    }
   },
   "contact": {
     "title": "Kontakt",
@@ -1179,7 +1199,8 @@
     "subtitle": "Wiederholungsaktivität und Zahlen zu deinem Lernplan."
   },
   "nav": {
-    "account": "Konto"
+    "account": "Konto",
+    "diary": "Tagebuch"
   },
   "onboarding": {
     "eyebrow": "Kurzes Setup",
@@ -1200,7 +1221,7 @@
     "short": {
       "tasks": "Plan für Tag, Woche und Monat",
       "review": "Wiederholen an Tag 3, 7 und 30",
-      "notes": "Ideen, Entwürfe, Listen",
+      "notes": "Befinden, Tageseintrag und Notizen",
       "habits": "Jeden Tag abhaken",
       "finance": "Einnahmen und Ausgaben in jeder Währung",
       "nutrition": "Kalorien, Wasser, Schritte und Gewicht"
@@ -1215,7 +1236,7 @@
         "text": "Du speicherst, was du nicht vergessen willst: Notiz, Link, eigene Worte. Der Schreibtisch setzt Rückkehren auf den 3., 7. und 30. Tag — solange das Wissen noch da ist. Materialien lassen sich nach Themen ordnen, es gibt einen Wiederholungskalender und die Liste „heute wiederholen“. Verpasste Tage bleiben sichtbar."
       },
       "notes": {
-        "title": "Notizen",
+        "title": "Tagebuch",
         "text": "Normale Aufzeichnungen neben der Arbeit: Idee, Entwurf, Liste. Das ist keine Lernkarte und keine Aufgabe — nur ein Ort, um schnell etwas festzuhalten und später wiederzufinden."
       },
       "habits": {
@@ -1415,7 +1436,7 @@
       "tasks": "Tages- und Monatsplan",
       "review": "Wiederholung 3 · 7 · 30",
       "fuel": "Kalorien, Wasser, Schritte",
-      "notes": "Gedanken und Notizen",
+      "notes": "Befinden, Tageseintrag und Notizen",
       "rhythm": "Tägliche Gewohnheiten",
       "finance": "Einnahmen und Ausgaben",
       "statistics": "Fortschritt und Bilanz"
@@ -1600,25 +1621,16 @@
     "open": "KI-Einrichtung",
     "badge": "KI-Einrichtung",
     "close": "Schließen",
-    "titleWeek": "Was willst du diese Woche?",
-    "titleMonth": "Was willst du diesen Monat?",
-    "hint": "Beantworte ein paar kurze Fragen pro Bereich und ergänze den Rest in deinen Worten. Die KI macht daraus Gewohnheiten, Aufgaben, Ziele und Notizen, und du prüfst alles vor dem Speichern.",
     "periods": {
       "week": "Diese Woche",
       "month": "Diesen Monat"
     },
-    "periodHint": {
-      "week": "Heute und die nächsten 6 Tage",
-      "month": "Heute und die nächsten 29 Tage"
-    },
     "pickSections": "Was soll die KI einrichten?",
     "sectionOff": "aus",
     "pickOne": "Wähle mindestens einen Bereich.",
-    "examples": "Ideen:",
     "sections": {
       "tasks": {
         "label": "Aufgaben",
-        "help": "Ziele mit Ergebnis: was fertig werden soll, Fristen, wie oft und wie lange.",
         "placeholder": "Meinen Onlinekurs bis zum 28. abschließen, samstags 1 Stunde. Den Bericht bis Freitag vorbereiten.",
         "examples": [
           "Onlinekurs bis zum 28. abschließen",
@@ -1628,32 +1640,15 @@
       },
       "habits": {
         "label": "Gewohnheiten",
-        "help": "Was du wiederholen willst: wie oft pro Woche und, wenn du magst, zu welcher Uhrzeit.",
-        "placeholder": "3-mal pro Woche laufen. Handy aus um 23:00 jeden Tag. 20 Minuten lesen vor dem Schlafen.",
-        "examples": [
-          "3-mal pro Woche laufen",
-          "Handy aus um 23:00",
-          "20 Minuten lesen am Tag"
-        ]
+        "placeholder": "3-mal pro Woche laufen. Handy aus um 23:00 jeden Tag. 20 Minuten lesen vor dem Schlafen."
       },
       "nutrition": {
         "label": "Ernährung",
-        "help": "Gewicht und Ziel, Kalorien, Schritte und Wasser. Genaue Zahlen gehören in die Felder unten.",
-        "placeholder": "Ich wiege 82 kg und will auf 75. 10.000 Schritte am Tag, 8 Gläser Wasser.",
-        "examples": [
-          "5 kg abnehmen",
-          "10.000 Schritte am Tag",
-          "8 Gläser Wasser am Tag"
-        ]
+        "placeholder": "Ich wiege 82 kg und will auf 75. 10.000 Schritte am Tag, 8 Gläser Wasser."
       },
       "notes": {
         "label": "Notizen",
-        "help": "Warum es dir wichtig ist, Gedanken und Ideen. Die KI speichert sie als Notizen.",
-        "placeholder": "Warum ich das mache: Ich will mehr Energie und Angefangenes zu Ende bringen.",
-        "examples": [
-          "Warum ich das mache:",
-          "Ideen für diesen Monat:"
-        ]
+        "placeholder": "Warum ich das mache: Ich will mehr Energie und Angefangenes zu Ende bringen."
       }
     },
     "numbers": {
@@ -1664,7 +1659,6 @@
       "waterGoal": "Gläser Wasser"
     },
     "privacy": "Dein Text wird nur für diesen Plan verwendet und nicht gespeichert.",
-    "counter": "{{count}} / {{max}}",
     "build": "Plan erstellen",
     "building": "Dein Plan entsteht…",
     "buildingHint": "Das dauert meist 10–30 Sekunden.",
@@ -1678,7 +1672,7 @@
       "timesPerWeek": "{{count}}× pro Woche",
       "time": "Uhrzeit",
       "remove": "Entfernen",
-      "tasksHint": "Jede Aufgabe kommt an ihren Tagen in deinen Planer.",
+      "tasksHint": "Jede Aufgabe kommt an ihren Tagen in deinen Planer. Tippe auf eine Aufgabe, um sie zu ändern.",
       "minutes": "Minuten",
       "min": "Min.",
       "when": "Wann",
@@ -1718,15 +1712,7 @@
     "card": {
       "title": "Richte deine Woche mit KI ein",
       "text": "Beschreib, was du willst, und die KI macht daraus Gewohnheiten, Aufgaben, Ernährungsziele und Notizen.",
-      "heroTitle": "Richte deinen Monat in 2 Minuten mit KI ein",
-      "heroText": "Sag, was du willst: Die KI entwirft Aufgaben, Gewohnheiten, Ernährungsziele und Notizen. Gespeichert wird erst, wenn du zustimmst.",
-      "steps": {
-        "describe": "Ein paar Fragen beantworten",
-        "check": "Plan prüfen",
-        "tour": "Kurze Tour machen"
-      },
-      "month": "Meinen Monat planen",
-      "week": "Nur diese Woche"
+      "month": "Meinen Monat planen"
     },
     "tour": {
       "saved": "Gespeichert:",
@@ -1741,12 +1727,8 @@
       "spots": {
         "notes": {
           "intro": {
-            "title": "Notizen: alles, was du nicht vergessen willst",
-            "text": "Zwei Arten von Einträgen: Eine Notiz hat Titel und Text, ein Gedanke ist ein kurzer Satz. Ordne sie in Ordner und finde sie über die Suche."
-          },
-          "folders": {
-            "title": "Ordner",
-            "text": "Sortiere Einträge nach Themen: Arbeit, Lernen, Ideen. „$t(notes.folders.add)“ legt einen Ordner an, ein Tipp auf einen Ordner zeigt nur seine Einträge. Löschst du einen Ordner, bleiben die Einträge erhalten."
+            "title": "Tagebuch: dein Tag und wie es dir geht",
+            "text": "Jeder Tag hat hier eine eigene Seite: wie du dich fühlst, was gut lief und was du bei Aufgaben, Gewohnheiten und Ernährung geschafft hast. Notizen und Gedanken sind auch hier, im Tab „Notizen“."
           },
           "thought": {
             "title": "„$t(notes.thought.label)“ – in einer Sekunde notiert",
@@ -1756,9 +1738,25 @@
             "title": "„$t(notes.create)“ – für ausführliche Einträge",
             "text": "Öffnet einen eigenen Bildschirm: Gib einen Titel ein (z. B. „Urlaubsideen“), schreib den Text, füge bei Bedarf einen Quelllink hinzu und wähle einen Ordner. Gut für Zusammenfassungen, Pläne und alles, was länger als ein paar Zeilen ist."
           },
-          "search": {
-            "title": "Suche und Filter",
-            "text": "Fang an, ein Wort zu tippen – die Liste filtert sofort. Darunter kannst du nur Notizen oder nur Gedanken zeigen und nach Datum sortieren."
+          "weather": {
+            "title": "Das Wetter in dir",
+            "text": "Markiere, wie sich der Tag innen anfühlt – von ganz trüb bis sonnig. Ein Tipp, und es ist gespeichert. Über einen Monat ergibt das ein Bild, das du im Tab „Monat“ siehst."
+          },
+          "state": {
+            "title": "Energie, Schlaf und Belastung",
+            "text": "Energie von 1 bis 5, wie lange du geschlafen hast, wie schwer der Tag war und ein paar Tags wie „Arbeit“ oder „Sport“. Alles ist freiwillig – markiere, was du möchtest. Daraus erkennt das Tagebuch später, wann du dich überlastest."
+          },
+          "writing": {
+            "title": "Eintrag des Tages",
+            "text": "Schreib ein paar Zeilen über den Tag: was gut lief, was gestört hat und was morgen wichtig ist. Er wird von selbst gespeichert – kein Knopf nötig."
+          },
+          "summary": {
+            "title": "Tagesbilanz",
+            "text": "Das Tagebuch zählt deine erreichten Ziele von selbst: Aufgaben, Gewohnheiten, Wiederholungen, Essen, Wasser und Schritte. Tippe auf eine Zeile, um den Bereich zu öffnen."
+          },
+          "stats": {
+            "title": "Statistik",
+            "text": "Hier siehst du, wohin du dich bewegst: Arbeit und Energie über 4 Wochen, die Bilanz der letzten Woche und ein Jahr Wetter in dir. Arbeitest du mehrere Tage zu viel und sinkt die Energie, warnt dich das Tagebuch sanft und bietet an, morgen leicht zu machen."
           }
         },
         "nutrition": {
@@ -1849,8 +1847,8 @@
             "text": "Tippe und gib ein, was du gelernt hast (Kapitel, Vorlesung, Vokabeln), eine Kategorie und den Lerntag. Die Wiederholungstage werden selbst berechnet."
           },
           "tabs": {
-            "title": "Materialien und Kalender",
-            "text": "„$t(materials.title)“: alles, was du eingetragen hast. „$t(calendar.title)“: Wiederholungen nach Tagen."
+            "title": "Reiter des Bereichs",
+            "text": "„Heute“ ist, was jetzt dran ist, „Kalender“ zeigt Wiederholungen nach Tagen, „Materialien“ ist alles, was du hinzugefügt hast, „Kategorien“ sind die Themen, nach denen sie sortiert sind."
           },
           "list": {
             "title": "Was jetzt dran ist",
@@ -1890,24 +1888,43 @@
         "tasks": "Aufgaben",
         "habits": "Gewohnheiten",
         "nutrition": "Ernährung",
-        "notes": "Notizen",
+        "notes": "Tagebuch",
         "review": "Wiederholungen",
         "finance": "Finanzen"
+      },
+      "hintBadge": "{{section}} · Tipp {{step}} von {{steps}}",
+      "hints": {
+        "tasks": {
+          "calendar": "Wähle einen Tag, darunter erscheinen seine Aufgaben.",
+          "add": "Trag ein, was zu tun ist und wie viele Minuten es dauert. Hake es ab, wenn es erledigt ist."
+        },
+        "habits": {
+          "add": "Trag eine Gewohnheit ein, zum Beispiel „20 Minuten lesen“, und tippe auf „$t(rhythm.add)“. Danach markierst du die Tage mit einem Tipp."
+        },
+        "nutrition": {
+          "goals": "Lege Kalorien, Wasser und Schritte fest. Kennst du deinen Bedarf nicht, berechnet ihn der Rechner.",
+          "add": "Trag ein, was du gegessen hast, und die Kalorien. Die Tagessumme ergibt sich von selbst.",
+          "water": "Ein Glas Wasser getrunken? Klick es an."
+        },
+        "notes": {
+          "weather": "Markiere, wie der Tag in dir aussieht. Ein Klick genügt.",
+          "writing": "Schreib ein paar Zeilen über deinen Tag. Der Text wird automatisch gespeichert.",
+          "stats": "Hier siehst du mit der Zeit, wie sich deine Energie und Belastung verändern."
+        },
+        "review": {
+          "add": "Füge etwas Gelerntes hinzu. MindKeep erinnert dich nach 3, 7 und 30 Tagen ans Wiederholen.",
+          "tabs": "„Heute“ zeigt, was jetzt dran ist. In den anderen Tabs findest du den Kalender und alle Materialien."
+        },
+        "finance": {
+          "add": "Trag eine Ausgabe oder Einnahme ein: Betrag, Kategorie und Datum.",
+          "budgets": "Hier steht die Summe je Währung. Du kannst ein Monatslimit setzen."
+        }
       }
     },
     "menu": "KI-Einrichtung",
     "moreText": "Sonst noch etwas? In deinen Worten (optional)",
-    "welcome": {
-      "step": "Schritt 2 von 2",
-      "title": "Lass uns deinen Monat einrichten",
-      "hint": "Beantworte ein paar Fragen zu den gewählten Bereichen. Die KI erstellt einen Plan, du prüfst ihn, und eine kurze Tour zeigt, wo alles ist.",
-      "skip": "Überspringen, ich mache es selbst"
-    },
     "questions": {
       "tasks": {
-        "goal": "Hauptziel für diesen Zeitraum",
-        "goalHint": "Etwas mit Ergebnis: eine Prüfung, ein Kurs, ein Projekt.",
-        "goalPlaceholder": "Die B2-Englischprüfung bestehen",
         "deadline": "Frist",
         "minutes": "Zeit für Aufgaben pro Tag",
         "minutesAny": "Weiß nicht",
@@ -1923,7 +1940,6 @@
         "often": "Wie oft",
         "time": "Uhrzeit (optional)",
         "add": "Gewohnheit hinzufügen",
-        "hint": "Gewohnheiten hakst du täglich ab, und deine Serie wächst. Sport, Lesen, tägliche Vokabeln, Schlaf: alles gehört hierher.",
         "suggestions": [
           {
             "title": "Sport",
@@ -1947,8 +1963,7 @@
         "body": "Über dich (für das Kalorienziel)",
         "age": "Alter",
         "height": "Größe, cm",
-        "bodyHint": "Mit Geschlecht, Alter, Größe, Aktivität und deinem aktuellen Gewicht werden die Kalorien für dich berechnet, mit derselben Formel wie im Rechner unter Ernährung.",
-        "goals": "Ziele (nur ausfüllen, was du weißt)"
+        "bodyHint": "Mit Geschlecht, Alter, Größe, Aktivität und deinem aktuellen Gewicht werden die Kalorien für dich berechnet, mit derselben Formel wie im Rechner unter Ernährung."
       },
       "notes": {
         "why": "Warum ist dir das wichtig?",
@@ -1961,6 +1976,206 @@
       "title": "KI-Setup mit Google Gemini",
       "body": "Um deinen Plan zu erstellen, sendet MindKeep deine Antworten und deinen Text über unseren Server an Google Gemini, den KI-Dienst von Google. Sie werden nur für diesen Plan verwendet und nicht gespeichert. Nichts wird gesendet, bevor du es erlaubst.",
       "allow": "Erlauben"
+    },
+    "shortHint": "Ein paar kurze Fragen. Du prüfst den Plan vor dem Speichern.",
+    "details": "Details ergänzen (optional)",
+    "step": "Schritt {{current}} von {{total}}",
+    "ask": {
+      "tasks": "Was willst du schaffen?",
+      "nutrition": "Was ist dein Gewichtsziel?"
+    },
+    "quick": {
+      "title": "Was möchtest du?",
+      "hint": "Tippe auf Ideen oder schreib in deinen Worten. Die KI macht den Plan.",
+      "placeholder": "Zum Beispiel: bis 20. Januar auf die Prüfung vorbereiten",
+      "detailed": "Fragen nach Bereich beantworten",
+      "ideas": [
+        "3-mal pro Woche laufen",
+        "20 Minuten lesen am Tag",
+        "Vor 23:00 schlafen",
+        "8 Gläser Wasser am Tag",
+        "10.000 Schritte am Tag",
+        "5 kg abnehmen",
+        "Werktags 1 Stunde Englisch",
+        "Jeden Samstag die Wohnung putzen"
+      ]
+    }
+  },
+  "diary": {
+    "tabs": {
+      "days": "Tage",
+      "month": "Monat",
+      "stats": "Statistik",
+      "notes": "Notizen"
+    },
+    "today": "Heute",
+    "toToday": "Heute",
+    "prevDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "loadError": "Das Tagebuch konnte nicht geladen werden. Versuche es noch einmal.",
+    "saveError": "Nicht gespeichert. Prüfe die Verbindung und versuche es noch einmal.",
+    "notMarked": "Nicht markiert",
+    "clear": "Zurücksetzen",
+    "weather": {
+      "question": "Wie ist heute das Wetter in dir?",
+      "hint": "Tippe auf einen Zustand – das dauert eine Sekunde.",
+      "storm": "Gewitter",
+      "rain": "Regen",
+      "cloudy": "Bewölkt",
+      "clear": "Heiter",
+      "sunny": "Sonnig",
+      "snow": "Schnee",
+      "blizzard": "Schneesturm",
+      "stormLine": "Ein schwerer Tag. Sei sanft zu dir.",
+      "rainLine": "Ein mühsamer Tag – Erholung zählt auch.",
+      "cloudyLine": "Ein gewöhnlicher Tag, weder gut noch schlecht.",
+      "clearLine": "Ein guter, ruhiger Tag.",
+      "sunnyLine": "Ein strahlender Tag – merk dir, was ihn so gemacht hat."
+    },
+    "energy": {
+      "label": "Energie",
+      "value": "{{value}} von 5"
+    },
+    "load": {
+      "label": "Belastung",
+      "light": "Leicht",
+      "normal": "Normal",
+      "heavy": "Viel",
+      "tooMuch": "Zu viel"
+    },
+    "sleep": {
+      "label": "Schlaf",
+      "hours": "{{value}} Std.",
+      "less": "Weniger Schlaf",
+      "more": "Mehr Schlaf"
+    },
+    "tags": {
+      "label": "Was den Tag geprägt hat",
+      "add": "Eigenen Tag hinzufügen",
+      "addPlaceholder": "+ eigener Tag",
+      "remove": "„{{tag}}“ entfernen",
+      "work": "Arbeit",
+      "study": "Lernen",
+      "sport": "Sport",
+      "sleep": "Schlaf",
+      "family": "Familie",
+      "friends": "Freunde",
+      "rest": "Erholung",
+      "travel": "Reise",
+      "stress": "Stress",
+      "illness": "Krankheit"
+    },
+    "writing": {
+      "title": "Wie der Tag war",
+      "placeholder": "Schreib frei: was passiert ist, wie es dir ging, was dich beschäftigt…",
+      "wins": "Was gut lief",
+      "winsPlaceholder": "Auch ein kleiner Erfolg zählt",
+      "blockers": "Was im Weg stand",
+      "blockersPlaceholder": "Müdigkeit, Ablenkung, Menschen…",
+      "tomorrow": "Das Wichtigste für morgen",
+      "tomorrowPlaceholder": "Eine Sache reicht",
+      "saving": "Wird gespeichert…",
+      "saved": "Gespeichert",
+      "failed": "Nicht gespeichert"
+    },
+    "summary": {
+      "title": "Der Tag im Überblick",
+      "goalsShort": "Ziele",
+      "noGoals": "Für diesen Tag gibt es noch keine Ziele: Aufgaben, Gewohnheiten und Ernährungsziele erscheinen hier.",
+      "allGoals": "Alle Ziele erreicht. Starker Tag!",
+      "goalsLine": "{{done}} von {{total}} Zielen erreicht",
+      "tasks": "Aufgaben · {{time}} Arbeit",
+      "habits": "Gewohnheiten",
+      "reviews": "Wiederholungen erledigt",
+      "calories": "Kalorien",
+      "water": "Wasser, Gläser",
+      "steps": "Schritte",
+      "weight": "Gewicht",
+      "kg": "{{value}} kg",
+      "minutes": "{{m}} Min.",
+      "hours": "{{h}} Std.",
+      "hoursMinutes": "{{h}} Std. {{m}} Min."
+    },
+    "month": {
+      "subtitle": "Jeder Kreis ist ein Tag, seine Farbe dein Zustand",
+      "prev": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "climate": "Klima des Monats",
+      "empty": "Diesen Monat gibt es noch keine markierten Tage. Markiere das heutige Wetter im Tab „Tage“.",
+      "brightLine": "Heiter und sonnig: {{bright}} von {{total}} markierten Tagen",
+      "energyAvg": "Durchschnittliche Energie: {{value}} von 5"
+    },
+    "card": {
+      "marked": "Heute: {{weather}}",
+      "evening": "Wie war dein Tag?",
+      "goals": "Ziele erreicht: {{done}} von {{total}}",
+      "open": "Öffnen",
+      "write": "Tagebuch"
+    },
+    "stats": {
+      "title": "Wohin du dich bewegst",
+      "subtitle": "Arbeit, Energie und das Wetter in dir – über Wochen und das Jahr",
+      "chartTitle": "Arbeit und Energie, 4 Wochen",
+      "legendWork": "Stunden Aufgaben",
+      "legendEnergy": "Energie",
+      "legendNorm": "Üblicher Tag: {{time}}",
+      "chartEmpty": "Erledige Aufgaben und markiere deine Energie – das Diagramm füllt sich Tag für Tag.",
+      "yearTitle": "Ein Jahr Wetter in dir",
+      "yearMarked": "Markierte Tage: {{count}}",
+      "weekTitle": "Letzte Woche",
+      "weekEmpty": "Die letzte Woche ist noch leer. Markiere deine Tage und erledige Aufgaben – der Überblick kommt am Montag.",
+      "goalsClosed": "Ziele erreicht",
+      "work": "Arbeit",
+      "tasksDone": "Aufgaben erledigt",
+      "energy": "Energie",
+      "bestDay": "Bester Tag: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Du wirkst erschöpft",
+      "titleHeavy": "Du arbeitest gerade viel",
+      "done": "Tage in Folge: {{days}} · Aufgaben erledigt: {{tasks}} · {{time}} Arbeit",
+      "above": "{{percent}} % mehr als dein üblicher Tag",
+      "energy": "Energie: sonst {{from}}, jetzt {{to}} von 5",
+      "adviceTired": "Das ist keine Schwäche, sondern ein Signal. Plane einen leichten Tag und Zeit zum Erholen.",
+      "adviceHeavy": "Markiere heute Abend deine Energie – dann sieht man, ob es Zeit ist, langsamer zu machen.",
+      "lightenTomorrow": "Morgen leicht machen",
+      "lightened": "Morgen ist jetzt leichter",
+      "alreadyLight": "Morgen ist schon ein leichter Tag",
+      "lightenError": "Die Aufgaben konnten nicht verschoben werden. Versuche es noch einmal.",
+      "confirmTitle": "Morgen leicht machen?",
+      "confirmText": "Auf {{date}} verschieben: {{tasks}} ({{count}} Aufgaben, {{time}}). Für morgen bleiben {{left}}. Wichtige Aufgaben bleiben, wo sie sind.",
+      "confirm": "Verschieben"
+    },
+    "advice": {
+      "title": "Aus deinem Tagebuch",
+      "apply": "Übernehmen",
+      "keep": "So lassen",
+      "lowEnergy": "{{day}} fällt dir meist schwerer: Energie {{energy}} von 5, sonst {{usual}}. Aufgaben von diesem Tag verschieben?",
+      "fullDay": "{{day}} hat in diesem Plan {{time}}, dein üblicher Tag sind {{norm}}. Ihn leichter machen?"
+    },
+    "hint": {
+      "title": "Hinweis für heute",
+      "why": "Warum? Zur Statistik",
+      "close": "Für heute ausblenden",
+      "afterHeavy": "Gestern war ein schwerer Tag: {{time}} Arbeit. Beginne heute mit etwas Leichtem.",
+      "afterHeavyNorm": "Gestern war ein schwerer Tag: {{time}} Arbeit, dein üblicher Tag sind {{norm}}. Beginne heute mit etwas Leichtem.",
+      "lowEnergyDay": "Heute ist {{day}}: an diesem Tag hast du meist weniger Energie – {{energy}} von 5, sonst {{usual}}. Plane heute nicht zu viel.",
+      "goodDay": "Heute ist {{day}} – meist einer deiner besten Tage. Eine gute Zeit für Wichtiges."
+    },
+    "reminder": {
+      "title": "Erinnerung am Abend",
+      "hint": "Wir fragen, wie dein Tag war, wenn die Seite noch leer ist",
+      "time": "Uhrzeit der Erinnerung",
+      "where": "Kommt als Mitteilung aufs Handy, wenn der Tag noch nicht eingetragen ist.",
+      "question": "Wie war dein Tag?",
+      "body": "Mit einem Tipp markieren oder ein paar Worte schreiben.",
+      "later": "In einer Stunde",
+      "notToday": "Heute nicht",
+      "open": "Tagebuch öffnen",
+      "thanks": "Gespeichert",
+      "thanksHint": "Ergänze ein paar Worte, solange der Tag frisch ist.",
+      "addWords": "Ergänzen",
+      "close": "Schließen"
     }
   }
 }

@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Appearance } from 'react-native';
 import { palettes, type ThemeMode } from '../../theme';
 import { THEME_STORAGE_KEY, ThemeContext } from './theme-context';
 
@@ -24,6 +25,11 @@ export function ThemeProvider({
 
   useEffect(() => {
     void AsyncStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
+
+  // Keyboard, system dialogs and pickers follow the app's theme, not the phone's.
+  useEffect(() => {
+    Appearance.setColorScheme(theme);
   }, [theme]);
 
   const setTheme = useCallback((next: ThemeMode) => {

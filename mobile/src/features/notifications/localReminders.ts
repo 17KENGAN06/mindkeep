@@ -7,15 +7,18 @@ import { dateKeyInZone, isoToDateKey, shiftDateKey, zonedTime } from '../../util
 import { getNotifications } from './notificationsModule';
 
 /**
- * On-device reminders (no server push yet) — only for tasks marked important: the day before
- * and/or on the day, at the chosen time. Reviews never come as phone notifications; they live
- * in the in-app bell. Rebuilt from fresh data every time the app is opened or the data changes.
+ * On-device reminders (no server push yet): tasks marked important (the day before and/or on the
+ * day, at the chosen time) and, when switched on, the diary's evening question. Reviews never come
+ * as phone notifications; they live in the in-app bell. Rebuilt from fresh data every time the app
+ * is opened or the data changes.
  */
 
 const SETTINGS_KEY = 'mk_local_reminders';
 const CHANNEL_ID = 'reminders';
 /** Days ahead to schedule; iOS keeps at most 64 pending notifications. */
 const HORIZON_DAYS = 30;
+/** Evenings ahead with a diary reminder; opening the app moves the window on. */
+const DIARY_DAYS = 14;
 
 export type ReminderSettings = {
   enabled: boolean;
@@ -110,6 +113,8 @@ type ScheduleInput = {
   timeZone: string;
   /** Tasks of the coming weeks; only important, unfinished ones are used. */
   tasks: DailyTask[];
+  /** Evening diary reminder; null = off. */
+  diary: { time: string; todayFilled: boolean } | null;
   t: TFunction;
 };
 
@@ -118,14 +123,25 @@ function listTitles(titles: string[]): string {
   return titles.length > 3 ? `${shown}…` : shown;
 }
 
-export async function scheduleReminders(input: ScheduleInput): Promise<number> {
+// One rebuild at a time: two at once would both clear the list first and then fill it twice.
+let queue: Promise<unknown> = Promise.resolve();
+
+export function scheduleReminders(input: ScheduleInput): Promise<number> {
+  const run = queue.then(() => rebuild(input));
+  queue = run.catch(() => undefined);
+  return run;
+}
+
+async function rebuild(input: ScheduleInput): Promise<number> {
   const { settings, timeZone, t } = input;
   const Notifications = getNotifications();
   if (!Notifications) return 0;
   await cancelReminders();
-  if (!settings.enabled || (await getPermissionState()) !== 'granted') return 0;
-  if (!settings.dayBefore && !settings.onTheDay) return 0;
+  const withTasks = settings.enabled && (settings.dayBefore || settings.onTheDay);
+  if ((!withTasks && !input.diary) || (await getPermissionState()) !== 'granted') return 0;
   await ensureChannel(t('notifications.push.channel'));
+  if (input.diary) await scheduleDiary(input.diary, timeZone, t);
+  if (!withTasks) return 0;
 
   const now = new Date();
   const todayKey = dateKeyInZone(now, timeZone);
@@ -179,8 +195,35 @@ export async function scheduleReminders(input: ScheduleInput): Promise<number> {
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: CHANNEL_ID },
     });
     scheduled += 1;
-    if (scheduled >= 60) break;
+    // Room is left for the diary evenings: iOS keeps 64 in all.
+    if (scheduled >= 45) break;
   }
 
   return scheduled;
+}
+
+/** "How was your day?" on each of the next evenings; today is skipped once the day is filled in. */
+async function scheduleDiary(
+  diary: { time: string; todayFilled: boolean },
+  timeZone: string,
+  t: TFunction,
+): Promise<void> {
+  const Notifications = getNotifications();
+  const [hour, minute] = diary.time.split(':').map(Number);
+  if (!Notifications || !Number.isInteger(hour) || !Number.isInteger(minute)) return;
+  const now = new Date();
+  const todayKey = dateKeyInZone(now, timeZone);
+  for (let day = diary.todayFilled ? 1 : 0; day < DIARY_DAYS; day += 1) {
+    const key = shiftDateKey(todayKey, day);
+    const when = zonedTime(key, hour!, minute!, timeZone);
+    if (when.getTime() <= now.getTime() + 30_000) continue;
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: t('diary.reminder.question'),
+        body: t('diary.reminder.body'),
+        data: { target: 'Diary', date: key },
+      },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: CHANNEL_ID },
+    });
+  }
 }

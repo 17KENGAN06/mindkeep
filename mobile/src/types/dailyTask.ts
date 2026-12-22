@@ -74,6 +74,8 @@ export type CreateDailyTaskPayload = {
 };
 
 export type UpdateDailyTaskPayload = {
+  /** Another day (YYYY-MM-DD): the task moves there. */
+  date?: string;
   title?: string;
   minutes?: number;
   note?: string;

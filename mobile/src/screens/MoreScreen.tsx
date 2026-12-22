@@ -198,7 +198,7 @@ export function MoreScreen() {
   const pendingTasks = tasksQuery.data?.totals?.pending ?? 0;
   const dueReviews = (statsQuery.data?.stats.todayReminders ?? 0) + (statsQuery.data?.stats.overdueReminders ?? 0);
   // Opens a section inside this stack (the hub stays underneath for Back).
-  const open = (screen: 'TasksHome' | 'ReviewInbox' | 'Fuel' | 'Notes' | 'Rhythm' | 'Finance' | 'Statistics') =>
+  const open = (screen: 'TasksHome' | 'ReviewInbox' | 'Fuel' | 'Diary' | 'Rhythm' | 'Finance' | 'Statistics') =>
     navigation.navigate(screen);
 
   const layout = useLayout();
@@ -214,7 +214,7 @@ export function MoreScreen() {
       ? { key: 'review', icon: 'school-outline', title: t('tabs.review'), description: t('hub.desc.review'), count: dueReviews, meta: t('hub.reviewsDue', { count: dueReviews }), onPress: () => open('ReviewInbox') }
       : null,
     userHasModule(user, 'nutrition') ? { key: 'fuel', icon: 'restaurant-outline', title: t('tabs.fuel'), description: t('hub.desc.fuel'), onPress: () => open('Fuel') } : null,
-    userHasModule(user, 'notes') ? { key: 'notes', icon: 'document-text-outline', title: t('notes.title'), description: t('hub.desc.notes'), onPress: () => open('Notes') } : null,
+    userHasModule(user, 'notes') ? { key: 'notes', icon: 'journal-outline', title: t('nav.diary'), description: t('hub.desc.notes'), onPress: () => open('Diary') } : null,
     userHasModule(user, 'habits') ? { key: 'rhythm', icon: 'repeat-outline', title: t('rhythm.title'), description: t('hub.desc.rhythm'), onPress: () => open('Rhythm') } : null,
     userHasModule(user, 'finance') ? { key: 'finance', icon: 'wallet-outline', title: t('finance.title'), description: t('hub.desc.finance'), onPress: () => open('Finance') } : null,
     { key: 'statistics', icon: 'stats-chart-outline', title: t('statistics.title'), description: t('hub.desc.statistics'), onPress: () => open('Statistics') },

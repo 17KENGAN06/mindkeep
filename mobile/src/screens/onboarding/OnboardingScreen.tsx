@@ -13,7 +13,6 @@ import { useLayout } from '../../components/layout';
 import { AppIcon, type AppIconName } from '../../components/AppIcon';
 import { getStepSourceStatus, requestStepAccess } from '../../features/steps/stepSource';
 import { setStepAutoEnabled } from '../../features/steps/stepSync';
-import { setWelcomePending } from '../../features/aiSetup/aiSetupTourState';
 
 /** Tablets: the list keeps a readable column in the middle of the screen. */
 const TABLET_COLUMN = 600;
@@ -72,11 +71,8 @@ export function OnboardingScreen() {
         const access = await requestStepAccess();
         if (access === 'granted') await setStepAutoEnabled(true);
       }
-      // The app opens with the tour of the picked sections, then AI setup (step 2 of 2), as on the site.
-      setWelcomePending(true);
       await completeOnboarding(picked, nutrition ? macros : undefined);
     } catch (caught) {
-      setWelcomePending(false);
       setError(mapAuthError(caught, t));
     } finally {
       setBusy(false);

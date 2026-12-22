@@ -26,6 +26,8 @@ import { useAccountToday } from '../../features/time/useAccountToday';
 import { dateKeyInZone } from '../../utils/date';
 import { usePullToRefresh } from '../../features/sync/usePullToRefresh';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
+import { ReviewTrail } from '../../features/reminders/ReviewTrail';
+import { stepsFromReminders } from '../../features/reminders/reviewTrailSteps';
 import { useTheme } from '../../features/theme/useTheme';
 import type { AppLanguage } from '../../i18n';
 import type { ReviewStackParamList } from '../../navigation/types';
@@ -127,12 +129,11 @@ export function MaterialDetailScreen() {
       <View style={styles.head}>
         <Text style={[styles.title, { color: colors.ink }]}>{material.title}</Text>
         {/* Wrapped: the row must not stretch the pill to the height of a long title. */}
-        <View style={styles.status}>
-          <Badge
-            tone={material.status === 'ARCHIVED' ? 'neutral' : 'brand'}
-            label={t(`materials.status.${material.status}`)}
-          />
-        </View>
+        {material.status === 'ARCHIVED' ? (
+          <View style={styles.status}>
+            <Badge tone="neutral" label={t('materials.status.ARCHIVED')} />
+          </View>
+        ) : null}
       </View>
       <Text style={[styles.meta, { color: colors.muted }]}>
         {t('materials.learnedAt')}: {formatDate(material.learnedAt, language)}
@@ -140,7 +141,7 @@ export function MaterialDetailScreen() {
       {dueReminder ? (
         <View style={[styles.block, { backgroundColor: `${colors.brand}14`, borderColor: `${colors.brand}55` }]}>
           <Text style={[styles.blockTitle, { color: colors.ink }]}>{t('review.title')}</Text>
-          <Text style={[styles.meta, { color: dueReminder.status === 'OVERDUE' ? colors.ink : colors.muted }]}>
+          <Text style={[styles.meta, { color: dueReminder.status === 'OVERDUE' ? colors.danger : colors.muted }]}>
             #{dueReminder.sequenceNumber} · {t(`materials.intervals.${dueReminder.intervalType}`)} ·{' '}
             {formatDate(dueReminder.scheduledAt, language)}
           </Text>
@@ -164,6 +165,14 @@ export function MaterialDetailScreen() {
       ) : reviewMessage ? (
         <Text style={[styles.meta, { color: colors.brand }]}>{reviewMessage}</Text>
       ) : null}
+      <View style={[styles.block, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+        <Text style={[styles.blockTitle, { color: colors.ink }]}>{t('materials.remindersTitle')}</Text>
+        <Text style={[styles.meta, { color: colors.muted }]}>{t('materials.remindersSubtitle')}</Text>
+        <View style={styles.trail}>
+          <ReviewTrail size="lg" steps={stepsFromReminders(material.reminders)} />
+        </View>
+      </View>
+
       {material.category ? (
         <View style={[styles.labelChip, { backgroundColor: colors.bg, borderColor: colors.line }]}>
           <Text style={[styles.labelKey, { color: colors.muted }]}>{t('materials.fields.category')}</Text>
@@ -186,31 +195,6 @@ export function MaterialDetailScreen() {
           <SourceLink href={material.sourceUrl} />
         </View>
       ) : null}
-
-      <View style={[styles.block, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-        <Text style={[styles.blockTitle, { color: colors.ink }]}>{t('materials.remindersTitle')}</Text>
-        <Text style={[styles.meta, { color: colors.muted }]}>{t('materials.remindersSubtitle')}</Text>
-        {material.reminders.map((reminder) => (
-          <View key={reminder.id} style={styles.reminderRow}>
-            <Text style={[styles.reminderText, { color: colors.ink }]}>
-              #{reminder.sequenceNumber} · {t(`materials.intervals.${reminder.intervalType}`)}
-            </Text>
-            <Text style={[styles.meta, { color: colors.muted }]}>{formatDate(reminder.scheduledAt, language)}</Text>
-            <Badge
-              tone={
-                reminder.status === 'COMPLETED'
-                  ? 'brand'
-                  : reminder.status === 'OVERDUE'
-                    ? 'danger'
-                    : reminder.status === 'SKIPPED'
-                      ? 'neutral'
-                      : 'warn'
-              }
-              label={t(`materials.reminderStatus.${reminder.status}`)}
-            />
-          </View>
-        ))}
-      </View>
 
       <View style={styles.actions}>
         <AppButton
@@ -268,14 +252,13 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   block: {
-    borderRadius: 16,
+    borderRadius: 24,
     borderWidth: 1,
     gap: 8,
-    padding: 14,
+    padding: 18,
   },
   blockTitle: { fontSize: 15, fontFamily: fonts.bold },
-  reminderRow: { gap: 6, marginTop: 8 },
-  reminderText: { fontSize: 14, fontFamily: fonts.semibold },
+  trail: { paddingBottom: 4, paddingTop: 14 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   reviewActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
 });

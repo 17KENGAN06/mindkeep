@@ -7,7 +7,8 @@ import { AppIcon, type AppIconName } from '../components/AppIcon';
 import { fonts } from '../config/fonts';
 import { useTheme } from '../features/theme/useTheme';
 import { useLayout } from '../components/layout';
-import { addSurface, onPrimary } from '../components/premium';
+import { primarySurface, onPrimary } from '../components/premium';
+import { PrimaryFill } from '../components/PrimaryFill';
 
 /** Tablets: the pill keeps a phone-like width in the middle instead of spanning the screen. */
 const TABLET_BAR_WIDTH = 460;
@@ -40,10 +41,11 @@ function AddButton({ onPress, label }: { onPress: () => void; label: string }) {
       onPress={onPress}
       style={({ pressed }) => [
         styles.add,
-        addSurface(theme, colors.brand, colors.panel, pressed),
+        primarySurface(theme, pressed),
         pressed && styles.addPressed,
       ]}
     >
+      <PrimaryFill />
       <AppIcon name="add" color={onPrimary(theme, colors.onBrand)} size={26} />
     </Pressable>
   );

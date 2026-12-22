@@ -9,7 +9,6 @@ import type { AppLanguage } from '../../i18n';
 import type { AiSetupModule } from '../../types/aiSetup';
 import type { BodyActivity } from '../../types/nutrition';
 import {
-  AI_SETUP_GOAL_MAX,
   AI_SETUP_MAX_HABITS,
   TASK_MINUTES_OPTIONS,
   type AnswersState,
@@ -21,14 +20,16 @@ const TIMES_PER_WEEK = [1, 2, 3, 4, 5, 6, 7];
 
 type AiSetupQuestionsProps = {
   module: AiSetupModule;
+  /** "main": the one thing asked first. "more": the optional details. */
+  part: 'main' | 'more';
   answers: AnswersState;
   onChange: (answers: AnswersState) => void;
   language: AppLanguage;
   today: string;
 };
 
-/** Short questions per section (same as the site's AiSetupQuestions), filled before the free text. */
-export function AiSetupQuestions({ module, answers, onChange, language, today }: AiSetupQuestionsProps) {
+/** Short questions for one section (site: AiSetupQuestions), split into the main one and the rest. */
+export function AiSetupQuestions({ module, part, answers, onChange, language, today }: AiSetupQuestionsProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const q = (key: string, options?: Record<string, unknown>) => t(`aiSetup.questions.${module}.${key}`, options);
@@ -40,19 +41,11 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
         : t('aiSetup.questions.tasks.minutesValue', { count: minutes });
 
   if (module === 'tasks') {
+    if (part === 'main') return null;
     const tasks = answers.tasks;
     const set = (change: Partial<AnswersState['tasks']>) => onChange({ ...answers, tasks: { ...tasks, ...change } });
     return (
       <View style={styles.group}>
-        <FieldLabel label={q('goal')} hint={q('goalHint')} />
-        <Field
-          multiline
-          value={tasks.goal}
-          maxLength={AI_SETUP_GOAL_MAX}
-          onChangeText={(goal) => set({ goal })}
-          placeholder={q('goalPlaceholder')}
-        />
-
         <FieldLabel label={q('deadline')} />
         <View style={styles.row}>
           <View style={styles.flex}>
@@ -91,6 +84,7 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
   }
 
   if (module === 'habits') {
+    if (part === 'more') return null;
     const rows = answers.habits;
     const setRows = (habits: AnswersState['habits']) => onChange({ ...answers, habits });
     const setRow = (index: number, change: Partial<AnswersState['habits'][number]>) =>
@@ -100,7 +94,6 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
     const full = rows.length >= AI_SETUP_MAX_HABITS;
     return (
       <View style={styles.group}>
-        <FieldLabel label={q('list')} />
         {rows.map((row, index) => (
           <View key={index} style={[styles.card, { borderColor: colors.line, backgroundColor: `${colors.brand}0a` }]}>
             <View style={styles.row}>
@@ -158,12 +151,12 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
                 ))
             : null}
         </ChipWrap>
-        <Hint>{q('hint')}</Hint>
       </View>
     );
   }
 
   if (module === 'nutrition') {
+    if (part === 'main') return null;
     const body = answers.body;
     const set = (change: Partial<AnswersState['body']>) => onChange({ ...answers, body: { ...body, ...change } });
     return (
@@ -223,17 +216,20 @@ export function AiSetupQuestions({ module, answers, onChange, language, today }:
 
   const notes = answers.notes;
   const set = (change: Partial<AnswersState['notes']>) => onChange({ ...answers, notes: { ...notes, ...change } });
-  return (
-    <View style={styles.group}>
-      <FieldLabel label={q('why')} />
+  if (part === 'main') {
+    return (
       <Field
         multiline
-        style={styles.shortArea}
+        accessibilityLabel={q('why')}
         value={notes.why}
         maxLength={600}
         onChangeText={(why) => set({ why })}
         placeholder={q('whyPlaceholder')}
       />
+    );
+  }
+  return (
+    <View style={styles.group}>
       <FieldLabel label={q('obstacles')} />
       <Field
         multiline

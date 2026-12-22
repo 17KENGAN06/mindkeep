@@ -1,9 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { LayoutAnimation, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppIcon, type AppIconName } from '../../components/AppIcon';
 import { ChoiceChip } from '../../components/ui';
 import { fonts } from '../../config/fonts';
+import { isReduceMotion } from '../a11y/reduceMotion';
+import { PlanAdviceList } from '../diary/PlanAdviceList';
 import { useTheme } from '../theme/useTheme';
 import type { AppLanguage } from '../../i18n';
 import type {
@@ -72,6 +74,69 @@ function Card({ children }: { children: ReactNode }) {
   );
 }
 
+/** One habit or task: a short line to read; its fields open on tap. */
+function PlanRow({
+  title,
+  summary,
+  detail,
+  invalid,
+  open,
+  onToggle,
+  onRemove,
+  children,
+}: {
+  title: string;
+  summary: string;
+  detail?: string;
+  invalid: boolean;
+  open: boolean;
+  onToggle: () => void;
+  onRemove: () => void;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  return (
+    <View
+      style={[
+        styles.planRow,
+        { backgroundColor: `${colors.brand}0a`, borderColor: open ? `${colors.brand}66` : colors.line },
+      ]}
+    >
+      <View style={styles.planHead}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: open }}
+          onPress={onToggle}
+          style={styles.planMain}
+        >
+          <View style={styles.flex}>
+            <Text style={[styles.planTitle, { color: colors.ink }]}>{title}</Text>
+            <Text style={[styles.planSummary, { color: invalid ? colors.danger : colors.muted }]}>{summary}</Text>
+            {detail ? (
+              <Text style={[styles.planSummary, { color: colors.muted }]} numberOfLines={1}>
+                {detail}
+              </Text>
+            ) : null}
+          </View>
+          <View style={open && styles.turned}>
+            <AppIcon name="chevron-down" size={18} color={colors.muted} />
+          </View>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${t('aiSetup.review.remove')}: ${title}`}
+          onPress={onRemove}
+          style={({ pressed }) => [styles.planRemove, pressed && { opacity: 0.5 }]}
+        >
+          <AppIcon name="trash-outline" size={17} color={colors.muted} />
+        </Pressable>
+      </View>
+      {open ? <View style={styles.planBody}>{children}</View> : null}
+    </View>
+  );
+}
+
 /** Number field kept as text while typing, so "82," or an empty box do not jump. */
 function NumberBox({
   label,
@@ -128,6 +193,25 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
   const weekdayLabel = (day: number) => weekdayNames[day - 1] ?? String(day);
   const days = daysOf(draft.from, draft.to);
   const [datePickerFor, setDatePickerFor] = useState<number | null>(null);
+  const [openRow, setOpenRow] = useState<string | null>(null);
+  const showRow = (row: string | null) => {
+    if (!isReduceMotion()) {
+      LayoutAnimation.configureNext(LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'));
+    }
+    setDatePickerFor(null);
+    setOpenRow(row);
+  };
+  const toggleRow = (row: string) => showRow(openRow === row ? null : row);
+  const taskSummary = (task: AiSetupTask) => {
+    let when = t('aiSetup.review.everyDay');
+    if (task.dates.length > 0) {
+      const shown = task.dates.slice(0, 3).map((date) => formatDayMonth(date, language));
+      when = shown.join(', ') + (task.dates.length > 3 ? ` +${task.dates.length - 3}` : '');
+    } else if (!task.everyDay) {
+      when = task.weekdays.map(weekdayLabel).join(', ');
+    }
+    return [when, task.time, `${task.minutes} ${t('aiSetup.review.min')}`].filter(Boolean).join(' · ');
+  };
 
   const setHabit = (index: number, change: Partial<AiSetupHabit>) =>
     onChange({ ...draft, habits: draft.habits.map((item, i) => (i === index ? { ...item, ...change } : item)) });
@@ -166,21 +250,32 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
     }
     onChange({ ...draft, nutrition: next });
   };
-  const habitAsTask = (index: number) =>
+  const habitAsTask = (index: number) => {
+    showRow(null);
     onChange({
       ...draft,
       habits: draft.habits.filter((_, i) => i !== index),
       tasks: [...draft.tasks, habitToTask(draft.habits[index]!)],
     });
-  const allHabitsAsTasks = () =>
+  };
+  const allHabitsAsTasks = () => {
+    showRow(null);
     onChange({ ...draft, habits: [], tasks: [...draft.tasks, ...draft.habits.map(habitToTask)] });
+  };
+  const removeHabit = (index: number) => {
+    showRow(null);
+    onChange({ ...draft, habits: draft.habits.filter((_, i) => i !== index) });
+  };
+  const removeTask = (index: number) => {
+    showRow(null);
+    onChange({ ...draft, tasks: draft.tasks.filter((_, i) => i !== index) });
+  };
   const nutrition = draft.nutrition;
   const weightChange = nutrition?.weightChangeKg ?? null;
   const weightKnown = nutrition?.currentWeightKg ?? draft.lastWeightKg ?? null;
   const changeText =
     weightChange === null ? '' : `${weightChange > 0 ? '+' : '−'}${Math.abs(weightChange)}`;
 
-  const totalTasks = draft.tasks.reduce((sum, task) => sum + taskOccurrences(task, draft.from, draft.to), 0);
   const inPlan = savedModules(draft);
   const offered = draft.modulesToEnable.filter((module) => inPlan.includes(module));
   const outOfRange = nutritionOutOfRange(draft.nutrition);
@@ -203,7 +298,22 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
             <Hint>{t('aiSetup.review.habitsHint')}</Hint>
           )}
           {draft.habits.map((habit, index) => (
-            <Card key={index}>
+            <PlanRow
+              key={index}
+              title={habit.title.trim() || t('aiSetup.review.name')}
+              summary={[
+                habit.timesPerWeek === 7
+                  ? t('aiSetup.review.everyDay')
+                  : t('aiSetup.review.timesPerWeek', { count: habit.timesPerWeek }),
+                habit.time,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+              invalid={!habit.title.trim()}
+              open={openRow === `habit-${index}`}
+              onToggle={() => toggleRow(`habit-${index}`)}
+              onRemove={() => removeHabit(index)}
+            >
               <View style={styles.row}>
                 <Field
                   style={styles.flex}
@@ -228,36 +338,38 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                   />
                 ))}
               </ChipRow>
-              <View style={styles.actions}>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => habitAsTask(index)}
-                  style={({ pressed }) => [styles.textAction, pressed && { opacity: 0.6 }]}
-                >
-                  <AppIcon name="swap-horizontal-outline" size={16} color={colors.brand} />
-                  <Text style={[styles.textActionLabel, { color: colors.brand }]}>{t('aiSetup.review.asTask')}</Text>
-                </Pressable>
-                <IconButton
-                  icon="trash-outline"
-                  tone="danger"
-                  label={t('aiSetup.review.remove')}
-                  onPress={() => onChange({ ...draft, habits: draft.habits.filter((_, i) => i !== index) })}
-                />
-              </View>
-            </Card>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => habitAsTask(index)}
+                style={({ pressed }) => [styles.textAction, pressed && { opacity: 0.6 }]}
+              >
+                <AppIcon name="swap-horizontal-outline" size={16} color={colors.brand} />
+                <Text style={[styles.textActionLabel, { color: colors.brand }]}>{t('aiSetup.review.asTask')}</Text>
+              </Pressable>
+            </PlanRow>
           ))}
         </Group>
       ) : null}
 
       {draft.tasks.length > 0 ? (
-        <Group icon="checkbox-outline" title={t('aiSetup.sections.tasks.label')} count={totalTasks}>
+        <Group icon="checkbox-outline" title={t('aiSetup.sections.tasks.label')} count={draft.tasks.length}>
           <Hint>{t('aiSetup.review.tasksHint')}</Hint>
+          <PlanAdviceList tasks={draft.tasks} onTasksChange={(tasks) => onChange({ ...draft, tasks })} />
           {draft.tasks.map((task, index) => {
             const mode = task.dates.length > 0 ? 'dates' : task.everyDay ? 'daily' : 'weekdays';
             const count = taskOccurrences(task, draft.from, draft.to);
             const freeDays = days.filter((day) => !task.dates.includes(day));
             return (
-              <Card key={index}>
+              <PlanRow
+                key={index}
+                title={task.title.trim() || t('aiSetup.review.name')}
+                summary={count === 0 ? t('aiSetup.review.noDays') : taskSummary(task)}
+                detail={task.note}
+                invalid={count === 0 || !task.title.trim()}
+                open={openRow === `task-${index}`}
+                onToggle={() => toggleRow(`task-${index}`)}
+                onRemove={() => removeTask(index)}
+              >
                 <Field
                   value={task.title}
                   maxLength={200}
@@ -281,12 +393,6 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                   <Text style={[styles.count, { color: colors.muted }]}>
                     {count === 0 ? t('aiSetup.review.noDays') : t('aiSetup.review.occurrences', { count })}
                   </Text>
-                  <IconButton
-                    icon="trash-outline"
-                    tone="danger"
-                    label={t('aiSetup.review.remove')}
-                    onPress={() => onChange({ ...draft, tasks: draft.tasks.filter((_, i) => i !== index) })}
-                  />
                 </View>
                 <ChipRow>
                   <ChoiceChip
@@ -368,12 +474,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                   </View>
                 ) : null}
 
-                {task.time || task.note ? (
-                  <Text style={[styles.meta, { color: colors.muted }]} numberOfLines={2}>
-                    {[task.time, task.note].filter(Boolean).join(' · ')}
-                  </Text>
-                ) : null}
-              </Card>
+              </PlanRow>
             );
           })}
         </Group>
@@ -427,7 +528,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
       ) : null}
 
       {draft.notes.length > 0 ? (
-        <Group icon="document-text-outline" title={t('aiSetup.sections.notes.label')} count={draft.notes.length}>
+        <Group icon="journal-outline" title={t('aiSetup.sections.notes.label')} count={draft.notes.length}>
           {draft.notes.map((note, index) => (
             <Card key={index}>
               <View style={styles.row}>
@@ -464,7 +565,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
       ) : null}
 
       {offered.length > 0 ? (
-        <View style={[styles.enable, { backgroundColor: `${colors.warn}14`, borderColor: `${colors.warn}55` }]}>
+        <View style={[styles.enable, { backgroundColor: `${colors.brand}12`, borderColor: `${colors.brand}40` }]}>
           <Text style={[styles.enableTitle, { color: colors.ink }]}>{t('aiSetup.review.enableTitle')}</Text>
           {offered.map((module) => {
             const on = enable.includes(module);
@@ -502,6 +603,22 @@ const styles = StyleSheet.create({
   groupHead: { alignItems: 'center', flexDirection: 'row', gap: 8 },
   groupTitle: { fontFamily: fonts.bold, fontSize: 16 },
   card: { borderRadius: 18, borderWidth: 1, gap: 10, padding: 12 },
+  planRow: { borderRadius: 16, borderWidth: 1 },
+  planHead: { alignItems: 'center', flexDirection: 'row' },
+  planMain: {
+    alignItems: 'center',
+    flex: 1,
+    flexDirection: 'row',
+    gap: 8,
+    minHeight: 56,
+    paddingLeft: 13,
+    paddingVertical: 9,
+  },
+  planTitle: { fontFamily: fonts.semibold, fontSize: 14.5, lineHeight: 19 },
+  planSummary: { fontFamily: fonts.regular, fontSize: 12.5, lineHeight: 17 },
+  planRemove: { alignItems: 'center', height: 46, justifyContent: 'center', width: 46 },
+  planBody: { gap: 10, paddingBottom: 12, paddingHorizontal: 12 },
+  turned: { transform: [{ rotate: '180deg' }] },
   row: { alignItems: 'center', flexDirection: 'row', gap: 8 },
   flex: { flex: 1 },
   actions: { alignItems: 'center', flexDirection: 'row', gap: 8, justifyContent: 'space-between' },
@@ -515,7 +632,6 @@ const styles = StyleSheet.create({
   unit: { fontFamily: fonts.medium, fontSize: 14 },
   count: { flex: 1, fontFamily: fonts.medium, fontSize: 13, textAlign: 'right' },
   dates: { gap: 8 },
-  meta: { fontFamily: fonts.regular, fontSize: 13 },
   numbers: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   numberHalf: { flexBasis: '46%', flexGrow: 1 },
   numberWide: { flexBasis: '18%', flexGrow: 1 },

@@ -25,6 +25,7 @@ import type { MoreStackParamList } from '../../navigation/types';
 import type { NoteKind, NotesQuery } from '../../types/note';
 import { formatDate } from '../../utils/date';
 import { fonts } from '../../config/fonts';
+import { DiaryTabs } from '../../features/diary/DiaryTabs';
 import { TourTarget } from '../../features/aiSetup/TourTarget';
 
 export function NotesScreen() {
@@ -78,6 +79,7 @@ export function NotesScreen() {
         />
       }
     >
+      <DiaryTabs active="Notes" />
       <Text style={[styles.subtitle, { color: colors.muted }]}>{t('notes.subtitle')}</Text>
       <TourTarget id="notes-folders">
         <NoteFolderBar value={folder} onChange={setFolder} />

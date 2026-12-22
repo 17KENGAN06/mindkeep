@@ -177,7 +177,15 @@
     "howTitle": "How it works",
     "howBody": "Add what you learned today: a note, a link or your own words. MindKeep brings it back on day 3, 7 and 30 so it stays with you.",
     "showAll": "Show all ({{count}})",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "tabs": {
+      "today": "Today",
+      "calendar": "Calendar",
+      "materials": "Materials",
+      "categories": "Categories"
+    },
+    "queue": "Up next",
+    "step": "Step {{current}} of {{total}}"
   },
   "calendar": {
     "title": "Review calendar",
@@ -919,7 +927,19 @@
     "activityTitle": "Completed reviews (7 days)",
     "activitySubtitle": "How many reviews you completed each day in your timezone.",
     "planPro": "Pro",
-    "planFree": "Free plan"
+    "planFree": "Free plan",
+    "start": {
+      "title": "Where shall we start?",
+      "hint": "Pick one step. The rest appears on its own once there is something to show.",
+      "aiTitle": "Make a plan with AI",
+      "aiText": "Answer a few questions and AI suggests a plan for the month. Nothing is saved until you approve.",
+      "taskTitle": "Add your first task",
+      "taskText": "Write down one thing for today, however small.",
+      "taskPlaceholder": "For example, a 30-minute walk",
+      "habitTitle": "Add your first habit",
+      "habitText": "Start with one: reading, walking or going to bed earlier.",
+      "sections": "Or look around your sections"
+    }
   },
   "contact": {
     "title": "Contact",
@@ -1179,7 +1199,8 @@
     "subtitle": "Review activity and counts for your learning schedule."
   },
   "nav": {
-    "account": "Account"
+    "account": "Account",
+    "diary": "Diary"
   },
   "onboarding": {
     "eyebrow": "Quick setup",
@@ -1200,7 +1221,7 @@
     "short": {
       "tasks": "Plan your day, week and month",
       "review": "Reviews on day 3, 7 and 30",
-      "notes": "Ideas, drafts, lists",
+      "notes": "How you feel, your day and notes",
       "habits": "Tick them off every day",
       "finance": "Income and spending in any currency",
       "nutrition": "Calories, water, steps and weight"
@@ -1223,7 +1244,7 @@
         "text": "Save what you do not want to forget: a note, a link, your own words. The workspace sets returns on day 3, 7, and 30 — while the knowledge is still there. You can group materials by topic, open a review calendar, and see a list of what to repeat today. Missed days stay visible too."
       },
       "notes": {
-        "title": "Notes",
+        "title": "Diary",
         "text": "Ordinary writing next to the work: an idea, a draft, a list. It is not a study card and not a task — just a place to jot something down and find it later."
       },
       "habits": {
@@ -1415,7 +1436,7 @@
       "tasks": "Day and month plan",
       "review": "Review 3 · 7 · 30",
       "fuel": "Calories, water, steps",
-      "notes": "Thoughts and notes",
+      "notes": "How you feel, your day and notes",
       "rhythm": "Daily habits",
       "finance": "Income and expenses",
       "statistics": "Progress and totals"
@@ -1600,25 +1621,16 @@
     "open": "AI setup",
     "badge": "AI setup",
     "close": "Close",
-    "titleWeek": "What do you want this week?",
-    "titleMonth": "What do you want this month?",
-    "hint": "Answer a few short questions for each section and add anything else in your own words. AI turns it into habits, tasks, goals and notes, and you check everything before it is saved.",
     "periods": {
       "week": "This week",
       "month": "This month"
     },
-    "periodHint": {
-      "week": "Today and the next 6 days",
-      "month": "Today and the next 29 days"
-    },
     "pickSections": "What should AI set up?",
     "sectionOff": "off",
     "pickOne": "Pick at least one section.",
-    "examples": "Ideas:",
     "sections": {
       "tasks": {
         "label": "Tasks",
-        "help": "Goals with a result: what to finish, deadlines, how often and for how long.",
         "placeholder": "Finish my online course by the 28th, 1 hour on Saturdays. Prepare the report on Friday.",
         "examples": [
           "Finish my online course by the 28th",
@@ -1628,32 +1640,15 @@
       },
       "habits": {
         "label": "Habits",
-        "help": "Things to repeat: how many times a week and, if you like, at what time.",
-        "placeholder": "Run 3 times a week. Phone off at 23:00 every day. Read 20 minutes before bed.",
-        "examples": [
-          "Run 3 times a week",
-          "Phone off at 23:00",
-          "Read 20 minutes a day"
-        ]
+        "placeholder": "Run 3 times a week. Phone off at 23:00 every day. Read 20 minutes before bed."
       },
       "nutrition": {
         "label": "Nutrition",
-        "help": "Your weight and goal, calories, steps and water. Exact numbers go in the boxes below.",
-        "placeholder": "I weigh 82 kg and want to get to 75. 10,000 steps a day, 8 glasses of water.",
-        "examples": [
-          "Lose 5 kg",
-          "10,000 steps a day",
-          "8 glasses of water a day"
-        ]
+        "placeholder": "I weigh 82 kg and want to get to 75. 10,000 steps a day, 8 glasses of water."
       },
       "notes": {
         "label": "Notes",
-        "help": "Why it matters to you, thoughts and ideas. AI keeps them as notes.",
-        "placeholder": "Why I am doing this: I want more energy and to finish what I start.",
-        "examples": [
-          "Why I am doing this:",
-          "Ideas for this month:"
-        ]
+        "placeholder": "Why I am doing this: I want more energy and to finish what I start."
       }
     },
     "numbers": {
@@ -1664,7 +1659,6 @@
       "waterGoal": "Glasses of water"
     },
     "privacy": "Your text is only used to build this plan and is not saved.",
-    "counter": "{{count}} / {{max}}",
     "build": "Build my plan",
     "building": "Building your plan…",
     "buildingHint": "This usually takes 10–30 seconds.",
@@ -1678,7 +1672,7 @@
       "timesPerWeek": "{{count}}× a week",
       "time": "Time",
       "remove": "Remove",
-      "tasksHint": "Each task goes into your planner on its days.",
+      "tasksHint": "Each task goes into your planner on its days. Tap a task to change it.",
       "minutes": "Minutes",
       "min": "min",
       "when": "When",
@@ -1718,15 +1712,7 @@
     "card": {
       "title": "Set up your week with AI",
       "text": "Describe what you want, and AI makes habits, tasks, nutrition goals and notes from it.",
-      "heroTitle": "Set up your month with AI in 2 minutes",
-      "heroText": "Tell it what you want: AI drafts your tasks, habits, nutrition goals and notes. Nothing is saved until you approve.",
-      "steps": {
-        "describe": "Answer a few questions",
-        "check": "Check the plan",
-        "tour": "Take a short tour"
-      },
-      "month": "Plan my month",
-      "week": "Just this week"
+      "month": "Plan my month"
     },
     "tour": {
       "saved": "Saved:",
@@ -1741,12 +1727,8 @@
       "spots": {
         "notes": {
           "intro": {
-            "title": "Notes: everything worth keeping",
-            "text": "Two kinds of entries: a note has a title and text, a thought is one short line. Put them in folders and find them with search."
-          },
-          "folders": {
-            "title": "Folders",
-            "text": "Sort entries by topic: Work, Study, Ideas. \"$t(notes.folders.add)\" creates a folder; tap a folder to see only its entries. Deleting a folder keeps the entries."
+            "title": "Diary: your day and how you feel",
+            "text": "Every day has its own page here: how you feel, what went well, and what you did across tasks, habits and nutrition. Notes and thoughts live here too, in the “Notes” tab."
           },
           "thought": {
             "title": "\"$t(notes.thought.label)\": capture it in a second",
@@ -1756,9 +1738,25 @@
             "title": "\"$t(notes.create)\": for longer entries",
             "text": "Opens its own screen: give it a title (say, \"Holiday ideas\"), write the text, add a source link if you like and pick a folder. Good for summaries, plans and anything longer than a couple of lines."
           },
-          "search": {
-            "title": "Search and filters",
-            "text": "Start typing a word and the list filters right away. Below you can show only notes or only thoughts and sort by date."
+          "weather": {
+            "title": "The weather inside",
+            "text": "Mark what today feels like inside, from the gloomiest to sunny. One tap and it’s saved. Over a month these marks add up to a picture you can see in the “Month” tab."
+          },
+          "state": {
+            "title": "Energy, sleep and load",
+            "text": "Energy from 1 to 5, how long you slept, how heavy the day was, and a few tags like “work” or “sport”. Everything is optional — mark what you like. From these marks the diary will later tell you when you are overdoing it."
+          },
+          "writing": {
+            "title": "Today’s entry",
+            "text": "Write a few lines about the day: what went well, what got in the way and what matters tomorrow. It saves by itself — no button needed."
+          },
+          "summary": {
+            "title": "Day summary",
+            "text": "The diary counts your closed goals by itself: tasks, habits, reviews, food, water and steps. Tap a line to open that section."
+          },
+          "stats": {
+            "title": "Statistics",
+            "text": "See where you are heading: work and energy over 4 weeks, last week’s summary and a year of inner weather. If you overwork several days in a row and your energy drops, the diary gently warns you and offers to make tomorrow light."
           }
         },
         "nutrition": {
@@ -1849,8 +1847,8 @@
             "text": "Tap and enter what you learned (a chapter, a lecture, words), a category and the day you studied it. Review dates are worked out for you."
           },
           "tabs": {
-            "title": "Materials and calendar",
-            "text": "\"$t(materials.title)\": everything you've added. \"$t(calendar.title)\": reviews by day."
+            "title": "Section tabs",
+            "text": "\"Today\" is what to review now, \"Calendar\" shows reviews by day, \"Materials\" is everything you added, \"Categories\" are the topics they are sorted into."
           },
           "list": {
             "title": "What to review now",
@@ -1890,24 +1888,43 @@
         "tasks": "Tasks",
         "habits": "Habits",
         "nutrition": "Nutrition",
-        "notes": "Notes",
+        "notes": "Diary",
         "review": "Reviews",
         "finance": "Finance"
+      },
+      "hintBadge": "{{section}} · hint {{step}} of {{steps}}",
+      "hints": {
+        "tasks": {
+          "calendar": "Pick a day and its tasks appear below.",
+          "add": "Type what to do and how many minutes it takes. Tick it off when it is done."
+        },
+        "habits": {
+          "add": "Type a habit, for example “Read 20 minutes”, and tap “$t(rhythm.add)”. Then mark each day with one tap."
+        },
+        "nutrition": {
+          "goals": "Set your calories, water and steps. If you don’t know your number, the calculator works it out.",
+          "add": "Enter what you ate and the calories. The day’s total adds up by itself.",
+          "water": "Had a glass of water? Click it."
+        },
+        "notes": {
+          "weather": "Mark what kind of day it is inside. One click is enough.",
+          "writing": "Write a couple of lines about your day. The text saves by itself.",
+          "stats": "Over time, this shows how your energy and workload change."
+        },
+        "review": {
+          "add": "Add something you have learned. MindKeep reminds you to review it after 3, 7 and 30 days.",
+          "tabs": "“Today” shows what to review now. The other tabs hold the calendar and all your materials."
+        },
+        "finance": {
+          "add": "Record an expense or income: amount, category and date.",
+          "budgets": "Here is the total for each currency. You can set a monthly limit."
+        }
       }
     },
     "menu": "AI setup",
     "moreText": "Anything else? In your own words (optional)",
-    "welcome": {
-      "step": "step 2 of 2",
-      "title": "Let's set up your month",
-      "hint": "Answer a few questions for the sections you picked. AI drafts a plan, you check it, and a short tour shows where everything lives.",
-      "skip": "Skip, I'll set it up myself"
-    },
     "questions": {
       "tasks": {
-        "goal": "Main goal for this period",
-        "goalHint": "Something with a result: an exam, a course, a project.",
-        "goalPlaceholder": "Pass the B2 English exam",
         "deadline": "Deadline",
         "minutes": "Time for tasks a day",
         "minutesAny": "Not sure",
@@ -1923,7 +1940,6 @@
         "often": "How often",
         "time": "Time (optional)",
         "add": "Add a habit",
-        "hint": "Habits are ticked off every day and build a streak. Sport, reading, daily words, sleep: they all belong here.",
         "suggestions": [
           {
             "title": "Workout",
@@ -1947,8 +1963,7 @@
         "body": "About you (for the calorie goal)",
         "age": "Age",
         "height": "Height, cm",
-        "bodyHint": "With sex, age, height, activity and your weight now, calories are counted for you with the same formula as the calculator in Nutrition.",
-        "goals": "Goals (fill only what you know)"
+        "bodyHint": "With sex, age, height, activity and your weight now, calories are counted for you with the same formula as the calculator in Nutrition."
       },
       "notes": {
         "why": "Why does this matter to you?",
@@ -1961,6 +1976,206 @@
       "title": "AI setup uses Google Gemini",
       "body": "To build your plan, MindKeep sends your answers and text through our server to Google Gemini, Google's AI service. They are used only for this plan and are not stored. Nothing is sent until you allow it.",
       "allow": "Allow"
+    },
+    "shortHint": "A few short questions. You check the plan before it is saved.",
+    "details": "Add details (optional)",
+    "step": "Step {{current}} of {{total}}",
+    "ask": {
+      "tasks": "What do you want to get done?",
+      "nutrition": "What is your weight goal?"
+    },
+    "quick": {
+      "title": "What do you want?",
+      "hint": "Tap ideas or write in your own words. AI makes the plan.",
+      "placeholder": "For example: get ready for my exam by 20 January",
+      "detailed": "Answer questions by section",
+      "ideas": [
+        "Run 3 times a week",
+        "Read 20 minutes a day",
+        "Sleep by 23:00",
+        "8 glasses of water a day",
+        "10,000 steps a day",
+        "Lose 5 kg",
+        "1 hour of English on weekdays",
+        "Clean the flat every Saturday"
+      ]
+    }
+  },
+  "diary": {
+    "tabs": {
+      "days": "Days",
+      "month": "Month",
+      "stats": "Statistics",
+      "notes": "Notes"
+    },
+    "today": "Today",
+    "toToday": "Today",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "loadError": "Couldn't load the diary. Try again.",
+    "saveError": "Not saved. Check the connection and try again.",
+    "notMarked": "Not marked",
+    "clear": "Clear",
+    "weather": {
+      "question": "What's the weather inside today?",
+      "hint": "Tap a state — it takes a second.",
+      "storm": "Storm",
+      "rain": "Rain",
+      "cloudy": "Cloudy",
+      "clear": "Clear",
+      "sunny": "Sunny",
+      "snow": "Snow",
+      "blizzard": "Blizzard",
+      "stormLine": "A hard day. Be gentle with yourself.",
+      "rainLine": "A heavy day — rest counts too.",
+      "cloudyLine": "An ordinary day, neither good nor bad.",
+      "clearLine": "A good, even day.",
+      "sunnyLine": "A bright day — remember what made it so."
+    },
+    "energy": {
+      "label": "Energy",
+      "value": "{{value}} of 5"
+    },
+    "load": {
+      "label": "Load",
+      "light": "Light",
+      "normal": "Normal",
+      "heavy": "A lot",
+      "tooMuch": "Too much"
+    },
+    "sleep": {
+      "label": "Sleep",
+      "hours": "{{value}} h",
+      "less": "Less sleep",
+      "more": "More sleep"
+    },
+    "tags": {
+      "label": "What affected the day",
+      "add": "Add your own tag",
+      "addPlaceholder": "+ own tag",
+      "remove": "Remove {{tag}}",
+      "work": "Work",
+      "study": "Study",
+      "sport": "Sport",
+      "sleep": "Sleep",
+      "family": "Family",
+      "friends": "Friends",
+      "rest": "Rest",
+      "travel": "Travel",
+      "stress": "Stress",
+      "illness": "Illness"
+    },
+    "writing": {
+      "title": "How the day went",
+      "placeholder": "Write freely: what happened, how you felt, what is on your mind…",
+      "wins": "What went well",
+      "winsPlaceholder": "Even a small win counts",
+      "blockers": "What got in the way",
+      "blockersPlaceholder": "Tiredness, distractions, people…",
+      "tomorrow": "Main thing for tomorrow",
+      "tomorrowPlaceholder": "One thing is enough",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "failed": "Not saved"
+    },
+    "summary": {
+      "title": "Day at a glance",
+      "goalsShort": "goals",
+      "noGoals": "No goals for this day yet: tasks, habits and nutrition goals show up here.",
+      "allGoals": "Every goal closed. Great day!",
+      "goalsLine": "{{done}} of {{total}} goals closed",
+      "tasks": "Tasks · {{time}} of work",
+      "habits": "Habits",
+      "reviews": "Reviews done",
+      "calories": "Calories",
+      "water": "Water, glasses",
+      "steps": "Steps",
+      "weight": "Weight",
+      "kg": "{{value}} kg",
+      "minutes": "{{m}} min",
+      "hours": "{{h}} h",
+      "hoursMinutes": "{{h}} h {{m}} min"
+    },
+    "month": {
+      "subtitle": "Each circle is a day, its colour is your state",
+      "prev": "Previous month",
+      "next": "Next month",
+      "climate": "Month's climate",
+      "empty": "No marked days this month yet. Mark today's weather on the Days tab.",
+      "brightLine": "Clear and sunny: {{bright}} of {{total}} marked days",
+      "energyAvg": "Average energy: {{value}} of 5"
+    },
+    "card": {
+      "marked": "Today: {{weather}}",
+      "evening": "How was your day?",
+      "goals": "Goals closed: {{done}} of {{total}}",
+      "open": "Open",
+      "write": "Diary"
+    },
+    "stats": {
+      "title": "Where you are heading",
+      "subtitle": "Work, energy and the weather inside, over weeks and the year",
+      "chartTitle": "Work and energy, 4 weeks",
+      "legendWork": "Hours of tasks",
+      "legendEnergy": "Energy",
+      "legendNorm": "Usual day: {{time}}",
+      "chartEmpty": "Close tasks and mark your energy: the chart fills up day by day.",
+      "yearTitle": "A year of inner weather",
+      "yearMarked": "Days marked: {{count}}",
+      "weekTitle": "Last week",
+      "weekEmpty": "Last week is empty for now. Mark your days and close tasks: the summary appears on Monday.",
+      "goalsClosed": "Goals closed",
+      "work": "Work",
+      "tasksDone": "Tasks done",
+      "energy": "Energy",
+      "bestDay": "Best day: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Looks like you are getting tired",
+      "titleHeavy": "You have been working a lot",
+      "done": "Days in a row: {{days}} · tasks done: {{tasks}} · {{time}} of work",
+      "above": "{{percent}}% more than your usual day",
+      "energy": "Energy: usually {{from}}, now {{to}} of 5",
+      "adviceTired": "It's a signal, not a weakness. Plan a light day and some time to rest.",
+      "adviceHeavy": "Mark your energy tonight — it will show whether it is time to slow down.",
+      "lightenTomorrow": "Make tomorrow light",
+      "lightened": "Tomorrow is lighter now",
+      "alreadyLight": "Tomorrow is already a light day",
+      "lightenError": "Couldn't move the tasks. Try again.",
+      "confirmTitle": "Make tomorrow light?",
+      "confirmText": "Move to {{date}}: {{tasks}} ({{count}} tasks, {{time}}). Tomorrow keeps {{left}}. Important tasks stay where they are.",
+      "confirm": "Move"
+    },
+    "advice": {
+      "title": "From your diary",
+      "apply": "Apply",
+      "keep": "Keep as is",
+      "lowEnergy": "{{day}} is usually harder for you: energy {{energy}} of 5, while your usual is {{usual}}. Move tasks off this day?",
+      "fullDay": "{{day}} gets {{time}} in this plan, and your usual day is {{norm}}. Make it lighter?"
+    },
+    "hint": {
+      "title": "Hint for today",
+      "why": "Why? See statistics",
+      "close": "Hide for today",
+      "afterHeavy": "Yesterday was a heavy day: {{time}} of work. Start today with something light.",
+      "afterHeavyNorm": "Yesterday was a heavy day: {{time}} of work, while your usual day is {{norm}}. Start today with something light.",
+      "lowEnergyDay": "It’s {{day}}: on this day your energy is usually lower — {{energy}} of 5, while your usual is {{usual}}. Don’t plan too much for today.",
+      "goodDay": "It’s {{day}}: usually one of your best days. A good time for something important."
+    },
+    "reminder": {
+      "title": "Evening reminder",
+      "hint": "We ask how your day was if the page is still empty",
+      "time": "Reminder time",
+      "where": "Comes as a phone notification if the day is not marked yet.",
+      "question": "How was your day?",
+      "body": "Mark it with one tap or write a few words.",
+      "later": "In an hour",
+      "notToday": "Not today",
+      "open": "Open the diary",
+      "thanks": "Saved",
+      "thanksHint": "Add a few words while the day is fresh.",
+      "addWords": "Add words",
+      "close": "Close"
     }
   }
 }

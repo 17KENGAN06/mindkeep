@@ -37,6 +37,7 @@ import Lock from 'lucide-react-native/icons/lock';
 import LogOut from 'lucide-react-native/icons/log-out';
 import Mail from 'lucide-react-native/icons/mail';
 import Moon from 'lucide-react-native/icons/moon';
+import NotebookPen from 'lucide-react-native/icons/notebook-pen';
 import Plus from 'lucide-react-native/icons/plus';
 import RefreshCw from 'lucide-react-native/icons/refresh-cw';
 import Repeat from 'lucide-react-native/icons/repeat';
@@ -90,6 +91,7 @@ const LUCIDE: Partial<Record<AppIconName, LucideIcon>> = {
   'home-outline': House,
   images: Images,
   'images-outline': Images,
+  'journal-outline': NotebookPen,
   'key-outline': KeyRound,
   layers: Layers,
   'layers-outline': Layers,

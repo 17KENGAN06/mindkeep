@@ -26,10 +26,13 @@ import {
 } from '../features/finance/financeUtils';
 import { useFinanceSummary } from '../features/finance/useFinance';
 import { DayRings, type DayRing, type PulseStat } from '../features/home/DayRings';
+import { OverloadNotice } from '../features/diary/OverloadCard';
+import { TodayWeatherCard } from '../features/diary/TodayWeatherCard';
 import { DiscoverCard } from '../features/home/DiscoverCard';
 import { NowFeed, type NowItem } from '../features/home/NowFeed';
 import { OverviewTiles, type OverviewTile } from '../features/home/OverviewTiles';
 import { QuickActions, type QuickAction } from '../features/home/QuickActions';
+import { StartCard } from '../features/home/StartCard';
 import { StarterCard, type StarterStep } from '../features/home/StarterCard';
 import { useReminderSettings } from '../features/notifications/useLocalReminders';
 import { useNotes } from '../features/notes/useNotes';
@@ -86,6 +89,7 @@ export function TodayScreen() {
     'notifications',
     'rhythm',
     'notes',
+    'diary',
   );
   const { colors, theme } = useTheme();
   const language = (i18n.resolvedLanguage ?? 'en').slice(0, 2) as AppLanguage;
@@ -373,7 +377,7 @@ export function TodayScreen() {
                 icon: 'document-text-outline',
                 label: t('todayHub.overview.notes'),
                 value: String(notes.length),
-                onPress: () => open('Notes'),
+                onPress: () => open('Diary'),
               }
             : null,
         ].filter((stat) => stat !== null) as PulseStat[])
@@ -537,6 +541,7 @@ export function TodayScreen() {
     void financeQuery.refetch();
     void monthTasksQuery.refetch();
     void prevTasksQuery.refetch();
+    if (showNotes) void queryClient.refetchQueries({ queryKey: ['diary'], type: 'active' });
     void todayRemindersQuery.refetch();
     void overdueRemindersQuery.refetch();
     if (showHabits) void rhythmQuery.refetch();
@@ -582,11 +587,13 @@ export function TodayScreen() {
   }
 
   const showFeed = showTasks || showReview || showHabits;
-  // Nothing planned yet (as the site's dashboard): AI setup is the first thing to see.
+  // Nothing planned yet (as the site's dashboard): one card with two ways to begin.
   const freshAccount =
     (showTasks || showHabits) &&
     (!showTasks || (monthTasksQuery.data !== undefined && monthTasksQuery.data.tasks.length === 0)) &&
     (!showHabits || (rhythmQuery.data !== undefined && rhythmQuery.data.habits.length === 0));
+  // A brand-new account with nothing recorded anywhere sees that card and its sections only.
+  const isStarting = freshAccount && isNewAccount && nowItems.length === 0 && (stats?.activeMaterials ?? 0) === 0 && eaten === 0;
   // Two lines so a long name never gets cut mid-phrase: a small "Good afternoon" over the name
   // in large type (which shrinks to fit). The phrase is the greeting with the name left out.
   const greetingName = firstName(user?.name);
@@ -595,9 +602,21 @@ export function TodayScreen() {
     .trim();
   // New account with nothing planned yet: the checklist takes the empty "Now" card's place.
   const starterInsteadOfFeed =
-    isNewAccount && nowItems.length === 0 && starterSteps.some((step) => !step.done);
+    !freshAccount && isNewAccount && nowItems.length === 0 && starterSteps.some((step) => !step.done);
 
   const ringsBlock = <DayRings rings={rings} stats={pulseStats} />;
+  // Inner weather of the day, with the diary's gentle signal above it when there is one.
+  const diary = showNotes ? (
+    <View style={styles.diary}>
+      <OverloadNotice hint onWhy={() => open('DiaryStats')} />
+      <TodayWeatherCard
+        today={today}
+        timeZone={timeZone}
+        progress={[todayDone, tasks.length, habitsDone, habits.length, reviewsDoneToday, glasses, eaten].join('/')}
+        onOpen={() => open('Diary')}
+      />
+    </View>
+  ) : null;
   const feed = (
     <>
       {starterInsteadOfFeed ? <StarterCard steps={starterSteps} /> : null}
@@ -620,10 +639,17 @@ export function TodayScreen() {
   );
   const quick = <QuickActions actions={quickActions} />;
   // A new account that already has something to do still sees its checklist, lower down.
-  const laterStarter = isNewAccount && !starterInsteadOfFeed ? <StarterCard steps={starterSteps} /> : null;
+  const laterStarter = !freshAccount && isNewAccount && !starterInsteadOfFeed ? <StarterCard steps={starterSteps} /> : null;
   const overview = <OverviewTiles tiles={overviewTiles} />;
   const discover = (
     <DiscoverCard modules={discoverModules} onEnable={enableModule} onOpenSettings={() => open('Settings')} />
+  );
+
+  // Below the day itself, as on the site; while nothing is planned StartCard offers it on top.
+  const aiSetup = freshAccount ? null : (
+    <View style={styles.aiSetup}>
+      <AiSetupCard />
+    </View>
   );
 
   return (
@@ -702,16 +728,16 @@ export function TodayScreen() {
             <Text style={[styles.error, { color: colors.danger }]}>{t('today.error')}</Text>
           ) : null}
 
-          {/* The card has no outer margin of its own: Sections and Settings space it with gap. */}
-          <View style={styles.aiSetup}>
-            <AiSetupCard hero={freshAccount} />
-          </View>
+          {freshAccount ? (
+            <StartCard today={today} withSections={isStarting} onOpen={(screen) => open(screen)} />
+          ) : null}
 
-          {layout.isWide ? (
+          {isStarting ? null : layout.isWide ? (
             // iPad landscape: the day's rings and shortcuts on the left, what to do now on the right.
             <View style={styles.columns}>
               <View style={styles.column}>
                 {ringsBlock}
+                {diary}
                 {quick}
                 {overview}
               </View>
@@ -719,16 +745,19 @@ export function TodayScreen() {
                 {feed}
                 {laterStarter}
                 {discover}
+                {aiSetup}
               </View>
             </View>
           ) : (
             <>
               {ringsBlock}
+              {diary}
               {feed}
               {quick}
               {laterStarter}
               {overview}
               {discover}
+              {aiSetup}
             </>
           )}
         </Animated.ScrollView>
@@ -750,6 +779,7 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   content: { padding: 20, paddingBottom: 40, width: '100%' },
+  diary: { gap: 14, marginBottom: 14 },
   columns: { alignItems: 'flex-start', flexDirection: 'row', gap: 24 },
   column: { flex: 1, minWidth: 0 },
   statusGlass: { left: 0, position: 'absolute', right: 0, top: 0, zIndex: 10 },

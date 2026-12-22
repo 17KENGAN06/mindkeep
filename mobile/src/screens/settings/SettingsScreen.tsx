@@ -22,6 +22,8 @@ import {
 import { ReminderSettingsCard } from '../../features/notifications/ReminderSettingsCard';
 import { StepsAutoSetting } from '../../features/steps/StepsPanel';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
+import { userHasModule } from '../../config/appModules';
+import { DiaryReminderCard } from '../../features/diary/DiaryReminderCard';
 import { useTheme } from '../../features/theme/useTheme';
 import { fonts } from '../../config/fonts';
 import { AiSetupCard } from '../../features/aiSetup/AiSetupCard';
@@ -175,6 +177,7 @@ export function SettingsScreen() {
         <LanguageSwitcher />
         <Text style={[styles.section, { color: colors.ink }]}>{t('notifications.push.settingsTitle')}</Text>
         <ReminderSettingsCard />
+        {userHasModule(user, 'notes') ? <DiaryReminderCard /> : null}
         <Text style={[styles.section, { color: colors.ink }]}>{t('common.timezone')}</Text>
         <Text style={[styles.hint, { color: colors.muted }]}>{t('common.timezoneHint')}</Text>
         <TimezoneSuggestion variant="settings" />

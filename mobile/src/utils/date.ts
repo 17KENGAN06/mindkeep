@@ -247,3 +247,21 @@ export function monthCells(
   while (last >= 0 && !cells[last]?.inMonth) last -= 1;
   return cells.slice(0, Math.ceil((last + 1) / 7) * 7);
 }
+
+/** Full weekday name for a YYYY-MM-DD key ("Monday"), first letter up. */
+export function weekdayLong(dateKey: string, language: AppLanguage = 'en'): string {
+  const text = new Intl.DateTimeFormat(intlLocales[language], { weekday: 'long' }).format(keyToDate(dateKey));
+  return text.charAt(0).toLocaleUpperCase(intlLocales[language]) + text.slice(1);
+}
+
+/** "3 Nov" for a YYYY-MM-DD key. */
+export function formatDayMonth(dateKey: string, language: AppLanguage = 'en'): string {
+  return new Intl.DateTimeFormat(intlLocales[language], { day: 'numeric', month: 'short' }).format(
+    keyToDate(dateKey),
+  );
+}
+
+/** Local noon of a YYYY-MM-DD key: the calendar date never slips to a neighbour. */
+function keyToDate(key: string): Date {
+  return new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, Number(key.slice(8, 10)), 12);
+}

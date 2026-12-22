@@ -177,7 +177,15 @@
     "howTitle": "Come funziona",
     "howBody": "Aggiungi ciò che hai imparato oggi: una nota, un link o parole tue. MindKeep lo riporta nei giorni 3, 7 e 30 perché resti.",
     "showAll": "Mostra tutti ({{count}})",
-    "showLess": "Mostra meno"
+    "showLess": "Mostra meno",
+    "tabs": {
+      "today": "Oggi",
+      "calendar": "Calendario",
+      "materials": "Materiali",
+      "categories": "Categorie"
+    },
+    "queue": "A seguire",
+    "step": "Passo {{current}} di {{total}}"
   },
   "calendar": {
     "title": "Calendario dei ripassi",
@@ -919,7 +927,19 @@
     "activityTitle": "Ripassi completati (7 giorni)",
     "activitySubtitle": "Quanti ripassi hai completato ogni giorno nel tuo fuso orario.",
     "planPro": "Pro",
-    "planFree": "Piano Free"
+    "planFree": "Piano Free",
+    "start": {
+      "title": "Da dove iniziamo?",
+      "hint": "Scegli un passo. Il resto apparirà da solo quando ci sarà qualcosa da mostrare.",
+      "aiTitle": "Crea un piano con l’IA",
+      "aiText": "Rispondi a qualche domanda e l’IA ti propone un piano per il mese. Nulla viene salvato finché non approvi.",
+      "taskTitle": "Aggiungi la prima attività",
+      "taskText": "Scrivi una cosa per oggi, anche piccolissima.",
+      "taskPlaceholder": "Per esempio, una passeggiata di 30 minuti",
+      "habitTitle": "Aggiungi la prima abitudine",
+      "habitText": "Inizia con una: leggere, camminare o andare a letto prima.",
+      "sections": "Oppure dai un’occhiata alle tue sezioni"
+    }
   },
   "contact": {
     "title": "Contatti",
@@ -1179,7 +1199,8 @@
     "subtitle": "Attività di ripasso e conteggi del tuo calendario di apprendimento."
   },
   "nav": {
-    "account": "Account"
+    "account": "Account",
+    "diary": "Diario"
   },
   "onboarding": {
     "eyebrow": "Setup rapido",
@@ -1200,7 +1221,7 @@
     "short": {
       "tasks": "Piano del giorno, della settimana e del mese",
       "review": "Ripasso al giorno 3, 7 e 30",
-      "notes": "Idee, bozze, liste",
+      "notes": "Come stai, la giornata e le note",
       "habits": "Da spuntare ogni giorno",
       "finance": "Entrate e spese in qualsiasi valuta",
       "nutrition": "Calorie, acqua, passi e peso"
@@ -1215,7 +1236,7 @@
         "text": "Salvi ciò che non vuoi dimenticare: un appunto, un link, le tue parole. Lo spazio imposta i ritorni al 3°, 7° e 30° giorno — finché la conoscenza c’è ancora. Puoi ordinare i materiali per tema, aprire il calendario dei ripassi e la lista «ripassa oggi». I giorni saltati restano visibili."
       },
       "notes": {
-        "title": "Note",
+        "title": "Diario",
         "text": "Appunti normali accanto al lavoro: un’idea, una bozza, una lista. Non è materiale di studio e non è un compito — solo un posto per scrivere in fretta e ritrovare dopo."
       },
       "habits": {
@@ -1415,7 +1436,7 @@
       "tasks": "Piano del giorno e del mese",
       "review": "Ripasso 3 · 7 · 30",
       "fuel": "Calorie, acqua, passi",
-      "notes": "Idee e appunti",
+      "notes": "Come stai, la giornata e le note",
       "rhythm": "Abitudini quotidiane",
       "finance": "Entrate e uscite",
       "statistics": "Progressi e totali"
@@ -1600,25 +1621,16 @@
     "open": "Configurazione IA",
     "badge": "Configurazione IA",
     "close": "Chiudi",
-    "titleWeek": "Cosa vuoi questa settimana?",
-    "titleMonth": "Cosa vuoi questo mese?",
-    "hint": "Rispondi a qualche breve domanda per ogni sezione e aggiungi il resto con parole tue. L’IA lo trasforma in abitudini, attività, obiettivi e note, e tu controlli tutto prima di salvare.",
     "periods": {
       "week": "Questa settimana",
       "month": "Questo mese"
     },
-    "periodHint": {
-      "week": "Oggi e i prossimi 6 giorni",
-      "month": "Oggi e i prossimi 29 giorni"
-    },
     "pickSections": "Cosa deve configurare l’IA?",
     "sectionOff": "disattivata",
     "pickOne": "Scegli almeno una sezione.",
-    "examples": "Idee:",
     "sections": {
       "tasks": {
         "label": "Attività",
-        "help": "Obiettivi con un risultato: cosa finire, scadenze, quanto spesso e per quanto tempo.",
         "placeholder": "Finire il corso online entro il 28, 1 ora il sabato. Preparare il report per venerdì.",
         "examples": [
           "Finire il corso online entro il 28",
@@ -1628,32 +1640,15 @@
       },
       "habits": {
         "label": "Abitudini",
-        "help": "Cosa ripetere: quante volte a settimana e, se vuoi, a che ora.",
-        "placeholder": "Correre 3 volte a settimana. Telefono spento alle 23:00 ogni giorno. Leggere 20 minuti prima di dormire.",
-        "examples": [
-          "Correre 3 volte a settimana",
-          "Telefono spento alle 23:00",
-          "Leggere 20 minuti al giorno"
-        ]
+        "placeholder": "Correre 3 volte a settimana. Telefono spento alle 23:00 ogni giorno. Leggere 20 minuti prima di dormire."
       },
       "nutrition": {
         "label": "Alimentazione",
-        "help": "Peso e obiettivo, calorie, passi e acqua. I numeri esatti vanno nelle caselle qui sotto.",
-        "placeholder": "Peso 82 kg e voglio arrivare a 75. 10.000 passi al giorno, 8 bicchieri d’acqua.",
-        "examples": [
-          "Perdere 5 kg",
-          "10.000 passi al giorno",
-          "8 bicchieri d’acqua al giorno"
-        ]
+        "placeholder": "Peso 82 kg e voglio arrivare a 75. 10.000 passi al giorno, 8 bicchieri d’acqua."
       },
       "notes": {
         "label": "Note",
-        "help": "Perché per te è importante, pensieri e idee. L’IA li salva come note.",
-        "placeholder": "Perché lo faccio: voglio più energia e portare a termine ciò che inizio.",
-        "examples": [
-          "Perché lo faccio:",
-          "Idee per questo mese:"
-        ]
+        "placeholder": "Perché lo faccio: voglio più energia e portare a termine ciò che inizio."
       }
     },
     "numbers": {
@@ -1664,7 +1659,6 @@
       "waterGoal": "Bicchieri d’acqua"
     },
     "privacy": "Il tuo testo serve solo a creare questo piano e non viene salvato.",
-    "counter": "{{count}} / {{max}}",
     "build": "Crea il mio piano",
     "building": "Sto creando il tuo piano…",
     "buildingHint": "Di solito ci vogliono 10–30 secondi.",
@@ -1678,7 +1672,7 @@
       "timesPerWeek": "{{count}}× a settimana",
       "time": "Ora",
       "remove": "Rimuovi",
-      "tasksHint": "Ogni attività va nel tuo planner nei suoi giorni.",
+      "tasksHint": "Ogni attività va nel tuo planner nei suoi giorni. Tocca un'attività per modificarla.",
       "minutes": "Minuti",
       "min": "min",
       "when": "Quando",
@@ -1718,15 +1712,7 @@
     "card": {
       "title": "Imposta la tua settimana con l’IA",
       "text": "Descrivi cosa vuoi e l’IA crea abitudini, attività, obiettivi di alimentazione e note.",
-      "heroTitle": "Prepara il tuo mese con l’IA in 2 minuti",
-      "heroText": "Dì cosa vuoi: l’IA prepara attività, abitudini, obiettivi di nutrizione e note. Nulla viene salvato finché non approvi.",
-      "steps": {
-        "describe": "Rispondi a qualche domanda",
-        "check": "Controlla il piano",
-        "tour": "Fai un breve tour"
-      },
-      "month": "Pianifica il mio mese",
-      "week": "Solo questa settimana"
+      "month": "Pianifica il mio mese"
     },
     "tour": {
       "saved": "Salvato:",
@@ -1741,12 +1727,8 @@
       "spots": {
         "notes": {
           "intro": {
-            "title": "Note: tutto ciò che non vuoi dimenticare",
-            "text": "Due tipi di voci: una nota ha titolo e testo, un pensiero è una frase breve. Mettile in cartelle e trovale con la ricerca."
-          },
-          "folders": {
-            "title": "Cartelle",
-            "text": "Ordina le voci per tema: Lavoro, Studio, Idee. «$t(notes.folders.add)» crea una cartella; tocca una cartella per vedere solo le sue voci. Se elimini una cartella, le voci restano."
+            "title": "Diario: la tua giornata e come stai",
+            "text": "Ogni giorno ha qui la sua pagina: come ti senti, cosa è andato bene e cosa hai fatto tra attività, abitudini e alimentazione. Anche note e pensieri sono qui, nella scheda «Note»."
           },
           "thought": {
             "title": "«$t(notes.thought.label)»: annotala in un secondo",
@@ -1756,9 +1738,25 @@
             "title": "«$t(notes.create)»: per voci dettagliate",
             "text": "Si apre in una schermata sua: dai un titolo (per esempio «Idee per le vacanze»), scrivi il testo, aggiungi se vuoi un link alla fonte e scegli una cartella. Adatta a riassunti, piani e tutto ciò che supera un paio di righe."
           },
-          "search": {
-            "title": "Ricerca e filtri",
-            "text": "Inizia a scrivere una parola e l’elenco si filtra subito. Sotto puoi mostrare solo le note o solo i pensieri e ordinare per data."
+          "weather": {
+            "title": "Il tempo interiore",
+            "text": "Segna com’è oggi dentro di te, dal più cupo al più soleggiato. Un tocco ed è salvato. In un mese questi segni formano un quadro che vedi nella scheda «Mese»."
+          },
+          "state": {
+            "title": "Energia, sonno e carico",
+            "text": "Energia da 1 a 5, quanto hai dormito, quanto è stata pesante la giornata e qualche etichetta come «lavoro» o «sport». Tutto è facoltativo: segna ciò che vuoi. Da questi segni il diario ti avviserà quando stai esagerando."
+          },
+          "writing": {
+            "title": "Pagina del giorno",
+            "text": "Scrivi qualche riga sulla giornata: cosa è andato bene, cosa ti ha frenato e cosa conta domani. Si salva da sola, senza pulsante."
+          },
+          "summary": {
+            "title": "Riepilogo del giorno",
+            "text": "Il diario conta da solo gli obiettivi raggiunti: attività, abitudini, ripassi, cibo, acqua e passi. Tocca una riga per aprire la sezione."
+          },
+          "stats": {
+            "title": "Statistiche",
+            "text": "Qui vedi dove stai andando: lavoro ed energia in 4 settimane, il riepilogo della settimana scorsa e un anno di tempo interiore. Se lavori troppo per più giorni di fila e l’energia cala, il diario ti avvisa con calma e propone di alleggerire domani."
           }
         },
         "nutrition": {
@@ -1849,8 +1847,8 @@
             "text": "Tocca e indica cosa hai imparato (un capitolo, una lezione, delle parole), una categoria e il giorno in cui hai studiato. I giorni di ripasso si calcolano da soli."
           },
           "tabs": {
-            "title": "Materiali e calendario",
-            "text": "«$t(materials.title)»: tutto ciò che hai aggiunto. «$t(calendar.title)»: i ripassi giorno per giorno."
+            "title": "Schede della sezione",
+            "text": "«Oggi» è cosa ripassare ora, «Calendario» mostra i ripassi per giorno, «Materiali» è tutto ciò che hai aggiunto, «Categorie» sono i temi in cui sono ordinati."
           },
           "list": {
             "title": "Cosa ripassare ora",
@@ -1890,24 +1888,43 @@
         "tasks": "Attività",
         "habits": "Abitudini",
         "nutrition": "Nutrizione",
-        "notes": "Note",
+        "notes": "Diario",
         "review": "Ripassi",
         "finance": "Finanze"
+      },
+      "hintBadge": "{{section}} · suggerimento {{step}} di {{steps}}",
+      "hints": {
+        "tasks": {
+          "calendar": "Scegli un giorno e sotto compaiono le sue attività.",
+          "add": "Scrivi cosa fare e quanti minuti richiede. Spuntala quando hai finito."
+        },
+        "habits": {
+          "add": "Scrivi un’abitudine, per esempio «Leggere 20 minuti», e tocca «$t(rhythm.add)». Poi segna i giorni con un tocco."
+        },
+        "nutrition": {
+          "goals": "Imposta calorie, acqua e passi. Se non sai quante calorie ti servono, le calcola il calcolatore.",
+          "add": "Scrivi cosa hai mangiato e le calorie. Il totale del giorno si calcola da solo.",
+          "water": "Hai bevuto un bicchiere d’acqua? Fai clic su di esso."
+        },
+        "notes": {
+          "weather": "Segna che giornata è dentro di te. Basta un clic.",
+          "writing": "Scrivi un paio di righe sulla giornata. Il testo si salva da solo.",
+          "stats": "Col tempo qui vedrai come cambiano la tua energia e il tuo carico."
+        },
+        "review": {
+          "add": "Aggiungi qualcosa che hai imparato. MindKeep ti ricorda di ripassarlo dopo 3, 7 e 30 giorni.",
+          "tabs": "«Oggi» mostra cosa ripassare adesso. Nelle altre schede trovi il calendario e tutti i materiali."
+        },
+        "finance": {
+          "add": "Annota una spesa o un’entrata: importo, categoria e data.",
+          "budgets": "Qui c’è il totale per ogni valuta. Puoi impostare un limite mensile."
+        }
       }
     },
     "menu": "Configurazione IA",
     "moreText": "Altro? Con parole tue (facoltativo)",
-    "welcome": {
-      "step": "passo 2 di 2",
-      "title": "Prepariamo il tuo mese",
-      "hint": "Rispondi a qualche domanda sulle sezioni scelte. L’IA prepara un piano, tu lo controlli e un breve tour ti mostra dove si trova tutto.",
-      "skip": "Salta, faccio da solo"
-    },
     "questions": {
       "tasks": {
-        "goal": "Obiettivo principale del periodo",
-        "goalHint": "Qualcosa con un risultato: un esame, un corso, un progetto.",
-        "goalPlaceholder": "Superare l’esame di inglese B2",
         "deadline": "Scadenza",
         "minutes": "Tempo per le attività al giorno",
         "minutesAny": "Non so",
@@ -1923,7 +1940,6 @@
         "often": "Quanto spesso",
         "time": "Ora (facoltativo)",
         "add": "Aggiungi abitudine",
-        "hint": "Le abitudini si spuntano ogni giorno e fanno crescere la serie. Sport, lettura, parole quotidiane, sonno: tutto qui.",
         "suggestions": [
           {
             "title": "Sport",
@@ -1947,8 +1963,7 @@
         "body": "Su di te (per l’obiettivo calorie)",
         "age": "Età",
         "height": "Altezza, cm",
-        "bodyHint": "Con sesso, età, altezza, attività e il tuo peso attuale, le calorie vengono calcolate per te con la stessa formula del calcolatore in Nutrizione.",
-        "goals": "Obiettivi (compila solo ciò che sai)"
+        "bodyHint": "Con sesso, età, altezza, attività e il tuo peso attuale, le calorie vengono calcolate per te con la stessa formula del calcolatore in Nutrizione."
       },
       "notes": {
         "why": "Perché è importante per te?",
@@ -1961,6 +1976,206 @@
       "title": "La configurazione con IA usa Google Gemini",
       "body": "Per creare il tuo piano, MindKeep invia le tue risposte e il tuo testo tramite il nostro server a Google Gemini, il servizio di IA di Google. Vengono usati solo per questo piano e non vengono conservati. Nulla viene inviato finché non lo consenti.",
       "allow": "Consenti"
+    },
+    "shortHint": "Qualche breve domanda. Controlli il piano prima di salvarlo.",
+    "details": "Aggiungi dettagli (facoltativo)",
+    "step": "Passo {{current}} di {{total}}",
+    "ask": {
+      "tasks": "Cosa vuoi portare a termine?",
+      "nutrition": "Qual è il tuo obiettivo di peso?"
+    },
+    "quick": {
+      "title": "Cosa vuoi?",
+      "hint": "Tocca le idee o scrivi con parole tue. L’IA fa il piano.",
+      "placeholder": "Per esempio: prepararmi all’esame entro il 20 gennaio",
+      "detailed": "Rispondi alle domande per sezione",
+      "ideas": [
+        "Correre 3 volte a settimana",
+        "Leggere 20 minuti al giorno",
+        "A letto entro le 23:00",
+        "8 bicchieri d’acqua al giorno",
+        "10.000 passi al giorno",
+        "Perdere 5 kg",
+        "1 ora di inglese nei giorni feriali",
+        "Pulire casa ogni sabato"
+      ]
+    }
+  },
+  "diary": {
+    "tabs": {
+      "days": "Giorni",
+      "month": "Mese",
+      "stats": "Statistiche",
+      "notes": "Note"
+    },
+    "today": "Oggi",
+    "toToday": "Oggi",
+    "prevDay": "Giorno precedente",
+    "nextDay": "Giorno successivo",
+    "loadError": "Impossibile caricare il diario. Riprova.",
+    "saveError": "Non salvato. Controlla la connessione e riprova.",
+    "notMarked": "Non segnato",
+    "clear": "Azzera",
+    "weather": {
+      "question": "Che tempo fa oggi dentro di te?",
+      "hint": "Tocca uno stato: basta un secondo.",
+      "storm": "Temporale",
+      "rain": "Pioggia",
+      "cloudy": "Nuvoloso",
+      "clear": "Sereno",
+      "sunny": "Soleggiato",
+      "snow": "Neve",
+      "blizzard": "Bufera",
+      "stormLine": "Una giornata dura. Sii gentile con te stesso.",
+      "rainLine": "Una giornata pesante: anche riposare conta.",
+      "cloudyLine": "Una giornata normale, né buona né cattiva.",
+      "clearLine": "Una giornata buona e tranquilla.",
+      "sunnyLine": "Una giornata luminosa: ricorda cosa l’ha resa così."
+    },
+    "energy": {
+      "label": "Energia",
+      "value": "{{value}} su 5"
+    },
+    "load": {
+      "label": "Carico",
+      "light": "Leggero",
+      "normal": "Normale",
+      "heavy": "Tanto",
+      "tooMuch": "Troppo"
+    },
+    "sleep": {
+      "label": "Sonno",
+      "hours": "{{value}} h",
+      "less": "Meno sonno",
+      "more": "Più sonno"
+    },
+    "tags": {
+      "label": "Cosa ha influito sulla giornata",
+      "add": "Aggiungi un tuo tag",
+      "addPlaceholder": "+ tuo tag",
+      "remove": "Rimuovi «{{tag}}»",
+      "work": "Lavoro",
+      "study": "Studio",
+      "sport": "Sport",
+      "sleep": "Sonno",
+      "family": "Famiglia",
+      "friends": "Amici",
+      "rest": "Riposo",
+      "travel": "Viaggio",
+      "stress": "Stress",
+      "illness": "Malattia"
+    },
+    "writing": {
+      "title": "Com’è andata la giornata",
+      "placeholder": "Scrivi liberamente: cosa è successo, come ti sei sentito, a cosa pensi…",
+      "wins": "Cosa è andato bene",
+      "winsPlaceholder": "Conta anche una piccola vittoria",
+      "blockers": "Cosa ha ostacolato",
+      "blockersPlaceholder": "Stanchezza, distrazioni, persone…",
+      "tomorrow": "La cosa principale per domani",
+      "tomorrowPlaceholder": "Ne basta una",
+      "saving": "Salvataggio…",
+      "saved": "Salvato",
+      "failed": "Non salvato"
+    },
+    "summary": {
+      "title": "La giornata in breve",
+      "goalsShort": "obiettivi",
+      "noGoals": "Ancora nessun obiettivo per questo giorno: qui compariranno attività, abitudini e obiettivi di nutrizione.",
+      "allGoals": "Tutti gli obiettivi raggiunti. Gran giornata!",
+      "goalsLine": "{{done}} obiettivi raggiunti su {{total}}",
+      "tasks": "Attività · {{time}} di lavoro",
+      "habits": "Abitudini",
+      "reviews": "Ripassi fatti",
+      "calories": "Calorie",
+      "water": "Acqua, bicchieri",
+      "steps": "Passi",
+      "weight": "Peso",
+      "kg": "{{value}} kg",
+      "minutes": "{{m}} min",
+      "hours": "{{h}} h",
+      "hoursMinutes": "{{h}} h {{m}} min"
+    },
+    "month": {
+      "subtitle": "Ogni cerchio è un giorno, il colore è il tuo stato",
+      "prev": "Mese precedente",
+      "next": "Mese successivo",
+      "climate": "Clima del mese",
+      "empty": "Nessun giorno segnato questo mese. Segna il tempo di oggi nella scheda Giorni.",
+      "brightLine": "Sereno e soleggiato: {{bright}} su {{total}} giorni segnati",
+      "energyAvg": "Energia media: {{value}} su 5"
+    },
+    "card": {
+      "marked": "Oggi: {{weather}}",
+      "evening": "Com’è andata la tua giornata?",
+      "goals": "Obiettivi raggiunti: {{done}} su {{total}}",
+      "open": "Apri",
+      "write": "Diario"
+    },
+    "stats": {
+      "title": "Dove stai andando",
+      "subtitle": "Lavoro, energia e tempo interiore, per settimane e nell’anno",
+      "chartTitle": "Lavoro ed energia, 4 settimane",
+      "legendWork": "Ore di attività",
+      "legendEnergy": "Energia",
+      "legendNorm": "Giornata abituale: {{time}}",
+      "chartEmpty": "Completa attività e segna la tua energia: il grafico si riempirà giorno dopo giorno.",
+      "yearTitle": "Un anno di tempo interiore",
+      "yearMarked": "Giorni segnati: {{count}}",
+      "weekTitle": "La settimana scorsa",
+      "weekEmpty": "La settimana scorsa è ancora vuota. Segna i tuoi giorni e completa attività: il riepilogo arriverà lunedì.",
+      "goalsClosed": "Obiettivi raggiunti",
+      "work": "Lavoro",
+      "tasksDone": "Attività fatte",
+      "energy": "Energia",
+      "bestDay": "Giorno migliore: {{day}}"
+    },
+    "overload": {
+      "titleTired": "Sembra che ti stia stancando",
+      "titleHeavy": "Stai lavorando molto",
+      "done": "Giorni di fila: {{days}} · attività fatte: {{tasks}} · {{time}} di lavoro",
+      "above": "{{percent}}% in più della tua giornata abituale",
+      "energy": "Energia: di solito {{from}}, ora {{to}} su 5",
+      "adviceTired": "Non è debolezza, è un segnale. Pianifica una giornata leggera e del tempo per riposare.",
+      "adviceHeavy": "Segna la tua energia stasera: si vedrà se è ora di rallentare.",
+      "lightenTomorrow": "Alleggerisci domani",
+      "lightened": "Domani ora è più leggero",
+      "alreadyLight": "Domani è già una giornata leggera",
+      "lightenError": "Impossibile spostare le attività. Riprova.",
+      "confirmTitle": "Alleggerire domani?",
+      "confirmText": "Sposta al {{date}}: {{tasks}} ({{count}} attività, {{time}}). Per domani restano {{left}}. Le attività importanti restano al loro posto.",
+      "confirm": "Sposta"
+    },
+    "advice": {
+      "title": "Dal tuo diario",
+      "apply": "Applica",
+      "keep": "Lascia così",
+      "lowEnergy": "Il {{day}} di solito è più pesante per te: energia {{energy}} su 5, contro il solito {{usual}}. Spostare attività da questo giorno?",
+      "fullDay": "Il {{day}} in questo piano ha {{time}}, e la tua giornata abituale è di {{norm}}. Alleggerirlo?"
+    },
+    "hint": {
+      "title": "Consiglio per oggi",
+      "why": "Perché? Vedi le statistiche",
+      "close": "Nascondi per oggi",
+      "afterHeavy": "Ieri è stata una giornata pesante: {{time}} di lavoro. Inizia oggi con qualcosa di leggero.",
+      "afterHeavyNorm": "Ieri è stata una giornata pesante: {{time}} di lavoro, contro il solito {{norm}}. Inizia oggi con qualcosa di leggero.",
+      "lowEnergyDay": "Oggi è {{day}}: in questo giorno di solito hai meno energia, {{energy}} su 5 contro il solito {{usual}}. Non pianificare troppo per oggi.",
+      "goodDay": "Oggi è {{day}}: di solito uno dei tuoi giorni migliori. Un buon momento per le cose importanti."
+    },
+    "reminder": {
+      "title": "Promemoria serale",
+      "hint": "Ti chiediamo com’è andata la giornata se la pagina è ancora vuota",
+      "time": "Ora del promemoria",
+      "where": "Arriva come notifica sul telefono se la giornata non è ancora segnata.",
+      "question": "Com’è andata la giornata?",
+      "body": "Segnala con un tocco o scrivi due parole.",
+      "later": "Tra un’ora",
+      "notToday": "Non oggi",
+      "open": "Apri il diario",
+      "thanks": "Salvato",
+      "thanksHint": "Aggiungi due parole finché la giornata è fresca.",
+      "addWords": "Aggiungi",
+      "close": "Chiudi"
     }
   }
 }
