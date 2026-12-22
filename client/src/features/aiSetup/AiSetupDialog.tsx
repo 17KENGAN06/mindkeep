@@ -240,6 +240,46 @@ export function AiSetupDialog({
 
   useLockBodyScroll(open);
   const visibleArea = useVisibleArea(open);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  // The keyboard took part of the dialog: keep the field being typed in within the scrolled part.
+  const visibleHeight = visibleArea?.height;
+  useEffect(() => {
+    const body = bodyRef.current;
+    const field = document.activeElement;
+    if (!visibleHeight || !body || !field || !body.contains(field)) return;
+    if (!field.matches('input, textarea')) return;
+    const box = body.getBoundingClientRect();
+    const at = field.getBoundingClientRect();
+    if (at.bottom > box.bottom - 8) {
+      body.scrollTop += Math.min(at.bottom - box.bottom + 8, at.top - box.top - 8);
+    } else if (at.top < box.top) {
+      body.scrollTop -= box.top - at.top + 8;
+    }
+  }, [visibleHeight]);
+
+  // Dragging a part that cannot scroll would pan the whole page behind the keyboard on iOS.
+  useEffect(() => {
+    const overlay = overlayRef.current;
+    if (!open || !overlay) return undefined;
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length > 1) return;
+      let node = event.target instanceof Element ? event.target : null;
+      while (node && node !== overlay) {
+        if (
+          node.scrollHeight > node.clientHeight + 1 &&
+          /auto|scroll/.test(getComputedStyle(node).overflowY)
+        ) {
+          return;
+        }
+        node = node.parentElement;
+      }
+      if (event.cancelable) event.preventDefault();
+    };
+    overlay.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => overlay.removeEventListener('touchmove', onTouchMove);
+  }, [open]);
 
   // Escape closes, unless something is being sent.
   useEffect(() => {
@@ -510,14 +550,15 @@ export function AiSetupDialog({
 
   return createPortal(
     <div
-      className="fixed inset-x-0 top-0 z-[90] flex h-dvh justify-center overscroll-none bg-ink/40 sm:items-center sm:p-4"
-      style={visibleArea ?? undefined}
+      ref={overlayRef}
+      className="fixed inset-0 z-[90] flex justify-center overscroll-none bg-panel sm:items-center sm:bg-ink/40 sm:p-4"
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="ai-setup-title"
-        className={`flex h-full w-full flex-col overflow-hidden bg-panel sm:h-auto sm:max-h-full sm:rounded-3xl sm:shadow-lg sm:ring-1 sm:ring-line ${
+        style={visibleArea ? { marginTop: visibleArea.top, height: visibleArea.height } : undefined}
+        className={`flex h-dvh w-full flex-col overflow-hidden bg-panel sm:h-auto sm:max-h-full sm:rounded-3xl sm:shadow-lg sm:ring-1 sm:ring-line ${
           draft ? 'sm:max-w-3xl' : 'sm:min-h-[30rem] sm:max-w-xl'
         }`}
       >
@@ -573,6 +614,7 @@ export function AiSetupDialog({
         {/* A new step starts at the top. */}
         <div
           key={draft ? 'review' : building ? 'building' : step}
+          ref={bodyRef}
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
         >
           {draft ? (
@@ -596,6 +638,8 @@ export function AiSetupDialog({
             <div className="space-y-5">
               {quick ? (
                 <>
+                  {/* On top, so the keyboard never covers it and the phone has nothing to move. */}
+                  {textField('quick')}
                   <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                     {(Array.isArray(quickIdeas) ? (quickIdeas as string[]) : []).map((idea) => {
                       const on = ideas.includes(idea);
@@ -627,7 +671,6 @@ export function AiSetupDialog({
                       );
                     })}
                   </div>
-                  {textField('quick')}
                   {periodSwitch}
                   <button
                     type="button"

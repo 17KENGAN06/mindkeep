@@ -460,7 +460,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
       ) : null}
 
       {offered.length > 0 ? (
-        <div className="space-y-2 rounded-2xl bg-amber-500/[0.08] p-4 ring-1 ring-amber-500/30">
+        <div className="space-y-2 rounded-2xl bg-brand-500/[0.07] p-4 ring-1 ring-brand-500/25">
           <p className="text-sm font-medium text-ink">{t('aiSetup.review.enableTitle')}</p>
           {offered.map((module) => (
             <label key={module} className="flex items-center gap-2 text-sm text-ink">
