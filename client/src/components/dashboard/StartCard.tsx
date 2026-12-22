@@ -1,4 +1,3 @@
-import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -6,19 +5,17 @@ import {
   GraduationCap,
   ListChecks,
   NotebookPen,
+  Plus,
   Repeat,
   Sparkles,
   Utensils,
   Wallet,
   type LucideIcon,
 } from 'lucide-react';
-import { Button, buttonClasses } from '@/components/ui/Button';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
-import { selectedModules, userHasModule, type AppModule } from '@/config/appModules';
+import { Button } from '@/components/ui/Button';
+import { selectedModules, type AppModule } from '@/config/appModules';
 import { useAiSetup } from '@/features/aiSetup/aiSetupContext';
 import { useAuth } from '@/features/auth/useAuth';
-import { mutationErrorMessage } from '@/features/billing/planLimit';
-import { useCreateDailyTask } from '@/features/tasks/useDailyTasks';
 
 const SECTIONS: { module: AppModule; to: string; Icon: LucideIcon }[] = [
   { module: 'tasks', to: '/tasks', Icon: ListChecks },
@@ -29,92 +26,52 @@ const SECTIONS: { module: AppModule; to: string; Icon: LucideIcon }[] = [
   { module: 'finance', to: '/finance', Icon: Wallet },
 ];
 
+/** How many of the AI window's ideas are shown on the card. */
+const IDEAS = 4;
+
 /**
- * The dashboard while nothing is planned: one question, two ways to begin (a plan from AI or the
- * first task by hand). `withSections` adds the switched-on sections, for a brand-new account
- * that sees nothing else on the page yet.
+ * The dashboard while nothing is planned: one way to begin, a plan from AI. Clicking an idea opens
+ * the AI window with it picked. `withSections` adds the switched-on sections, for a brand-new
+ * account that sees nothing else on the page yet.
  */
-export function StartCard({ today, withSections }: { today: string; withSections: boolean }) {
+export function StartCard({ withSections }: { withSections: boolean }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { openAiSetup } = useAiSetup();
-  const createTask = useCreateDailyTask();
-  const [title, setTitle] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const enabled = selectedModules(user);
-  const withTasks = userHasModule(user, 'tasks');
-
-  const onAdd = async (event: FormEvent) => {
-    event.preventDefault();
-    const value = title.trim();
-    if (!value) return;
-    setError(null);
-    try {
-      await createTask.mutateAsync({ title: value, minutes: 30, date: today });
-      setTitle('');
-    } catch (caught) {
-      setError(mutationErrorMessage(caught, t));
-    }
-  };
+  const allIdeas = t('aiSetup.quick.ideas', { returnObjects: true });
+  const ideas = Array.isArray(allIdeas) ? (allIdeas as string[]).slice(0, IDEAS) : [];
 
   return (
     <div className="space-y-6">
-      <section className="dash-card rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line sm:p-7">
-        <h2 className="text-2xl font-semibold tracking-tight text-ink">{t('dashboard.start.title')}</h2>
-        <p className="mt-1.5 text-sm text-muted sm:text-base">{t('dashboard.start.hint')}</p>
-
-        <div className="mt-5 grid gap-3 sm:gap-4 lg:grid-cols-2">
-          <div className="flex flex-col items-start rounded-2xl bg-brand-500/[0.09] p-5 ring-1 ring-brand-400/40">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-500 text-on-brand">
-              <Sparkles className="h-5 w-5" aria-hidden />
-            </span>
-            <h3 className="mt-4 text-lg font-semibold text-ink">{t('dashboard.start.aiTitle')}</h3>
-            <p className="mt-1 mb-5 text-sm leading-relaxed text-muted">{t('dashboard.start.aiText')}</p>
-            <Button type="button" className="mt-auto !w-auto px-6" onClick={() => openAiSetup({ period: 'month' })}>
-              <Sparkles className="h-4 w-4" aria-hidden />
-              {t('aiSetup.card.month')}
-            </Button>
-          </div>
-
-          <div className="flex flex-col items-start rounded-2xl bg-ink/[0.03] p-5 ring-1 ring-line">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/12 text-brand-500">
-              {withTasks ? <ListChecks className="h-5 w-5" aria-hidden /> : <Repeat className="h-5 w-5" aria-hidden />}
-            </span>
-            <h3 className="mt-4 text-lg font-semibold text-ink">
-              {t(withTasks ? 'dashboard.start.taskTitle' : 'dashboard.start.habitTitle')}
-            </h3>
-            <p className="mt-1 mb-5 text-sm leading-relaxed text-muted">
-              {t(withTasks ? 'dashboard.start.taskText' : 'dashboard.start.habitText')}
-            </p>
-            {withTasks ? (
-              <form className="mt-auto flex w-full flex-wrap gap-2" onSubmit={(event) => void onAdd(event)}>
-                <input
-                  value={title}
-                  onChange={(event) => setTitle(event.target.value)}
-                  placeholder={t('dashboard.start.taskPlaceholder')}
-                  aria-label={t('dashboard.start.taskTitle')}
-                  disabled={createTask.isPending}
-                  className="min-h-11 min-w-0 flex-1 basis-48 rounded-full bg-panel px-4 text-sm text-ink outline-none ring-1 ring-line transition placeholder:text-muted focus:ring-2 focus:ring-brand-400"
-                />
-                <Button
-                  type="submit"
-                  variant="secondary"
-                  className="!w-auto px-6"
-                  isLoading={createTask.isPending}
-                  disabled={!title.trim()}
-                >
-                  {t('tasks.saveTask')}
-                </Button>
-              </form>
-            ) : (
-              <Link to="/habits" className={buttonClasses({ variant: 'secondary', className: 'mt-auto !w-auto px-6' })}>
-                {t('aiSetup.tour.sections.habits')}
-                <ChevronRight className="h-4 w-4" aria-hidden />
-              </Link>
-            )}
-            <ErrorMessage message={error ?? undefined} />
-          </div>
+      <section className="dash-card rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-brand-400/40 sm:p-7">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500 text-on-brand">
+            <Sparkles className="h-5 w-5" aria-hidden />
+          </span>
+          <h2 className="min-w-0 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+            {t('dashboard.start.aiTitle')}
+          </h2>
         </div>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{t('dashboard.start.aiText')}</p>
+
+        <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          {ideas.map((idea) => (
+            <button
+              key={idea}
+              type="button"
+              className="flex min-h-12 min-w-0 items-center gap-2 rounded-2xl bg-brand-500/[0.08] px-3 py-2 text-left text-[0.8125rem] leading-tight font-medium text-ink ring-1 ring-brand-400/25 transition hover:ring-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:text-sm"
+              onClick={() => openAiSetup({ period: 'month', ideas: [idea] })}
+            >
+              <Plus className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+              {idea}
+            </button>
+          ))}
+        </div>
+        <Button type="button" className="mt-5 w-full px-7 sm:!w-auto" onClick={() => openAiSetup({ period: 'month' })}>
+          <Sparkles className="h-4 w-4" aria-hidden />
+          {t('dashboard.start.aiButton')}
+        </Button>
       </section>
 
       {withSections ? (

@@ -934,16 +934,10 @@
     "planPro": "Pro",
     "planFree": "Piano Free",
     "start": {
-      "title": "Da dove iniziamo?",
-      "hint": "Scegli un passo. Il resto apparirà da solo quando ci sarà qualcosa da mostrare.",
-      "aiTitle": "Crea un piano con l’IA",
-      "aiText": "Rispondi a qualche domanda e l’IA ti propone un piano per il mese. Nulla viene salvato finché non approvi.",
-      "taskTitle": "Aggiungi la prima attività",
-      "taskText": "Scrivi una cosa per oggi, anche piccolissima.",
-      "taskPlaceholder": "Per esempio, una passeggiata di 30 minuti",
-      "habitTitle": "Aggiungi la prima abitudine",
-      "habitText": "Inizia con una: leggere, camminare o andare a letto prima.",
-      "sections": "Oppure dai un’occhiata alle tue sezioni"
+      "aiTitle": "Cosa vuoi? L’IA fa il piano",
+      "aiText": "Scegli un’idea o scrivi con parole tue. L’IA distribuisce tutto nei giorni, tu controlli e salvi.",
+      "aiButton": "Crea il mio piano",
+      "sections": "Oppure apri una sezione e inizia da lì"
     }
   },
   "contact": {
@@ -1264,7 +1258,10 @@
     "nutritionSteps": {
       "title": "Conta i passi automaticamente",
       "text": "Il telefono conta i passi e spunta l’obiettivo. I passi senza telefono si aggiungono a mano."
-    }
+    },
+    "nutritionOptions": "Cos’altro contare nella nutrizione",
+    "lookBelow": "Più in basso ci sono altre sezioni. Dai un’occhiata prima di iniziare.",
+    "showRest": "Mostra il resto"
   },
   "settings": {
     "title": "Impostazioni",
@@ -1630,30 +1627,18 @@
       "week": "Questa settimana",
       "month": "Questo mese"
     },
-    "pickSections": "Cosa deve configurare l’IA?",
-    "sectionOff": "disattivata",
-    "pickOne": "Scegli almeno una sezione.",
     "sections": {
       "tasks": {
-        "label": "Attività",
-        "placeholder": "Finire il corso online entro il 28, 1 ora il sabato. Preparare il report per venerdì.",
-        "examples": [
-          "Finire il corso online entro il 28",
-          "1 ora di inglese nei giorni feriali",
-          "Pulire casa ogni sabato"
-        ]
+        "label": "Attività"
       },
       "habits": {
-        "label": "Abitudini",
-        "placeholder": "Correre 3 volte a settimana. Telefono spento alle 23:00 ogni giorno. Leggere 20 minuti prima di dormire."
+        "label": "Abitudini"
       },
       "nutrition": {
-        "label": "Alimentazione",
-        "placeholder": "Peso 82 kg e voglio arrivare a 75. 10.000 passi al giorno, 8 bicchieri d’acqua."
+        "label": "Alimentazione"
       },
       "notes": {
-        "label": "Note",
-        "placeholder": "Perché lo faccio: voglio più energia e portare a termine ciò che inizio."
+        "label": "Note"
       }
     },
     "numbers": {
@@ -1926,73 +1911,15 @@
       }
     },
     "menu": "Configurazione IA",
-    "moreText": "Altro? Con parole tue (facoltativo)",
-    "questions": {
-      "tasks": {
-        "deadline": "Scadenza",
-        "minutes": "Tempo per le attività al giorno",
-        "minutesAny": "Non so",
-        "minutesValue": "{{count}} min",
-        "hoursValue": "{{hours}} h",
-        "days": "Giorni comodi",
-        "daysHint": "Le attività senza un giorno preciso andranno in questi giorni. Vuoto = qualsiasi giorno."
-      },
-      "habits": {
-        "list": "Quali abitudini vuoi acquisire?",
-        "name": "Abitudine",
-        "namePlaceholder": "Sport",
-        "often": "Quanto spesso",
-        "time": "Ora (facoltativo)",
-        "add": "Aggiungi abitudine",
-        "suggestions": [
-          {
-            "title": "Sport",
-            "times": 3
-          },
-          {
-            "title": "Leggere 20 minuti",
-            "times": 7
-          },
-          {
-            "title": "Imparare 10 parole",
-            "times": 7
-          },
-          {
-            "title": "A letto entro le 23:00",
-            "times": 7
-          }
-        ]
-      },
-      "nutrition": {
-        "body": "Su di te (per l’obiettivo calorie)",
-        "age": "Età",
-        "height": "Altezza, cm",
-        "bodyHint": "Con sesso, età, altezza, attività e il tuo peso attuale, le calorie vengono calcolate per te con la stessa formula del calcolatore in Nutrizione."
-      },
-      "notes": {
-        "why": "Perché è importante per te?",
-        "whyPlaceholder": "Voglio trasferirmi all’estero l’anno prossimo",
-        "obstacles": "Cosa ti ha fermato prima?",
-        "obstaclesPlaceholder": "Le serate spariscono nel telefono"
-      }
-    },
     "consent": {
       "title": "La configurazione con IA usa Google Gemini",
       "body": "Per creare il tuo piano, MindKeep invia le tue risposte e il tuo testo tramite il nostro server a Google Gemini, il servizio di IA di Google. Vengono usati solo per questo piano e non vengono conservati. Nulla viene inviato finché non lo consenti.",
       "allow": "Consenti"
     },
-    "shortHint": "Qualche breve domanda. Controlli il piano prima di salvarlo.",
-    "details": "Aggiungi dettagli (facoltativo)",
-    "step": "Passo {{current}} di {{total}}",
-    "ask": {
-      "tasks": "Cosa vuoi portare a termine?",
-      "nutrition": "Qual è il tuo obiettivo di peso?"
-    },
     "quick": {
       "title": "Cosa vuoi?",
       "hint": "Tocca le idee o scrivi con parole tue. L’IA fa il piano. Tutto va nelle attività. Vuoi un’abitudine? Scrivilo: «voglio l’abitudine di leggere».",
       "placeholder": "Per esempio: prepararmi all’esame entro il 20 gennaio",
-      "detailed": "Rispondi alle domande per sezione",
       "ideas": [
         "Correre 3 volte a settimana",
         "Leggere 20 minuti al giorno",

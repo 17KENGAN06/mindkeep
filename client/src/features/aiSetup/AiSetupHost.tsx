@@ -74,7 +74,7 @@ export function AiSetupHost({ children }: { children: ReactNode }) {
       {children}
       <AiSetupDialog
         open={options !== null}
-        focus={options?.focus}
+        initialIdeas={options?.ideas}
         initialPeriod={options?.period}
         onClose={close}
         onSaved={(result) => {

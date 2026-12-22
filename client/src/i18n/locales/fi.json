@@ -1329,16 +1329,10 @@
     "planPro": "Pro",
     "planFree": "Free-paketti",
     "start": {
-      "title": "Mistä aloitetaan?",
-      "hint": "Valitse yksi askel. Loput ilmestyvät itsestään, kun on jotain näytettävää.",
-      "aiTitle": "Tee suunnitelma AI:n kanssa",
-      "aiText": "Vastaa muutamaan kysymykseen, niin AI ehdottaa suunnitelmaa kuukaudeksi. Mitään ei tallenneta ennen hyväksyntääsi.",
-      "taskTitle": "Lisää ensimmäinen tehtävä",
-      "taskText": "Kirjoita yksi asia tälle päivälle, vaikka pienikin.",
-      "taskPlaceholder": "Esimerkiksi 30 minuutin kävely",
-      "habitTitle": "Lisää ensimmäinen tapa",
-      "habitText": "Aloita yhdestä: lukeminen, kävely tai aikaisempi nukkumaanmeno.",
-      "sections": "Tai tutustu osioihisi"
+      "aiTitle": "Mitä haluat? AI tekee suunnitelman",
+      "aiText": "Valitse idea tai kirjoita omin sanoin. AI jakaa kaiken päiville, sinä tarkistat ja tallennat.",
+      "aiButton": "Tee suunnitelmani",
+      "sections": "Tai avaa osio ja aloita sieltä"
     }
   },
   "categories": {
@@ -2883,30 +2877,18 @@
       "week": "Tämä viikko",
       "month": "Tämä kuukausi"
     },
-    "pickSections": "Mitä AI:n pitää asettaa?",
-    "sectionOff": "pois päältä",
-    "pickOne": "Valitse vähintään yksi osio.",
     "sections": {
       "tasks": {
-        "label": "Tehtävät",
-        "placeholder": "Verkkokurssi valmiiksi 28. päivään mennessä, tunti lauantaisin. Raportti valmiiksi perjantaiksi.",
-        "examples": [
-          "Verkkokurssi valmiiksi 28. päivään mennessä",
-          "Tunti englantia arkisin",
-          "Siivous joka lauantai"
-        ]
+        "label": "Tehtävät"
       },
       "habits": {
-        "label": "Tavat",
-        "placeholder": "Juoksu 3 kertaa viikossa. Puhelin pois klo 23:00 joka päivä. Lukeminen 20 minuuttia ennen nukkumaanmenoa."
+        "label": "Tavat"
       },
       "nutrition": {
-        "label": "Ravinto",
-        "placeholder": "Painan 82 kg ja haluan päästä 75:een. 10 000 askelta päivässä, 8 lasia vettä."
+        "label": "Ravinto"
       },
       "notes": {
-        "label": "Muistiinpanot",
-        "placeholder": "Miksi teen tämän: haluan enemmän energiaa ja viedä aloittamani loppuun."
+        "label": "Muistiinpanot"
       }
     },
     "numbers": {
@@ -3192,68 +3174,10 @@
       }
     },
     "menu": "AI-asetus",
-    "moreText": "Jotain muuta? Omin sanoin (valinnainen)",
-    "questions": {
-      "tasks": {
-        "deadline": "Määräpäivä",
-        "minutes": "Aikaa tehtäville päivässä",
-        "minutesAny": "En tiedä",
-        "minutesValue": "{{count}} min",
-        "hoursValue": "{{hours}} h",
-        "days": "Sopivat päivät",
-        "daysHint": "Tehtävät ilman päivää tulevat näille päiville. Tyhjä = mikä tahansa päivä."
-      },
-      "habits": {
-        "list": "Mitä tapoja haluat oppia?",
-        "name": "Tapa",
-        "namePlaceholder": "Treeni",
-        "often": "Kuinka usein",
-        "time": "Kellonaika (valinnainen)",
-        "add": "Lisää tapa",
-        "suggestions": [
-          {
-            "title": "Treeni",
-            "times": 3
-          },
-          {
-            "title": "Lue 20 minuuttia",
-            "times": 7
-          },
-          {
-            "title": "Opi 10 uutta sanaa",
-            "times": 7
-          },
-          {
-            "title": "Nukkumaan ennen 23:00",
-            "times": 7
-          }
-        ]
-      },
-      "nutrition": {
-        "body": "Sinusta (kaloritavoitetta varten)",
-        "age": "Ikä",
-        "height": "Pituus, cm",
-        "bodyHint": "Kun sukupuoli, ikä, pituus, aktiivisuus ja nykyinen paino ovat tiedossa, kalorit lasketaan samalla kaavalla kuin Ravinto-osion laskurissa."
-      },
-      "notes": {
-        "why": "Miksi tämä on sinulle tärkeää?",
-        "whyPlaceholder": "Haluan muuttaa ulkomaille ensi vuonna",
-        "obstacles": "Mikä on ollut esteenä?",
-        "obstaclesPlaceholder": "Illat katoavat puhelimeen"
-      }
-    },
-    "shortHint": "Muutama lyhyt kysymys. Tarkistat suunnitelman ennen tallennusta.",
-    "details": "Lisää tarkennuksia (valinnainen)",
-    "step": "Vaihe {{current}}/{{total}}",
-    "ask": {
-      "tasks": "Mitä haluat saada tehtyä?",
-      "nutrition": "Mikä on painotavoitteesi?"
-    },
     "quick": {
       "title": "Mitä haluat?",
       "hint": "Napauta ideoita tai kirjoita omin sanoin. AI tekee suunnitelman. Asiat menevät tehtäviin. Haluatko tavan? Kirjoita niin: ”haluan lukemisesta tavan”.",
       "placeholder": "Esimerkiksi: valmistaudu kokeeseen 20. tammikuuta mennessä",
-      "detailed": "Vastaa kysymyksiin osioittain",
       "ideas": [
         "Juoksu 3 kertaa viikossa",
         "Lukeminen 20 minuuttia päivässä",

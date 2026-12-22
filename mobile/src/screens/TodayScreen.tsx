@@ -729,7 +729,7 @@ export function TodayScreen() {
           ) : null}
 
           {freshAccount ? (
-            <StartCard today={today} withSections={isStarting} onOpen={(screen) => open(screen)} />
+            <StartCard withSections={isStarting} onOpen={(screen) => open(screen)} />
           ) : null}
 
           {isStarting ? null : layout.isWide ? (

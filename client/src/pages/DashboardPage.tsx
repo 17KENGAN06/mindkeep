@@ -424,7 +424,7 @@ export function DashboardPage() {
         </div>
       </section>
 
-      {freshAccount ? <StartCard today={today} withSections={isStarting} /> : null}
+      {freshAccount ? <StartCard withSections={isStarting} /> : null}
 
       {/* Desktop: today's tasks and the week on the left, the rest in a side column.
           Phones: one column in the order below (the column wrappers drop out). */}

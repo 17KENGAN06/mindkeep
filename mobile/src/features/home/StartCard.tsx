@@ -1,15 +1,12 @@
-import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppIcon, type AppIconName } from '../../components/AppIcon';
 import { CardSheen } from '../../components/CardSheen';
 import { AppButton } from '../../components/ui';
-import { selectedModules, userHasModule, type AppModule } from '../../config/appModules';
+import { selectedModules, type AppModule } from '../../config/appModules';
 import { fonts } from '../../config/fonts';
 import { useAiSetup } from '../aiSetup/aiSetupContext';
-import { mapAuthError } from '../auth/mapAuthError';
 import { useAuth } from '../auth/useAuth';
-import { useCreateTask } from '../tasks/useDailyTasks';
 import { useTheme } from '../theme/useTheme';
 
 type SectionScreen = 'TasksHome' | 'Diary' | 'Rhythm' | 'Fuel' | 'ReviewInbox' | 'Finance';
@@ -23,17 +20,18 @@ const SECTIONS: { module: AppModule; screen: SectionScreen; icon: AppIconName }[
   { module: 'finance', screen: 'Finance', icon: 'wallet-outline' },
 ];
 
+/** How many of the AI window's ideas are shown on the card. */
+const IDEAS = 4;
+
 /**
- * Home while nothing is planned (site: StartCard): one question, two ways to begin — a plan from AI
- * or the first task by hand. `withSections` adds the switched-on sections, for a brand-new account
- * that sees nothing else on Home yet.
+ * Home while nothing is planned (site: StartCard): one way to begin, a plan from AI. Tapping an idea
+ * opens the AI window with it picked. `withSections` adds the switched-on sections, for a brand-new
+ * account that sees nothing else on Home yet.
  */
 export function StartCard({
-  today,
   withSections,
   onOpen,
 }: {
-  today: string;
   withSections: boolean;
   onOpen: (screen: SectionScreen) => void;
 }) {
@@ -41,102 +39,46 @@ export function StartCard({
   const { colors } = useTheme();
   const { user } = useAuth();
   const { openAiSetup } = useAiSetup();
-  const createTask = useCreateTask();
-  const [title, setTitle] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const enabled = selectedModules(user);
-  const withTasks = userHasModule(user, 'tasks');
-
-  const onAdd = async () => {
-    const value = title.trim();
-    if (!value || createTask.isPending) return;
-    setError(null);
-    try {
-      await createTask.mutateAsync({ title: value, minutes: 30, date: today });
-      setTitle('');
-    } catch (caught) {
-      setError(mapAuthError(caught, t));
-    }
-  };
+  const allIdeas = t('aiSetup.quick.ideas', { returnObjects: true });
+  const ideas = Array.isArray(allIdeas) ? (allIdeas as string[]).slice(0, IDEAS) : [];
 
   return (
     <View style={styles.root}>
-      <View style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+      <View style={[styles.card, { backgroundColor: colors.panel, borderColor: `${colors.brand}66` }]}>
         <CardSheen radius={28} />
-        <View style={styles.copy}>
+        <View style={styles.head}>
+          <View style={[styles.icon, { backgroundColor: colors.brand }]}>
+            <AppIcon name="sparkles-outline" size={20} color={colors.onBrand} />
+          </View>
           <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
-            {t('dashboard.start.title')}
+            {t('dashboard.start.aiTitle')}
           </Text>
-          <Text style={[styles.text, { color: colors.muted }]}>{t('dashboard.start.hint')}</Text>
         </View>
+        <Text style={[styles.text, { color: colors.muted }]}>{t('dashboard.start.aiText')}</Text>
 
-        <View style={[styles.way, { backgroundColor: `${colors.brand}17`, borderColor: `${colors.brand}66` }]}>
-          <View style={styles.wayHead}>
-            <View style={[styles.icon, { backgroundColor: colors.brand }]}>
-              <AppIcon name="sparkles-outline" size={20} color={colors.onBrand} />
-            </View>
-            <Text style={[styles.wayTitle, { color: colors.ink }]}>{t('dashboard.start.aiTitle')}</Text>
-          </View>
-          <Text style={[styles.text, { color: colors.muted }]}>{t('dashboard.start.aiText')}</Text>
-          <AppButton
-            icon="sparkles-outline"
-            label={t('aiSetup.card.month')}
-            onPress={() => openAiSetup({ period: 'month' })}
-          />
+        <View style={styles.ideas}>
+          {ideas.map((idea) => (
+            <Pressable
+              key={idea}
+              accessibilityRole="button"
+              onPress={() => openAiSetup({ period: 'month', ideas: [idea] })}
+              style={({ pressed }) => [
+                styles.idea,
+                { backgroundColor: `${colors.brand}14`, borderColor: pressed ? colors.brand : `${colors.brand}33` },
+              ]}
+            >
+              <AppIcon name="add" size={16} color={colors.brand} />
+              <Text style={[styles.ideaText, { color: colors.ink }]}>{idea}</Text>
+            </Pressable>
+          ))}
         </View>
-
-        <View style={[styles.way, { backgroundColor: `${colors.ink}08`, borderColor: colors.line }]}>
-          <View style={styles.wayHead}>
-            <View style={[styles.icon, { backgroundColor: `${colors.brand}1f` }]}>
-              <AppIcon name={withTasks ? 'checkbox-outline' : 'repeat-outline'} size={20} color={colors.brand} />
-            </View>
-            <Text style={[styles.wayTitle, { color: colors.ink }]}>
-              {t(withTasks ? 'dashboard.start.taskTitle' : 'dashboard.start.habitTitle')}
-            </Text>
-          </View>
-          <Text style={[styles.text, { color: colors.muted }]}>
-            {t(withTasks ? 'dashboard.start.taskText' : 'dashboard.start.habitText')}
-          </Text>
-          {withTasks ? (
-            <View style={[styles.field, { backgroundColor: colors.panel, borderColor: colors.line }]}>
-              <TextInput
-                value={title}
-                onChangeText={setTitle}
-                maxLength={200}
-                placeholder={t('dashboard.start.taskPlaceholder')}
-                placeholderTextColor={colors.muted}
-                accessibilityLabel={t('dashboard.start.taskTitle')}
-                returnKeyType="done"
-                onSubmitEditing={() => void onAdd()}
-                style={[styles.input, { color: colors.ink }]}
-              />
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('tasks.save')}
-                disabled={!title.trim() || createTask.isPending}
-                onPress={() => void onAdd()}
-                style={({ pressed }) => [
-                  styles.add,
-                  { backgroundColor: colors.brand, opacity: !title.trim() ? 0.4 : pressed ? 0.8 : 1 },
-                ]}
-              >
-                {createTask.isPending ? (
-                  <ActivityIndicator color={colors.onBrand} />
-                ) : (
-                  <AppIcon name="add" size={22} color={colors.onBrand} />
-                )}
-              </Pressable>
-            </View>
-          ) : (
-            <AppButton
-              variant="secondary"
-              trailingIcon="chevron-forward"
-              label={t('aiSetup.tour.sections.habits')}
-              onPress={() => onOpen('Rhythm')}
-            />
-          )}
-          {error ? <Text style={[styles.text, { color: colors.danger }]}>{error}</Text> : null}
-        </View>
+        <AppButton
+          size="large"
+          icon="sparkles-outline"
+          label={t('dashboard.start.aiButton')}
+          onPress={() => openAiSetup({ period: 'month' })}
+        />
       </View>
 
       {withSections ? (
@@ -173,16 +115,25 @@ export function StartCard({
 const styles = StyleSheet.create({
   root: { gap: 20, marginBottom: 14 },
   card: { borderRadius: 28, borderWidth: 1, gap: 14, overflow: 'hidden', padding: 18 },
-  copy: { gap: 4 },
-  title: { fontFamily: fonts.display, fontSize: 23, letterSpacing: -0.4, lineHeight: 28 },
+  head: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  title: { flex: 1, fontFamily: fonts.display, fontSize: 23, letterSpacing: -0.4, lineHeight: 28 },
   text: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20 },
-  way: { borderRadius: 20, borderWidth: 1, gap: 12, padding: 14 },
-  wayHead: { alignItems: 'center', flexDirection: 'row', gap: 12 },
-  wayTitle: { flex: 1, fontFamily: fonts.bold, fontSize: 16.5, lineHeight: 21 },
   icon: { alignItems: 'center', borderRadius: 14, height: 40, justifyContent: 'center', width: 40 },
-  field: { alignItems: 'center', borderRadius: 999, borderWidth: 1, flexDirection: 'row', padding: 4 },
-  input: { flex: 1, fontFamily: fonts.regular, fontSize: 15, minHeight: 44, paddingHorizontal: 14, paddingVertical: 8 },
-  add: { alignItems: 'center', borderRadius: 999, height: 44, justifyContent: 'center', width: 44 },
+  // Two in a row on a phone, all four in one row on a tablet.
+  ideas: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  idea: {
+    alignItems: 'center',
+    borderRadius: 16,
+    borderWidth: 1,
+    flexBasis: 150,
+    flexDirection: 'row',
+    flexGrow: 1,
+    gap: 8,
+    minHeight: 50,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  ideaText: { flex: 1, fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 17 },
   sections: { gap: 9 },
   sectionsTitle: { fontFamily: fonts.medium, fontSize: 13.5, paddingHorizontal: 4 },
   section: {

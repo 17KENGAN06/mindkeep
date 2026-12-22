@@ -1329,16 +1329,10 @@
     "planPro": "Pro",
     "planFree": "Plan Free",
     "start": {
-      "title": "¿Por dónde empezamos?",
-      "hint": "Elige un paso. Lo demás aparecerá solo cuando haya algo que mostrar.",
-      "aiTitle": "Crear un plan con IA",
-      "aiText": "Responde unas preguntas y la IA te propondrá un plan para el mes. Nada se guarda hasta que lo apruebes.",
-      "taskTitle": "Añadir tu primera tarea",
-      "taskText": "Escribe una cosa para hoy, por pequeña que sea.",
-      "taskPlaceholder": "Por ejemplo, un paseo de 30 minutos",
-      "habitTitle": "Añadir tu primer hábito",
-      "habitText": "Empieza con uno: leer, caminar o acostarte antes.",
-      "sections": "O echa un vistazo a tus secciones"
+      "aiTitle": "¿Qué quieres? La IA hace el plan",
+      "aiText": "Elige una idea o escribe con tus palabras. La IA lo reparte por días; tú lo revisas y lo guardas.",
+      "aiButton": "Crear mi plan",
+      "sections": "O abre una sección y empieza ahí"
     }
   },
   "categories": {
@@ -2883,30 +2877,18 @@
       "week": "Esta semana",
       "month": "Este mes"
     },
-    "pickSections": "¿Qué debe configurar la IA?",
-    "sectionOff": "desactivada",
-    "pickOne": "Elige al menos una sección.",
     "sections": {
       "tasks": {
-        "label": "Tareas",
-        "placeholder": "Terminar mi curso online antes del 28, 1 hora los sábados. Preparar el informe para el viernes.",
-        "examples": [
-          "Terminar mi curso online antes del 28",
-          "1 hora de inglés entre semana",
-          "Limpiar el piso cada sábado"
-        ]
+        "label": "Tareas"
       },
       "habits": {
-        "label": "Hábitos",
-        "placeholder": "Correr 3 veces por semana. Móvil apagado a las 23:00 cada día. Leer 20 minutos antes de dormir."
+        "label": "Hábitos"
       },
       "nutrition": {
-        "label": "Nutrición",
-        "placeholder": "Peso 82 kg y quiero llegar a 75. 10.000 pasos al día, 8 vasos de agua."
+        "label": "Nutrición"
       },
       "notes": {
-        "label": "Notas",
-        "placeholder": "Por qué lo hago: quiero más energía y terminar lo que empiezo."
+        "label": "Notas"
       }
     },
     "numbers": {
@@ -3192,68 +3174,10 @@
       }
     },
     "menu": "Configuración IA",
-    "moreText": "¿Algo más? Con tus palabras (opcional)",
-    "questions": {
-      "tasks": {
-        "deadline": "Fecha límite",
-        "minutes": "Tiempo para tareas al día",
-        "minutesAny": "No lo sé",
-        "minutesValue": "{{count}} min",
-        "hoursValue": "{{hours}} h",
-        "days": "Días que te van bien",
-        "daysHint": "Las tareas sin día fijo irán a estos días. Vacío = cualquier día."
-      },
-      "habits": {
-        "list": "¿Qué hábitos quieres adquirir?",
-        "name": "Hábito",
-        "namePlaceholder": "Deporte",
-        "often": "Con qué frecuencia",
-        "time": "Hora (opcional)",
-        "add": "Añadir hábito",
-        "suggestions": [
-          {
-            "title": "Deporte",
-            "times": 3
-          },
-          {
-            "title": "Leer 20 minutos",
-            "times": 7
-          },
-          {
-            "title": "Aprender 10 palabras",
-            "times": 7
-          },
-          {
-            "title": "Dormir antes de las 23:00",
-            "times": 7
-          }
-        ]
-      },
-      "nutrition": {
-        "body": "Sobre ti (para la meta de calorías)",
-        "age": "Edad",
-        "height": "Altura, cm",
-        "bodyHint": "Con sexo, edad, altura, actividad y tu peso actual, las calorías se calculan solas con la misma fórmula que la calculadora de Nutrición."
-      },
-      "notes": {
-        "why": "¿Por qué es importante para ti?",
-        "whyPlaceholder": "Quiero mudarme al extranjero el año que viene",
-        "obstacles": "¿Qué te frenó antes?",
-        "obstaclesPlaceholder": "Las tardes se me van en el móvil"
-      }
-    },
-    "shortHint": "Unas preguntas cortas. Revisas el plan antes de guardarlo.",
-    "details": "Añadir detalles (opcional)",
-    "step": "Paso {{current}} de {{total}}",
-    "ask": {
-      "tasks": "¿Qué quieres conseguir?",
-      "nutrition": "¿Cuál es tu meta de peso?"
-    },
     "quick": {
       "title": "¿Qué quieres?",
       "hint": "Toca ideas o escribe con tus palabras. La IA hará el plan. Todo va a las tareas. ¿Quieres un hábito? Escríbelo así: «quiero el hábito de leer».",
       "placeholder": "Por ejemplo: preparar mi examen para el 20 de enero",
-      "detailed": "Responder preguntas por sección",
       "ideas": [
         "Correr 3 veces por semana",
         "Leer 20 minutos al día",

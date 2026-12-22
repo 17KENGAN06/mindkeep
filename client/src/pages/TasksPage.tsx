@@ -373,7 +373,7 @@ export function TasksPage() {
             variant="secondary"
             className="!w-auto px-4 py-2 text-sm"
             data-tour-id="tasks-ai"
-            onClick={() => openAiSetup({ focus: 'tasks', period: showMonth ? 'month' : 'week' })}
+            onClick={() => openAiSetup({ period: showMonth ? 'month' : 'week' })}
           >
             <Sparkles className="h-4 w-4 text-brand-500" aria-hidden />
             {t('aiSetup.open')}

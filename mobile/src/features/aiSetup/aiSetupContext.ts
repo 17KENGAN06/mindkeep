@@ -1,9 +1,9 @@
 import { createContext, useContext } from 'react';
-import type { AiSetupModule, AiSetupPeriod } from '../../types/aiSetup';
+import type { AiSetupPeriod } from '../../types/aiSetup';
 
 export type AiSetupOpenOptions = {
-  /** Section that is picked even if switched off (e.g. opened from the Tasks screen). */
-  focus?: AiSetupModule;
+  /** Ideas that are already picked when it opens. */
+  ideas?: string[];
   period?: AiSetupPeriod;
 };
 

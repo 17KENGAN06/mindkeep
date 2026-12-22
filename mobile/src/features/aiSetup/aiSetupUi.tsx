@@ -14,23 +14,10 @@ import {
 import { useTranslation } from 'react-i18next';
 import { AppIcon, type AppIconName } from '../../components/AppIcon';
 import { TimeWheel } from '../../components/TimeWheel';
-import { AppButton, ChoiceChip } from '../../components/ui';
+import { AppButton } from '../../components/ui';
 import { fonts } from '../../config/fonts';
 import { useTheme } from '../theme/useTheme';
 import { isReduceMotion } from '../a11y/reduceMotion';
-import type { AppLanguage } from '../../i18n';
-import { weekdayLabels } from '../../utils/date';
-
-/** Label over a field, with an optional muted hint under it. */
-export function FieldLabel({ label, hint }: { label: string; hint?: string }) {
-  const { colors } = useTheme();
-  return (
-    <View style={styles.labelBlock}>
-      <Text style={[styles.label, { color: colors.ink }]}>{label}</Text>
-      {hint ? <Text style={[styles.hint, { color: colors.muted }]}>{hint}</Text> : null}
-    </View>
-  );
-}
 
 /** Muted small text (hints under a group). */
 export function Hint({ children, tone }: { children: ReactNode; tone?: 'danger' }) {
@@ -98,35 +85,6 @@ export function ChipRow({ children }: { children: ReactNode }) {
 /** Chips that wrap onto more lines (sections, examples, activity). */
 export function ChipWrap({ children }: { children: ReactNode }) {
   return <View style={styles.chipWrap}>{children}</View>;
-}
-
-/** Mon–Sun toggles (ISO weekdays 1–7). */
-export function DayToggles({
-  value,
-  onChange,
-  language,
-}: {
-  value: number[];
-  onChange: (days: number[]) => void;
-  language: AppLanguage;
-}) {
-  const labels = weekdayLabels(language);
-  return (
-    <ChipWrap>
-      {labels.map((label, index) => {
-        const day = index + 1;
-        const on = value.includes(day);
-        return (
-          <ChoiceChip
-            key={day}
-            label={label}
-            selected={on}
-            onPress={() => onChange(on ? value.filter((item) => item !== day) : [...value, day].sort())}
-          />
-        );
-      })}
-    </ChipWrap>
-  );
 }
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -215,7 +173,6 @@ export function TimeField({
 }
 
 const styles = StyleSheet.create({
-  labelBlock: { gap: 2 },
   label: { fontFamily: fonts.semibold, fontSize: 15 },
   hint: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18 },
   input: {

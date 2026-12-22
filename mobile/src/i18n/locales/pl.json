@@ -934,16 +934,10 @@
     "planPro": "Pro",
     "planFree": "Plan Free",
     "start": {
-      "title": "Od czego zaczniemy?",
-      "hint": "Wybierz jeden krok. Reszta pojawi się sama, gdy będzie co pokazać.",
-      "aiTitle": "Ułóż plan z AI",
-      "aiText": "Odpowiedz na kilka pytań, a AI zaproponuje plan na miesiąc. Nic nie zostanie zapisane, dopóki nie zatwierdzisz.",
-      "taskTitle": "Dodaj pierwsze zadanie",
-      "taskText": "Wpisz jedną rzecz na dziś, nawet najmniejszą.",
-      "taskPlaceholder": "Na przykład spacer 30 minut",
-      "habitTitle": "Dodaj pierwszy nawyk",
-      "habitText": "Zacznij od jednego: czytanie, spacer albo wcześniejszy sen.",
-      "sections": "Albo zajrzyj do swoich sekcji"
+      "aiTitle": "Czego chcesz? AI ułoży plan",
+      "aiText": "Wybierz pomysł albo napisz własnymi słowami. AI rozłoży wszystko na dni, a ty sprawdzisz i zapiszesz.",
+      "aiButton": "Ułóż mój plan",
+      "sections": "Albo otwórz sekcję i zacznij tam"
     }
   },
   "contact": {
@@ -1264,7 +1258,10 @@
     "nutritionSteps": {
       "title": "Licz kroki automatycznie",
       "text": "Telefon liczy kroki i zaznacza cel. Kroki bez telefonu możesz dodać ręcznie."
-    }
+    },
+    "nutritionOptions": "Co jeszcze liczyć w odżywianiu",
+    "lookBelow": "Niżej są kolejne sekcje. Zobacz je, zanim zaczniesz.",
+    "showRest": "Pokaż resztę"
   },
   "settings": {
     "title": "Ustawienia",
@@ -1630,30 +1627,18 @@
       "week": "Ten tydzień",
       "month": "Ten miesiąc"
     },
-    "pickSections": "Co ma skonfigurować AI?",
-    "sectionOff": "wyłączona",
-    "pickOne": "Wybierz co najmniej jedną sekcję.",
     "sections": {
       "tasks": {
-        "label": "Zadania",
-        "placeholder": "Skończyć kurs online do 28., godzina w soboty. Przygotować raport na piątek.",
-        "examples": [
-          "Skończyć kurs online do 28.",
-          "Godzina angielskiego w dni robocze",
-          "Sprzątanie w każdą sobotę"
-        ]
+        "label": "Zadania"
       },
       "habits": {
-        "label": "Nawyki",
-        "placeholder": "Bieganie 3 razy w tygodniu. Telefon off o 23:00 codziennie. Czytanie 20 minut przed snem."
+        "label": "Nawyki"
       },
       "nutrition": {
-        "label": "Odżywianie",
-        "placeholder": "Ważę 82 kg i chcę dojść do 75. 10 000 kroków dziennie, 8 szklanek wody."
+        "label": "Odżywianie"
       },
       "notes": {
-        "label": "Notatki",
-        "placeholder": "Dlaczego to robię: chcę mieć więcej energii i kończyć to, co zaczynam."
+        "label": "Notatki"
       }
     },
     "numbers": {
@@ -1926,73 +1911,15 @@
       }
     },
     "menu": "Konfiguracja AI",
-    "moreText": "Coś jeszcze? Własnymi słowami (opcjonalnie)",
-    "questions": {
-      "tasks": {
-        "deadline": "Termin",
-        "minutes": "Czas na zadania dziennie",
-        "minutesAny": "Nie wiem",
-        "minutesValue": "{{count}} min",
-        "hoursValue": "{{hours}} godz.",
-        "days": "Dogodne dni",
-        "daysHint": "Zadania bez konkretnego dnia trafią na te dni. Puste = dowolne dni."
-      },
-      "habits": {
-        "list": "Jakie nawyki chcesz wyrobić?",
-        "name": "Nawyk",
-        "namePlaceholder": "Sport",
-        "often": "Jak często",
-        "time": "Godzina (opcjonalnie)",
-        "add": "Dodaj nawyk",
-        "suggestions": [
-          {
-            "title": "Sport",
-            "times": 3
-          },
-          {
-            "title": "Czytać 20 minut",
-            "times": 7
-          },
-          {
-            "title": "Uczyć się 10 słówek",
-            "times": 7
-          },
-          {
-            "title": "Spać przed 23:00",
-            "times": 7
-          }
-        ]
-      },
-      "nutrition": {
-        "body": "O tobie (do celu kalorii)",
-        "age": "Wiek",
-        "height": "Wzrost, cm",
-        "bodyHint": "Znając płeć, wiek, wzrost, aktywność i obecną wagę, kalorie policzą się same, tym samym wzorem co kalkulator w sekcji Żywienie."
-      },
-      "notes": {
-        "why": "Dlaczego to dla ciebie ważne?",
-        "whyPlaceholder": "Chcę w przyszłym roku wyjechać za granicę",
-        "obstacles": "Co przeszkadzało wcześniej?",
-        "obstaclesPlaceholder": "Wieczory znikają w telefonie"
-      }
-    },
     "consent": {
       "title": "Konfiguracja z AI używa Google Gemini",
       "body": "Aby ułożyć plan, MindKeep wysyła twoje odpowiedzi i tekst przez nasz serwer do Google Gemini – usługi AI firmy Google. Są używane tylko do tego planu i nie są zapisywane. Nic nie zostanie wysłane, dopóki nie wyrazisz zgody.",
       "allow": "Zezwól"
     },
-    "shortHint": "Kilka krótkich pytań. Plan sprawdzisz przed zapisaniem.",
-    "details": "Dodaj szczegóły (opcjonalnie)",
-    "step": "Krok {{current}} z {{total}}",
-    "ask": {
-      "tasks": "Co chcesz zrobić?",
-      "nutrition": "Jaki masz cel wagowy?"
-    },
     "quick": {
       "title": "Czego chcesz?",
       "hint": "Dotknij pomysłów albo napisz własnymi słowami. AI ułoży plan. Sprawy trafią do zadań. Chcesz nawyk? Napisz to: „chcę nawyk czytania”.",
       "placeholder": "Na przykład: przygotować się do egzaminu do 20 stycznia",
-      "detailed": "Odpowiedz na pytania według sekcji",
       "ideas": [
         "Bieganie 3 razy w tygodniu",
         "Czytanie 20 minut dziennie",

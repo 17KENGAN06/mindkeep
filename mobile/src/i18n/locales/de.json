@@ -934,16 +934,10 @@
     "planPro": "Pro",
     "planFree": "Free-Plan",
     "start": {
-      "title": "Womit fangen wir an?",
-      "hint": "Wähle einen Schritt. Der Rest erscheint von selbst, sobald es etwas zu zeigen gibt.",
-      "aiTitle": "Plan mit KI erstellen",
-      "aiText": "Beantworte ein paar Fragen, und die KI schlägt einen Monatsplan vor. Gespeichert wird erst, wenn du zustimmst.",
-      "taskTitle": "Erste Aufgabe hinzufügen",
-      "taskText": "Schreib eine Sache für heute auf, egal wie klein.",
-      "taskPlaceholder": "Zum Beispiel 30 Minuten spazieren",
-      "habitTitle": "Erste Gewohnheit hinzufügen",
-      "habitText": "Fang mit einer an: lesen, spazieren oder früher schlafen gehen.",
-      "sections": "Oder schau dir deine Bereiche an"
+      "aiTitle": "Was willst du? Die KI macht den Plan",
+      "aiText": "Wähle eine Idee oder schreib in deinen Worten. Die KI verteilt alles auf deine Tage, du prüfst und speicherst.",
+      "aiButton": "Meinen Plan erstellen",
+      "sections": "Oder öffne einen Bereich und fang dort an"
     }
   },
   "contact": {
@@ -1264,7 +1258,10 @@
     "nutritionSteps": {
       "title": "Schritte automatisch zählen",
       "text": "Dein Handy zählt die Schritte und hakt das Ziel ab. Schritte ohne Handy kannst du von Hand hinzufügen."
-    }
+    },
+    "nutritionOptions": "Was bei der Ernährung noch zählen soll",
+    "lookBelow": "Unten gibt es weitere Bereiche. Sieh sie dir an, bevor du startest.",
+    "showRest": "Rest anzeigen"
   },
   "settings": {
     "title": "Einstellungen",
@@ -1630,30 +1627,18 @@
       "week": "Diese Woche",
       "month": "Diesen Monat"
     },
-    "pickSections": "Was soll die KI einrichten?",
-    "sectionOff": "aus",
-    "pickOne": "Wähle mindestens einen Bereich.",
     "sections": {
       "tasks": {
-        "label": "Aufgaben",
-        "placeholder": "Meinen Onlinekurs bis zum 28. abschließen, samstags 1 Stunde. Den Bericht bis Freitag vorbereiten.",
-        "examples": [
-          "Onlinekurs bis zum 28. abschließen",
-          "Werktags 1 Stunde Englisch",
-          "Jeden Samstag die Wohnung putzen"
-        ]
+        "label": "Aufgaben"
       },
       "habits": {
-        "label": "Gewohnheiten",
-        "placeholder": "3-mal pro Woche laufen. Handy aus um 23:00 jeden Tag. 20 Minuten lesen vor dem Schlafen."
+        "label": "Gewohnheiten"
       },
       "nutrition": {
-        "label": "Ernährung",
-        "placeholder": "Ich wiege 82 kg und will auf 75. 10.000 Schritte am Tag, 8 Gläser Wasser."
+        "label": "Ernährung"
       },
       "notes": {
-        "label": "Notizen",
-        "placeholder": "Warum ich das mache: Ich will mehr Energie und Angefangenes zu Ende bringen."
+        "label": "Notizen"
       }
     },
     "numbers": {
@@ -1926,73 +1911,15 @@
       }
     },
     "menu": "KI-Einrichtung",
-    "moreText": "Sonst noch etwas? In deinen Worten (optional)",
-    "questions": {
-      "tasks": {
-        "deadline": "Frist",
-        "minutes": "Zeit für Aufgaben pro Tag",
-        "minutesAny": "Weiß nicht",
-        "minutesValue": "{{count}} Min.",
-        "hoursValue": "{{hours}} Std.",
-        "days": "Passende Tage",
-        "daysHint": "Aufgaben ohne festen Tag kommen auf diese Tage. Leer lassen für jeden Tag."
-      },
-      "habits": {
-        "list": "Welche Gewohnheiten möchtest du aufbauen?",
-        "name": "Gewohnheit",
-        "namePlaceholder": "Sport",
-        "often": "Wie oft",
-        "time": "Uhrzeit (optional)",
-        "add": "Gewohnheit hinzufügen",
-        "suggestions": [
-          {
-            "title": "Sport",
-            "times": 3
-          },
-          {
-            "title": "20 Minuten lesen",
-            "times": 7
-          },
-          {
-            "title": "10 neue Wörter lernen",
-            "times": 7
-          },
-          {
-            "title": "Vor 23:00 schlafen",
-            "times": 7
-          }
-        ]
-      },
-      "nutrition": {
-        "body": "Über dich (für das Kalorienziel)",
-        "age": "Alter",
-        "height": "Größe, cm",
-        "bodyHint": "Mit Geschlecht, Alter, Größe, Aktivität und deinem aktuellen Gewicht werden die Kalorien für dich berechnet, mit derselben Formel wie im Rechner unter Ernährung."
-      },
-      "notes": {
-        "why": "Warum ist dir das wichtig?",
-        "whyPlaceholder": "Ich möchte nächstes Jahr ins Ausland ziehen",
-        "obstacles": "Was kam bisher dazwischen?",
-        "obstaclesPlaceholder": "Die Abende verschwinden im Handy"
-      }
-    },
     "consent": {
       "title": "KI-Setup mit Google Gemini",
       "body": "Um deinen Plan zu erstellen, sendet MindKeep deine Antworten und deinen Text über unseren Server an Google Gemini, den KI-Dienst von Google. Sie werden nur für diesen Plan verwendet und nicht gespeichert. Nichts wird gesendet, bevor du es erlaubst.",
       "allow": "Erlauben"
     },
-    "shortHint": "Ein paar kurze Fragen. Du prüfst den Plan vor dem Speichern.",
-    "details": "Details ergänzen (optional)",
-    "step": "Schritt {{current}} von {{total}}",
-    "ask": {
-      "tasks": "Was willst du schaffen?",
-      "nutrition": "Was ist dein Gewichtsziel?"
-    },
     "quick": {
       "title": "Was möchtest du?",
       "hint": "Tippe auf Ideen oder schreib in deinen Worten. Die KI macht den Plan. Alles kommt in die Aufgaben. Willst du eine Gewohnheit, schreib es so: „Lesen soll zur Gewohnheit werden“.",
       "placeholder": "Zum Beispiel: bis 20. Januar auf die Prüfung vorbereiten",
-      "detailed": "Fragen nach Bereich beantworten",
       "ideas": [
         "3-mal pro Woche laufen",
         "20 Minuten lesen am Tag",

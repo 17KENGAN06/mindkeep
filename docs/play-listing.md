@@ -19,6 +19,16 @@ TODAY AT A GLANCE
 • "Now" shows what needs you: overdue reviews, important tasks, unticked habits
 • Quick add from anywhere: a task, a note, a material or an expense in a few taps
 
+DIARY
+• Mark how your day felt in one tap: from blizzard to sunny
+• Add energy, sleep, load and a few lines about the day
+• See your month and how your energy and workload change
+• An evening reminder, if you want one
+
+PLAN WITH AI
+• Write what you want to do, and AI suggests a plan for the week or month
+• Change anything you like: nothing is saved until you approve it
+
 TASKS
 • Plan any day of the month with minutes per task
 • Mark a task as important to keep it at the top and get a reminder
@@ -76,6 +86,16 @@ MindKeep — спокойный ежедневник для того, что в�
 • Кольца дня: задачи, повторения, привычки и калории
 • «Сейчас» показывает, что ждёт вас: просроченные повторения, важные задачи, неотмеченные привычки
 • Быстрое добавление отовсюду: задача, заметка, материал или расход в пару касаний
+
+ДНЕВНИК
+• Отметьте состояние дня одним нажатием: от метели до солнца
+• Добавьте энергию, сон, нагрузку и пару строк о дне
+• Смотрите свой месяц и то, как меняются энергия и нагрузка
+• Вечернее напоминание, если захотите
+
+ПЛАН С AI
+• Напишите, что хотите сделать, и AI предложит план на неделю или месяц
+• Меняйте что угодно: ничего не сохранится, пока вы не одобрите
 
 ЗАДАЧИ
 • Планируйте любой день месяца с минутами на каждую задачу
@@ -135,6 +155,16 @@ MindKeep — спокійний щоденник для того, що ви ро
 • «Зараз» показує, що на вас чекає: прострочені повторення, важливі задачі, невідмічені звички
 • Швидке додавання звідусіль: задача, нотатка, матеріал або витрата за кілька дотиків
 
+ЩОДЕННИК
+• Позначте стан дня одним дотиком: від хуртовини до сонця
+• Додайте енергію, сон, навантаження і кілька рядків про день
+• Дивіться свій місяць і те, як змінюються енергія та навантаження
+• Вечірнє нагадування, якщо захочете
+
+ПЛАН З AI
+• Напишіть, що хочете зробити, і AI запропонує план на тиждень або місяць
+• Змінюйте що завгодно: нічого не збережеться, доки ви не схвалите
+
 ЗАДАЧІ
 • Плануйте будь-який день місяця з хвилинами на кожну задачу
 • Позначте задачу важливою — вона залишиться вгорі й надішле нагадування
@@ -192,6 +222,16 @@ HOY DE UN VISTAZO
 • Anillos para las tareas, repasos, hábitos y calorías de hoy
 • «Ahora» muestra lo que te espera: repasos atrasados, tareas importantes, hábitos sin marcar
 • Añade rápido desde cualquier lugar: una tarea, una nota, un material o un gasto en pocos toques
+
+DIARIO
+• Marca cómo fue tu día con un toque: de ventisca a sol
+• Añade energía, sueño, carga y unas líneas sobre el día
+• Mira tu mes y cómo cambian tu energía y tu carga
+• Un recordatorio por la noche, si lo quieres
+
+PLAN CON IA
+• Escribe lo que quieres hacer y la IA te propone un plan para la semana o el mes
+• Cambia lo que quieras: nada se guarda hasta que lo apruebes
 
 TAREAS
 • Planifica cualquier día del mes con minutos para cada tarea
@@ -251,6 +291,16 @@ AUJOURD'HUI EN UN COUP D'ŒIL
 • « Maintenant » montre ce qui vous attend : révisions en retard, tâches importantes, habitudes non cochées
 • Ajout rapide depuis n'importe où : une tâche, une note, un support ou une dépense en quelques touches
 
+JOURNAL
+• Notez l’état de votre journée en un geste : du blizzard au soleil
+• Ajoutez l’énergie, le sommeil, la charge et quelques lignes
+• Suivez votre mois et l’évolution de votre énergie et de votre charge
+• Un rappel le soir, si vous le souhaitez
+
+PLAN AVEC L’IA
+• Écrivez ce que vous voulez faire, l’IA propose un plan pour la semaine ou le mois
+• Modifiez ce que vous voulez : rien n’est enregistré sans votre accord
+
 TÂCHES
 • Planifiez n'importe quel jour du mois avec des minutes pour chaque tâche
 • Marquez une tâche comme importante pour la garder en haut et recevoir un rappel
@@ -308,6 +358,16 @@ HEUTE AUF EINEN BLICK
 • Ringe für die Aufgaben, Wiederholungen, Gewohnheiten und Kalorien des Tages
 • „Jetzt“ zeigt, was auf dich wartet: überfällige Wiederholungen, wichtige Aufgaben, offene Gewohnheiten
 • Schnell hinzufügen von überall: eine Aufgabe, eine Notiz, ein Lernstoff oder eine Ausgabe mit wenigen Tipps
+
+TAGEBUCH
+• Halte mit einem Tippen fest, wie dein Tag war: vom Schneesturm bis zur Sonne
+• Ergänze Energie, Schlaf, Belastung und ein paar Zeilen
+• Sieh deinen Monat und wie sich Energie und Belastung verändern
+• Abends eine Erinnerung, wenn du möchtest
+
+PLAN MIT KI
+• Schreib, was du vorhast, und die KI schlägt einen Plan für Woche oder Monat vor
+• Ändere, was du willst: Gespeichert wird erst, wenn du zustimmst
 
 AUFGABEN
 • Plane jeden Tag des Monats mit Minuten pro Aufgabe
@@ -367,6 +427,16 @@ OGGI A COLPO D'OCCHIO
 • «Adesso» mostra cosa ti aspetta: ripassi in ritardo, attività importanti, abitudini non spuntate
 • Aggiunta rapida da ovunque: un'attività, una nota, un materiale o una spesa in pochi tocchi
 
+DIARIO
+• Segna com’è andata la giornata con un tocco: dalla bufera al sole
+• Aggiungi energia, sonno, carico e due righe sulla giornata
+• Guarda il tuo mese e come cambiano energia e carico
+• Un promemoria serale, se lo vuoi
+
+PIANO CON L’IA
+• Scrivi cosa vuoi fare e l’IA propone un piano per la settimana o il mese
+• Cambia ciò che vuoi: nulla viene salvato finché non approvi
+
 ATTIVITÀ
 • Pianifica qualsiasi giorno del mese con i minuti per ogni attività
 • Segna un'attività come importante per tenerla in cima e ricevere un promemoria
@@ -425,6 +495,16 @@ DZIŚ W JEDNYM SPOJRZENIU
 • „Teraz” pokazuje, co na Ciebie czeka: zaległe powtórki, ważne zadania, nieodhaczone nawyki
 • Szybkie dodawanie z każdego miejsca: zadanie, notatka, materiał lub wydatek w kilku dotknięciach
 
+DZIENNIK
+• Zaznacz stan dnia jednym dotknięciem: od zamieci po słońce
+• Dodaj energię, sen, obciążenie i kilka zdań o dniu
+• Zobacz swój miesiąc oraz to, jak zmieniają się energia i obciążenie
+• Wieczorne przypomnienie, jeśli chcesz
+
+PLAN Z AI
+• Napisz, co chcesz zrobić, a AI zaproponuje plan na tydzień lub miesiąc
+• Zmieniaj, co chcesz: nic się nie zapisze, dopóki nie zatwierdzisz
+
 ZADANIA
 • Planuj każdy dzień miesiąca z minutami na każde zadanie
 • Oznacz zadanie jako ważne, aby zostało na górze i przypomniało o sobie
@@ -482,6 +562,16 @@ TÄNÄÄN YHDELLÄ SILMÄYKSELLÄ
 • Renkaat päivän tehtäville, kertauksille, tavoille ja kaloreille
 • ”Nyt” näyttää, mikä odottaa sinua: myöhässä olevat kertaukset, tärkeät tehtävät, merkitsemättömät tavat
 • Nopea lisäys mistä tahansa: tehtävä, muistiinpano, materiaali tai meno muutamalla napautuksella
+
+PÄIVÄKIRJA
+• Merkitse päivän olotila yhdellä napautuksella: lumimyrskystä aurinkoon
+• Lisää energia, uni, kuormitus ja muutama rivi päivästä
+• Katso kuukauttasi ja sitä, miten energiasi ja kuormituksesi muuttuvat
+• Iltamuistutus, jos haluat
+
+SUUNNITELMA TEKOÄLYLLÄ
+• Kirjoita, mitä haluat tehdä, ja tekoäly ehdottaa suunnitelmaa viikolle tai kuukaudelle
+• Muuta mitä haluat: mitään ei tallenneta ennen hyväksyntääsi
 
 TEHTÄVÄT
 • Suunnittele mikä tahansa kuukauden päivä minuutteineen joka tehtävälle

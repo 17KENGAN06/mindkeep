@@ -1,9 +1,9 @@
 import { createContext, useContext } from 'react';
-import type { AiSetupModule, AiSetupPeriod } from '@/types/aiSetup';
+import type { AiSetupPeriod } from '@/types/aiSetup';
 
 export type AiSetupOpenOptions = {
-  /** Section whose field gets the focus first (e.g. "tasks" from the Tasks page). */
-  focus?: AiSetupModule;
+  /** Ideas that are already picked when it opens. */
+  ideas?: string[];
   period?: AiSetupPeriod;
 };
 
