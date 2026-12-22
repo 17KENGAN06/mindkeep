@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { joinSpeech } from '@/features/speech/joinSpeech';
 import type { AppLanguage } from '@/i18n';
 
 /* Browser speech recognition (Chrome, Edge, Safari). Not in TypeScript's DOM types. */
@@ -37,12 +38,17 @@ const SPEECH_LOCALE: Record<AppLanguage, string> = {
   pl: 'pl-PL',
 };
 
+/** Only one field on the page listens at a time. */
+let stopOther: (() => void) | null = null;
+
 /**
- * Dictation into one text field at a time. `start(field, before, onText)` appends what is heard
- * to `before`; `listening` names the field being dictated into.
+ * Dictation into one text field at a time. `start(field, before, onText, element)` adds what is heard
+ * to `before` word by word, while the person is still speaking; `listening` names the field being
+ * dictated into. Typing in `element` ends the dictation, so it never overwrites an edit.
  */
 export function useSpeechInput(language: AppLanguage, onDenied: () => void) {
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const releaseRef = useRef<(() => void) | null>(null);
   const [listening, setListening] = useState<string | null>(null);
   const supported = speechRecognition() !== null;
 
@@ -50,48 +56,78 @@ export function useSpeechInput(language: AppLanguage, onDenied: () => void) {
     recognitionRef.current?.stop();
   }, []);
 
-  const abort = useCallback(() => {
-    recognitionRef.current?.abort();
+  /** Ends at once; nothing heard later reaches the field. */
+  const release = useCallback(() => {
+    const recognition = recognitionRef.current;
     recognitionRef.current = null;
-    setListening(null);
+    releaseRef.current?.();
+    releaseRef.current = null;
+    if (!recognition) return;
+    recognition.onresult = null;
+    recognition.onerror = null;
+    recognition.onend = null;
+    recognition.abort();
   }, []);
 
-  useEffect(() => () => recognitionRef.current?.abort(), []);
+  const abort = useCallback(() => {
+    release();
+    setListening(null);
+  }, [release]);
+
+  useEffect(() => release, [release]);
 
   const start = useCallback(
-    (field: string, before: string, onText: (text: string) => void) => {
+    (
+      field: string,
+      before: string,
+      onText: (text: string) => void,
+      element?: HTMLTextAreaElement | null,
+    ) => {
       const Ctor = speechRecognition();
       if (!Ctor) return;
-      recognitionRef.current?.abort();
+      stopOther?.();
+      release();
       const recognition = new Ctor();
       recognition.lang = SPEECH_LOCALE[language] ?? 'en-US';
       recognition.continuous = true;
-      recognition.interimResults = false;
-      const prefix = before.trim();
-      let heard = '';
+      recognition.interimResults = true;
+      const prefix = before.trimEnd();
+      const glue = /\n$/.test(before) ? '\n' : ' ';
+      const cumulative = /android/i.test(navigator.userAgent);
+      const limit = element && element.maxLength > 0 ? element.maxLength : Infinity;
       recognition.onresult = (event) => {
-        for (let i = event.resultIndex; i < event.results.length; i += 1) {
-          const result = event.results[i]!;
-          if (result.isFinal) heard = `${heard} ${result[0]?.transcript ?? ''}`.trim();
-        }
-        onText([prefix, heard].filter(Boolean).join(' '));
+        // Every result again each time: the phrase being spoken changes until it is final.
+        const heard = joinSpeech(
+          Array.from(event.results, (result) => result[0]?.transcript ?? ''),
+          cumulative,
+        );
+        if (!heard) return;
+        onText((prefix ? prefix + glue + heard : heard).slice(0, limit));
+        // Keep the newest words in sight once the field shows them.
+        if (element) window.setTimeout(() => (element.scrollTop = element.scrollHeight), 0);
       };
       recognition.onerror = (event) => {
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') onDenied();
       };
       recognition.onend = () => {
         setListening((current) => (current === field ? null : current));
-        if (recognitionRef.current === recognition) recognitionRef.current = null;
+        if (recognitionRef.current === recognition) release();
       };
       recognitionRef.current = recognition;
+      stopOther = abort;
+      element?.addEventListener('input', abort);
+      releaseRef.current = () => {
+        element?.removeEventListener('input', abort);
+        if (stopOther === abort) stopOther = null;
+      };
       try {
         recognition.start();
         setListening(field);
       } catch {
-        setListening(null);
+        abort();
       }
     },
-    [language, onDenied],
+    [abort, language, onDenied, release],
   );
 
   return { supported, listening, start, stop, abort };

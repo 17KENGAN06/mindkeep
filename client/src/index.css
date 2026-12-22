@@ -1277,3 +1277,47 @@ html[data-theme='light'] {
     animation: none !important;
   }
 }
+
+/* Dictation: the microphone is on. */
+.voice-bars {
+  display: inline-flex;
+  height: 0.875rem;
+  align-items: center;
+  gap: 2px;
+}
+
+.voice-bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--app-brand-500);
+  animation: voice-bar 0.9s ease-in-out infinite;
+}
+
+.voice-bars i:nth-child(2) {
+  animation-delay: -0.6s;
+}
+
+.voice-bars i:nth-child(3) {
+  animation-delay: -0.3s;
+}
+
+.voice-bars i:nth-child(4) {
+  animation-delay: -0.75s;
+}
+
+@keyframes voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-bars i {
+    animation: none;
+  }
+}

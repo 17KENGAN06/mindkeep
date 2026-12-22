@@ -27,6 +27,7 @@ import { useAuth } from '@/features/auth/useAuth';
 import { userHasModule } from '@/config/appModules';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
+import { VoiceBars } from '@/features/speech/VoiceBars';
 import { useVisibleArea } from '@/hooks/useVisibleArea';
 import { formatDayMonth } from '@/utils/date';
 import type { AppLanguage } from '@/i18n';
@@ -39,7 +40,7 @@ import type {
 } from '@/types/aiSetup';
 import { AiSetupReview } from '@/features/aiSetup/AiSetupReview';
 import { planIsEmpty, savedModules } from '@/features/aiSetup/aiSetupPlan';
-import { useSpeechInput } from '@/features/aiSetup/useSpeechInput';
+import { useSpeechInput } from '@/features/speech/useSpeechInput';
 import { AiSetupQuestions } from '@/features/aiSetup/AiSetupQuestions';
 import {
   AI_SETUP_FIELD_MAX,
@@ -503,7 +504,7 @@ export function AiSetupDialog({
         : t(`aiSetup.sections.${field}.placeholder`);
     return (
       <div>
-        <div className="relative">
+        <div className="relative" data-voice-field>
           <textarea
             aria-label={field === 'quick' || field === 'tasks' ? title : t('aiSetup.moreText')}
             ref={(node) => {
@@ -533,7 +534,16 @@ export function AiSetupDialog({
                   ? 'animate-pulse bg-red-500 text-white'
                   : 'bg-brand-500/10 text-brand-500 hover:bg-brand-500/20'
               }`}
-              onClick={() => (isListening ? speech.stop() : speech.start(field, value, change))}
+              onClick={(event) => {
+                if (isListening) {
+                  speech.stop();
+                  return;
+                }
+                const element = event.currentTarget
+                  .closest('[data-voice-field]')
+                  ?.querySelector<HTMLTextAreaElement>('textarea');
+                speech.start(field, value, change, element);
+              }}
             >
               {isListening ? (
                 <Square className="h-4 w-4" aria-hidden />
@@ -543,7 +553,12 @@ export function AiSetupDialog({
             </button>
           ) : null}
         </div>
-        {isListening ? <p className="mt-1.5 text-xs text-muted">{t('aiSetup.listening')}</p> : null}
+        {isListening ? (
+          <p className="mt-1.5 flex items-center gap-2 text-xs text-muted" role="status">
+            <VoiceBars />
+            {t('aiSetup.listening')}
+          </p>
+        ) : null}
       </div>
     );
   };

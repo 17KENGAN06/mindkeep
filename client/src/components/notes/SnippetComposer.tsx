@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Textarea } from '@/components/ui/Textarea';
+import { VoiceButton } from '@/features/speech/VoiceButton';
 
 type SnippetComposerProps = {
   initialContent?: string;
@@ -43,6 +44,7 @@ export function SnippetComposer({
         void onSubmit(content);
       }}
     >
+      <div data-voice-field>
       <Textarea
         id="snippet-content"
         label={t('notes.fields.snippet')}
@@ -58,6 +60,8 @@ export function SnippetComposer({
           if (localError) setLocalError(undefined);
         }}
       />
+      <VoiceButton getText={() => content} onText={setContent} />
+      </div>
       <ErrorMessage message={errorMessage} />
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Button type="button" variant="secondary" onClick={onCancel} disabled={isSubmitting} className="w-full sm:w-auto">

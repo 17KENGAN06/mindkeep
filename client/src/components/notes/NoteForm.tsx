@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
+import { VoiceButton } from '@/features/speech/VoiceButton';
 import { createNoteFormSchema, type NoteFormValues } from '@/schemas/note';
 import type { Note } from '@/types/note';
 
@@ -32,6 +33,8 @@ export function NoteForm({
   const {
     register,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors },
   } = useForm<NoteFormValues>({
     resolver: zodResolver(schema),
@@ -63,6 +66,7 @@ export function NoteForm({
         autoComplete="off"
         {...register('title')}
       />
+      <div data-voice-field>
       <Textarea
         label={t('notes.fields.content')}
         placeholder={t('notes.placeholders.content')}
@@ -71,6 +75,11 @@ export function NoteForm({
         className="min-h-64 sm:min-h-80"
         {...register('content')}
       />
+      <VoiceButton
+        getText={() => getValues('content')}
+        onText={(text) => setValue('content', text, { shouldDirty: true })}
+      />
+      </div>
       <Input
         label={t('notes.fields.sourceUrl')}
         placeholder={t('notes.placeholders.sourceUrl')}

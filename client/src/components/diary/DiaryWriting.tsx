@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NotebookPen } from 'lucide-react';
 import { DIARY_MAX_SHORT, DIARY_MAX_TEXT } from '@/features/diary/limits';
+import { VoiceButton } from '@/features/speech/VoiceButton';
 import type { DiaryDayPayload } from '@/types/diary';
 
 type Fields = { text: string; wins: string; blockers: string; tomorrow: string };
@@ -66,7 +67,9 @@ export function DiaryWriting({
   useEffect(() => () => flush(latest.current), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const change = (key: FieldKey, value: string) => {
-    const next = { ...fields, [key]: value };
+    // From the latest text, not this render's: dictation keeps calling after the field has changed.
+    const next = { ...latest.current, [key]: value };
+    latest.current = next;
     setFields(next);
     setDirty(true);
     window.clearTimeout(timer.current);
@@ -93,6 +96,7 @@ export function DiaryWriting({
           {status}
         </span>
       </div>
+      <div data-voice-field>
       <textarea
         value={fields.text}
         maxLength={DIARY_MAX_TEXT}
@@ -102,6 +106,8 @@ export function DiaryWriting({
         aria-label={t('diary.writing.title')}
         className={`${area} mt-4 min-h-40`}
       />
+      <VoiceButton getText={() => latest.current.text} onText={(text) => change('text', text)} />
+      </div>
       <div className="mt-3 grid gap-3 md:grid-cols-3">
         {PROMPTS.map(({ key, max }) => (
           <label key={key} className="block min-w-0">
