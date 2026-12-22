@@ -88,6 +88,8 @@ type SectionScrollViewProps = ScrollViewProps & {
 type SectionScroll = {
   /** Height of the transparent header the content scrolls under (Android); 0 = nothing to do. */
   topInset: number;
+  /** Bottom edge of the visible header, both platforms; 0 = no header over the content. */
+  headerBottom: number;
   /** iOS 26+: report scrolling too, for the frosted strip under the header. */
   iosGlass: boolean;
   /** Scroll position, so the section layout can fade its frosted header strip in. */
@@ -98,6 +100,7 @@ type SectionScroll = {
 
 export const SectionScrollContext = createContext<SectionScroll>({
   topInset: 0,
+  headerBottom: 0,
   iosGlass: false,
   reportScroll: () => undefined,
   register: () => () => undefined,
@@ -125,7 +128,7 @@ export const SectionScrollView = forwardRef<ScrollView, SectionScrollViewProps>(
   const layout = useLayout();
   const tabletColumn = centeredContent(layout, maxContentWidth);
   const contentStyle = tabletColumn ? [contentContainerStyle, tabletColumn] : contentContainerStyle;
-  const { topInset, iosGlass, reportScroll, register } = useContext(SectionScrollContext);
+  const { topInset, headerBottom, iosGlass, reportScroll, register } = useContext(SectionScrollContext);
   const android = Platform.OS === 'android' && topInset > 0;
   const keyboardOnAndroid = Platform.OS === 'android' && keyboardAware;
 
@@ -152,9 +155,11 @@ export const SectionScrollView = forwardRef<ScrollView, SectionScrollViewProps>(
           frame: node.getNativeScrollRef() as unknown as View | null,
           // Present at runtime (React Native's ScrollView), missing from its TypeScript types.
           content: (node as unknown as { getInnerViewRef?: () => View | null }).getInnerViewRef?.() ?? null,
+          headerBottom,
+          minOffset: Platform.OS === 'ios' ? -headerBottom : 0,
         };
       }),
-    [],
+    [headerBottom],
   );
   const navigation = useContext(NavigationContext);
   useEffect(

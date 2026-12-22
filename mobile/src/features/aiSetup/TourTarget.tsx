@@ -97,8 +97,8 @@ export function useTourTarget(id: string): (view: View | null) => void {
   );
 }
 
-/** Space kept above a revealed element (under the header) and below it. */
-const REVEAL_TOP = 110;
+/** Gap between the header and a revealed element (room for the lit frame), and space kept below it. */
+const REVEAL_GAP = 12;
 const REVEAL_BOTTOM = 260;
 
 type RevealScroll = {
@@ -107,32 +107,36 @@ type RevealScroll = {
   frame: View | null;
   /** Its content container (where the target sits inside the content). */
   content: View | null;
+  /** Where the header ends, from the top of the scroll view. */
+  headerBottom: number;
+  /** Scroll position of the very top: 0, or minus the header on iOS (content rests under it). */
+  minOffset: number;
 };
 
 /**
  * Builds the reveal function for a scroll view: scrolls so the element sits under the header, with
  * room under it for the hint. The current scroll position is worked out from the element's place in
- * the content and on screen (iOS rests at a negative offset under a transparent header, so a
- * position tracked from 0 would be wrong before the first scroll).
+ * the content and on screen. iOS rests at a negative offset under its transparent header: going back
+ * only to 0 would leave the first elements (section tabs) behind the header.
  */
 export function makeReveal(getScroll: () => RevealScroll | null): Reveal {
   return (view, bottomRoom = REVEAL_BOTTOM) => {
     const scroll = getScroll();
     if (!scroll?.frame || !scroll.content) return;
-    const content = scroll.content;
+    const { content, minOffset } = scroll;
+    const revealTop = scroll.headerBottom + REVEAL_GAP;
     scroll.frame.measureInWindow((_sx, scrollY, _sw, scrollHeight) => {
       view.measureInWindow((_x, y, _w, height) => {
         const top = y - scrollY;
-        const fits = top >= REVEAL_TOP && top + height <= scrollHeight - bottomRoom;
+        const fits = top >= revealTop && top + height <= scrollHeight - bottomRoom;
         if (fits) return;
         view.measureLayout(
           content,
           (_cx, contentY) => {
             const offsetNow = contentY - top;
             // Already at the very top and the element is high up: nothing further to scroll.
-            if (top < REVEAL_TOP && offsetNow <= 0) return;
-            const desired = contentY - REVEAL_TOP;
-            scroll.scrollTo({ y: Math.max(desired, Math.min(0, offsetNow)), animated: true });
+            if (top < revealTop && offsetNow <= minOffset + 1) return;
+            scroll.scrollTo({ y: Math.max(contentY - revealTop, minOffset), animated: true });
           },
           () => undefined,
         );

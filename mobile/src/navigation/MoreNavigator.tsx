@@ -93,6 +93,7 @@ function SectionLayout({
     () => ({
       // A little less than the full header: the section's own big title sits closer to the bar.
       topInset: android ? Math.max(headerHeight + ANDROID_HEADER_DROP - 14, 0) : 0,
+      headerBottom: headerShown ? headerHeight + (android ? ANDROID_HEADER_DROP : 0) : 0,
       iosGlass,
       reportScroll: (y: number) => scrollY.setValue(y),
       register: () => {
@@ -100,7 +101,7 @@ function SectionLayout({
         return () => setScrollUnder(false);
       },
     }),
-    [android, iosGlass, headerHeight, scrollY],
+    [android, headerShown, iosGlass, headerHeight, scrollY],
   );
   const offset = android && !scrollUnder ? headerHeight : 0;
 
