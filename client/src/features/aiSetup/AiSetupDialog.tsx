@@ -327,7 +327,9 @@ export function AiSetupDialog({
   }
   // Only goal numbers count as "something to plan"; the body profile alone is not a plan.
   const hasNumbers = Object.keys(typedNumbers).length > 0;
-  if (sections.includes('nutrition')) {
+  // Only in the detailed way, where the person sees these fields. The quick way leaves the saved
+  // profile out of the request to the AI: the server fills calories from it after the AI's answer.
+  if (!quick && modules.includes('nutrition')) {
     for (const [key, value] of Object.entries(bodyPayload(answers))) {
       if (value !== null) Object.assign(typedNumbers, { [key]: value });
     }
