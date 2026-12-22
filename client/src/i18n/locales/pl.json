@@ -2926,7 +2926,7 @@
       "timesPerWeek": "{{count}}× w tygodniu",
       "time": "Godzina",
       "remove": "Usuń",
-      "tasksHint": "Każde zadanie trafi do planera w swoje dni.",
+      "tasksHint": "Każde zadanie trafi do planera w swoje dni. Dotknij zadania, aby je zmienić.",
       "minutes": "Minuty",
       "min": "min",
       "when": "Kiedy",

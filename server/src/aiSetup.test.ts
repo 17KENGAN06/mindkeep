@@ -5,6 +5,7 @@ import {
   aiSetupRange,
   buildAiSetupWrites,
   completeNutrition,
+  mergeNumberedTasks,
   parseAiSetupPayload,
   routinesByModules,
   scheduleOnlyNote,
@@ -625,4 +626,50 @@ test('routines go to Habits when that section is used, otherwise to tasks', () =
   );
   // Before onboarding nothing is switched on yet: only the picked sections count.
   assert.deepEqual(routinesByModules(plan, ['tasks'], null).habits, []);
+});
+
+test('numbered steps on separate dates become one task; real names stay apart', () => {
+  const task = (title: string, dates: string[], extra = {}) => ({
+    title,
+    minutes: 60,
+    everyDay: false,
+    weekdays: [] as number[],
+    dates,
+    time: null,
+    note: '',
+    ...extra,
+  });
+  const names = (list: ReturnType<typeof task>[]) =>
+    mergeNumberedTasks(list).map((item) => [item.title, item.dates.length]);
+
+  assert.deepEqual(
+    mergeNumberedTasks([
+      task('Prepare for exam step 1', ['2026-12-24']),
+      task('Prepare for exam step 2', ['2026-12-31']),
+      task('Prepare for exam step 3', ['2026-12-28']),
+    ]),
+    [task('Prepare for exam', ['2026-12-24', '2026-12-28', '2026-12-31'])],
+  );
+  assert.deepEqual(
+    names([
+      task('Подготовка к экзамену (часть 1)', ['2026-12-24']),
+      task('Подготовка к экзамену (часть 2)', ['2026-12-25']),
+      task('Report 1/2', ['2026-12-24']),
+      task('Report 2/2', ['2026-12-26']),
+    ]),
+    [
+      ['Подготовка к экзамену', 2],
+      ['Report', 2],
+    ],
+  );
+  // Different work, a lone numbered task, and steps with their own notes are left as they are.
+  const apart = [
+    task('Read chapter 1', ['2026-12-24']),
+    task('Read chapter 2', ['2026-12-25']),
+    task('Course step 1', ['2026-12-24']),
+    task('Project step 1', ['2026-12-24'], { note: 'Outline' }),
+    task('Project step 2', ['2026-12-25'], { note: 'Draft' }),
+    task('Learn 20 words', []),
+  ];
+  assert.deepEqual(mergeNumberedTasks(apart), apart);
 });

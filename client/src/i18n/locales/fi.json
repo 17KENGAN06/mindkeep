@@ -2926,7 +2926,7 @@
       "timesPerWeek": "{{count}}× viikossa",
       "time": "Aika",
       "remove": "Poista",
-      "tasksHint": "Jokainen tehtävä menee suunnittelijaan omille päivilleen.",
+      "tasksHint": "Jokainen tehtävä menee suunnittelijaan omille päivilleen. Muokkaa tehtävää napauttamalla sitä.",
       "minutes": "Minuutit",
       "min": "min",
       "when": "Milloin",

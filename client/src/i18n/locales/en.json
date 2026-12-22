@@ -2926,7 +2926,7 @@
       "timesPerWeek": "{{count}}× a week",
       "time": "Time",
       "remove": "Remove",
-      "tasksHint": "Each task goes into your planner on its days.",
+      "tasksHint": "Each task goes into your planner on its days. Tap a task to change it.",
       "minutes": "Minutes",
       "min": "min",
       "when": "When",

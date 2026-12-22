@@ -2926,7 +2926,7 @@
       "timesPerWeek": "{{count}}× par semaine",
       "time": "Heure",
       "remove": "Supprimer",
-      "tasksHint": "Chaque tâche va dans ton planning à ses jours.",
+      "tasksHint": "Chaque tâche va dans ton planning à ses jours. Touche une tâche pour la modifier.",
       "minutes": "Minutes",
       "min": "min",
       "when": "Quand",

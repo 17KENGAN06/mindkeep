@@ -2926,7 +2926,7 @@
       "timesPerWeek": "{{count}}× pro Woche",
       "time": "Uhrzeit",
       "remove": "Entfernen",
-      "tasksHint": "Jede Aufgabe kommt an ihren Tagen in deinen Planer.",
+      "tasksHint": "Jede Aufgabe kommt an ihren Tagen in deinen Planer. Tippe auf eine Aufgabe, um sie zu ändern.",
       "minutes": "Minuten",
       "min": "Min.",
       "when": "Wann",

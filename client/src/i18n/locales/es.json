@@ -2926,7 +2926,7 @@
       "timesPerWeek": "{{count}}× por semana",
       "time": "Hora",
       "remove": "Quitar",
-      "tasksHint": "Cada tarea va a tu planificador en sus días.",
+      "tasksHint": "Cada tarea va a tu planificador en sus días. Toca una tarea para cambiarla.",
       "minutes": "Minutos",
       "min": "min",
       "when": "Cuándo",

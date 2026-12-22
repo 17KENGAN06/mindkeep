@@ -325,10 +325,46 @@ export function scheduleOnlyNote(note: string): boolean {
  * weekdays, or on exact dates inside the period. "N times a week" becomes spread weekdays; a
  * one-off without a day lands on the first day of the plan.
  */
+/** "… step 2", "… (часть 3)", "… 2/5": an ending that numbers a task but says nothing about it. */
+const NUMBERED_ENDING = new RegExp(
+  '[\\s:,.(\\[–—-]+(?:(?:step|part|stage|phase|session|шаг|часть|этап|занятие|крок|частина|етап|заняття|' +
+    'schritt|teil|sitzung|paso|parte|etapa|sesión|étape|partie|séance|passo|fase|sessione|krok|' +
+    'część|etap|sesja|vaihe|osa|kerta)\\s*(?:№|#)?\\s*\\d+(?:\\s*/\\s*\\d+)?|(?:№|#)\\s*\\d+|\\d+\\s*/\\s*\\d+)' +
+    '[\\s)\\]]*$',
+  'iu',
+);
+
+/**
+ * "Prepare for the exam step 1 / step 2 / step 3" on separate dates is one task on several dates.
+ * Tasks with their own names or notes stay apart.
+ */
+export function mergeNumberedTasks(tasks: AiSetupTask[]): AiSetupTask[] {
+  const baseOf = (task: AiSetupTask) => {
+    const base = task.title.replace(NUMBERED_ENDING, '').trim();
+    return base.length >= 3 ? base : task.title;
+  };
+  const keyOf = (task: AiSetupTask) =>
+    JSON.stringify([baseOf(task).toLowerCase(), task.minutes, task.time, task.note]);
+  const merged = new Map<string, AiSetupTask>();
+  const result: AiSetupTask[] = [];
+  for (const task of tasks) {
+    const first = task.dates.length > 0 ? merged.get(keyOf(task)) : undefined;
+    if (first) {
+      first.title = baseOf(first);
+      first.dates = [...new Set([...first.dates, ...task.dates])].sort();
+      continue;
+    }
+    const copy = { ...task };
+    if (task.dates.length > 0) merged.set(keyOf(task), copy);
+    result.push(copy);
+  }
+  return result;
+}
+
 function parseTasks(raw: unknown, range: PlannerRange): AiSetupTask[] {
   const rules = parsePlannerPayload({ items: raw });
   const tasks: AiSetupTask[] = [];
-  for (const rule of rules.slice(0, AI_SETUP_MAX_TASK_RULES)) {
+  for (const rule of rules) {
     const base = {
       title: rule.title,
       minutes: rule.minutes,
@@ -351,7 +387,7 @@ function parseTasks(raw: unknown, range: PlannerRange): AiSetupTask[] {
       tasks.push({ ...base, everyDay: false, weekdays: [], dates: [range.from] });
     }
   }
-  return tasks;
+  return mergeNumberedTasks(tasks).slice(0, AI_SETUP_MAX_TASK_RULES);
 }
 
 /**
@@ -567,8 +603,8 @@ export function aiSetupPrompt(
     'Titles are short (max 50 characters), capitalised, without schedule words.',
     'habits: things repeated to build a routine (sport, sleep, reading, no phone). timesPerWeek is 1 to 7 (7 = every day). time is "HH:MM" (24h) only if a clock time was said, else null. minutes is how long each time, if said or obvious, else null. At most 10.',
     'A task note is only for an extra detail (what exactly, which chapter, how many words). Never repeat the days, how often, or how long in the note; leave it "" instead.',
-    'tasks: concrete work with a result (study a course, prepare a report, an exam). Split a big goal into a few steps over the period. minutes is the time to spend each time (1 to 1440), a sensible guess if not said.',
-    'For a task on named days use weekdays (1 = Monday … 7 = Sunday). For "every day" set everyDay true. For "N times a week" without days set timesPerWeek. For calendar days (deadlines, "on the 28th", "tomorrow") use dates as YYYY-MM-DD inside the plan period. At most 20 tasks.',
+    'tasks: concrete work with a result (study a course, prepare a report, an exam). For a big goal give 2 to 4 tasks, each named by what is done ("Review the main topics", "Take a practice test"), not by a number: never "step 1", "part 2". Work that is done several times is ONE task with several dates or weekdays, never one task per day. minutes is the time to spend each time (1 to 1440), a sensible guess if not said.',
+    'For a task on named days use weekdays (1 = Monday … 7 = Sunday). For "every day" set everyDay true. For "N times a week" without days set timesPerWeek. For calendar days (deadlines, "on the 28th", "tomorrow") use dates as YYYY-MM-DD inside the plan period. Keep the plan short: usually 3 to 8 tasks in total, more only if the person listed more things.',
     'nutrition: daily calorie goal, glasses of water (1 to 20), daily steps goal (1000 to 100000), target weight and current weight in kg. For a relative goal ("lose 5 kg", "gain 3 kg") set weightChangeKg (-5, 3) and leave weightGoalKg null unless the target itself was said. Fill only numbers the person said or clearly implied; else null. Never guess calories. Convert pounds to kg.',
     'notes: 0 to 3 short notes worth keeping, e.g. "Why I am doing this" with the person\'s reasons in their own words. Only if they wrote reasons, thoughts or ideas.',
     'If a section has nothing usable, use [] (or null for nutrition). No extra keys, no markdown.',

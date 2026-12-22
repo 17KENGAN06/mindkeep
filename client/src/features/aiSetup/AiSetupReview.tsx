@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import {
   ArrowRightLeft,
+  ChevronDown,
   Lightbulb,
   ListChecks,
   NotebookPen,
@@ -10,7 +11,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { PlanAdviceList } from '@/components/diary/PlanAdviceList';
 import type { AppLanguage } from '@/i18n';
 import type {
@@ -76,6 +77,54 @@ function RemoveButton({ label, onClick }: { label: string; onClick: () => void }
   );
 }
 
+/** One habit or task: a short line to read; its fields open on tap. */
+function PlanRow({
+  title,
+  summary,
+  detail,
+  invalid,
+  open,
+  onToggle,
+  removeLabel,
+  onRemove,
+  children,
+}: {
+  title: string;
+  summary: string;
+  detail?: string;
+  invalid: boolean;
+  open: boolean;
+  onToggle: () => void;
+  removeLabel: string;
+  onRemove: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <li className={`rounded-xl bg-brand-50/40 ring-1 ${open ? 'ring-brand-500/40' : 'ring-line'}`}>
+      <div className="flex items-center gap-1 pr-1.5">
+        <button
+          type="button"
+          aria-expanded={open}
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-xl py-2.5 pl-3 text-left"
+          onClick={onToggle}
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold break-words text-ink">{title}</span>
+            <span className={`block text-xs ${invalid ? 'text-red-500' : 'text-muted'}`}>{summary}</span>
+            {detail ? <span className="block truncate text-xs text-muted">{detail}</span> : null}
+          </span>
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 text-muted transition ${open ? 'rotate-180' : ''}`}
+            aria-hidden
+          />
+        </button>
+        <RemoveButton label={removeLabel} onClick={onRemove} />
+      </div>
+      {open ? <div className="space-y-2 px-2.5 pb-2.5">{children}</div> : null}
+    </li>
+  );
+}
+
 type AiSetupReviewProps = {
   draft: AiSetupDraft;
   language: AppLanguage;
@@ -89,6 +138,18 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
   const { t } = useTranslation();
   const weekdayLabel = (day: number) => weekdayShort(2024, 1, day, language); // 2024-01-01 is a Monday.
   const days = daysOf(draft.from, draft.to);
+  const [openRow, setOpenRow] = useState<string | null>(null);
+  const toggleRow = (row: string) => setOpenRow((now) => (now === row ? null : row));
+  const taskSummary = (task: AiSetupTask) => {
+    let when = t('aiSetup.review.everyDay');
+    if (task.dates.length > 0) {
+      const shown = task.dates.slice(0, 3).map((date) => formatDayMonth(date, language));
+      when = shown.join(', ') + (task.dates.length > 3 ? ` +${task.dates.length - 3}` : '');
+    } else if (!task.everyDay) {
+      when = task.weekdays.map(weekdayLabel).join(', ');
+    }
+    return [when, task.time, `${task.minutes} ${t('aiSetup.review.min')}`].filter(Boolean).join(' · ');
+  };
 
   const setHabit = (index: number, change: Partial<AiSetupHabit>) =>
     onChange({ ...draft, habits: draft.habits.map((item, i) => (i === index ? { ...item, ...change } : item)) });
@@ -127,19 +188,30 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
     }
     onChange({ ...draft, nutrition: next });
   };
-  const habitAsTask = (index: number) =>
+  const habitAsTask = (index: number) => {
+    setOpenRow(null);
     onChange({
       ...draft,
       habits: draft.habits.filter((_, i) => i !== index),
       tasks: [...draft.tasks, habitToTask(draft.habits[index]!)],
     });
-  const allHabitsAsTasks = () =>
+  };
+  const allHabitsAsTasks = () => {
+    setOpenRow(null);
     onChange({ ...draft, habits: [], tasks: [...draft.tasks, ...draft.habits.map(habitToTask)] });
+  };
+  const removeHabit = (index: number) => {
+    setOpenRow(null);
+    onChange({ ...draft, habits: draft.habits.filter((_, i) => i !== index) });
+  };
+  const removeTask = (index: number) => {
+    setOpenRow(null);
+    onChange({ ...draft, tasks: draft.tasks.filter((_, i) => i !== index) });
+  };
   const nutrition = draft.nutrition;
   const weightChange = nutrition?.weightChangeKg ?? null;
   const weightKnown = nutrition?.currentWeightKg ?? draft.lastWeightKg ?? null;
 
-  const totalTasks = draft.tasks.reduce((sum, task) => sum + taskOccurrences(task, draft.from, draft.to), 0);
   const inPlan = savedModules(draft);
   const offered = draft.modulesToEnable.filter((module) => inPlan.includes(module));
 
@@ -164,17 +236,31 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
           )}
           <ul className="space-y-2">
             {draft.habits.map((habit, index) => (
-              <li
+              <PlanRow
                 key={index}
-                className="flex flex-wrap items-center gap-2 rounded-xl bg-brand-50/40 p-2 ring-1 ring-line sm:flex-nowrap"
+                title={habit.title.trim() || t('aiSetup.review.name')}
+                summary={[
+                  habit.timesPerWeek === 7
+                    ? t('aiSetup.review.everyDay')
+                    : t('aiSetup.review.timesPerWeek', { count: habit.timesPerWeek }),
+                  habit.time,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+                invalid={!habit.title.trim()}
+                open={openRow === `habit-${index}`}
+                onToggle={() => toggleRow(`habit-${index}`)}
+                removeLabel={t('aiSetup.review.remove')}
+                onRemove={() => removeHabit(index)}
               >
                 <input
                   aria-label={t('aiSetup.review.name')}
-                  className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-0`}
+                  className={inputClass}
                   value={habit.title}
                   maxLength={70}
                   onChange={(event) => setHabit(index, { title: event.target.value })}
                 />
+                <div className="flex gap-2">
                 <select
                   aria-label={t('aiSetup.review.howOften')}
                   className={`${inputClass} min-w-0 !w-auto flex-[1.4] !px-2 sm:flex-none`}
@@ -194,27 +280,23 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                   value={habit.time ?? ''}
                   onChange={(event) => setHabit(index, { time: event.target.value || null })}
                 />
+                </div>
                 <button
                   type="button"
-                  aria-label={t('aiSetup.review.asTask')}
-                  title={t('aiSetup.review.asTask')}
-                  className="shrink-0 rounded-full p-2 text-muted transition hover:bg-brand-500/10 hover:text-ink"
+                  className="inline-flex min-h-9 items-center gap-2 rounded-full px-2 text-xs font-semibold text-muted transition hover:text-ink"
                   onClick={() => habitAsTask(index)}
                 >
                   <ArrowRightLeft className="h-4 w-4" aria-hidden />
+                  {t('aiSetup.review.asTask')}
                 </button>
-                <RemoveButton
-                  label={t('aiSetup.review.remove')}
-                  onClick={() => onChange({ ...draft, habits: draft.habits.filter((_, i) => i !== index) })}
-                />
-              </li>
+              </PlanRow>
             ))}
           </ul>
         </Group>
       ) : null}
 
       {draft.tasks.length > 0 ? (
-        <Group Icon={ListChecks} title={t('aiSetup.sections.tasks.label')} count={totalTasks}>
+        <Group Icon={ListChecks} title={t('aiSetup.sections.tasks.label')} count={draft.tasks.length}>
           <p className="-mt-1 text-xs text-muted">{t('aiSetup.review.tasksHint')}</p>
           <PlanAdviceList tasks={draft.tasks} onTasksChange={(tasks) => onChange({ ...draft, tasks })} />
           <ul className="space-y-2">
@@ -222,11 +304,21 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
               const mode = task.dates.length > 0 ? 'dates' : task.everyDay ? 'daily' : 'weekdays';
               const count = taskOccurrences(task, draft.from, draft.to);
               return (
-                <li key={index} className="space-y-2 rounded-xl bg-brand-50/40 p-2.5 ring-1 ring-line">
-                  <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                <PlanRow
+                  key={index}
+                  title={task.title.trim() || t('aiSetup.review.name')}
+                  summary={count === 0 ? t('aiSetup.review.noDays') : taskSummary(task)}
+                  detail={task.note}
+                  invalid={count === 0 || !task.title.trim()}
+                  open={openRow === `task-${index}`}
+                  onToggle={() => toggleRow(`task-${index}`)}
+                  removeLabel={t('aiSetup.review.remove')}
+                  onRemove={() => removeTask(index)}
+                >
+                  <div className="flex items-center gap-2">
                     <input
                       aria-label={t('aiSetup.review.name')}
-                      className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-0`}
+                      className={`${inputClass} min-w-0 flex-1`}
                       value={task.title}
                       maxLength={200}
                       onChange={(event) => setTask(index, { title: event.target.value })}
@@ -247,10 +339,6 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                       />
                       {t('aiSetup.review.min')}
                     </label>
-                    <RemoveButton
-                      label={t('aiSetup.review.remove')}
-                      onClick={() => onChange({ ...draft, tasks: draft.tasks.filter((_, i) => i !== index) })}
-                    />
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <select
@@ -349,10 +437,7 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                       {count === 0 ? t('aiSetup.review.noDays') : t('aiSetup.review.occurrences', { count })}
                     </span>
                   </div>
-                  {task.time || task.note ? (
-                    <p className="truncate text-xs text-muted">{[task.time, task.note].filter(Boolean).join(' · ')}</p>
-                  ) : null}
-                </li>
+                </PlanRow>
               );
             })}
           </ul>
