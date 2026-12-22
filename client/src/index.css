@@ -206,7 +206,8 @@ html[data-theme='light'] {
 }
 
 /* iOS zooms any focused field under 16px and the page starts to pan sideways. */
-@media (max-width: 767px) {
+/* 16px or more: iOS zooms the page into a smaller field. Tablets are wider but touch as well. */
+@media (max-width: 767px), (pointer: coarse) {
   input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='range']):not([type='file']),
   textarea,
   select {
@@ -1119,6 +1120,37 @@ form.rounded-3xl.bg-panel {
   }
 }
 
+/* Dialogs with fields: stay in the part of the screen the keyboard leaves free (useLockBodyScroll). */
+.mk-overlay {
+  padding-top: calc(1rem + var(--covered-top, 0px));
+  padding-bottom: calc(1rem + var(--covered-bottom, 0px));
+}
+
+.mk-overlay > [role='dialog'] {
+  max-height: min(90dvh, 100%);
+  overflow-y: auto;
+}
+
+/* Large monitors (2K and up at 100% scaling) show the same layout enlarged: every size on the site is in
+   rem, so text, controls and spacing grow together. Smaller screens keep the browser's own size. */
+@media (min-width: 2000px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2300px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@media (min-width: 3000px) {
+  html {
+    font-size: 150%;
+  }
+}
+
 /* Dashboard design system: near-neutral dark surfaces, a hairline edge, colour only where it
    means something. Pages join by rendering inside .dash-shell. */
 :root {
@@ -1133,7 +1165,7 @@ form.rounded-3xl.bg-panel {
 
 /* Pages with a wide board (tasks month calendar) widen the content column and footer together. */
 .dash-main:has(.dash-wide) .dash-column {
-  max-width: 1680px;
+  max-width: 105rem;
 }
 
 .dash-sidebar {

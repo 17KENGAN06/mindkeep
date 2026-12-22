@@ -48,7 +48,7 @@ const rowClass = (active: boolean) =>
   }`;
 
 const childClass = (active: boolean) =>
-  `flex min-h-9 items-center rounded-lg px-3 text-[13px] font-medium no-underline transition touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+  `flex min-h-9 items-center rounded-lg px-3 text-[0.8125rem] font-medium no-underline transition touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
     active ? 'bg-brand-500/15 text-brand-500' : 'text-muted hover:bg-brand-500/[0.08] hover:text-ink'
   }`;
 
@@ -76,7 +76,7 @@ function SidebarGroup({ group, getLabel }: { group: DashboardNavGroup; getLabel:
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
+        <Icon className="h-[1.125rem] w-[1.125rem] shrink-0" aria-hidden />
         <span className="min-w-0 flex-1 truncate text-left">{getLabel(group.labelKey)}</span>
         <ChevronDown
           className={`h-4 w-4 shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
@@ -131,7 +131,7 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
           onClick={() => openAiSetup()}
           className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-brand-500/[0.09] px-3 text-left text-sm font-semibold text-brand-500 ring-1 ring-brand-500/25 transition hover:bg-brand-500/[0.15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
         >
-          <Sparkles className="h-[18px] w-[18px] shrink-0" aria-hidden />
+          <Sparkles className="h-[1.125rem] w-[1.125rem] shrink-0" aria-hidden />
           <span className="min-w-0 truncate">{t('aiSetup.menu')}</span>
         </button>
         <button
@@ -158,7 +158,7 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
               data-tour-id={entry.id}
               className={() => rowClass(isNavLinkActive(pathname, entry))}
             >
-              <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
+              <Icon className="h-[1.125rem] w-[1.125rem] shrink-0" aria-hidden />
               <span className="min-w-0 truncate">{t(entry.labelKey)}</span>
             </NavLink>
           );
@@ -189,7 +189,7 @@ export function DashboardSidebar({ entries, isAdmin, user, onLogout }: Dashboard
             title={t('nav.logout')}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted transition hover:bg-brand-500/[0.08] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
           >
-            <LogOut className="h-[18px] w-[18px]" aria-hidden />
+            <LogOut className="h-[1.125rem] w-[1.125rem]" aria-hidden />
           </button>
         </div>
       </div>

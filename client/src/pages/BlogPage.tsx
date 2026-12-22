@@ -52,7 +52,7 @@ export function BlogPage() {
             {blogTopics.map((topic) => (
               <span
                 key={topic}
-                className="rounded-full border border-line px-3 py-1 text-[11px] tracking-[0.16em] text-muted uppercase"
+                className="rounded-full border border-line px-3 py-1 text-[0.6875rem] tracking-[0.16em] text-muted uppercase"
               >
                 {t(`blog.topics.${topic}.label`)}
               </span>
@@ -104,7 +104,7 @@ export function BlogArticlePage() {
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem]">
           <Reveal delayMs={60}>
             <article>
-              <p className="text-[11px] tracking-[0.2em] text-brand-500 uppercase">
+              <p className="text-[0.6875rem] tracking-[0.2em] text-brand-500 uppercase">
                 {t(`blog.topics.${article.topic}.label`)}
               </p>
               <h1 className="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -148,7 +148,7 @@ export function BlogArticlePage() {
                             +
                           </span>
                         </summary>
-                        <p className="mt-3 text-[15px] leading-relaxed text-muted">{item.a}</p>
+                        <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{item.a}</p>
                       </details>
                     ))}
                   </div>
@@ -157,7 +157,7 @@ export function BlogArticlePage() {
 
               <div className="mt-12 rounded-2xl bg-brand-500/[0.07] p-6 ring-1 ring-brand-500/25 sm:p-7">
                 <p className="text-lg font-semibold tracking-tight text-ink">{t('blog.ctaTitle')}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{t('blog.ctaText')}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{t('blog.ctaText')}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Link
                     to="/register"
@@ -179,7 +179,7 @@ export function BlogArticlePage() {
           <aside className="space-y-6 lg:sticky lg:top-6">
             <Reveal delayMs={80}>
               <div className="glass-panel rounded-2xl p-5 sm:p-6">
-                <p className="text-[11px] tracking-[0.18em] text-brand-500 uppercase">
+                <p className="text-[0.6875rem] tracking-[0.18em] text-brand-500 uppercase">
                   {t('blog.originLabel')}
                 </p>
                 <p className="mt-2 text-lg font-semibold tracking-tight text-ink">{article.originator}</p>

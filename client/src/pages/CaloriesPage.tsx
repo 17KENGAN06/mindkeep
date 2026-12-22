@@ -391,7 +391,7 @@ export function CaloriesPage() {
             <dl className="grid grid-cols-3 gap-2 text-center sm:flex sm:items-baseline sm:justify-center sm:gap-x-10 sm:text-left">
               {stats.map((stat) => (
                 <div key={stat.key} className="min-w-0 sm:flex sm:items-baseline sm:gap-2">
-                  <dt className="truncate text-[11px] font-medium text-muted sm:text-xs">{stat.label}</dt>
+                  <dt className="truncate text-[0.6875rem] font-medium text-muted sm:text-xs">{stat.label}</dt>
                   <dd className="text-sm font-semibold tabular-nums text-ink">
                     {stat.value}
                     {stat.unit ? <span className="ml-1 text-xs font-medium text-muted">{stat.unit}</span> : null}
@@ -444,7 +444,7 @@ export function CaloriesPage() {
                 },
               ].map((card) => (
                 <div key={card.label} className="min-w-0 rounded-2xl bg-brand-50/40 p-3 ring-1 ring-line">
-                  <p className="truncate text-[11px] font-medium tracking-wide text-muted uppercase">{card.label}</p>
+                  <p className="truncate text-[0.6875rem] font-medium tracking-wide text-muted uppercase">{card.label}</p>
                   <p className="mt-1 text-sm font-semibold text-ink sm:text-base">{card.value}</p>
                 </div>
               ))}
@@ -499,7 +499,7 @@ export function CaloriesPage() {
                 <MealKindPicker value={mealKind} pro={pro} onChange={setMealKind} />
               </div>
               <form className="mt-3 space-y-3" onSubmit={(event) => void onAddMeal(event)}>
-                <div className="grid gap-3 sm:grid-cols-[1fr_140px_auto]">
+                <div className="grid gap-3 sm:grid-cols-[1fr_8.75rem_auto]">
                   <Input
                     label={t('calories.mealTitle')}
                     value={title}
@@ -697,7 +697,7 @@ export function CaloriesPage() {
               })(),
             ].map((card) => (
               <div key={card.label} className="min-w-0 rounded-2xl bg-brand-50/40 p-3 ring-1 ring-line">
-                <p className="truncate text-[11px] font-medium tracking-wide text-muted uppercase">{card.label}</p>
+                <p className="truncate text-[0.6875rem] font-medium tracking-wide text-muted uppercase">{card.label}</p>
                 <p className="mt-1 text-sm font-semibold text-ink sm:text-base">{card.value}</p>
               </div>
             ))}
@@ -765,7 +765,7 @@ function CardTitle({ icon: Icon, title, hint }: { icon: LucideIcon; title: strin
   return (
     <div className="flex items-start gap-3">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-500/12 text-brand-500">
-        <Icon className="h-[18px] w-[18px]" aria-hidden />
+        <Icon className="h-[1.125rem] w-[1.125rem]" aria-hidden />
       </span>
       <div className="min-w-0">
         <h3 className="text-base font-semibold text-ink">{title}</h3>

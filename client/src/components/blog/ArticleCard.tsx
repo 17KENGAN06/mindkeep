@@ -27,7 +27,7 @@ export function ArticleCard({ article, className = '' }: ArticleCardProps) {
 
   return (
     <article className={`glass-panel flex h-full flex-col rounded-[1.5rem] p-5 sm:p-6 ${className}`}>
-      <p className="text-[11px] tracking-[0.2em] text-brand-500 uppercase">
+      <p className="text-[0.6875rem] tracking-[0.2em] text-brand-500 uppercase">
         {t(`blog.topics.${article.topic}.label`)}
       </p>
       <h3 className="mt-3 text-lg font-semibold leading-snug text-ink sm:text-xl">

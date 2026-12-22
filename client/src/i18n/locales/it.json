@@ -2912,6 +2912,7 @@
     "voice": "Detta",
     "stopVoice": "Interrompi dettatura",
     "listening": "Ti ascolto… parla, poi premi stop.",
+    "micStarting": "Attivo il microfono…",
     "privacy": "Il tuo testo serve solo a creare questo piano e non viene salvato.",
     "build": "Crea il mio piano",
     "building": "Sto creando il tuo piano…",

@@ -99,7 +99,7 @@ export function FinanceCurrencyBudget({
     <div className="relative mt-4 space-y-3 rounded-2xl bg-brand-50/40 px-3 py-3 ring-1 ring-line/70">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[11px] tracking-wide text-muted uppercase">
+          <p className="text-[0.6875rem] tracking-wide text-muted uppercase">
             {view === 'year' ? t('finance.limits.yearTitle') : t('finance.limits.monthTitle')}
           </p>
           {view === 'year' ? <p className="mt-0.5 text-xs text-muted">{t('finance.limits.yearHint')}</p> : null}

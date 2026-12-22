@@ -179,7 +179,7 @@ export function TaskMonthBoard({ year, month, today, onMonthChange, onOpenDay }:
           <div className="flex items-center gap-3">
             <div className="relative">
               <Ring percent={monthPercent} className="h-11 w-11" />
-              <span className="absolute inset-0 grid place-items-center text-[11px] font-semibold text-ink tabular-nums">
+              <span className="absolute inset-0 grid place-items-center text-[0.6875rem] font-semibold text-ink tabular-nums">
                 {monthPercent}%
               </span>
             </div>
@@ -202,7 +202,7 @@ export function TaskMonthBoard({ year, month, today, onMonthChange, onOpenDay }:
           {weekdays.map((name, index) => (
             <p
               key={name}
-              className={`px-2 text-[11px] font-semibold tracking-[0.08em] uppercase ${
+              className={`px-2 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase ${
                 index >= 5 ? 'text-brand-500/80' : 'text-muted'
               }`}
             >
@@ -255,7 +255,7 @@ export function TaskMonthBoard({ year, month, today, onMonthChange, onOpenDay }:
                   </span>
                   {list.length ? (
                     <span className="flex shrink-0 items-center gap-1.5">
-                      <span className="text-[11px] font-medium text-muted tabular-nums">
+                      <span className="text-[0.6875rem] font-medium text-muted tabular-nums">
                         {done}/{list.length}
                       </span>
                       <span className="relative" title={`${percent}%`}>
@@ -277,7 +277,7 @@ export function TaskMonthBoard({ year, month, today, onMonthChange, onOpenDay }:
                       className="flex items-start gap-2 rounded-lg px-1.5 py-1 transition hover:bg-brand-500/[0.06]"
                       title={task.title}
                     >
-                      <span className="flex h-[18px] shrink-0 items-center">
+                      <span className="flex h-[1.125rem] shrink-0 items-center">
                         <button
                           type="button"
                           role="checkbox"
@@ -287,7 +287,7 @@ export function TaskMonthBoard({ year, month, today, onMonthChange, onOpenDay }:
                             event.stopPropagation();
                             toggle(task, task.completed);
                           }}
-                          className={`inline-flex h-4 w-4 items-center justify-center rounded-[5px] border transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                          className={`inline-flex h-4 w-4 items-center justify-center rounded-[0.3125rem] border transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                             task.completed
                               ? 'border-brand-500 bg-brand-500 text-on-brand'
                               : 'border-muted/45 bg-panel hover:border-brand-400 active:scale-90'
@@ -303,7 +303,7 @@ export function TaskMonthBoard({ year, month, today, onMonthChange, onOpenDay }:
                         </button>
                       </span>
                       <span
-                        className={`line-clamp-2 min-w-0 flex-1 text-[13px] leading-[18px] break-words hyphens-auto ${
+                        className={`line-clamp-2 min-w-0 flex-1 text-[0.8125rem] leading-[1.125rem] break-words hyphens-auto ${
                           task.completed ? 'text-muted line-through decoration-brand-500/50' : 'text-ink'
                         }`}
                       >
@@ -316,7 +316,7 @@ export function TaskMonthBoard({ year, month, today, onMonthChange, onOpenDay }:
                   ))}
                   {hidden > 0 ? (
                     <li className="px-1.5 pt-0.5">
-                      <span className="inline-flex rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-semibold text-brand-500 tabular-nums transition group-hover/day:bg-brand-500/15">
+                      <span className="inline-flex rounded-full bg-brand-500/10 px-2 py-0.5 text-[0.6875rem] font-semibold text-brand-500 tabular-nums transition group-hover/day:bg-brand-500/15">
                         +{hidden}
                       </span>
                     </li>

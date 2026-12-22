@@ -77,7 +77,7 @@ export function MobileHomeNav({ sectionIds, labels, activeId, onSelect }: Mobile
                   aria-hidden
                 />
               </span>
-              <span className="text-[10px] font-medium tracking-[0.14em] text-brand-500 uppercase">
+              <span className="text-[0.625rem] font-medium tracking-[0.14em] text-brand-500 uppercase">
                 {t('home.mobileNav.openHint')}
               </span>
             </button>
@@ -104,7 +104,7 @@ export function MobileHomeNav({ sectionIds, labels, activeId, onSelect }: Mobile
         >
           <div className="flex items-center justify-between gap-3 border-b border-line/70 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-3">
             <div className="min-w-0">
-              <p className="text-[10px] font-medium tracking-[0.18em] text-muted uppercase">
+              <p className="text-[0.625rem] font-medium tracking-[0.18em] text-muted uppercase">
                 {t('home.mobileNav.sections')}
               </p>
               <h2 id={titleId} className="font-display truncate text-xl font-semibold text-ink">

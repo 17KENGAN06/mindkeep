@@ -41,7 +41,7 @@ export function TaskEditDialog({ task, isLoading = false, error, onClose, onSave
   const shownError = localError ?? error;
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
+    <div className="mk-overlay fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
       <form
         role="dialog"
         aria-modal="true"

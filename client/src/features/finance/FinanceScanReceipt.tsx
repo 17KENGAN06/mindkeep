@@ -262,7 +262,7 @@ export function FinanceScanReceipt({
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-0 w-full items-center justify-center gap-1 overflow-hidden rounded-full bg-surface px-1.5 py-2 text-[13px] font-semibold leading-none text-ink ring-1 ring-line whitespace-nowrap touch-manipulation hover:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 min-w-0 w-full items-center justify-center gap-1 overflow-hidden rounded-full bg-surface px-1.5 py-2 text-[0.8125rem] font-semibold leading-none text-ink ring-1 ring-line whitespace-nowrap touch-manipulation hover:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={analyzing}
             aria-busy={analyzing}
             onClick={() => {
@@ -281,7 +281,7 @@ export function FinanceScanReceipt({
           </button>
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-0 w-full items-center justify-center gap-1 overflow-hidden rounded-full bg-surface px-1.5 py-2 text-[13px] font-semibold leading-none text-ink ring-1 ring-line whitespace-nowrap touch-manipulation hover:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 min-w-0 w-full items-center justify-center gap-1 overflow-hidden rounded-full bg-surface px-1.5 py-2 text-[0.8125rem] font-semibold leading-none text-ink ring-1 ring-line whitespace-nowrap touch-manipulation hover:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={analyzing}
             onClick={() => {
               setError(null);
@@ -326,7 +326,7 @@ export function FinanceScanReceipt({
 
       {preparing
         ? createPortal(
-            <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
+            <div className="mk-overlay fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
               <form
                 role="dialog"
                 aria-modal="true"
@@ -392,7 +392,7 @@ export function FinanceScanReceipt({
 
       {review
         ? createPortal(
-            <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
+            <div className="mk-overlay fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
           <form
             role="dialog"
             aria-modal="true"

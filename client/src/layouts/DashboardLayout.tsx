@@ -40,7 +40,7 @@ export function DashboardLayout() {
 
         {/* Content column: on wide monitors pages stay readable instead of stretching edge to edge.
             A page with a wide board (the tasks month calendar) renders `.dash-wide` to get more room. */}
-        <div className="dash-column mx-auto flex w-full max-w-[1180px] min-w-0 flex-col gap-6">
+        <div className="dash-column mx-auto flex w-full max-w-[73.75rem] min-w-0 flex-col gap-6">
           <Reveal key={location.pathname} trigger="mount" className="min-w-0 overflow-visible">
             <Outlet />
           </Reveal>
@@ -48,7 +48,7 @@ export function DashboardLayout() {
         <TrialOfferHost />
         <DiaryReminderHost />
 
-        <div className="dash-column mx-auto mt-auto w-full max-w-[1180px] pt-4">
+        <div className="dash-column mx-auto mt-auto w-full max-w-[73.75rem] pt-4">
           <SiteFooter embedded compact />
         </div>
       </div>

@@ -640,7 +640,7 @@ export function TasksPage() {
                 </div>
               </div>
               <form
-                className="mt-3 grid gap-3 sm:grid-cols-[1fr_140px_auto]"
+                className="mt-3 grid gap-3 sm:grid-cols-[1fr_8.75rem_auto]"
                 onSubmit={(event) => void onCreate(event)}
               >
                 <Input

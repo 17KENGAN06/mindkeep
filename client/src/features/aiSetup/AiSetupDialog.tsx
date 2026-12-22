@@ -28,6 +28,7 @@ import { userHasModule } from '@/config/appModules';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { VoiceBars } from '@/features/speech/VoiceBars';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useVisibleArea } from '@/hooks/useVisibleArea';
 import { formatDayMonth } from '@/utils/date';
 import type { AppLanguage } from '@/i18n';
@@ -241,6 +242,8 @@ export function AiSetupDialog({
 
   useLockBodyScroll(open);
   const visibleArea = useVisibleArea(open);
+  // A phone's dialog fills the visible area; a tablet's stays centred in it, above the keyboard.
+  const isPhone = useMediaQuery('(max-width: 639px)');
   const overlayRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -555,8 +558,8 @@ export function AiSetupDialog({
         </div>
         {isListening ? (
           <p className="mt-1.5 flex items-center gap-2 text-xs text-muted" role="status">
-            <VoiceBars />
-            {t('aiSetup.listening')}
+            {speech.ready ? <VoiceBars /> : null}
+            {speech.ready ? t('aiSetup.listening') : t('aiSetup.micStarting')}
           </p>
         ) : null}
       </div>
@@ -566,13 +569,30 @@ export function AiSetupDialog({
   return createPortal(
     <div
       ref={overlayRef}
+      style={
+        visibleArea && !isPhone
+          ? {
+              paddingTop: visibleArea.top + 16,
+              paddingBottom: Math.max(
+                16,
+                window.innerHeight - visibleArea.top - visibleArea.height + 16,
+              ),
+            }
+          : undefined
+      }
       className="fixed inset-0 z-[90] flex justify-center overscroll-none bg-panel sm:items-center sm:bg-ink/40 sm:p-4"
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="ai-setup-title"
-        style={visibleArea ? { marginTop: visibleArea.top, height: visibleArea.height } : undefined}
+        style={
+          visibleArea
+            ? isPhone
+              ? { marginTop: visibleArea.top, height: visibleArea.height }
+              : { minHeight: 0 }
+            : undefined
+        }
         className={`flex h-dvh w-full flex-col overflow-hidden bg-panel sm:h-auto sm:max-h-full sm:rounded-3xl sm:shadow-lg sm:ring-1 sm:ring-line ${
           draft ? 'sm:max-w-3xl' : 'sm:min-h-[30rem] sm:max-w-xl'
         }`}
@@ -663,7 +683,7 @@ export function AiSetupDialog({
                           key={idea}
                           type="button"
                           aria-pressed={on}
-                          className={`inline-flex min-h-12 min-w-0 items-center gap-2 rounded-2xl px-3 py-1.5 text-left text-[13px] leading-tight font-medium transition sm:min-h-11 sm:rounded-full sm:px-4 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                          className={`inline-flex min-h-12 min-w-0 items-center gap-2 rounded-2xl px-3 py-1.5 text-left text-[0.8125rem] leading-tight font-medium transition sm:min-h-11 sm:rounded-full sm:px-4 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                             on
                               ? 'bg-brand-500 text-on-brand'
                               : 'bg-panel text-ink ring-1 ring-line hover:ring-brand-400'

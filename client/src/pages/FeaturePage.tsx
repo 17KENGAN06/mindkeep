@@ -59,7 +59,7 @@ export function FeaturePage() {
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-500 ring-1 ring-brand-500/25">
             <Icon className="h-6 w-6" aria-hidden />
           </span>
-          <p className="mt-5 text-[11px] tracking-[0.2em] text-brand-500 uppercase">{t(`${base}.eyebrow`)}</p>
+          <p className="mt-5 text-[0.6875rem] tracking-[0.2em] text-brand-500 uppercase">{t(`${base}.eyebrow`)}</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-5xl">{t(`${base}.title`)}</h1>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{t(`${base}.lead`)}</p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -89,7 +89,7 @@ export function FeaturePage() {
               <Reveal key={point.title} delayMs={60 + index * 40}>
                 <div className="h-full rounded-2xl bg-panel p-5 ring-1 ring-line sm:p-6">
                   <h3 className="text-base font-semibold text-ink">{point.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{point.text}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{point.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -106,7 +106,7 @@ export function FeaturePage() {
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-on-brand tabular-nums">
                   {index + 1}
                 </span>
-                <p className="text-[15px] leading-relaxed text-ink/90">{step}</p>
+                <p className="text-[0.9375rem] leading-relaxed text-ink/90">{step}</p>
               </li>
             ))}
           </ol>
@@ -127,7 +127,7 @@ export function FeaturePage() {
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{item.a}</p>
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{item.a}</p>
                 </details>
               ))}
             </div>

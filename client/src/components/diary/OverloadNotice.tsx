@@ -47,7 +47,7 @@ export function OverloadNotice({ compact = false, hint = false }: { compact?: bo
         <Leaf className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-500">{t('diary.hint.title')}</p>
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-brand-500">{t('diary.hint.title')}</p>
         <p className="mt-1 text-sm text-ink">{hintText(data.todayHint, t, language)}</p>
         <Link to="/diary/stats" className="mt-1.5 inline-block text-xs font-semibold text-muted no-underline hover:text-ink">
           {t('diary.hint.why')}

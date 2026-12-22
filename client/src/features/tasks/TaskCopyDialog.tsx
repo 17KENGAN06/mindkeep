@@ -74,7 +74,7 @@ export function TaskCopyDialog({
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
+    <div className="mk-overlay fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
       <form
         role="dialog"
         aria-modal="true"
@@ -121,7 +121,7 @@ export function TaskCopyDialog({
             {labels.map((label, index) => (
               <span
                 key={`${label}-${index}`}
-                className="text-center text-[10px] font-medium uppercase tracking-wide text-muted"
+                className="text-center text-[0.625rem] font-medium uppercase tracking-wide text-muted"
               >
                 {label}
               </span>
@@ -140,7 +140,7 @@ export function TaskCopyDialog({
                   type="button"
                   disabled={source}
                   aria-pressed={selected}
-                  className={`inline-flex aspect-square max-h-9 min-w-0 items-center justify-center rounded-lg text-[12px] font-semibold tabular-nums transition touch-manipulation disabled:opacity-40 ${
+                  className={`inline-flex aspect-square max-h-9 min-w-0 items-center justify-center rounded-lg text-[0.75rem] font-semibold tabular-nums transition touch-manipulation disabled:opacity-40 ${
                     selected
                       ? 'bg-brand-500 text-on-brand'
                       : source

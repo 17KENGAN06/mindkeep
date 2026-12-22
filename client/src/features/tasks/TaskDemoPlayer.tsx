@@ -296,7 +296,7 @@ export function TaskDemoPlayer({ today, onFocusDay }: TaskDemoPlayerProps) {
               <Play className="h-4 w-4" aria-hidden />
               {phase === 'loading' ? t('tasks.demo.loading') : t('tasks.demo.start')}
             </button>
-            <p className="mt-2 text-center text-[11px] text-muted">{t('tasks.demo.escHint')}</p>
+            <p className="mt-2 text-center text-[0.6875rem] text-muted">{t('tasks.demo.escHint')}</p>
           </div>
         ) : null}
       </div>

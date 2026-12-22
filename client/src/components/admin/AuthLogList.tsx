@@ -116,7 +116,7 @@ export function AuthLogList({ events }: { events: AdminAuditEvent[] }) {
         <span className="text-muted"> (…@{emailDomain})</span>
       ) : null}
       {test ? (
-        <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-600 uppercase">
+        <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-[0.625rem] font-semibold text-amber-600 uppercase">
           {t(`admin.audience.${audience}`)}
         </span>
       ) : null}
@@ -159,7 +159,7 @@ export function AuthLogList({ events }: { events: AdminAuditEvent[] }) {
       ) : (
         <>
           <div
-            className={`${ROW} hidden border-b border-line py-2 text-[11px] font-semibold tracking-wide text-muted uppercase md:grid`}
+            className={`${ROW} hidden border-b border-line py-2 text-[0.6875rem] font-semibold tracking-wide text-muted uppercase md:grid`}
           >
             <span className="pl-5">{t('admin.auditColumns.who')}</span>
             <span>{t('admin.auditColumns.result')}</span>

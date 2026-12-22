@@ -16,7 +16,7 @@ export function HeroStage() {
           <article className="rounded-2xl border border-line/80 bg-panel/80 p-4 backdrop-blur-md">
             <div className="flex items-center gap-2 text-brand-500">
               <CheckSquare className="h-4 w-4 shrink-0" aria-hidden />
-              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">
+              <p className="text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">
                 {t('home.heroVisual.tasksTitle')}
               </p>
             </div>
@@ -33,7 +33,7 @@ export function HeroStage() {
           <article className="rounded-2xl border border-line/80 bg-panel/80 p-4 backdrop-blur-md">
             <div className="flex items-center gap-2 text-brand-500">
               <GraduationCap className="h-4 w-4 shrink-0" aria-hidden />
-              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">
+              <p className="text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">
                 {t('home.heroVisual.reviewTitle')}
               </p>
             </div>
@@ -46,7 +46,7 @@ export function HeroStage() {
           <article className="rounded-2xl border border-line/80 bg-panel/80 p-4 backdrop-blur-md">
             <div className="flex items-center gap-2 text-brand-500">
               <Wallet className="h-4 w-4 shrink-0" aria-hidden />
-              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">
+              <p className="text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">
                 {t('home.heroVisual.financeTitle')}
               </p>
             </div>
@@ -82,7 +82,7 @@ export function HeroStage() {
         >
           <div className="flex items-center gap-2 text-brand-500">
             <CheckSquare className="h-4 w-4" aria-hidden />
-            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase">
+            <p className="text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
               {t('home.heroVisual.tasksTitle')}
             </p>
           </div>
@@ -116,7 +116,7 @@ export function HeroStage() {
         >
           <div className="flex items-center gap-2 text-brand-500">
             <GraduationCap className="h-4 w-4" aria-hidden />
-            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase">
+            <p className="text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
               {t('home.heroVisual.reviewTitle')}
             </p>
           </div>
@@ -146,7 +146,7 @@ export function HeroStage() {
         >
           <div className="flex items-center gap-2 text-brand-500">
             <Wallet className="h-4 w-4" aria-hidden />
-            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase">
+            <p className="text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
               {t('home.heroVisual.financeTitle')}
             </p>
           </div>

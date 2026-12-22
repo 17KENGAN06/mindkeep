@@ -52,8 +52,8 @@ export function VoiceButton({
       </button>
       {on ? (
         <p className="flex items-center gap-2 text-xs text-muted" role="status">
-          <VoiceBars />
-          {t('aiSetup.listening')}
+          {speech.ready ? <VoiceBars /> : null}
+          {speech.ready ? t('aiSetup.listening') : t('aiSetup.micStarting')}
         </p>
       ) : null}
       {denied ? (

@@ -33,7 +33,7 @@ function GoalsRing({ done, total }: { done: number; total: number }) {
           {done}
           <span className="text-sm text-muted">/{total}</span>
         </span>
-        <span className="text-[10px] text-muted">{t('diary.summary.goalsShort')}</span>
+        <span className="text-[0.625rem] text-muted">{t('diary.summary.goalsShort')}</span>
       </div>
     </div>
   );

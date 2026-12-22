@@ -50,7 +50,7 @@ export function Preloader() {
       <p className="font-display mt-8 text-sm font-semibold tracking-[0.35em] text-ink uppercase">
         Mindkeep
       </p>
-      <p className="mt-3 text-[10px] tracking-[0.4em] text-brand-500 uppercase">Loading</p>
+      <p className="mt-3 text-[0.625rem] tracking-[0.4em] text-brand-500 uppercase">Loading</p>
     </div>
   );
 }

@@ -86,7 +86,7 @@ export function TrialOfferDialog({
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
-          <span className="relative inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1 text-[11px] font-bold tracking-[0.12em] text-on-brand uppercase">
+          <span className="relative inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1 text-[0.6875rem] font-bold tracking-[0.12em] text-on-brand uppercase">
             <Sparkles className="h-3.5 w-3.5" aria-hidden />
             {t('trial.badge', { days })}
           </span>
@@ -153,7 +153,7 @@ export function TrialOfferDialog({
             </button>
           </div>
 
-          <p className="text-[11px] leading-relaxed text-muted">
+          <p className="text-[0.6875rem] leading-relaxed text-muted">
             {t('trialOffer.fine', { days, price })}{' '}
             <Link to={localize('/terms')} onClick={onClose} className="font-semibold text-brand-500 no-underline">
               {t('footer.terms')}
@@ -183,7 +183,7 @@ export function TrialSidebarCard() {
         onClick={() => openTrialOffer('manual')}
         className="group w-full overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500/25 via-brand-50/70 to-panel p-3 pr-9 text-left ring-1 ring-brand-500/30 transition hover:ring-brand-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
       >
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-brand-500 uppercase">
+        <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold tracking-[0.12em] text-brand-500 uppercase">
           <Sparkles className="h-3.5 w-3.5" aria-hidden />
           {t('trial.badge', { days })}
         </span>

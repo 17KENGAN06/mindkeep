@@ -2912,6 +2912,7 @@
     "voice": "Diktieren",
     "stopVoice": "Diktat beenden",
     "listening": "Ich höre zu… sprich und drück dann Stopp.",
+    "micStarting": "Mikrofon wird eingeschaltet…",
     "privacy": "Dein Text wird nur für diesen Plan verwendet und nicht gespeichert.",
     "build": "Plan erstellen",
     "building": "Dein Plan entsteht…",

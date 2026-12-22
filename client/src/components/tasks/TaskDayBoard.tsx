@@ -277,14 +277,14 @@ export function TaskDayBoard({
                     style={{ width: `${minutesTotal ? Math.round((minutesDone / minutesTotal) * 100) : 0}%` }}
                   />
                 </div>
-                <p className={`mt-1.5 text-[11px] ${overloaded ? 'text-amber-400' : 'text-muted'}`}>
+                <p className={`mt-1.5 text-[0.6875rem] ${overloaded ? 'text-amber-400' : 'text-muted'}`}>
                   {overloaded ? t('tasks.day.overloaded') : t('tasks.day.load', { percent: Math.round((minutesTotal / DAY_CAPACITY_MINUTES) * 100) })}
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <Ring percent={day.percent} className="h-12 w-12" />
-                  <span className="absolute inset-0 grid place-items-center text-[11px] font-semibold text-ink tabular-nums">
+                  <span className="absolute inset-0 grid place-items-center text-[0.6875rem] font-semibold text-ink tabular-nums">
                     {day.total > 0 && day.done === day.total ? <Trophy className="h-5 w-5 text-brand-500" aria-hidden /> : `${day.percent}%`}
                   </span>
                 </div>
@@ -317,7 +317,7 @@ export function TaskDayBoard({
                     <span className={`text-xs capitalize ${isToday ? 'font-semibold text-brand-500' : 'text-muted'}`}>
                       {weekdayShort(Number(key.slice(0, 4)), Number(key.slice(5, 7)), Number(key.slice(8, 10)), language)}
                     </span>
-                    <span className="text-[11px] text-muted tabular-nums">{stats.total ? `${stats.done}/${stats.total}` : '–'}</span>
+                    <span className="text-[0.6875rem] text-muted tabular-nums">{stats.total ? `${stats.done}/${stats.total}` : '–'}</span>
                   </span>
                   <span className={`mt-0.5 block text-base font-semibold tabular-nums ${selected ? 'text-brand-500' : 'text-ink'}`}>
                     {Number(key.slice(8, 10))}
@@ -398,7 +398,7 @@ export function TaskDayBoard({
 
                       <div className="min-w-0 flex-1">
                         <p
-                          className={`text-[15px] leading-6 font-medium break-words [overflow-wrap:anywhere] ${
+                          className={`text-[0.9375rem] leading-6 font-medium break-words [overflow-wrap:anywhere] ${
                             task.completed ? 'text-muted line-through decoration-brand-500/60' : 'text-ink'
                           }`}
                         >
@@ -527,7 +527,7 @@ export function TaskDayBoard({
               onChange={(event) => setTitle(event.target.value)}
               placeholder={t('tasks.board.add')}
               aria-label={t('tasks.taskTitle')}
-              className="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-ink outline-none placeholder:text-muted"
+              className="min-w-0 flex-1 bg-transparent py-2 text-[0.9375rem] text-ink outline-none placeholder:text-muted"
             />
             <label className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-muted ring-1 ring-line focus-within:ring-brand-400">
               <Timer className="h-3.5 w-3.5" aria-hidden />
@@ -573,7 +573,7 @@ export function TaskDayBoard({
           </div>
           <div className="mt-3 grid grid-cols-7 gap-1 text-center">
             {labels.map((label) => (
-              <span key={label} className="pb-1 text-[11px] font-medium text-muted capitalize">
+              <span key={label} className="pb-1 text-[0.6875rem] font-medium text-muted capitalize">
                 {label}
               </span>
             ))}
@@ -636,11 +636,11 @@ export function TaskDayBoard({
           </div>
           <dl className="mt-4 grid grid-cols-2 gap-2">
             <div className="rounded-2xl bg-ink/[0.04] px-3 py-2.5">
-              <dt className="text-[11px] text-muted">{t('tasks.board.activeDays')}</dt>
+              <dt className="text-[0.6875rem] text-muted">{t('tasks.board.activeDays')}</dt>
               <dd className="mt-0.5 text-base font-semibold text-ink tabular-nums">{month_.activeDays}</dd>
             </div>
             <div className="rounded-2xl bg-ink/[0.04] px-3 py-2.5">
-              <dt className="text-[11px] text-muted">{t('tasks.day.perfectDays')}</dt>
+              <dt className="text-[0.6875rem] text-muted">{t('tasks.day.perfectDays')}</dt>
               <dd className="mt-0.5 text-base font-semibold text-brand-500 tabular-nums">{month_.perfect}</dd>
             </div>
           </dl>

@@ -261,7 +261,7 @@ function BillingSection() {
         <div className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-brand-500/25 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.2em] text-brand-500 uppercase">
+            <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold tracking-[0.2em] text-brand-500 uppercase">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
               {t('billing.title')}
             </p>

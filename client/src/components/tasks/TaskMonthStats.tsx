@@ -268,7 +268,7 @@ export function TaskMonthStats({ year, month, today, byDate }: TaskMonthStatsPro
           {stats.days.map((day) => (
             <span
               key={day.date}
-              className={`min-w-0 flex-1 text-center text-[10px] tabular-nums ${
+              className={`min-w-0 flex-1 text-center text-[0.625rem] tabular-nums ${
                 day.date === today ? 'font-bold text-brand-500' : day.perfect ? 'font-semibold text-ink' : 'text-muted'
               }`}
             >

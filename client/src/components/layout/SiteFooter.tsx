@@ -69,7 +69,7 @@ function SocialLink({
         {icon}
       </span>
       <span className="min-w-0 text-left">
-        <span className="block text-[11px] font-medium tracking-[0.18em] text-muted uppercase">{label}</span>
+        <span className="block text-[0.6875rem] font-medium tracking-[0.18em] text-muted uppercase">{label}</span>
         <span className="mt-0.5 block text-sm font-semibold tracking-tight text-ink transition group-hover:text-brand-500">
           {handle}
         </span>
@@ -163,40 +163,40 @@ export function SiteFooter({ compact = false, embedded = false, screen = false }
             {tight ? null : (
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink/80">{t('footer.about')}</p>
             )}
-            <p className={`${screen ? 'mt-7' : 'mt-6'} text-[11px] tracking-[0.24em] text-muted uppercase`}>
+            <p className={`${screen ? 'mt-7' : 'mt-6'} text-[0.6875rem] tracking-[0.24em] text-muted uppercase`}>
               {t('app.eyebrow')}
             </p>
             <div className="mt-3">
               <StoreBadges placement="footer" size="sm" />
             </div>
-            <p className="mt-7 text-[11px] tracking-[0.24em] text-muted uppercase">{t('footer.socialLabel')}</p>
+            <p className="mt-7 text-[0.6875rem] tracking-[0.24em] text-muted uppercase">{t('footer.socialLabel')}</p>
             <div className="mt-3 flex flex-wrap gap-3">
               <SocialLink
                 href={INSTAGRAM_URL}
                 label={t('footer.instagram')}
                 handle={t('footer.instagramHandle')}
                 compact={tight}
-                icon={<InstagramMark className="h-[18px] w-[18px]" />}
+                icon={<InstagramMark className="h-[1.125rem] w-[1.125rem]" />}
               />
               <SocialLink
                 href={TIKTOK_URL}
                 label={t('footer.tiktok')}
                 handle={t('footer.tiktokHandle')}
                 compact={tight}
-                icon={<TikTokMark className="h-[18px] w-[18px]" />}
+                icon={<TikTokMark className="h-[1.125rem] w-[1.125rem]" />}
               />
               <SocialLink
                 href={YOUTUBE_URL}
                 label={t('footer.youtube')}
                 handle={t('footer.youtubeHandle')}
                 compact={tight}
-                icon={<YouTubeMark className="h-[18px] w-[18px]" />}
+                icon={<YouTubeMark className="h-[1.125rem] w-[1.125rem]" />}
               />
             </div>
           </div>
 
           <div className="md:text-right">
-            <p className="text-[11px] tracking-[0.24em] text-muted uppercase">{t('footer.linksLabel')}</p>
+            <p className="text-[0.6875rem] tracking-[0.24em] text-muted uppercase">{t('footer.linksLabel')}</p>
             <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-2.5 text-sm font-medium md:max-w-md md:justify-end md:justify-self-end">
               {footerLinks.map((link) => (
                 <Link
@@ -216,7 +216,7 @@ export function SiteFooter({ compact = false, embedded = false, screen = false }
                 {t('footer.visitStudio')}
               </a>
             </nav>
-            <p className="mt-6 text-[11px] tracking-[0.24em] text-muted uppercase">{t('landing.navLabel')}</p>
+            <p className="mt-6 text-[0.6875rem] tracking-[0.24em] text-muted uppercase">{t('landing.navLabel')}</p>
             <nav
               aria-label={t('landing.navLabel')}
               className="mt-3 flex flex-wrap gap-x-4 gap-y-2.5 text-sm font-medium md:max-w-md md:justify-end md:justify-self-end"

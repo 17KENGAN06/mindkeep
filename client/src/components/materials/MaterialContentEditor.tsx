@@ -123,7 +123,7 @@ export function MaterialContentEditor({
                 spellCheck={false}
                 rows={8}
                 placeholder={t('materials.fields.codePlaceholder')}
-                className="min-h-36 w-full resize-y bg-transparent px-5 py-5 font-mono text-[13px] leading-7 text-ink outline-none"
+                className="min-h-36 w-full resize-y bg-transparent px-5 py-5 font-mono text-[0.8125rem] leading-7 text-ink outline-none"
               />
             </div>
           ) : (

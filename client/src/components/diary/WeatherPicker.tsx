@@ -64,7 +64,7 @@ export function WeatherPicker({ value, date, onChange, compact = false }: Weathe
             />
             <span
               className={
-                compact ? 'sr-only' : `max-w-full truncate text-[11px] font-medium ${active ? '' : 'text-muted'}`
+                compact ? 'sr-only' : `max-w-full truncate text-[0.6875rem] font-medium ${active ? '' : 'text-muted'}`
               }
             >
               {t(`diary.weather.${label}`)}

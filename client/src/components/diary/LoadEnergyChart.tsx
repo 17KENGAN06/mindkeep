@@ -84,7 +84,7 @@ export function LoadEnergyChart({ days, normMinutes }: { days: DiaryDayFact[]; n
                   />
                 ) : null}
                 {i % 7 === days.length % 7 || i === days.length - 1 ? (
-                  <text x={x(i)} y={H - 8} textAnchor="middle" className="fill-muted text-[11px]">
+                  <text x={x(i)} y={H - 8} textAnchor="middle" className="fill-muted text-[0.6875rem]">
                     {formatDayMonth(day.date, language)}
                   </text>
                 ) : null}

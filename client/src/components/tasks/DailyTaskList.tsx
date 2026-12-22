@@ -55,7 +55,7 @@ function TaskTitle({
   return (
     <div className="min-w-0">
       <p
-        className={`break-words text-[15px] leading-snug font-medium [overflow-wrap:anywhere] sm:text-base ${
+        className={`break-words text-[0.9375rem] leading-snug font-medium [overflow-wrap:anywhere] sm:text-base ${
           completed ? 'text-emerald-400 line-through' : 'text-ink'
         }`}
       >

@@ -88,7 +88,7 @@ export function DiaryMonthPage() {
             <Loader />
           ) : (
             <>
-              <div className="mx-auto grid max-w-lg grid-cols-7 gap-1.5 text-center text-[11px] font-medium text-muted sm:gap-2.5">
+              <div className="mx-auto grid max-w-lg grid-cols-7 gap-1.5 text-center text-[0.6875rem] font-medium text-muted sm:gap-2.5">
                 {weekdayLabels(language).map((label) => (
                   <span key={label} className="capitalize">{label}</span>
                 ))}

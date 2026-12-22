@@ -150,7 +150,7 @@ export function CalorieHelperDialog({
     : '';
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
+    <div className="mk-overlay fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
       <form
         role="dialog"
         aria-modal="true"
@@ -254,7 +254,7 @@ export function CalorieHelperDialog({
           {estimate ? (
             <div className="space-y-3 rounded-2xl bg-brand-50/50 p-4 ring-1 ring-line">
               <div>
-                <p className="text-[11px] font-medium tracking-wide text-muted uppercase">
+                <p className="text-[0.6875rem] font-medium tracking-wide text-muted uppercase">
                   {t('calories.helper.result')}
                 </p>
                 <p className="mt-1 text-2xl font-semibold text-ink">

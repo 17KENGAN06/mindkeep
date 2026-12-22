@@ -153,7 +153,7 @@ export function AdminPage() {
                     <td className="max-w-[14rem] truncate px-4 py-3 font-medium text-ink">
                       {item.name}
                       {item.test ? (
-                        <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-600 uppercase">
+                        <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-[0.625rem] font-semibold text-amber-600 uppercase">
                           {t('admin.testTag')}
                         </span>
                       ) : null}

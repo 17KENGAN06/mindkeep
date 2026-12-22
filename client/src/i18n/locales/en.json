@@ -2912,6 +2912,7 @@
     "voice": "Dictate",
     "stopVoice": "Stop dictation",
     "listening": "Listening… speak, then press stop.",
+    "micStarting": "Turning on the microphone…",
     "privacy": "Your text is only used to build this plan and is not saved.",
     "build": "Build my plan",
     "building": "Building your plan…",

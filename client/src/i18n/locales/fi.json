@@ -2912,6 +2912,7 @@
     "voice": "Sanele",
     "stopVoice": "Lopeta sanelu",
     "listening": "Kuuntelen… puhu ja paina sitten stop.",
+    "micStarting": "Kytken mikrofonin päälle…",
     "privacy": "Tekstiäsi käytetään vain tämän suunnitelman tekemiseen, eikä sitä tallenneta.",
     "build": "Tee suunnitelma",
     "building": "Teen suunnitelmaasi…",

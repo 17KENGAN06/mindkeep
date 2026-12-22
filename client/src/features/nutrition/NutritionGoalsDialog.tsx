@@ -130,7 +130,7 @@ export function NutritionGoalsDialog({ open, settings, saving, error, onClose, o
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center"
+      className="mk-overlay fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

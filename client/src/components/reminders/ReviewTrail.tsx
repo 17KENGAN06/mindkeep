@@ -48,7 +48,7 @@ export function ReviewTrail({ steps, size = 'sm' }: ReviewTrailProps) {
               />
             ) : null}
             <span
-              className={`grid h-6 w-6 place-items-center rounded-full text-[10px] font-semibold tabular-nums ${NODE[step.state]}`}
+              className={`grid h-6 w-6 place-items-center rounded-full text-[0.625rem] font-semibold tabular-nums ${NODE[step.state]}`}
             >
               {mark(step, 'h-3 w-3')}
             </span>
@@ -86,7 +86,7 @@ export function ReviewTrail({ steps, size = 'sm' }: ReviewTrailProps) {
           </span>
           {step.status ? (
             <span
-              className={`mt-0.5 max-w-full text-[11px] break-words ${step.state === 'overdue' ? 'text-red-500' : 'text-muted'}`}
+              className={`mt-0.5 max-w-full text-[0.6875rem] break-words ${step.state === 'overdue' ? 'text-red-500' : 'text-muted'}`}
             >
               {t(`materials.reminderStatus.${step.status}`)}
             </span>

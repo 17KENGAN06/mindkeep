@@ -78,7 +78,7 @@ export function TaskImportDialog({
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
+    <div className="mk-overlay fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 p-4 overscroll-none sm:items-center">
       <form
         role="dialog"
         aria-modal="true"
@@ -104,7 +104,7 @@ export function TaskImportDialog({
             value={text}
             onChange={(event) => setText(event.target.value)}
             placeholder={'English\t30\nMath\t45'}
-            className="min-h-36 font-mono text-[13px]"
+            className="min-h-36 font-mono text-[0.8125rem]"
             autoComplete="off"
             spellCheck={false}
           />

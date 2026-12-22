@@ -69,7 +69,7 @@ export function OverloadCard({
             </p>
           </div>
           <ul
-            className={`mt-2 space-y-0.5 text-sm text-ink/85 ${compact ? 'col-span-2 mt-3' : 'sm:text-[15px]'}`}
+            className={`mt-2 space-y-0.5 text-sm text-ink/85 ${compact ? 'col-span-2 mt-3' : 'sm:text-[0.9375rem]'}`}
           >
             {facts.map((fact) => (
               <li key={fact}>{fact}</li>

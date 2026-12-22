@@ -26,8 +26,8 @@ const GOOGLE: Art = {
 
 /** Button and lettering heights. `lg` is compact on phones and larger from the `sm` breakpoint. */
 const SIZES = {
-  sm: { button: 'h-11 w-[140px]', art: 'h-[25px]' },
-  lg: { button: 'h-11 w-[140px] sm:h-14 sm:w-[178px]', art: 'h-[25px] sm:h-8' },
+  sm: { button: 'h-11 w-[8.75rem]', art: 'h-[1.5625rem]' },
+  lg: { button: 'h-11 w-[8.75rem] sm:h-14 sm:w-[11.125rem]', art: 'h-[1.5625rem] sm:h-8' },
 } as const;
 
 type Size = keyof typeof SIZES;

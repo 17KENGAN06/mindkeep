@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-/** Phones only: wider screens centre their dialogs and need no help. */
-const PHONE = '(max-width: 639px)';
+/** Phones and touch tablets: a keyboard on the screen covers part of the page. */
+const TOUCH = '(max-width: 639px), (pointer: coarse)';
 /** The keyboard and the browser's own panning are over after this pause. */
 const SETTLE_MS = 120;
 
@@ -10,7 +10,7 @@ type VisibleArea = { top: number; height: number };
 /**
  * The part of the screen a phone really shows: without the browser bars and the keyboard.
  * Full-screen dialogs use it as their box, so their header and buttons never slide out of view.
- * Null on wider screens or when the browser cannot tell.
+ * Null with a mouse on wider screens or when the browser cannot tell.
  *
  * iOS pans the page to reveal a focused field. Following that pan step by step makes the dialog
  * swim under the finger, so the box holds still, and once the pan is over the page is put back;
@@ -26,7 +26,7 @@ export function useVisibleArea(active: boolean): VisibleArea | null {
     let placing = 0;
 
     // Pinch zoom also shrinks the visual viewport; the dialog must not follow that.
-    const applies = () => window.matchMedia(PHONE).matches && viewport.scale <= 1.05;
+    const applies = () => window.matchMedia(TOUCH).matches && viewport.scale <= 1.05;
     const place = (top: number) => {
       const next = { top: Math.round(top), height: Math.round(viewport.height) };
       setArea((now) => (now?.top === next.top && now.height === next.height ? now : next));

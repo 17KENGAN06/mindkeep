@@ -444,7 +444,7 @@ export function FinanceBudgetPage() {
 
                     <dl className="relative mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                       <div className="rounded-2xl bg-brand-50/40 px-3 py-3 ring-1 ring-line/70">
-                        <dt className="text-[11px] tracking-wide text-muted uppercase">
+                        <dt className="text-[0.6875rem] tracking-wide text-muted uppercase">
                           {t('finance.income')}
                         </dt>
                         <dd className="mt-1 text-sm font-semibold text-brand-500">
@@ -452,7 +452,7 @@ export function FinanceBudgetPage() {
                         </dd>
                       </div>
                       <div className="rounded-2xl bg-brand-50/40 px-3 py-3 ring-1 ring-line/70">
-                        <dt className="text-[11px] tracking-wide text-muted uppercase">
+                        <dt className="text-[0.6875rem] tracking-wide text-muted uppercase">
                           {t('finance.expense')}
                         </dt>
                         <dd className="mt-1 text-sm font-semibold text-expense">
@@ -461,7 +461,7 @@ export function FinanceBudgetPage() {
                         {cap ? (
                           <div className="mt-2">
                             <FinanceBudgetBar spent={spent} target={cap} className="h-1.5" />
-                            <p className="mt-1 text-[11px] text-muted">
+                            <p className="mt-1 text-[0.6875rem] text-muted">
                               {t('finance.limits.spentOf', {
                                 spent: formatMoney(spent, language, bucket.currency),
                                 budget: formatMoney(cap, language, bucket.currency),
@@ -471,7 +471,7 @@ export function FinanceBudgetPage() {
                         ) : null}
                       </div>
                       <div className="rounded-2xl bg-brand-50/40 px-3 py-3 ring-1 ring-line/70">
-                        <dt className="flex items-center gap-1.5 text-[11px] tracking-wide text-muted uppercase">
+                        <dt className="flex items-center gap-1.5 text-[0.6875rem] tracking-wide text-muted uppercase">
                           <WalletCards className="h-3.5 w-3.5 text-brand-500" aria-hidden />
                           {t('finance.moneyKind.electronic')}
                         </dt>
@@ -480,7 +480,7 @@ export function FinanceBudgetPage() {
                         </dd>
                       </div>
                       <div className="rounded-2xl bg-brand-50/40 px-3 py-3 ring-1 ring-line/70">
-                        <dt className="flex items-center gap-1.5 text-[11px] tracking-wide text-muted uppercase">
+                        <dt className="flex items-center gap-1.5 text-[0.6875rem] tracking-wide text-muted uppercase">
                           <Banknote className="h-3.5 w-3.5 text-brand-500" aria-hidden />
                           {t('finance.moneyKind.cash')}
                         </dt>
@@ -534,7 +534,7 @@ export function FinanceBudgetPage() {
                             {monthCap ? (
                               <div className="mt-2">
                                 <FinanceBudgetBar spent={item.expense} target={monthCap} className="h-1.5" />
-                                <p className="mt-1 text-[11px] text-muted">
+                                <p className="mt-1 text-[0.6875rem] text-muted">
                                   {t('finance.limits.spentOf', {
                                     spent: formatMoney(item.expense, language, bucket.currency),
                                     budget: formatMoney(monthCap, language, bucket.currency),
@@ -542,7 +542,7 @@ export function FinanceBudgetPage() {
                                 </p>
                               </div>
                             ) : (
-                              <p className="mt-2 text-[11px] text-muted">{t('finance.limits.yearSetHint')}</p>
+                              <p className="mt-2 text-[0.6875rem] text-muted">{t('finance.limits.yearSetHint')}</p>
                             )}
                           </button>
                           );

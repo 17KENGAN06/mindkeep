@@ -155,7 +155,7 @@ export function AdminUserPage() {
             );
           })}
         </div>
-        <div className="mt-2 flex justify-between text-[11px] text-muted">
+        <div className="mt-2 flex justify-between text-[0.6875rem] text-muted">
           <span>{timeline[0] ? formatDate(timeline[0].date, language) : ''}</span>
           <span>{t('admin.timelineTotal', { count: summary.events30 })}</span>
           <span>

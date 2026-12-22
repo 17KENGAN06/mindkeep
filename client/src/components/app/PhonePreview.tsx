@@ -10,7 +10,7 @@ const RINGS = [
 ] as const;
 
 const card = 'rounded-[1.1rem] border border-line bg-panel p-3';
-const cardTitle = 'flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.12em] text-brand-500 uppercase';
+const cardTitle = 'flex items-center gap-1.5 text-[0.625rem] font-semibold tracking-[0.12em] text-brand-500 uppercase';
 
 /** The app's Home screen in a phone, drawn in the site's theme and language. Decorative. */
 export function PhonePreview({ className = '' }: { className?: string }) {
@@ -19,9 +19,9 @@ export function PhonePreview({ className = '' }: { className?: string }) {
   return (
     <div aria-hidden className={`relative w-[17.5rem] select-none ${className}`}>
       <div className="pointer-events-none absolute -inset-16 -z-10 rounded-full bg-[radial-gradient(circle_at_center,var(--app-accent-soft),transparent_68%)]" />
-      <div className="rounded-[2.6rem] bg-[#171c20] p-[7px] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.75)] ring-1 ring-white/15">
+      <div className="rounded-[2.6rem] bg-[#171c20] p-[0.4375rem] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.75)] ring-1 ring-white/15">
         <div className="relative flex h-[34.5rem] flex-col overflow-hidden rounded-[2.2rem] bg-surface">
-          <div className="flex items-center justify-between px-5 pt-3 text-[11px] font-semibold text-ink">
+          <div className="flex items-center justify-between px-5 pt-3 text-[0.6875rem] font-semibold text-ink">
             <span>9:41</span>
             <span className="h-2.5 w-5 rounded-[3px] border border-ink/60 p-px">
               <span className="block h-full w-3/4 rounded-[1px] bg-ink/80" />
@@ -33,7 +33,7 @@ export function PhonePreview({ className = '' }: { className?: string }) {
             <BrandMark className="h-9 w-9 shrink-0" title="" />
             <div className="min-w-0">
               <p className="font-display truncate text-sm font-semibold text-ink">MindKeep</p>
-              <p className="truncate text-[11px] text-muted">{t('nav.dashboard')}</p>
+              <p className="truncate text-[0.6875rem] text-muted">{t('nav.dashboard')}</p>
             </div>
           </div>
 
@@ -67,13 +67,13 @@ export function PhonePreview({ className = '' }: { className?: string }) {
               </p>
               <ul className="mt-2 space-y-1.5 text-xs text-ink">
                 <li className="flex items-center gap-2 text-muted line-through">
-                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] bg-brand-500 text-on-brand">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[0.3125rem] bg-brand-500 text-on-brand">
                     <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
                   <span className="truncate">{t('home.heroVisual.tasksItem1')}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="h-4 w-4 shrink-0 rounded-[5px] border border-brand-500/50" />
+                  <span className="h-4 w-4 shrink-0 rounded-[0.3125rem] border border-brand-500/50" />
                   <span className="truncate">{t('home.heroVisual.tasksItem2')}</span>
                 </li>
               </ul>
@@ -85,7 +85,7 @@ export function PhonePreview({ className = '' }: { className?: string }) {
                 {t('home.heroVisual.reviewTitle')}
               </p>
               <p className="mt-2 truncate text-xs font-medium text-ink">{t('home.heroVisual.reviewQuestion')}</p>
-              <div className="mt-2 grid grid-cols-3 gap-1.5 text-center text-[11px] font-semibold">
+              <div className="mt-2 grid grid-cols-3 gap-1.5 text-center text-[0.6875rem] font-semibold">
                 {[3, 7, 30].map((day, index) => (
                   <span
                     key={day}
@@ -103,7 +103,7 @@ export function PhonePreview({ className = '' }: { className?: string }) {
                   <Wallet className="h-3.5 w-3.5" />
                   {t('home.heroVisual.financeTitle')}
                 </p>
-                <p className="mt-1.5 truncate text-[11px] text-muted">{t('home.heroVisual.financeLabel')}</p>
+                <p className="mt-1.5 truncate text-[0.6875rem] text-muted">{t('home.heroVisual.financeLabel')}</p>
               </div>
               <p className="font-display text-lg leading-none font-semibold text-ink">
                 {t('home.heroVisual.financeValue')}

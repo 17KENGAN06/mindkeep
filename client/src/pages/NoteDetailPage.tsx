@@ -39,7 +39,7 @@ export function NoteDetailPage() {
           </Link>
           {snippet ? (
             <>
-              <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-brand-600">
+              <p className="mt-3 text-[0.6875rem] font-semibold uppercase tracking-wide text-brand-600">
                 {t('notes.snippetBadge')}
               </p>
               <p className="mt-2 whitespace-pre-wrap break-words text-2xl font-medium leading-snug text-ink">
@@ -78,7 +78,7 @@ export function NoteDetailPage() {
 
       {snippet ? null : (
         <article className="mx-auto w-full max-w-4xl space-y-6 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line sm:p-6">
-          <div className="whitespace-pre-wrap text-[15px] leading-relaxed text-ink">{note.content}</div>
+          <div className="whitespace-pre-wrap text-[0.9375rem] leading-relaxed text-ink">{note.content}</div>
           {note.sourceUrl ? (
             <div className="border-t border-line pt-4">
               <p className="text-sm font-semibold text-ink">{t('notes.source')}</p>

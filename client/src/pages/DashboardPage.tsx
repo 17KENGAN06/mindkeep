@@ -487,7 +487,7 @@ export function DashboardPage() {
                     onClick={() => void onToggleTask(task)}
                   >
                     <span
-                      className={`inline-flex h-[22px] w-[22px] items-center justify-center rounded-md border transition ${
+                      className={`inline-flex h-[1.375rem] w-[1.375rem] items-center justify-center rounded-md border transition ${
                         task.completed
                           ? 'border-brand-500 bg-brand-500 text-on-brand'
                           : 'border-muted/45 text-transparent group-hover/check:border-brand-400'
@@ -514,7 +514,7 @@ export function DashboardPage() {
                             />
                           ))}
                         </div>
-                        <span className="text-[11px] font-semibold text-brand-500 tabular-nums">
+                        <span className="text-[0.6875rem] font-semibold text-brand-500 tabular-nums">
                           {t('tasks.splitProgress', { done: partsDone, count })}
                         </span>
                       </div>
@@ -654,7 +654,7 @@ export function DashboardPage() {
                   >
                     {weekdayFormat.format(new Date(`${day.date}T12:00:00Z`))}
                   </span>
-                  <span className="block text-[10px] tabular-nums text-muted">{day.date.slice(8)}</span>
+                  <span className="block text-[0.625rem] tabular-nums text-muted">{day.date.slice(8)}</span>
                   <span className="mt-2.5 block h-2 overflow-hidden rounded-full bg-brand-500/[0.12]" aria-hidden>
                     <span
                       className="block h-full rounded-full bg-brand-500 transition-[width] duration-700"
@@ -662,7 +662,7 @@ export function DashboardPage() {
                     />
                   </span>
                   <span
-                    className={`mt-2 block truncate text-[11px] font-semibold tabular-nums ${
+                    className={`mt-2 block truncate text-[0.6875rem] font-semibold tabular-nums ${
                       complete ? 'text-brand-500' : label ? 'text-ink' : 'text-muted/60'
                     }`}
                   >
@@ -694,7 +694,7 @@ export function DashboardPage() {
               ] as const
             ).map(([key, value, tone]) => (
               <div key={key} className="rounded-2xl bg-ink/[0.04] px-3 py-2.5">
-                <dt className="truncate text-[11px] text-muted">{t(`dashboard.stats.${key}`)}</dt>
+                <dt className="truncate text-[0.6875rem] text-muted">{t(`dashboard.stats.${key}`)}</dt>
                 <dd className={`mt-0.5 text-lg font-semibold tabular-nums ${tone}`}>{value}</dd>
               </div>
             ))}

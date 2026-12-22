@@ -40,7 +40,7 @@ export function HomeServices() {
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-2">
-                    <p className="font-display text-[11px] tracking-[0.18em] text-muted">
+                    <p className="font-display text-[0.6875rem] tracking-[0.18em] text-muted">
                       {String(index + 1).padStart(2, '0')}
                     </p>
                     <h3 className="text-base font-semibold text-ink sm:text-lg">

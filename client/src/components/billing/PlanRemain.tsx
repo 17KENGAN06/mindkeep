@@ -12,7 +12,7 @@ export function PlanRemain({ feature }: { feature: PlanUsageFeature }) {
 
   return (
     <p
-      className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums ${
+      className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold tabular-nums ${
         tight
           ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-500/20'
           : 'bg-panel text-muted ring-1 ring-line'

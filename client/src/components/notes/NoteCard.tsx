@@ -24,7 +24,7 @@ export function NoteCard({ note }: NoteCardProps) {
     >
       {snippet ? (
         <>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-600">{t('notes.snippetBadge')}</p>
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-brand-600">{t('notes.snippetBadge')}</p>
           <p className="mt-1.5 line-clamp-5 whitespace-pre-wrap break-words text-base font-medium leading-snug text-ink">
             {preview}
           </p>

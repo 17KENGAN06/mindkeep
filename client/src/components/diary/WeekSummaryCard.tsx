@@ -84,27 +84,27 @@ export function WeekSummaryCard({
 
           <dl className="mt-4 grid grid-cols-2 gap-2">
             <div className="rounded-2xl bg-ink/[0.04] px-3 py-2.5">
-              <dt className="text-[11px] text-muted">{t('diary.stats.goalsClosed')}</dt>
+              <dt className="text-[0.6875rem] text-muted">{t('diary.stats.goalsClosed')}</dt>
               <dd className="mt-0.5 flex items-baseline gap-2">
                 <span className="text-lg font-semibold text-ink tabular-nums">{nowPct === null ? '—' : `${nowPct}%`}</span>
                 <Trend now={nowPct} before={beforePct} unit="%" />
               </dd>
             </div>
             <div className="rounded-2xl bg-ink/[0.04] px-3 py-2.5">
-              <dt className="text-[11px] text-muted">{t('diary.stats.work')}</dt>
+              <dt className="text-[0.6875rem] text-muted">{t('diary.stats.work')}</dt>
               <dd className="mt-0.5 flex items-baseline gap-2">
                 <span className="text-lg font-semibold text-ink tabular-nums">{hoursLabel(last.minutes, t)}</span>
               </dd>
             </div>
             <div className="rounded-2xl bg-ink/[0.04] px-3 py-2.5">
-              <dt className="text-[11px] text-muted">{t('diary.stats.tasksDone')}</dt>
+              <dt className="text-[0.6875rem] text-muted">{t('diary.stats.tasksDone')}</dt>
               <dd className="mt-0.5 flex items-baseline gap-2">
                 <span className="text-lg font-semibold text-ink tabular-nums">{last.tasksDone}</span>
                 <Trend now={last.tasksDone} before={previous.tasksDone} />
               </dd>
             </div>
             <div className="rounded-2xl bg-ink/[0.04] px-3 py-2.5">
-              <dt className="text-[11px] text-muted">{t('diary.stats.energy')}</dt>
+              <dt className="text-[0.6875rem] text-muted">{t('diary.stats.energy')}</dt>
               <dd className="mt-0.5 flex items-baseline gap-2">
                 <span className="text-lg font-semibold text-ink tabular-nums">
                   {last.energyAvg === null ? '—' : t('diary.energy.value', { value: last.energyAvg.toLocaleString(language) })}

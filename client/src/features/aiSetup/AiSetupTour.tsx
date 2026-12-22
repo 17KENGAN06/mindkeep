@@ -17,6 +17,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { tourSpots, type AiSetupTourState } from '@/features/aiSetup/aiSetupTourState';
 import type { AppModule } from '@/config/appModules';
+import { scaled } from '@/utils/rem';
 
 const MODULE_ICONS: Record<AppModule, LucideIcon> = {
   tasks: ListChecks,
@@ -73,7 +74,7 @@ type Placement = { side: Side; top: number; left: number; width: number; arrow: 
 function placeCard(hole: Box | null, cardHeight: number): Placement {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const width = Math.min(CARD_WIDTH, vw - MARGIN * 2);
+  const width = Math.min(scaled(CARD_WIDTH), vw - MARGIN * 2);
   const centred = { side: 'center' as const, top: (vh - cardHeight) / 2, left: (vw - width) / 2, width, arrow: 0 };
   if (!hole) return centred;
 

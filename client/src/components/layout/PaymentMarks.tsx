@@ -28,10 +28,10 @@ export function PaymentMarks({ compact = false, label, via, ariaLabel, stripeLab
   return (
     <div className={`min-w-0 ${compact ? '' : 'md:text-right'}`}>
       {compact ? (
-        <p className="mb-2 text-[11px] leading-relaxed text-muted">{via}</p>
+        <p className="mb-2 text-[0.6875rem] leading-relaxed text-muted">{via}</p>
       ) : (
         <>
-          <p className="text-[11px] tracking-[0.24em] text-muted uppercase">{label}</p>
+          <p className="text-[0.6875rem] tracking-[0.24em] text-muted uppercase">{label}</p>
           <p className="mt-1.5 text-xs leading-relaxed text-muted">{via}</p>
         </>
       )}

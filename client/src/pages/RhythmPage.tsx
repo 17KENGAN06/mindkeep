@@ -131,7 +131,7 @@ export function RhythmPage() {
           },
         ].map((card) => (
           <div key={card.label} className="min-w-0 rounded-2xl bg-panel p-3 shadow-sm ring-1 ring-line">
-            <p className="text-[11px] font-medium tracking-wide text-muted uppercase">{card.label}</p>
+            <p className="text-[0.6875rem] font-medium tracking-wide text-muted uppercase">{card.label}</p>
             <p className="mt-1 text-lg font-semibold text-ink">{card.value}</p>
           </div>
         ))}

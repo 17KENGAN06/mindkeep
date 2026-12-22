@@ -31,7 +31,7 @@ export function ActivityChart({ activity }: ActivityChartProps) {
                   aria-label={`${point.date}: ${point.count}`}
                 />
               </div>
-              <span className="text-[10px] text-muted sm:text-xs">
+              <span className="text-[0.625rem] text-muted sm:text-xs">
                 {formatDate(point.date, language).split(' ').slice(0, 2).join(' ')}
               </span>
               <span className="text-xs font-medium text-ink">{point.count}</span>

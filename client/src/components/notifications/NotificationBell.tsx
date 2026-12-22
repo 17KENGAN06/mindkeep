@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNotificationSummary, useNotifications } from '@/features/notifications/useNotifications';
 import { useOverdueReminders, useTodayReminders } from '@/features/reminders/useReminders';
+import { scaled } from '@/utils/rem';
 import type { Reminder } from '@/types/reminder';
 import type { AppNotification } from '@/types/notification';
 
@@ -19,7 +20,7 @@ function sidePanelBox(button: DOMRect): CSSProperties {
     position: 'fixed',
     right: Math.round(clientWidth - button.left + 12),
     bottom: Math.max(PANEL_MARGIN, Math.round(clientHeight - button.bottom)),
-    width: PANEL_DESKTOP_WIDTH,
+    width: scaled(PANEL_DESKTOP_WIDTH),
     maxHeight: clientHeight - PANEL_MARGIN * 2,
   };
 }
@@ -38,7 +39,7 @@ function panelBox(button: DOMRect): CSSProperties {
     };
   }
 
-  const width = Math.min(PANEL_DESKTOP_WIDTH, window.innerWidth - PANEL_MARGIN * 2);
+  const width = Math.min(scaled(PANEL_DESKTOP_WIDTH), window.innerWidth - PANEL_MARGIN * 2);
   const left = Math.min(
     Math.max(PANEL_MARGIN, button.right - width),
     window.innerWidth - PANEL_MARGIN - width,
@@ -170,7 +171,7 @@ export function NotificationBell({ panelSide = 'below' }: { panelSide?: 'below' 
         />
         {badge > 0 ? (
           <span
-            className={`notif-badge-ping absolute -top-0.5 -right-0.5 inline-flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none bg-ink text-surface`}
+            className={`notif-badge-ping absolute -top-0.5 -right-0.5 inline-flex min-h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full px-1 text-[0.625rem] font-bold leading-none bg-ink text-surface`}
           >
             {badge > 99 ? '99+' : badge}
           </span>
@@ -209,7 +210,7 @@ export function NotificationBell({ panelSide = 'below' }: { panelSide?: 'below' 
           <div className="max-h-80 space-y-3 overflow-y-auto p-3">
             <section className={hasImportant ? 'rounded-2xl bg-brand-500/[0.06] p-1 ring-1 ring-brand-500/20' : ''}>
               <p
-                className={`px-2.5 pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase ${
+                className={`px-2.5 pb-1 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase ${
                   hasImportant ? 'text-brand-500' : 'text-muted'
                 }`}
               >
@@ -249,7 +250,7 @@ export function NotificationBell({ panelSide = 'below' }: { panelSide?: 'below' 
               )}
             </section>
             <section>
-              <p className="px-2.5 pb-1 text-[11px] font-semibold tracking-[0.14em] text-brand-500 uppercase">
+              <p className="px-2.5 pb-1 text-[0.6875rem] font-semibold tracking-[0.14em] text-brand-500 uppercase">
                 {t('notifications.bellToday')} · {dueToday}
               </p>
               <ReminderRows
@@ -263,7 +264,7 @@ export function NotificationBell({ panelSide = 'below' }: { panelSide?: 'below' 
               }
             >
               <p
-                className={`px-2.5 pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase ${
+                className={`px-2.5 pb-1 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase ${
                   overdue > 0 ? 'text-ink' : 'text-muted'
                 }`}
               >

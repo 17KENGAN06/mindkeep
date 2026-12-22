@@ -36,7 +36,7 @@ function Question({
         {label}
       </label>
       {children}
-      {hint ? <p className="text-[11px] leading-snug text-muted">{hint}</p> : null}
+      {hint ? <p className="text-[0.6875rem] leading-snug text-muted">{hint}</p> : null}
     </div>
   );
 }
@@ -320,7 +320,7 @@ export function AiSetupQuestions({
             ))}
           </select>
         </div>
-        <p className="text-[11px] leading-snug text-muted">{q('bodyHint')}</p>
+        <p className="text-[0.6875rem] leading-snug text-muted">{q('bodyHint')}</p>
       </div>
     );
   }

@@ -36,7 +36,7 @@ export function BillingReturnPage() {
         <PublicHeader />
 
         <section className="mx-auto mt-16 max-w-xl rounded-[1.75rem] border border-brand-500/30 bg-panel p-6 sm:p-8">
-          <p className="text-[11px] font-semibold tracking-[0.2em] text-brand-500 uppercase">
+          <p className="text-[0.6875rem] font-semibold tracking-[0.2em] text-brand-500 uppercase">
             {t('billing.title')}
           </p>
           <h1 className="font-display mt-3 text-3xl font-semibold tracking-tight text-ink">

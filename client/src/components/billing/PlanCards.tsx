@@ -18,7 +18,7 @@ function Line({
   tone: 'yes' | 'no';
 }) {
   return (
-    <li className="flex items-start gap-2 text-[13px] leading-snug text-ink sm:text-sm">
+    <li className="flex items-start gap-2 text-[0.8125rem] leading-snug text-ink sm:text-sm">
       {tone === 'yes' ? (
         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" aria-hidden />
       ) : (
@@ -121,7 +121,7 @@ export function PlanCards({
           ) : null}
           <div className="relative flex items-center justify-between gap-2">
             <p
-              className={`text-[11px] font-semibold tracking-[0.16em] uppercase ${
+              className={`text-[0.6875rem] font-semibold tracking-[0.16em] uppercase ${
                 card.accent ? 'text-brand-500' : 'text-muted'
               }`}
             >
@@ -129,17 +129,17 @@ export function PlanCards({
             </p>
             <div className="flex flex-wrap justify-end gap-1">
               {card.accent ? (
-                <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-on-brand uppercase">
+                <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[0.625rem] font-bold tracking-[0.1em] text-on-brand uppercase">
                   {t('home.pricing.recommended')}
                 </span>
               ) : null}
               {withTrial && card.id !== 'free' && !card.current ? (
-                <span className="rounded-full bg-panel px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-brand-600 ring-1 ring-brand-500/40 uppercase">
+                <span className="rounded-full bg-panel px-2 py-0.5 text-[0.625rem] font-bold tracking-[0.1em] text-brand-600 ring-1 ring-brand-500/40 uppercase">
                   {t('trial.badge', { days: PAID_TRIAL_DAYS })}
                 </span>
               ) : null}
               {card.current ? (
-                <span className="rounded-full bg-panel px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-ink ring-1 ring-line uppercase">
+                <span className="rounded-full bg-panel px-2 py-0.5 text-[0.625rem] font-bold tracking-[0.1em] text-ink ring-1 ring-line uppercase">
                   {t('plans.current')}
                 </span>
               ) : null}

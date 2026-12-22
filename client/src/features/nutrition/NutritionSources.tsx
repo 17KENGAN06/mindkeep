@@ -17,7 +17,7 @@ export function NutritionSourcesList({ only }: { only?: NutritionSourceId[] }) {
             rel="noopener noreferrer"
             className="group flex h-full flex-col gap-1 rounded-2xl bg-surface/60 px-4 py-3 no-underline ring-1 ring-line transition hover:ring-brand-500/50 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
           >
-            <span className="text-[11px] font-semibold tracking-wide text-brand-500 uppercase">
+            <span className="text-[0.6875rem] font-semibold tracking-wide text-brand-500 uppercase">
               {t(`calories.sources.topics.${source.id}`)}
             </span>
             <span className="text-sm leading-snug font-semibold text-ink">{source.title}</span>

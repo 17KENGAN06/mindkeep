@@ -107,7 +107,7 @@ export function HabitMonthCard({
 
       <div className="grid min-w-0 grid-cols-7 gap-1">
         {labels.map((label, index) => (
-          <span key={`${label}-${index}`} className="text-center text-[10px] font-medium uppercase text-muted">
+          <span key={`${label}-${index}`} className="text-center text-[0.625rem] font-medium uppercase text-muted">
             {label}
           </span>
         ))}

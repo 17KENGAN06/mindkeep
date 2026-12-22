@@ -36,12 +36,12 @@ function CodeBlock({ language, children }: { language: string; children: ReactNo
   return (
     <div className="material-code my-4 overflow-hidden rounded-2xl bg-[#0a1611] ring-1 ring-line">
       <div className="flex items-center justify-between gap-3 border-b border-line/80 px-5 py-3">
-        <span className="text-[11px] font-semibold tracking-wide text-muted uppercase">
+        <span className="text-[0.6875rem] font-semibold tracking-wide text-muted uppercase">
           {languageLabel(language) || t('materials.fields.codeBlock')}
         </span>
         <button
           type="button"
-          className="text-[11px] font-semibold text-brand-500 hover:underline"
+          className="text-[0.6875rem] font-semibold text-brand-500 hover:underline"
           onClick={() => void onCopy()}
         >
           {copied ? t('materials.copiedCode') : t('materials.copyCode')}
@@ -49,7 +49,7 @@ function CodeBlock({ language, children }: { language: string; children: ReactNo
       </div>
       <pre className="material-code__body m-0 overflow-x-auto">
         <code
-          className="hljs block whitespace-pre-wrap break-words bg-transparent p-0 font-mono text-[13px] leading-7"
+          className="hljs block whitespace-pre-wrap break-words bg-transparent p-0 font-mono text-[0.8125rem] leading-7"
           dangerouslySetInnerHTML={{ __html: highlightCode(value, language) }}
         />
       </pre>

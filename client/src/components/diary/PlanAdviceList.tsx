@@ -59,7 +59,7 @@ export function PlanAdviceList({
           <div className="flex items-start gap-2">
             <NotebookPen className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-500">{t('diary.advice.title')}</p>
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-brand-500">{t('diary.advice.title')}</p>
               <p className="mt-1">{text(item)}</p>
               <ul className="mt-2 space-y-1 text-xs text-muted">
                 {item.moves.map((move) => (

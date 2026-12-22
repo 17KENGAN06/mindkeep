@@ -43,8 +43,8 @@ export function YearWeatherMap({ today }: { today: string }) {
         <span className="text-xs text-muted">{t('diary.stats.yearMarked', { count: marked })}</span>
       </div>
       <div className="-mx-1 mt-3 overflow-x-auto p-1">
-        <div className="flex min-w-[560px] flex-col gap-1">
-          <div className="flex gap-[3px] text-[10px] text-muted">
+        <div className="flex min-w-[35rem] flex-col gap-1">
+          <div className="flex gap-[3px] text-[0.625rem] text-muted">
             {weeks.map((week) => {
               const first = week.find((key) => key.endsWith('-01')) ?? null;
               return (

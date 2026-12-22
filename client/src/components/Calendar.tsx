@@ -130,7 +130,7 @@ function CountMark({ summary, dimmed }: { summary: CalendarDaySummary; dimmed: b
     <span className={`mt-auto flex flex-col items-center gap-1 ${dimmed ? 'opacity-50' : ''}`}>
       <StatusMix summary={summary} />
       <span
-        className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums ring-1 sm:h-[1.35rem] sm:min-w-[1.35rem] sm:text-[11px] ${pill[status]}`}
+        className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.625rem] font-bold tabular-nums ring-1 sm:h-[1.35rem] sm:min-w-[1.35rem] sm:text-[0.6875rem] ${pill[status]}`}
       >
         {summary.total}
       </span>
@@ -245,7 +245,7 @@ export function Calendar({
       </div>
 
       {tiles ? null : (
-        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-muted sm:text-xs">
+        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[0.6875rem] font-medium text-muted sm:text-xs">
           {weekdayLabels.map((label) => (
             <div key={label} className="py-1">
               {label}
@@ -290,7 +290,7 @@ export function Calendar({
                 }`}
               >
                 <span
-                  className={`text-[10px] font-semibold uppercase tracking-wider sm:text-[11px] ${
+                  className={`text-[0.625rem] font-semibold uppercase tracking-wider sm:text-[0.6875rem] ${
                     isSelected || isToday ? 'text-brand-500' : 'text-muted'
                   }`}
                 >
@@ -307,7 +307,7 @@ export function Calendar({
                   </span>
                 </span>
                 <span
-                  className={`flex h-4 max-w-full items-baseline justify-center gap-1 truncate px-0.5 text-[10px] font-semibold tabular-nums sm:text-xs ${
+                  className={`flex h-4 max-w-full items-baseline justify-center gap-1 truncate px-0.5 text-[0.625rem] font-semibold tabular-nums sm:text-xs ${
                     !meter?.value ? 'text-muted/50' : over ? 'text-red-500' : 'text-ink/80'
                   }`}
                 >

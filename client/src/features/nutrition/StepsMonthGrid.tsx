@@ -37,7 +37,7 @@ export function StepsMonthGrid({
     <div className="space-y-1.5">
       <div className="grid grid-cols-7 gap-1">
         {labels.map((label, index) => (
-          <span key={`${label}-${index}`} className="text-center text-[10px] font-medium uppercase tracking-wide text-muted">
+          <span key={`${label}-${index}`} className="text-center text-[0.625rem] font-medium uppercase tracking-wide text-muted">
             {label}
           </span>
         ))}
@@ -52,7 +52,7 @@ export function StepsMonthGrid({
           const todayCell = cell.date === today;
           const trackable = canTrackSteps(cell.date, startedOn, today);
           const className = [
-            'inline-flex aspect-square max-h-8 min-w-0 w-full items-center justify-center rounded-lg text-[11px] font-semibold tabular-nums transition touch-manipulation',
+            'inline-flex aspect-square max-h-8 min-w-0 w-full items-center justify-center rounded-lg text-[0.6875rem] font-semibold tabular-nums transition touch-manipulation',
             done
               ? 'bg-brand-500 text-on-brand'
               : todayCell && trackable

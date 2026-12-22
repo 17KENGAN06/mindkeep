@@ -53,7 +53,7 @@ export function AppPage() {
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className="mt-4 text-base font-semibold text-ink">{t(`app.points.${key}.title`)}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{t(`app.points.${key}.text`)}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{t(`app.points.${key}.text`)}</p>
                 </div>
               </Reveal>
             ))}
@@ -70,7 +70,7 @@ export function AppPage() {
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-on-brand tabular-nums">
                   {index + 1}
                 </span>
-                <p className="text-[15px] leading-relaxed text-ink/90">{t(`app.steps.${step}`)}</p>
+                <p className="text-[0.9375rem] leading-relaxed text-ink/90">{t(`app.steps.${step}`)}</p>
               </li>
             ))}
           </ol>

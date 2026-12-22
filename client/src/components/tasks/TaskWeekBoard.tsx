@@ -391,7 +391,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
             const complete = day.total > 0 && day.done === day.total;
             return (
               <div key={day.date} className="min-w-0">
-                <div className="flex items-baseline justify-between gap-1 text-[11px] leading-none">
+                <div className="flex items-baseline justify-between gap-1 text-[0.6875rem] leading-none">
                   <span className={`truncate capitalize ${isToday ? 'font-semibold text-brand-500' : 'text-muted'}`}>
                     {weekdayShortKey(day.date, language)}
                   </span>
@@ -417,7 +417,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
         <div className="flex items-center gap-3">
           <div className="relative">
             <DayRing percent={weekPercent} />
-            <span className="absolute inset-0 grid place-items-center text-[11px] font-semibold text-ink tabular-nums">
+            <span className="absolute inset-0 grid place-items-center text-[0.6875rem] font-semibold text-ink tabular-nums">
               {weekPercent}%
             </span>
           </div>
@@ -469,7 +469,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                 </span>
                 <span className="relative shrink-0">
                   <DayRing percent={day.percent} />
-                  <span className="absolute inset-0 grid place-items-center text-[9px] @min-[72rem]:text-[10px] font-semibold text-ink tabular-nums">
+                  <span className="absolute inset-0 grid place-items-center text-[0.5625rem] @min-[72rem]:text-[0.625rem] font-semibold text-ink tabular-nums">
                     {complete ? <Trophy className="h-4 w-4 text-brand-500" aria-hidden /> : `${day.percent}%`}
                   </span>
                 </span>
@@ -505,7 +505,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                         <button
                           type="button"
                           data-drag-handle=""
-                          className={`min-w-0 flex-1 text-left text-[13px] leading-5 break-words transition [overflow-wrap:anywhere] ${
+                          className={`min-w-0 flex-1 text-left text-[0.8125rem] leading-5 break-words transition [overflow-wrap:anywhere] ${
                             task.completed ? 'text-muted line-through decoration-brand-500/60' : 'text-ink'
                           }`}
                           title={t('tasks.edit')}
@@ -544,7 +544,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                             if (event.key === 'Escape') setSplitOpen(null);
                           }}
                         >
-                          <p className="mb-1.5 px-0.5 text-[11px] font-medium text-muted">{t('tasks.splitHint')}</p>
+                          <p className="mb-1.5 px-0.5 text-[0.6875rem] font-medium text-muted">{t('tasks.splitHint')}</p>
                           <div className="grid grid-cols-4 gap-1">
                             {SPLIT_CHOICES.map((choice) => (
                               <button
@@ -552,7 +552,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                                 type="button"
                                 aria-pressed={choice === count}
                                 onClick={() => void splitTask(task, choice)}
-                                className={`h-6 rounded-md text-[11px] font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                                className={`h-6 rounded-md text-[0.6875rem] font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                                   choice === count
                                     ? 'bg-brand-500 text-on-brand'
                                     : 'bg-panel text-ink ring-1 ring-line hover:bg-brand-500 hover:text-on-brand hover:ring-brand-500'
@@ -566,7 +566,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                             <button
                               type="button"
                               onClick={() => void splitTask(task, 1)}
-                              className="mt-1.5 px-0.5 text-[11px] font-medium text-muted transition hover:text-ink"
+                              className="mt-1.5 px-0.5 text-[0.6875rem] font-medium text-muted transition hover:text-ink"
                             >
                               {t('tasks.unsplit')}
                             </button>
@@ -604,7 +604,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                               );
                             })}
                           </div>
-                          <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-muted tabular-nums">
+                          <div className="mt-1 flex items-center justify-between gap-2 text-[0.6875rem] text-muted tabular-nums">
                             <span className={partsDone === count ? 'font-semibold text-brand-500' : 'font-semibold text-ink'}>
                               {partsDone}/{count}
                             </span>
@@ -629,7 +629,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                     onChange={(event) => setDrafts((current) => ({ ...current, [day.date]: event.target.value }))}
                     placeholder={t('tasks.board.add')}
                     aria-label={`${t('tasks.board.add')} · ${formatDayMonth(day.date, language)}`}
-                    className="min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-muted"
+                    className="min-w-0 flex-1 bg-transparent text-[0.8125rem] text-ink outline-none placeholder:text-muted"
                   />
                   {/* Time for the new task, right in the row (30 min when left empty). */}
                   <label className="flex shrink-0 items-center gap-1 rounded-md bg-ink/[0.05] px-1.5 py-0.5 ring-1 ring-line transition focus-within:ring-brand-500/60">
@@ -645,9 +645,9 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                       }
                       placeholder="30"
                       aria-label={`${t('tasks.minutes')} · ${formatDayMonth(day.date, language)}`}
-                      className="w-8 [appearance:textfield] bg-transparent text-right text-[12px] text-ink tabular-nums outline-none placeholder:text-muted [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      className="w-8 [appearance:textfield] bg-transparent text-right text-[0.75rem] text-ink tabular-nums outline-none placeholder:text-muted [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
-                    <span className="text-[11px]">{t('tasks.minShort')}</span>
+                    <span className="text-[0.6875rem]">{t('tasks.minShort')}</span>
                   </label>
                   {/* With two fields, Enter submits only when the form has a submit button. */}
                   <button type="submit" tabIndex={-1} className="sr-only">
@@ -671,7 +671,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
         <div className="flex min-w-0 flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-line px-3 py-6 text-center @min-[112rem]:hidden">
           <div className="relative">
             <DayRing percent={weekPercent} />
-            <span className="absolute inset-0 grid place-items-center text-[10px] font-semibold text-ink tabular-nums">
+            <span className="absolute inset-0 grid place-items-center text-[0.625rem] font-semibold text-ink tabular-nums">
               {weekPercent}%
             </span>
           </div>
@@ -698,7 +698,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
       {drag ? (
         <div
           aria-hidden
-          className="pointer-events-none fixed top-0 left-0 z-[100] max-w-[16rem] rounded-xl bg-panel px-3 py-2 text-[13px] leading-5 text-ink shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-brand-500/70"
+          className="pointer-events-none fixed top-0 left-0 z-[100] max-w-[16rem] rounded-xl bg-panel px-3 py-2 text-[0.8125rem] leading-5 text-ink shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-brand-500/70"
           style={{ transform: `translate3d(${drag.x + 14}px, ${drag.y + 10}px, 0) rotate(-2deg)` }}
         >
           <span className="line-clamp-2 break-words">{drag.task.title}</span>
