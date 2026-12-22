@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { BrandLockup } from '@/components/brand/BrandLockup';
+import { DiaryReminderHost } from '@/components/diary/DiaryReminderHost';
 import { DashboardSidebar } from '@/components/layout/dashboard/DashboardSidebar';
 import { MobileNav } from '@/components/layout/dashboard/MobileNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
@@ -45,6 +46,7 @@ export function DashboardLayout() {
           </Reveal>
         </div>
         <TrialOfferHost />
+        <DiaryReminderHost />
 
         <div className="dash-column mx-auto mt-auto w-full max-w-[1180px] pt-4">
           <SiteFooter embedded compact />

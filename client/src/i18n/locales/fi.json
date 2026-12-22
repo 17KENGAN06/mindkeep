@@ -1462,7 +1462,9 @@
       "calendar": "Kalenteri",
       "materials": "Materiaalit",
       "categories": "Kategoriat"
-    }
+    },
+    "queue": "Seuraavaksi",
+    "step": "Vaihe {{current}} / {{total}}"
   },
   "notifications": {
     "title": "Ilmoitukset",
@@ -3417,6 +3419,21 @@
       "afterHeavyNorm": "Eilen oli raskas päivä: {{time}} työtä, kun tavallinen päiväsi on {{norm}}. Aloita tänään jollain kevyellä.",
       "lowEnergyDay": "Tänään on {{day}}: silloin energiaa on yleensä vähemmän – {{energy}}/5, kun tavallisesti {{usual}}. Älä suunnittele tälle päivälle liikaa.",
       "goodDay": "Tänään on {{day}} – yleensä yksi parhaista päivistäsi. Hyvä hetki tärkeille asioille."
+    },
+    "reminder": {
+      "title": "Iltamuistutus",
+      "hint": "Kysymme, miten päivä meni, jos sivu on vielä tyhjä",
+      "time": "Muistutuksen aika",
+      "where": "Näkyy kaikilla sivuilla, kun MindKeep on auki selaimessa.",
+      "question": "Miten päiväsi meni?",
+      "body": "Merkitse yhdellä napautuksella tai kirjoita muutama sana.",
+      "later": "Tunnin päästä",
+      "notToday": "Ei tänään",
+      "open": "Avaa päiväkirja",
+      "thanks": "Tallennettu",
+      "thanksHint": "Lisää muutama sana, kun päivä on tuoreena mielessä.",
+      "addWords": "Lisää",
+      "close": "Sulje"
     }
   }
 }

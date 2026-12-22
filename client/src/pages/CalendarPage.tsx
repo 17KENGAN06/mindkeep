@@ -100,11 +100,11 @@ export function CalendarPage() {
             {selectedReminders.map((reminder) => (
               <li
                 key={reminder.id}
-                className="rounded-2xl bg-panel px-4 py-3 shadow-sm ring-1 ring-line"
+                className="dash-card rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-medium text-ink">{reminder.material.title}</p>
+                    <p className="font-semibold break-words text-ink">{reminder.material.title}</p>
                     <p className="mt-1 text-sm text-muted">
                       {reminder.material.category?.name ?? t('materials.fields.noCategory')} · #
                       {reminder.sequenceNumber} ·{' '}

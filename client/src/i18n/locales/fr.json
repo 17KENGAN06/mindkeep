@@ -1462,7 +1462,9 @@
       "calendar": "Calendrier",
       "materials": "Supports",
       "categories": "Catégories"
-    }
+    },
+    "queue": "Ensuite",
+    "step": "Étape {{current}} sur {{total}}"
   },
   "notifications": {
     "title": "Notifications",
@@ -3417,6 +3419,21 @@
       "afterHeavyNorm": "Hier a été une journée chargée : {{time}} de travail, contre {{norm}} d’habitude. Commencez aujourd’hui par quelque chose de léger.",
       "lowEnergyDay": "Nous sommes {{day}} : ce jour-là, vous avez souvent moins d’énergie, {{energy}} sur 5 contre {{usual}} d’habitude. N’en prévoyez pas trop aujourd’hui.",
       "goodDay": "Nous sommes {{day}} : souvent l’un de vos meilleurs jours. Un bon moment pour l’important."
+    },
+    "reminder": {
+      "title": "Rappel du soir",
+      "hint": "On te demande comment était ta journée si la page est encore vide",
+      "time": "Heure du rappel",
+      "where": "Apparaît sur toutes les pages tant que MindKeep est ouvert dans le navigateur.",
+      "question": "Comment était ta journée ?",
+      "body": "Note-la d’une touche ou écris quelques mots.",
+      "later": "Dans une heure",
+      "notToday": "Pas aujourd’hui",
+      "open": "Ouvrir le journal",
+      "thanks": "Enregistré",
+      "thanksHint": "Ajoute quelques mots tant que la journée est fraîche.",
+      "addWords": "Compléter",
+      "close": "Fermer"
     }
   }
 }

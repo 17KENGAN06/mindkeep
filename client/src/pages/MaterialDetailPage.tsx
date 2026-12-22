@@ -1,6 +1,8 @@
 ﻿import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ReviewTrail } from '@/components/reminders/ReviewTrail';
+import { stepsFromReminders } from '@/components/reminders/reviewTrailSteps';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -76,16 +78,16 @@ export function MaterialDetailPage() {
       <section className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold text-ink">{material.title}</h1>
-            <Badge tone={material.status === 'ARCHIVED' ? 'neutral' : 'success'}>
-              {t(`materials.status.${material.status}`)}
-            </Badge>
+            <h1 className="text-2xl font-semibold tracking-tight break-words text-ink sm:text-3xl">
+              {material.title}
+            </h1>
+            {material.status === 'ARCHIVED' ? <Badge>{t('materials.status.ARCHIVED')}</Badge> : null}
           </div>
           <p className="mt-1 text-sm text-muted">
             {t('materials.learnedAt')}: {formatDate(material.learnedAt, language)}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full gap-2 *:flex-1 sm:w-auto sm:*:flex-none [&_button]:w-full [&_button]:px-2 sm:[&_button]:w-auto sm:[&_button]:px-5">
           <Link to={`/materials/${material.id}/edit`}>
             <Button variant="secondary">{t('common.edit')}</Button>
           </Link>
@@ -137,7 +139,15 @@ export function MaterialDetailPage() {
         <p className="rounded-2xl bg-brand-50 px-4 py-3 text-sm text-ink">{reviewMessage}</p>
       ) : null}
 
-      <section className="space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+      <section className="dash-card rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line sm:p-6">
+        <h2 className="text-base font-semibold text-ink">{t('materials.remindersTitle')}</h2>
+        <p className="mt-1 text-sm text-muted">{t('materials.remindersSubtitle')}</p>
+        <div className="mx-auto mt-6 max-w-xl">
+          <ReviewTrail size="lg" steps={stepsFromReminders(material.reminders)} />
+        </div>
+      </section>
+
+      <section className="dash-card space-y-5 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
         {material.category ? (
           <div className="inline-flex items-center gap-2 rounded-2xl bg-brand-50 px-3.5 py-2 ring-1 ring-line">
             <span className="text-xs font-semibold tracking-wide text-muted uppercase">
@@ -149,9 +159,7 @@ export function MaterialDetailPage() {
 
         {material.content?.trim() ? (
           <div>
-            <div className="rounded-2xl bg-brand-50 px-4 py-3 ring-1 ring-brand-200">
-              <p className="text-base font-semibold text-ink">{t('materials.fields.content')}</p>
-            </div>
+            <h2 className="text-base font-semibold text-ink">{t('materials.fields.content')}</h2>
             <div className="mt-4">
               <FormattedText text={material.content} />
             </div>
@@ -160,43 +168,10 @@ export function MaterialDetailPage() {
 
         {material.sourceUrl ? (
           <div>
-            <div className="rounded-2xl bg-brand-50 px-4 py-3 ring-1 ring-brand-200">
-              <p className="text-base font-semibold text-ink">{t('materials.fields.sourceUrl')}</p>
-            </div>
+            <h2 className="text-base font-semibold text-ink">{t('materials.fields.sourceUrl')}</h2>
             <SourceLink href={material.sourceUrl} actionLabel={t('materials.openSource')} />
           </div>
         ) : null}
-      </section>
-
-      <section className="rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
-        <h2 className="text-base font-semibold text-ink">{t('materials.remindersTitle')}</h2>
-        <p className="mt-1 text-sm text-muted">{t('materials.remindersSubtitle')}</p>
-        <ul className="mt-4 space-y-2">
-          {material.reminders.map((reminder) => (
-            <li
-              key={reminder.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2 text-sm"
-            >
-              <span>
-                #{reminder.sequenceNumber} · {t(`materials.intervals.${reminder.intervalType}`)}
-              </span>
-              <span className="text-muted">{formatDate(reminder.scheduledAt, language)}</span>
-              <Badge
-                tone={
-                  reminder.status === 'COMPLETED'
-                    ? 'success'
-                    : reminder.status === 'OVERDUE'
-                      ? 'danger'
-                      : reminder.status === 'SKIPPED'
-                        ? 'neutral'
-                        : 'warning'
-                }
-              >
-                {t(`materials.reminderStatus.${reminder.status}`)}
-              </Badge>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <ConfirmDialog

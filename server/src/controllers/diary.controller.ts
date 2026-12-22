@@ -1,7 +1,12 @@
 import type { Request, Response } from 'express';
 import { diaryService } from '@/services/diary.service.js';
 import { AppError } from '@/utils/AppError.js';
-import type { DiaryInsightsQuery, DiaryRangeQuery, UpsertDiaryDayInput } from '@/validations/diary.schemas.js';
+import type {
+  DiaryInsightsQuery,
+  DiaryRangeQuery,
+  DiaryReminderInput,
+  UpsertDiaryDayInput,
+} from '@/validations/diary.schemas.js';
 
 function requireUserId(req: Request): string {
   if (!req.user) {
@@ -34,6 +39,15 @@ export class DiaryController {
       req.query as unknown as DiaryRangeQuery,
     );
     res.status(200).json({ days });
+  }
+
+  async getReminder(req: Request, res: Response): Promise<void> {
+    res.status(200).json(await diaryService.getReminder(requireUserId(req)));
+  }
+
+  async setReminder(req: Request, res: Response): Promise<void> {
+    const { time } = req.body as DiaryReminderInput;
+    res.status(200).json(await diaryService.setReminder(requireUserId(req), time));
   }
 
   async insights(req: Request, res: Response): Promise<void> {

@@ -1462,7 +1462,9 @@
       "calendar": "Calendario",
       "materials": "Materiales",
       "categories": "Categorías"
-    }
+    },
+    "queue": "A continuación",
+    "step": "Paso {{current}} de {{total}}"
   },
   "notifications": {
     "title": "Notificaciones",
@@ -3417,6 +3419,21 @@
       "afterHeavyNorm": "Ayer fue un día duro: {{time}} de trabajo, cuando tu día habitual es de {{norm}}. Empieza hoy con algo ligero.",
       "lowEnergyDay": "Hoy es {{day}}: ese día sueles tener menos energía, {{energy}} de 5 cuando lo habitual es {{usual}}. No planees demasiado para hoy.",
       "goodDay": "Hoy es {{day}}: suele ser uno de tus mejores días. Buen momento para algo importante."
+    },
+    "reminder": {
+      "title": "Recordatorio de la noche",
+      "hint": "Te preguntamos cómo fue el día si la página sigue vacía",
+      "time": "Hora del recordatorio",
+      "where": "Aparece en cualquier página mientras MindKeep esté abierto en el navegador.",
+      "question": "¿Cómo fue tu día?",
+      "body": "Márcalo con un toque o escribe unas palabras.",
+      "later": "En una hora",
+      "notToday": "Hoy no",
+      "open": "Abrir el diario",
+      "thanks": "Guardado",
+      "thanksHint": "Añade unas palabras mientras el día está fresco.",
+      "addWords": "Añadir",
+      "close": "Cerrar"
     }
   }
 }

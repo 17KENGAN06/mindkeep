@@ -288,6 +288,24 @@ const diarySelect = {
 } as const;
 
 export const diaryService = {
+  /** Evening reminder time ("HH:MM", account zone); null = off. The apps show the reminder. */
+  async getReminder(userId: string) {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { diaryReminderTime: true },
+    });
+    return { time: user?.diaryReminderTime ?? null };
+  },
+
+  async setReminder(userId: string, time: string | null) {
+    const user = await prisma.user.update({
+      where: { id: userId },
+      data: { diaryReminderTime: time },
+      select: { diaryReminderTime: true },
+    });
+    return { time: user.diaryReminderTime };
+  },
+
   async getDay(userId: string, dateKey: string) {
     const account = await loadAccount(userId);
     const [row, summary] = await Promise.all([

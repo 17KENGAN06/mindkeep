@@ -12,15 +12,18 @@ const TABS = [
 export function ReviewTabs({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
   return (
-    <nav aria-label={t('nav.repetition')} className={`-mx-1 overflow-x-auto px-1 ${className}`}>
-      <div className="inline-flex gap-1 rounded-full bg-panel/80 p-1 ring-1 ring-line">
+    <nav
+      aria-label={t('nav.repetition')}
+      className={`-mx-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
+    >
+      <div className="inline-flex min-w-full gap-0.5 rounded-full sm:min-w-0 sm:gap-1 bg-panel/80 p-1 ring-1 ring-line">
         {TABS.map((tab) => (
           <NavLink
             key={tab.to}
             to={tab.to}
             end={tab.to !== '/materials'}
             className={({ isActive }) =>
-              `min-h-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold no-underline transition ${
+              `flex min-h-10 flex-auto items-center justify-center whitespace-nowrap rounded-full px-2 py-2 text-[13px] sm:px-4 sm:text-sm font-semibold no-underline transition ${
                 isActive ? 'bg-brand-500 text-on-brand' : 'text-muted hover:text-ink'
               }`
             }

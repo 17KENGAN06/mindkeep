@@ -158,14 +158,20 @@ export function CategoriesPage() {
             description={t('categories.emptyDescription')}
           />
         ) : (
-          <ul className="space-y-2">
+          <ul className="grid gap-3 sm:grid-cols-2">
             {categories.map((category) => (
               <li
                 key={category.id}
-                className="flex items-center justify-between gap-3 rounded-2xl bg-panel px-4 py-3 shadow-sm ring-1 ring-line"
+                className="dash-card flex min-w-0 items-center gap-3 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line"
               >
-                <div>
-                  <p className="font-medium text-ink">{category.name}</p>
+                <span
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-500/10 text-base font-semibold text-brand-500 uppercase"
+                  aria-hidden
+                >
+                  {[...category.name][0]}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-semibold text-ink">{category.name}</p>
                   <p className="text-xs text-muted">
                     {t('categories.materialsCount', { count: category._count.materials })}
                   </p>

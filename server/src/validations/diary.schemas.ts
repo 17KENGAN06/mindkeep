@@ -67,8 +67,19 @@ export const diaryRangeQuerySchema = z
     { message: `Range is limited to ${DIARY_MAX_RANGE_DAYS} days`, path: ['to'] },
   );
 
+/** Evening reminder: a time in the account zone, or null to switch it off. */
+export const diaryReminderSchema = z
+  .object({
+    time: z
+      .string()
+      .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM')
+      .nullable(),
+  })
+  .strict();
+
 export const diaryInsightsQuerySchema = z.object({ date: dateOnly.optional() });
 
 export type DiaryInsightsQuery = z.infer<typeof diaryInsightsQuerySchema>;
+export type DiaryReminderInput = z.infer<typeof diaryReminderSchema>;
 export type UpsertDiaryDayInput = z.infer<typeof upsertDiaryDaySchema>;
 export type DiaryRangeQuery = z.infer<typeof diaryRangeQuerySchema>;

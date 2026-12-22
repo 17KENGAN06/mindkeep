@@ -7,6 +7,7 @@ import {
   diaryDateParamsSchema,
   diaryInsightsQuerySchema,
   diaryRangeQuerySchema,
+  diaryReminderSchema,
   upsertDiaryDaySchema,
 } from '@/validations/diary.schemas.js';
 
@@ -24,6 +25,17 @@ diaryRouter.get(
   '/insights',
   validate(diaryInsightsQuerySchema, 'query'),
   asyncHandler((req, res) => diaryController.insights(req, res)),
+);
+
+diaryRouter.get(
+  '/reminder',
+  asyncHandler((req, res) => diaryController.getReminder(req, res)),
+);
+
+diaryRouter.put(
+  '/reminder',
+  validate(diaryReminderSchema),
+  asyncHandler((req, res) => diaryController.setReminder(req, res)),
 );
 
 diaryRouter.get(

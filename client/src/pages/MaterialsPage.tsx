@@ -46,7 +46,7 @@ export function MaterialsPage() {
         </Link>
       </section>
 
-      <section className="grid gap-3 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:grid-cols-3">
+      <section className="dash-card grid gap-3 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:grid-cols-3">
         <Input
           label={t('materials.filters.search')}
           value={search}
@@ -64,6 +64,7 @@ export function MaterialsPage() {
         />
         <Select
           label={t('materials.filters.status')}
+          variant="menu"
           value={status}
           onChange={(event) => setStatus(event.target.value as MaterialStatus | '')}
           options={[
@@ -89,7 +90,7 @@ export function MaterialsPage() {
         />
       ) : null}
 
-      <div className="space-y-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {materials?.map((material) => (
           <MaterialCard key={material.id} material={material} />
         ))}

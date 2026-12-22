@@ -5,6 +5,7 @@ import { buildDiarySummary, type DiarySummaryInput } from '@/services/diary.serv
 import { getDayBoundsForDateKey } from '@/utils/timezone.js';
 import {
   diaryRangeQuerySchema,
+  diaryReminderSchema,
   upsertDiaryDaySchema,
 } from '@/validations/diary.schemas.js';
 
@@ -297,4 +298,13 @@ test('today hint: after a heavy day, on a low-energy weekday, never with the ove
   assert.ok(signal);
   assert.equal(todayHint(calm, tuesday, patterns, signal), null);
   assert.equal(todayHint(calm, tuesday, weekdayPatterns(marksFor(1, [4, 2, 4, 4, 4, 4, 4])), null), null);
+});
+
+test('reminder: a real time of day or null', () => {
+  for (const time of ['00:00', '21:00', '23:59', null]) {
+    assert.equal(diaryReminderSchema.safeParse({ time }).success, true, String(time));
+  }
+  for (const time of ['24:00', '9:00', '21:60', '', 21, undefined]) {
+    assert.equal(diaryReminderSchema.safeParse({ time }).success, false, String(time));
+  }
 });

@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DaySummaryCard } from '@/components/diary/DaySummaryCard';
+import { DiaryReminderControl } from '@/components/diary/DiaryReminderControl';
 import { DiaryTabs } from '@/components/diary/DiaryTabs';
 import { DiaryWriting } from '@/components/diary/DiaryWriting';
 import { OverloadNotice } from '@/components/diary/OverloadNotice';
@@ -147,6 +148,7 @@ export function DiaryPage() {
             <div data-tour-id="diary-summary">
               <DaySummaryCard summary={data.summary} />
             </div>
+            {isToday ? <DiaryReminderControl /> : null}
           </div>
         </div>
       ) : null}
