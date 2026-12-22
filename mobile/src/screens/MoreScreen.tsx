@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type ReactNode } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -21,6 +21,7 @@ import { fonts } from '../config/fonts';
 import { WIDE_CONTENT_MAX_WIDTH, centeredContent, useLayout } from '../components/layout';
 import { SplitColumn, SplitRow } from '../components/ResponsiveGrid';
 import { AiSetupCard } from '../features/aiSetup/AiSetupCard';
+import { useTourScroll } from '../features/aiSetup/TourTarget';
 
 const TILE_GAP = 10;
 
@@ -249,9 +250,15 @@ export function MoreScreen() {
       ? [{ key: 'admin', icon: 'shield-outline', title: t('admin.title'), onPress: () => navigation.navigate('Admin') }]
       : [];
 
+  // The tour's last stop points at the AI setup card here; this screen has no header over it.
+  const scrollRef = useRef<ScrollView>(null);
+  const tour = useTourScroll(scrollRef, 0);
+
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['top']}>
       <ScrollView
+        ref={scrollRef}
+        {...tour.props}
         style={styles.root}
         contentContainerStyle={[
           styles.content,

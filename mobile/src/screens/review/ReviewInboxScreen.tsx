@@ -1,8 +1,7 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
-  type ScrollView,
   StyleSheet,
   Text,
   View,
@@ -35,7 +34,7 @@ import { useTheme } from '../../features/theme/useTheme';
 import type { ReviewStackParamList } from '../../navigation/types';
 import type { Reminder } from '../../types/reminder';
 import { fonts } from '../../config/fonts';
-import { TourTarget, useTourTarget } from '../../features/aiSetup/TourTarget';
+import { TourTarget, scrollSectionTo, useTourTarget } from '../../features/aiSetup/TourTarget';
 
 const UPCOMING_PREVIEW = 3;
 /** More due reviews than this: one bar instead of a segment per review. */
@@ -200,7 +199,6 @@ export function ReviewInboxScreen() {
     }
   };
 
-  const scrollRef = useRef<ScrollView>(null);
   const openMaterial = (id: string) => navigation.navigate('MaterialDetail', { id });
   // AI setup tour: the materials/calendar links and the list.
   const tabsTarget = useTourTarget('review-tabs');
@@ -219,7 +217,6 @@ export function ReviewInboxScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['left', 'right']}>
       <SectionScrollView
-        ref={scrollRef}
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.content}
         refreshControl={
@@ -332,7 +329,7 @@ export function ReviewInboxScreen() {
               disabled={busy}
               onPress={(reminder) => {
                 setFocusId(reminder.id);
-                scrollRef.current?.scrollTo({ y: 0, animated: true });
+                scrollSectionTo(0);
               }}
             />
           </View>

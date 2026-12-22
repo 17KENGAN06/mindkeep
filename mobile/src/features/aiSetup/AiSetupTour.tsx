@@ -31,6 +31,8 @@ const MARGIN = 12;
 /** How long to wait for the element (the screen may still be loading) before showing the hint centred. */
 const FIND_TIMEOUT_MS = 1600;
 const POLL_MS = 180;
+/** When to bring the element into view: at once, then again as a loading or moving screen settles. */
+const REVEAL_AT_MS = [0, 700, 1500, 2600];
 
 type Box = { top: number; left: number; width: number; height: number };
 
@@ -103,8 +105,8 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
       setGaveUp(true);
       return undefined;
     }
-    let revealed = false;
-    let revealAgain: ReturnType<typeof setTimeout> | undefined;
+    let reveals = 0;
+    let foundAt = 0;
     let alive = true;
     const started = Date.now();
     const update = () => {
@@ -114,32 +116,37 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
         setHole(null);
         return;
       }
-      if (!revealed) {
-        revealed = true;
-        entry.reveal(entry.view, roomRef.current);
-        // Screens still loading move things: check once more when they have settled.
-        revealAgain = setTimeout(() => {
-          if (alive) entry.reveal(entry.view, roomRef.current);
-        }, 700);
+      const scroll = entry.scroll();
+      foundAt ||= Date.now();
+      // Does nothing when the element is already in view.
+      if (reveals < REVEAL_AT_MS.length && Date.now() - foundAt >= REVEAL_AT_MS[reveals]!) {
+        reveals += 1;
+        scroll?.reveal(entry.view, roomRef.current);
       }
       const root = rootRef.current;
       if (!root) return;
-      root.measureInWindow((rootX, rootY) => {
+      const measure = (visibleTop: number | null) => root.measureInWindow((rootX, rootY) => {
         entry.view.measureInWindow((x, y, width, height) => {
           if (!alive) return;
           if (width <= 0 || height <= 0) {
             if (Date.now() - started > FIND_TIMEOUT_MS) setGaveUp(true);
             return;
           }
-          const top = Math.max(insets.top, y - rootY - PAD);
+          // What sits behind the header is not visible: the frame never goes over the header.
+          const topLimit = visibleTop === null ? insets.top : Math.max(insets.top, visibleTop - rootY);
+          const top = Math.max(topLimit, y - rootY - PAD);
           const left = Math.max(MARGIN / 2, x - rootX - PAD);
           const bottom = Math.min(size.height - MARGIN / 2, y - rootY + height + PAD);
           const right = Math.min(size.width - MARGIN / 2, x - rootX + width + PAD);
-          const next = bottom > top ? { top, left, width: right - left, height: bottom - top } : null;
+          // A sliver of an element is worse than none: wait for the scroll, else show the hint centred.
+          const enough = bottom - top >= Math.min(height, 44) * 0.8;
+          const next = enough ? { top, left, width: right - left, height: bottom - top } : null;
           setHole(next);
           if (!next && Date.now() - started > FIND_TIMEOUT_MS) setGaveUp(true);
         });
       });
+      if (scroll) scroll.measureTop(measure);
+      else measure(null);
     };
     const timer = setInterval(update, POLL_MS);
     const first = setTimeout(update, 60);
@@ -147,7 +154,6 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
       alive = false;
       clearInterval(timer);
       clearTimeout(first);
-      if (revealAgain) clearTimeout(revealAgain);
     };
   }, [targets, index, insets.top, size.height, size.width]);
 

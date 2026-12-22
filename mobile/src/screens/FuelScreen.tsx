@@ -5,7 +5,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -58,7 +57,7 @@ import type { Meal } from '../types/nutrition';
 import { useAccountToday, useTodayRollover } from '../features/time/useAccountToday';
 import { formatDate } from '../utils/date';
 import { fonts } from '../config/fonts';
-import { TourTarget, useTourTarget } from '../features/aiSetup/TourTarget';
+import { TourTarget, scrollSectionTo, useTourTarget } from '../features/aiSetup/TourTarget';
 
 function firstOfMonth(year: number, month: number): string {
   return `${year}-${String(month).padStart(2, '0')}-01`;
@@ -131,7 +130,6 @@ export function FuelScreen() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [helperOpen, setHelperOpen] = useState(false);
   // "Sources" under the title jumps to the sources card at the end of the screen.
-  const scrollRef = useRef<ScrollView>(null);
   // AI setup tour: cards it points at (they keep their own onLayout, so no wrapper).
   const macrosTarget = useTourTarget('nutrition-macros');
   const waterTarget = useTourTarget('nutrition-water');
@@ -145,7 +143,7 @@ export function FuelScreen() {
       key === 'steps' && cardY.current.water !== undefined
         ? cardY.current.water + (cardY.current.stepsOffset ?? 0)
         : cardY.current[key];
-    if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: true });
+    if (y !== undefined) scrollSectionTo(y);
   };
   const layout = useLayout();
   // Wide windows and tablets in landscape: full-width section, water and steps side by side.
@@ -485,7 +483,6 @@ export function FuelScreen() {
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['left', 'right']}>
       <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <SectionScrollView
-          ref={scrollRef}
           contentInsetAdjustmentBehavior="automatic"
           // Landscape: the section uses the full width (SectionScrollView applies the cap; a
           // centeredContent here was overridden by its default 760 column).
@@ -505,7 +502,7 @@ export function FuelScreen() {
             <Pressable
               accessibilityRole="link"
               hitSlop={8}
-              onPress={() => scrollRef.current?.scrollTo({ y: Math.max(0, sourcesY.current - 12), animated: true })}
+              onPress={() => scrollSectionTo(sourcesY.current)}
             >
               <Text style={[styles.sourcesLink, { color: colors.brand }]}>{t('fuel.sources.jump')}</Text>
             </Pressable>

@@ -1,10 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
   Pressable,
   RefreshControl,
-  type ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -23,6 +22,7 @@ import {
   useUpdateCategory,
 } from '../../features/categories/useCategories';
 import { usePullToRefresh } from '../../features/sync/usePullToRefresh';
+import { scrollSectionTo } from '../../features/aiSetup/TourTarget';
 import { useRefreshOnFocus } from '../../features/sync/useRefreshOnFocus';
 import { ReviewTabs } from '../../features/reminders/ReviewTabs';
 import { useTheme } from '../../features/theme/useTheme';
@@ -38,7 +38,6 @@ export function CategoriesScreen() {
   const createCategory = useCreateCategory();
   const updateCategory = useUpdateCategory();
   const deleteCategory = useDeleteCategory();
-  const scrollRef = useRef<ScrollView>(null);
   const [name, setName] = useState('');
   const [editing, setEditing] = useState<Category | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -90,7 +89,6 @@ export function CategoriesScreen() {
       behavior="padding"
     >
       <SectionScrollView
-        ref={scrollRef}
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
@@ -161,7 +159,7 @@ export function CategoriesScreen() {
                   setEditing(category);
                   setName(category.name);
                   setError(null);
-                  scrollRef.current?.scrollTo({ y: 0, animated: true });
+                  scrollSectionTo(0);
                 }}
                 style={({ pressed }) => [styles.icon, pressed && { opacity: 0.5 }]}
               >
