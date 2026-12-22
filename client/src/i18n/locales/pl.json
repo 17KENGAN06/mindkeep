@@ -1696,7 +1696,7 @@
   "privacy": {
     "eyebrow": "Informacje prawne",
     "title": "Polityka prywatności",
-    "updated": "Zaktualizowano: 14 listopada 2026",
+    "updated": "Zaktualizowano: 22 grudnia 2026",
     "intro": "Ta polityka wyjaśnia, jakie dane Mindkeep zbiera na mindkeep.cloud i w aplikacjach Mindkeep na iPhone’a i Androida, do czego ich potrzebujemy, kto pomaga nam je przetwarzać i co możesz z nimi zrobić. W Mindkeep nie ma reklam, nie sprzedajemy Twoich danych i nie używamy ich do śledzenia.",
     "contactLabel": "Pytania o dane:",
     "sections": [
@@ -1713,7 +1713,9 @@
           "Konto: imię, e-mail, skrót hasła (jeśli je ustawisz), strefa czasowa i język. Jeśli logujesz się przez Google lub Apple, zapisujemy nadany przez nie identyfikator konta i udostępniony e-mail (w przypadku Apple może to być prywatny adres przekierowujący).",
           "To, co dodajesz: zadania, notatki, materiały do nauki, kategorie i daty powtórek, nawyki i ich odhaczenia, kategorie budżetu, operacje i waluty.",
           "Odżywianie i ciało: cel kaloryczny, posiłki z kaloriami i makroskładnikami, woda, kroki i waga; jeśli korzystasz z kalkulatora celu, także płeć, wiek, wzrost i poziom aktywności. To dane o zdrowiu, które wpisujesz sam i które widzisz tylko Ty. Jeśli włączysz w aplikacji automatyczne liczenie kroków, odczytuje ona liczbę kroków z czujnika ruchu iPhone’a lub z Health Connect na Androidzie i wysyła na nasz serwer tylko liczbę kroków na dzień — bez lokalizacji i tras. Możesz je wyłączyć w każdej chwili; na stronie internetowej nie działa.",
+          "Dziennik: stan Twojego dnia, energia, obciążenie, sen, tagi i to, co piszesz. Może to mówić coś o zdrowiu, dlatego przetwarzamy te dane tylko za Twoją wyraźną zgodą: udzielasz jej, wypełniając dziennik, i możesz ją wycofać w każdej chwili, czyszcząc wpis. Dziennik widzisz tylko Ty i nie jest on wysyłany do AI.",
           "Zdjęcia: zdjęcie posiłku lub paragonu, które dodajesz, jest wysyłane do oszacowania i nie jest przechowywane (zob. punkt 5).",
+          "Wprowadzanie głosowe na stronie korzysta z rozpoznawania mowy Twojej przeglądarki: jej producent może przetwarzać dźwięk na własnych serwerach. My otrzymujemy tylko tekst, nigdy nagranie.",
           "Subskrypcja: plan, okres rozliczeniowy i identyfikatory klienta Stripe, jeśli kupujesz plan na stronie; jeśli subskrybujesz w aplikacji — subskrypcja App Store lub Google Play (produkt, sklep, data wygaśnięcia i status odnowienia). Dane karty obsługują Stripe, Apple lub Google i nigdy do nas nie trafiają.",
           "Dane techniczne: sesje logowania (możesz je przejrzeć i zakończyć w zakładce Konto) oraz podstawowe logi serwera potrzebne do bezpieczeństwa i niezawodności.",
           "Nie zbieramy lokalizacji, kontaktów, identyfikatorów reklamowych ani danych analitycznych, a aplikacje nie zawierają SDK reklamowych ani śledzących."
@@ -1743,7 +1745,7 @@
           "Railway: serwery i baza danych API.",
           "Hostinger: hosting strony.",
           "Resend: wysyłka kodów logowania i wiadomości serwisowych.",
-          "Google Gemini: zdjęcia posiłków i paragonów są wysyłane tylko do oszacowania kalorii lub odczytu operacji, a potem usuwane. Nie przechowujemy zdjęć.",
+          "Google Gemini: zdjęcia posiłków i paragonów są wysyłane tylko do oszacowania kalorii lub odczytu operacji, a potem usuwane. Nie przechowujemy zdjęć. Jeśli korzystasz z konfiguracji AI, podany tam tekst i odpowiedzi są wysyłane, aby ułożyć plan; samego tekstu nie przechowujemy, tylko zatwierdzony przez Ciebie plan.",
           "Stripe: płatności za plany kupione na stronie; Stripe otrzymuje Twój e-mail i dane rozliczeniowe.",
           "Google i Apple: tylko jeśli wybierzesz logowanie przez nie.",
           "Apple, Google i RevenueCat: subskrypcje kupione w aplikacji są opłacane przez App Store lub Google Play. RevenueCat zarządza nimi w naszym imieniu i otrzymuje identyfikator Twojego konta Mindkeep oraz zapis zakupu ze sklepu, a nie imię, e-mail czy kartę.",

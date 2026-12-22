@@ -244,11 +244,11 @@ Collected data — for every type below: **Linked to the user: Yes**, **Used for
 |---|---|---|
 | Contact Info | Name | Display name on the account |
 | Contact Info | Email Address | Account email, sign-in codes |
-| Health & Fitness | Health | Weight, calories, meals, water, body data for the calorie goal (sex, age, height, activity) |
+| Health & Fitness | Health | Weight, calories, meals, water, body data for the calorie goal (sex, age, height, activity); from 1.2.0 also the diary: state of the day, energy, load, sleep |
 | Health & Fitness | Fitness | Daily steps goal, ticked days, steps added by hand and — if the user turns on automatic counting — the daily step count read from the iPhone motion sensor (Core Motion, `NSMotionUsageDescription`; no HealthKit) |
 | Financial Info | Other Financial Info | Budget amounts and expenses the user types |
 | User Content | Photos or Videos | Food and receipt photos sent for a calorie / receipt estimate; not stored after the estimate |
-| User Content | Other User Content | Tasks, notes, study materials, habits |
+| User Content | Other User Content | Tasks, notes, diary text, study materials, habits; text typed into AI setup (sent to Gemini to build the plan, not stored) |
 | Identifiers | User ID | Account ID; Google / Apple account ID when that sign-in is used |
 | Purchases | Purchase History | Plan status of the account (only bought on the website) |
 

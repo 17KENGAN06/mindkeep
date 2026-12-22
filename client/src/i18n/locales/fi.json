@@ -1696,7 +1696,7 @@
   "privacy": {
     "eyebrow": "Oikeudellinen",
     "title": "Tietosuojaseloste",
-    "updated": "Päivitetty: 14. marraskuuta 2026",
+    "updated": "Päivitetty: 22. joulukuuta 2026",
     "intro": "Tämä seloste kertoo, mitä tietoja Mindkeep kerää osoitteessa mindkeep.cloud ja Mindkeep-sovelluksissa iPhonelle ja Androidille, miksi tarvitsemme niitä, kuka auttaa niiden käsittelyssä ja mitä voit tehdä niille. Mindkeepissä ei ole mainoksia, emmekä myy tietojasi tai käytä niitä seurantaan.",
     "contactLabel": "Tietopyynnöt:",
     "sections": [
@@ -1713,7 +1713,9 @@
           "Tili: nimi, sähköposti, salasanan tiiviste (jos asetat salasanan), aikavyöhyke ja käyttökieli. Jos kirjaudut Googlella tai Applella, tallennamme niiden antaman tilitunnisteen ja jakaman sähköpostin (Applella se voi olla yksityinen välitysosoite).",
           "Lisäämäsi sisältö: tehtävät, muistiinpanot, opiskelumateriaalit, kategoriat ja kertauspäivät, tavat ja niiden merkinnät, budjetin kategoriat, tapahtumat ja valuutat.",
           "Ravinto ja keho: kaloritavoite, ateriat kaloreineen ja makroineen, vesi, askeleet ja paino; jos käytät kaloritavoitteen laskuria, myös sukupuoli, ikä, pituus ja aktiivisuustaso. Nämä ovat terveystietoja, jotka syötät itse ja jotka vain sinä näet. Jos otat sovelluksessa käyttöön automaattisen askellaskennan, se lukee askelmäärän iPhonen liikeanturista tai Androidin Health Connectista ja lähettää palvelimelle vain päivän askelmäärän — ei sijaintia eikä reittejä. Voit poistaa sen käytöstä milloin tahansa; verkkosivustolla se ei toimi.",
+          "Päiväkirja: päiväsi olotila, energia, kuormitus, uni, tunnisteet ja kirjoittamasi teksti. Ne voivat kertoa terveydestäsi, joten käsittelemme niitä vain nimenomaisella suostumuksellasi: annat sen täyttämällä päiväkirjaa ja voit perua sen milloin tahansa tyhjentämällä merkinnän. Vain sinä näet päiväkirjan, eikä sitä lähetetä tekoälylle.",
           "Kuvat: lisäämäsi ateria- tai kuittikuva lähetetään arviota varten eikä sitä tallenneta (katso kohta 5).",
+          "Sivuston puhesyöttö käyttää selaimesi puheentunnistusta: selaimen valmistaja voi käsitellä ääntä omilla palvelimillaan. Me saamme vain tekstin, emme koskaan tallennetta.",
           "Tilaus: tilaus, laskutusjakso ja Stripen asiakastunnukset, jos ostat tilauksen verkkosivustolta; jos tilaat sovelluksessa, App Store- tai Google Play -tilaus (tuote, kauppa, voimassaolo ja uusiutumisen tila). Korttitiedot käsittelee Stripe, Apple tai Google, eivätkä ne tule meille.",
           "Tekniset tiedot: kirjautumisistunnot (näet ja voit päättää ne Tili-osiossa) sekä turvallisuuden ja luotettavuuden vaatimat perustason palvelinlokit.",
           "Emme kerää sijaintia, yhteystietoja, mainostunnisteita tai analytiikkaa, eikä sovelluksissa ole mainos- tai seuranta-SDK:ita."
@@ -1743,7 +1745,7 @@
           "Railway: API:n palvelimet ja tietokanta.",
           "Hostinger: verkkosivuston ylläpito.",
           "Resend: kirjautumiskoodien ja palvelusähköpostien toimitus.",
-          "Google Gemini: ateria- ja kuittikuvat lähetetään vain kalorien arviointiin tai tapahtumien lukemiseen, ja ne hävitetään sen jälkeen. Emme tallenna kuvia.",
+          "Google Gemini: ateria- ja kuittikuvat lähetetään vain kalorien arviointiin tai tapahtumien lukemiseen, ja ne hävitetään sen jälkeen. Emme tallenna kuvia. Jos käytät tekoälyn tekemää suunnitelmaa, siinä antamasi teksti ja vastaukset lähetetään suunnitelman laatimiseen; tekstiä emme tallenna, vain hyväksymäsi suunnitelman.",
           "Stripe: verkkosivustolta ostettujen tilausten maksut; Stripe saa sähköpostisi ja laskutustietosi.",
           "Google ja Apple: vain jos valitset kirjautumisen niiden kautta.",
           "Apple, Google ja RevenueCat: sovelluksessa ostetut tilaukset maksetaan App Storen tai Google Playn kautta. RevenueCat hallinnoi niitä puolestamme ja saa Mindkeep-tilisi tunnuksen ja kaupan ostotiedon, ei nimeäsi, sähköpostiasi tai korttiasi.",

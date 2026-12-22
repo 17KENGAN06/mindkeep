@@ -1696,7 +1696,7 @@
   "privacy": {
     "eyebrow": "Legal",
     "title": "Política de privacidad",
-    "updated": "Actualizado: 14 de noviembre de 2026",
+    "updated": "Actualizado: 22 de diciembre de 2026",
     "intro": "Esta política explica qué datos recoge Mindkeep en mindkeep.cloud y en las apps de Mindkeep para iPhone y Android, para qué los necesitamos, quién nos ayuda a tratarlos y qué puedes hacer con ellos. Mindkeep no tiene anuncios, no vende tus datos ni los usa para rastrearte.",
     "contactLabel": "Preguntas sobre datos:",
     "sections": [
@@ -1713,7 +1713,9 @@
           "Cuenta: nombre, email, un hash de la contraseña (si la defines), zona horaria e idioma. Si inicias sesión con Google o Apple, guardamos el ID de cuenta que nos dan y el email que comparten (con Apple puede ser una dirección privada de reenvío).",
           "Lo que añades: tareas, notas, materiales de estudio, categorías y fechas de repaso, hábitos y sus marcas, categorías de presupuesto, operaciones y monedas.",
           "Nutrición y cuerpo: objetivo de calorías, comidas con calorías y macros, agua, pasos y peso; si usas la calculadora del objetivo, también sexo, edad, altura y nivel de actividad. Son datos de salud que introduces tú y que solo ves tú. Si activas el conteo automático de pasos en la app, esta lee tus pasos del sensor de movimiento del iPhone o de Health Connect en Android y envía a nuestro servidor solo el número de pasos por día, sin ubicación ni rutas. Puedes desactivarlo cuando quieras; en el sitio web no funciona.",
+          "Diario: el estado de tu día, energía, carga, sueño, etiquetas y lo que escribes. Puede decir algo sobre tu salud, por eso solo lo tratamos con tu consentimiento explícito: lo das al rellenar el diario y puedes retirarlo cuando quieras vaciando la entrada. Solo tú ves el diario y no se envía a ninguna IA.",
           "Fotos: la foto de una comida o de un recibo que añades se envía para una estimación y no se guarda (ver sección 5).",
+          "La entrada de voz en el sitio web usa el reconocimiento de voz de tu navegador: su fabricante puede procesar el sonido en sus propios servidores. Nosotros recibimos solo el texto, nunca la grabación.",
           "Suscripción: plan, periodo de facturación e IDs de cliente de Stripe si compras un plan en el sitio web; si te suscribes en la app, la suscripción de App Store o Google Play (producto, tienda, vencimiento y estado de renovación). Los datos de la tarjeta los gestionan Stripe, Apple o Google y nunca nos llegan.",
           "Datos técnicos: sesiones iniciadas (puedes verlas y cerrarlas en Cuenta) y registros básicos del servidor necesarios para la seguridad y la estabilidad.",
           "No recogemos ubicación, contactos, identificadores publicitarios ni analítica, y las apps no incluyen SDK de anuncios ni de rastreo."
@@ -1743,7 +1745,7 @@
           "Railway: servidores y base de datos de la API.",
           "Hostinger: alojamiento del sitio web.",
           "Resend: envío de códigos de acceso y correos del servicio.",
-          "Google Gemini: las fotos de comidas y recibos se envían solo para estimar calorías o leer operaciones y después se descartan. No guardamos las fotos.",
+          "Google Gemini: las fotos de comidas y recibos se envían solo para estimar calorías o leer operaciones y después se descartan. No guardamos las fotos. Si usas la configuración con IA, el texto y las respuestas que das allí se envían para crear tu plan; no guardamos ese texto, solo el plan que apruebas.",
           "Stripe: pagos de planes comprados en el sitio web; Stripe recibe tu email y tus datos de facturación.",
           "Google y Apple: solo si eliges iniciar sesión con ellos.",
           "Apple, Google y RevenueCat: las suscripciones compradas en la app se pagan a través de App Store o Google Play. RevenueCat las gestiona por nosotros y recibe el ID de tu cuenta de Mindkeep y el registro de compra de la tienda, no tu nombre, correo ni tarjeta.",
