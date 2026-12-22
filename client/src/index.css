@@ -1135,19 +1135,19 @@ form.rounded-3xl.bg-panel {
    rem, so text, controls and spacing grow together. Smaller screens keep the browser's own size. */
 @media (min-width: 2000px) {
   html {
-    font-size: 112.5%;
+    font-size: 106.25%;
   }
 }
 
 @media (min-width: 2300px) {
   html {
-    font-size: 125%;
+    font-size: 112.5%;
   }
 }
 
 @media (min-width: 3000px) {
   html {
-    font-size: 150%;
+    font-size: 137.5%;
   }
 }
 
