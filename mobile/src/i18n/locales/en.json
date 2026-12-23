@@ -1002,6 +1002,10 @@
         "body": "Add a task with a title and how many minutes it takes. If it must not slip, tap Important: it appears in notifications at once so you are reminded in advance, and the calendar marks that day with a flag."
       },
       {
+        "title": "Work with a timer",
+        "body": "Press ▶ on a task and the countdown starts. For a task of 40 minutes or more, Mindkeep offers stretches of 20 or 30 minutes and signals when it is time to rest. The tasks page also has a separate timer for anything else."
+      },
+      {
         "title": "Save what you learned",
         "body": "After a lesson or practice, add a material. Mindkeep schedules reviews for day 3, 7, and 30."
       },
@@ -1035,6 +1039,14 @@
       {
         "question": "What does Important on a task do?",
         "answer": "It flags the task as very important. A notification appears at once in the bell, and the task calendar marks that day, so you are reminded before it slips."
+      },
+      {
+        "question": "How do rests in the timer work?",
+        "answer": "The longer the stretch, the longer the rest: 4 minutes after 20 minutes, 5 after 30. You can skip a rest, and rests do not count as time worked."
+      },
+      {
+        "question": "How do I clear the time on a task?",
+        "answer": "Stop the timer and press the time next to the task. The parts you ticked stay."
       },
       {
         "question": "What can I add as materials?",
@@ -1824,6 +1836,14 @@
           "plan": {
             "title": "$t(tasks.planTitle)",
             "text": "Opens the whole month at once: handy for planning ahead and seeing which days are already busy."
+          },
+          "play": {
+            "title": "Work with a timer",
+            "text": "Press ▶ on a task and its time starts. A task of 40 minutes or more can be done in stretches of 20 or 30 minutes with rests, and a signal reminds you of each one. The time worked is shown next to the task: press it to clear it."
+          },
+          "timer": {
+            "title": "A timer without a task",
+            "text": "For anything you do: press \"Set a timer\", choose the time and the stretches. You can minimize the timer and it keeps running."
           }
         },
         "review": {
@@ -1885,7 +1905,8 @@
       "hints": {
         "tasks": {
           "calendar": "Pick a day and its tasks appear below.",
-          "add": "Type what to do and how many minutes it takes. Tick it off when it is done."
+          "add": "Type what to do and how many minutes it takes. Tick it off when it is done.",
+          "timer": "Set a time for anything, or press ▶ on a task. You can work in stretches of 20 or 30 minutes with rests."
         },
         "habits": {
           "add": "Type a habit, for example “Read 20 minutes”, and tap “$t(rhythm.add)”. Then mark each day with one tap."
@@ -2108,5 +2129,80 @@
       "addWords": "Add words",
       "close": "Close"
     }
+  },
+  "focus": {
+    "start": "Start",
+    "open": "Open timer",
+    "minimize": "Minimize",
+    "working": "In progress",
+    "paused": "Paused",
+    "part": "Part {{n}} of {{count}}",
+    "timeUp": "Time is up",
+    "timeUpHint": "Finished? If not, take another 10 minutes.",
+    "workHint": "Just this one task. Everything else can wait.",
+    "workHintParts": "Just this part. Then a rest of {{time}}.",
+    "resting": "Resting",
+    "restHint": "Get up, stretch, look out of the window.",
+    "restOver": "Rest is over",
+    "restOverHint": "Ready to go on? Part {{n}} of {{count}} is next.",
+    "skipRest": "Skip the rest",
+    "nextPart": "Start part {{n}}",
+    "pause": "Pause",
+    "resume": "Continue",
+    "partDone": "Part done",
+    "taskDone": "Task done",
+    "extend": "10 more minutes",
+    "stop": "Stop for now",
+    "error": "That didn’t work. Please try again.",
+    "tracked": "{{time}} worked of {{plan}} planned, rests not counted",
+    "diary": "Time on the timer",
+    "signal": {
+      "rest": "Part done. Time to rest",
+      "back": "Rest is over. Shall we continue?",
+      "timeUp": "Time is up",
+      "finished": "Task done",
+      "next": "Part done. On to the next one"
+    },
+    "split": {
+      "title": "Work in parts?",
+      "body": "The task takes {{time}}. With short rests it is easier to stay focused.",
+      "yes": "{{count}} parts of {{time}}",
+      "no": "Without breaks"
+    },
+    "report": {
+      "title": "Task done",
+      "close": "Close",
+      "plan": "Planned",
+      "real": "Actual",
+      "exact": "Exactly as planned.",
+      "faster": "{{time}} less than planned.",
+      "longer": "{{time}} more than planned.",
+      "ok": "Great"
+    },
+    "workHintNext": "Just this part. The next one follows at once.",
+    "free": {
+      "card": "Timer",
+      "hint": "For anything, no task needed",
+      "setup": "Set a timer",
+      "title": "How long?",
+      "what": "What will you do? (optional)",
+      "breaks": "Rest between parts",
+      "breaksHint": "We’ll remind you to take 3–5 minutes",
+      "start": "Start",
+      "less": "Less time",
+      "more": "More time",
+      "name": "My timer",
+      "done": "Done",
+      "workHint": "You’ll hear a signal when the time is up."
+    },
+    "silence": "Turn off the signal",
+    "clear": {
+      "title": "Clear the time worked?",
+      "body": "{{time}} on the timer will be removed from the task. Ticked parts stay.",
+      "yes": "Clear"
+    },
+    "sound": "Sound",
+    "channel": "Task timer",
+    "notifyOff": "Notifications are off: the signal sounds only while MindKeep is open."
   }
 }

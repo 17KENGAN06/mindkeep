@@ -64,6 +64,8 @@ const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; s
   tasks: [
     { key: 'calendar', targets: ['tasks-calendar'] },
     { key: 'day', targets: ['tasks-day'] },
+    { key: 'play', targets: ['task-start', 'tasks-day'] },
+    { key: 'timer', targets: ['tasks-timer'] },
     { key: 'add', targets: ['tasks-add'] },
     { key: 'plan', targets: ['tasks-plan'] },
   ],
@@ -83,7 +85,7 @@ const CLOSING_SPOT: AiSetupTourSpot = { module: null, key: 'again', screen: 'Mor
 
 /** First-visit hints: at most three per section, only things that are on an empty screen too. */
 const HINT_SPOTS: Record<AppModule, string[]> = {
-  tasks: ['calendar', 'add'],
+  tasks: ['calendar', 'timer', 'add'],
   habits: ['add'],
   nutrition: ['goals', 'add', 'water'],
   notes: ['weather', 'writing', 'stats'],

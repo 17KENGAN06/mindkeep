@@ -27,6 +27,8 @@ export type DiarySummary = {
     importantDone: number;
     minutesPlanned: number;
     minutesDone: number;
+    /** Real time by the task timer; absent from older servers. */
+    minutesTracked?: number;
   } | null;
   habits: { total: number; done: number } | null;
   reviews: { done: number; due: number } | null;

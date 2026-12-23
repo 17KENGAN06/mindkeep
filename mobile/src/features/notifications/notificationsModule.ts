@@ -1,6 +1,9 @@
 import { isRunningInExpoGo } from 'expo';
 import { Platform } from 'react-native';
 
+/** Identifiers of the task timer's signals: the daily rebuild of reminders leaves them alone. */
+export const FOCUS_NOTIFICATION_PREFIX = 'focus-';
+
 type NotificationsModule = typeof import('expo-notifications');
 
 /**

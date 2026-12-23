@@ -44,6 +44,7 @@ import {
   useActivityStatistics,
   useDashboardStatistics,
 } from '../features/statistics/useStatistics';
+import { FocusButton } from '../features/focus/FocusTaskParts';
 import { useTasksPeriod, useTodayTasks, useToggleTask } from '../features/tasks/useDailyTasks';
 import { useRefreshOnFocus } from '../features/sync/useRefreshOnFocus';
 import { useTheme } from '../features/theme/useTheme';
@@ -626,6 +627,10 @@ export function TodayScreen() {
           doneToday={todayDone}
           doneSummary={doneSummary || null}
           busyTaskId={busyTaskId}
+          taskAction={(id) => {
+            const task = tasks.find((item) => item.id === id);
+            return task ? <FocusButton task={task} disabled={busyTaskId === id} /> : null;
+          }}
           onToggleTask={(id) => void onToggle(id)}
           busyHabitId={busyHabitId}
           onCheckHabit={(id) => void onCheckHabit(id)}

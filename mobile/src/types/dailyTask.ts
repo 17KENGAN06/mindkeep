@@ -10,6 +10,9 @@ export type DailyTask = {
   splitCount?: number;
   splitDone?: number;
   important?: boolean;
+  /** Real work by the timer, rests not counted. */
+  spentSeconds?: number;
+  partSeconds?: number[];
 };
 
 export type DailyTaskDayResponse = {
@@ -83,4 +86,6 @@ export type UpdateDailyTaskPayload = {
   important?: boolean;
   splitCount?: number;
   splitDone?: number;
+  /** Forgets the time the timer has counted; the ticked parts stay. */
+  clearTime?: true;
 };

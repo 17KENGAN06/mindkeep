@@ -1002,6 +1002,10 @@
         "body": "Ajoute une tâche avec un titre et le nombre de minutes. Si elle ne doit pas filer, appuie sur Important : elle apparaît tout de suite dans les notifications pour te le rappeler à l’avance, et le calendrier marque ce jour d’un drapeau."
       },
       {
+        "title": "Travaille avec le minuteur",
+        "body": "Appuie sur ▶ à côté d’une tâche et le décompte démarre. Pour une tâche de 40 minutes ou plus, Mindkeep propose des tranches de 20 ou 30 minutes et te signale quand faire une pause. La page des tâches a aussi un minuteur à part, pour tout le reste."
+      },
+      {
         "title": "Garder ce que tu as appris",
         "body": "Après une leçon ou une pratique, ajoute un matériel. Mindkeep programme les révisions aux jours 3, 7 et 30."
       },
@@ -1035,6 +1039,14 @@
       {
         "question": "Que fait Important sur une tâche ?",
         "answer": "Ça marque la tâche comme très importante. Une notification apparaît tout de suite dans la cloche, et le calendrier des tâches marque le jour — pour te le rappeler avant qu’elle ne glisse."
+      },
+      {
+        "question": "Comment fonctionnent les pauses du minuteur ?",
+        "answer": "Plus la tranche est longue, plus la pause l’est aussi : 4 minutes après 20 minutes, 5 après 30. Tu peux passer une pause, et elle ne compte pas dans le temps travaillé."
+      },
+      {
+        "question": "Comment effacer le temps d’une tâche ?",
+        "answer": "Arrête le minuteur et appuie sur le temps à côté de la tâche. Les parties cochées restent."
       },
       {
         "question": "Que puis-je ajouter comme matériels ?",
@@ -1824,6 +1836,14 @@
           "plan": {
             "title": "$t(tasks.planTitle)",
             "text": "Ouvre tout le mois d’un coup : pratique pour planifier à l’avance et voir quels jours sont déjà pris."
+          },
+          "play": {
+            "title": "Travailler avec le minuteur",
+            "text": "Appuie sur ▶ à côté d’une tâche et son temps démarre. Une tâche de 40 minutes ou plus peut se faire par tranches de 20 ou 30 minutes avec des pauses, et un signal te rappelle chacune d’elles. Le temps travaillé s’affiche à côté de la tâche : appuie dessus pour l’effacer."
+          },
+          "timer": {
+            "title": "Un minuteur sans tâche",
+            "text": "Pour tout ce que tu fais : appuie sur « Régler le minuteur », choisis la durée et les tranches. Tu peux le réduire, il continue de tourner."
           }
         },
         "review": {
@@ -1885,7 +1905,8 @@
       "hints": {
         "tasks": {
           "calendar": "Choisis un jour et ses tâches s’affichent en dessous.",
-          "add": "Écris ce qu’il y a à faire et combien de minutes cela prend. Coche-la quand c’est fait."
+          "add": "Écris ce qu’il y a à faire et combien de minutes cela prend. Coche-la quand c’est fait.",
+          "timer": "Règle une durée pour ce que tu veux ou appuie sur ▶ à côté d’une tâche. Tu peux travailler par tranches de 20 ou 30 minutes avec des pauses."
         },
         "habits": {
           "add": "Écris une habitude, par exemple « Lire 20 minutes », et touche « $t(rhythm.add) ». Ensuite, coche les jours d’un seul geste."
@@ -2108,5 +2129,80 @@
       "addWords": "Compléter",
       "close": "Fermer"
     }
+  },
+  "focus": {
+    "start": "Commencer",
+    "open": "Ouvrir le minuteur",
+    "minimize": "Réduire",
+    "working": "En cours",
+    "paused": "En pause",
+    "part": "Partie {{n}} sur {{count}}",
+    "timeUp": "Le temps est écoulé",
+    "timeUpHint": "C’est fini ? Sinon, prends encore 10 minutes.",
+    "workHint": "Juste cette tâche. Le reste peut attendre.",
+    "workHintParts": "Juste cette partie. Ensuite, {{time}} de repos.",
+    "resting": "Repos",
+    "restHint": "Lève-toi, étire-toi, regarde par la fenêtre.",
+    "restOver": "Le repos est fini",
+    "restOverHint": "On continue ? Ensuite, partie {{n}} sur {{count}}.",
+    "skipRest": "Passer le repos",
+    "nextPart": "Commencer la partie {{n}}",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "partDone": "Partie terminée",
+    "taskDone": "Tâche terminée",
+    "extend": "10 minutes de plus",
+    "stop": "Arrêter pour l’instant",
+    "error": "Ça n’a pas marché. Réessaie.",
+    "tracked": "{{time}} de travail sur {{plan}}, pauses non comprises",
+    "diary": "Temps au minuteur",
+    "signal": {
+      "rest": "Partie terminée. C’est l’heure de la pause",
+      "back": "La pause est finie. On continue ?",
+      "timeUp": "Le temps est écoulé",
+      "finished": "Tâche terminée",
+      "next": "Partie terminée. On passe à la suivante"
+    },
+    "split": {
+      "title": "La faire en plusieurs parties ?",
+      "body": "La tâche dure {{time}}. Avec de courtes pauses, on reste concentré plus facilement.",
+      "yes": "{{count}} × {{time}}, avec pauses",
+      "no": "Sans pauses"
+    },
+    "report": {
+      "title": "Tâche terminée",
+      "close": "Fermer",
+      "plan": "Prévu",
+      "real": "Réel",
+      "exact": "Exactement comme prévu.",
+      "faster": "{{time}} de moins que prévu.",
+      "longer": "{{time}} de plus que prévu.",
+      "ok": "Super"
+    },
+    "workHintNext": "Juste cette partie. La suivante commence aussitôt.",
+    "free": {
+      "card": "Minuteur",
+      "hint": "Pour tout, sans tâche",
+      "setup": "Régler le minuteur",
+      "title": "Combien de temps ?",
+      "what": "Que vas-tu faire ? (facultatif)",
+      "breaks": "Pause entre les parties",
+      "breaksHint": "On te rappellera de souffler 3 à 5 minutes",
+      "start": "Lancer",
+      "less": "Moins de temps",
+      "more": "Plus de temps",
+      "name": "Mon minuteur",
+      "done": "Terminé",
+      "workHint": "Tu entendras un signal à la fin du temps."
+    },
+    "silence": "Couper le signal",
+    "clear": {
+      "title": "Effacer le temps ?",
+      "body": "Le temps du minuteur ({{time}}) sera retiré de la tâche. Les parties cochées restent.",
+      "yes": "Effacer"
+    },
+    "sound": "Son",
+    "channel": "Minuteur de tâches",
+    "notifyOff": "Les notifications sont désactivées : le signal ne sonne que si MindKeep est ouvert."
   }
 }

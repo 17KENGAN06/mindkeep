@@ -23,6 +23,7 @@ import { ReminderPrompt } from '../features/notifications/ReminderPrompt';
 import { useLocalReminderSync } from '../features/notifications/useLocalReminders';
 import { useStepAutoSync } from '../features/steps/stepSync';
 import { AiSetupHost } from '../features/aiSetup/AiSetupHost';
+import { FocusProvider } from '../features/focus/FocusProvider';
 import { AppTabBar } from './AppTabBar';
 import { isOnHome, openSectionFromHome } from './openSection';
 import { MoreNavigator } from './MoreNavigator';
@@ -85,6 +86,7 @@ function AppTabs() {
     <View style={[styles.tabsRoot, { backgroundColor: colors.bg }]}>
       {/* AI setup and its tour: reachable from every screen, the tour drawn over the tab bar. */}
       <AiSetupHost>
+      <FocusProvider>
       <QuickAddContext.Provider value={openQuickAdd}>
       <Tabs.Navigator
         tabBar={(props) => <AppTabBar {...props} badge={badge} onAdd={() => openQuickAdd()} />}
@@ -102,6 +104,7 @@ function AppTabs() {
         onClose={() => setQuickAdd(null)}
       />
       <RemindersRoot />
+      </FocusProvider>
       </AiSetupHost>
     </View>
   );

@@ -1002,6 +1002,10 @@
         "body": "Füge eine Aufgabe mit Titel und Minuten hinzu. Wenn sie nicht untergehen darf, tippe auf Wichtig: Sie erscheint sofort in den Benachrichtigungen, damit du rechtzeitig erinnert wirst, und der Kalender markiert den Tag mit einer Flagge."
       },
       {
+        "title": "Arbeite mit dem Timer",
+        "body": "Drücke ▶ bei einer Aufgabe, und die Zeit läuft. Bei Aufgaben ab 40 Minuten schlägt Mindkeep Abschnitte von 20 oder 30 Minuten vor und erinnert dich mit einem Signal an die Pause. Auf der Aufgabenseite gibt es auch einen eigenen Timer für alles andere."
+      },
+      {
         "title": "Speichere, was du gelernt hast",
         "body": "Nach einer Lektion oder Übung füge ein Material hinzu. Mindkeep plant Wiederholungen für Tag 3, 7 und 30."
       },
@@ -1035,6 +1039,14 @@
       {
         "question": "Was macht Wichtig bei einer Aufgabe?",
         "answer": "Es markiert die Aufgabe als sehr wichtig. Eine Benachrichtigung erscheint sofort in der Glocke, und der Aufgabenkalender markiert den Tag — damit du rechtzeitig erinnert wirst."
+      },
+      {
+        "question": "Wie funktionieren die Pausen im Timer?",
+        "answer": "Je länger der Abschnitt, desto länger die Pause: 4 Minuten nach 20 Minuten, 5 nach 30. Du kannst eine Pause überspringen, und sie zählt nicht zur gearbeiteten Zeit."
+      },
+      {
+        "question": "Wie lösche ich die Zeit einer Aufgabe?",
+        "answer": "Stoppe den Timer und drücke auf die Zeit neben der Aufgabe. Abgehakte Teile bleiben erhalten."
       },
       {
         "question": "Was kann ich als Material hinzufügen?",
@@ -1824,6 +1836,14 @@
           "plan": {
             "title": "$t(tasks.planTitle)",
             "text": "Öffnet den ganzen Monat auf einmal – praktisch, um vorauszuplanen und zu sehen, welche Tage schon voll sind."
+          },
+          "play": {
+            "title": "Mit Timer arbeiten",
+            "text": "Drücke ▶ bei einer Aufgabe, und ihre Zeit läuft. Aufgaben ab 40 Minuten kannst du in Abschnitten von 20 oder 30 Minuten mit Pausen erledigen, ein Signal erinnert dich an jede Pause. Neben der Aufgabe steht die gearbeitete Zeit: Drücke darauf, um sie zu löschen."
+          },
+          "timer": {
+            "title": "Timer ohne Aufgabe",
+            "text": "Für alles, was du tust: Drücke „Timer einstellen“, wähle Zeit und Abschnitte. Du kannst den Timer minimieren, er läuft weiter."
           }
         },
         "review": {
@@ -1885,7 +1905,8 @@
       "hints": {
         "tasks": {
           "calendar": "Wähle einen Tag, darunter erscheinen seine Aufgaben.",
-          "add": "Trag ein, was zu tun ist und wie viele Minuten es dauert. Hake es ab, wenn es erledigt ist."
+          "add": "Trag ein, was zu tun ist und wie viele Minuten es dauert. Hake es ab, wenn es erledigt ist.",
+          "timer": "Stelle eine Zeit für irgendetwas ein oder drücke ▶ bei einer Aufgabe. Du kannst in Abschnitten von 20 oder 30 Minuten mit Pausen arbeiten."
         },
         "habits": {
           "add": "Trag eine Gewohnheit ein, zum Beispiel „20 Minuten lesen“, und tippe auf „$t(rhythm.add)“. Danach markierst du die Tage mit einem Tipp."
@@ -2108,5 +2129,80 @@
       "addWords": "Ergänzen",
       "close": "Schließen"
     }
+  },
+  "focus": {
+    "start": "Starten",
+    "open": "Timer öffnen",
+    "minimize": "Minimieren",
+    "working": "Läuft",
+    "paused": "Pausiert",
+    "part": "Teil {{n}} von {{count}}",
+    "timeUp": "Die Zeit ist um",
+    "timeUpHint": "Fertig? Wenn nicht, nimm dir noch 10 Minuten.",
+    "workHint": "Nur diese eine Aufgabe. Der Rest kann warten.",
+    "workHintParts": "Nur dieser Teil. Danach {{time}} Pause.",
+    "resting": "Pause",
+    "restHint": "Steh auf, streck dich, schau aus dem Fenster.",
+    "restOver": "Pause vorbei",
+    "restOverHint": "Weiter geht’s? Als Nächstes Teil {{n}} von {{count}}.",
+    "skipRest": "Pause überspringen",
+    "nextPart": "Teil {{n}} starten",
+    "pause": "Anhalten",
+    "resume": "Weiter",
+    "partDone": "Teil fertig",
+    "taskDone": "Aufgabe erledigt",
+    "extend": "Noch 10 Minuten",
+    "stop": "Für jetzt beenden",
+    "error": "Das hat nicht geklappt. Versuch es noch einmal.",
+    "tracked": "{{time}} von {{plan}} gearbeitet, Pausen zählen nicht",
+    "diary": "Zeit laut Timer",
+    "signal": {
+      "rest": "Teil fertig. Zeit für eine Pause",
+      "back": "Pause vorbei. Weiter geht’s?",
+      "timeUp": "Die Zeit ist um",
+      "finished": "Aufgabe erledigt",
+      "next": "Teil fertig. Weiter mit dem nächsten"
+    },
+    "split": {
+      "title": "In Teile aufteilen?",
+      "body": "Die Aufgabe dauert {{time}}. Mit kurzen Pausen bleibst du leichter konzentriert.",
+      "yes": "{{count}} × {{time}}, mit Pausen",
+      "no": "Ohne Pausen"
+    },
+    "report": {
+      "title": "Aufgabe erledigt",
+      "close": "Schließen",
+      "plan": "Geplant",
+      "real": "Tatsächlich",
+      "exact": "Genau wie geplant.",
+      "faster": "{{time}} weniger als geplant.",
+      "longer": "{{time}} mehr als geplant.",
+      "ok": "Super"
+    },
+    "workHintNext": "Nur dieser Teil. Der nächste beginnt sofort.",
+    "free": {
+      "card": "Timer",
+      "hint": "Für alles, auch ohne Aufgabe",
+      "setup": "Timer einstellen",
+      "title": "Wie lange?",
+      "what": "Was hast du vor? (optional)",
+      "breaks": "Pause zwischen den Teilen",
+      "breaksHint": "Wir erinnern dich an 3–5 Minuten Pause",
+      "start": "Starten",
+      "less": "Weniger Zeit",
+      "more": "Mehr Zeit",
+      "name": "Mein Timer",
+      "done": "Fertig",
+      "workHint": "Wenn die Zeit um ist, hörst du ein Signal."
+    },
+    "silence": "Signal ausschalten",
+    "clear": {
+      "title": "Zeit löschen?",
+      "body": "{{time}} vom Timer werden aus der Aufgabe entfernt. Abgehakte Teile bleiben.",
+      "yes": "Löschen"
+    },
+    "sound": "Ton",
+    "channel": "Aufgaben-Timer",
+    "notifyOff": "Mitteilungen sind aus: Das Signal ertönt nur, solange MindKeep geöffnet ist."
   }
 }

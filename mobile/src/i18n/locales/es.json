@@ -1002,6 +1002,10 @@
         "body": "Añade una tarea con título y minutos. Si no puede escaparse, pulsa Importante: aparece al momento en notificaciones para recordártelo con antelación, y el calendario marca ese día con una bandera."
       },
       {
+        "title": "Trabaja con el temporizador",
+        "body": "Pulsa ▶ en una tarea y empieza la cuenta. Para una tarea de 40 minutos o más, Mindkeep propone tramos de 20 o 30 minutos y te avisa con una señal cuando toca descansar. En la página de tareas también hay un temporizador aparte para cualquier otra cosa."
+      },
+      {
         "title": "Guarda lo que aprendiste",
         "body": "Después de una clase o práctica, añade un material. Mindkeep programa repasos para los días 3, 7 y 30."
       },
@@ -1035,6 +1039,14 @@
       {
         "question": "¿Qué hace Importante en una tarea?",
         "answer": "Marca la tarea como muy importante. Una notificación aparece al momento en la campana y el calendario de tareas marca el día — para recordártelo antes de que se escape."
+      },
+      {
+        "question": "¿Cómo funcionan los descansos del temporizador?",
+        "answer": "Cuanto más largo es el tramo, más largo es el descanso: 4 minutos después de 20 y 5 después de 30. Puedes saltarte un descanso, y no cuenta como tiempo trabajado."
+      },
+      {
+        "question": "¿Cómo borro el tiempo de una tarea?",
+        "answer": "Detén el temporizador y pulsa el tiempo junto a la tarea. Las partes marcadas se conservan."
       },
       {
         "question": "¿Qué puedo añadir como materiales?",
@@ -1824,6 +1836,14 @@
           "plan": {
             "title": "$t(tasks.planTitle)",
             "text": "Abre el mes entero de una vez: útil para planificar con antelación y ver qué días ya están ocupados."
+          },
+          "play": {
+            "title": "Trabajar con temporizador",
+            "text": "Pulsa ▶ en una tarea y empieza a contar su tiempo. Una tarea de 40 minutos o más se puede hacer en tramos de 20 o 30 minutos con descansos, y una señal te avisa de cada uno. Junto a la tarea ves el tiempo trabajado: púlsalo para borrarlo."
+          },
+          "timer": {
+            "title": "Temporizador sin tarea",
+            "text": "Para lo que quieras: pulsa «Ajustar temporizador», elige el tiempo y los tramos. Puedes minimizarlo y seguirá contando."
           }
         },
         "review": {
@@ -1885,7 +1905,8 @@
       "hints": {
         "tasks": {
           "calendar": "Elige un día y abajo aparecerán sus tareas.",
-          "add": "Escribe qué hacer y cuántos minutos lleva. Márcala cuando la termines."
+          "add": "Escribe qué hacer y cuántos minutos lleva. Márcala cuando la termines.",
+          "timer": "Pon un tiempo para lo que quieras o pulsa ▶ en una tarea. Puedes trabajar en tramos de 20 o 30 minutos con descansos."
         },
         "habits": {
           "add": "Escribe un hábito, por ejemplo «Leer 20 minutos», y toca «$t(rhythm.add)». Después marca los días con un toque."
@@ -2108,5 +2129,80 @@
       "addWords": "Añadir",
       "close": "Cerrar"
     }
+  },
+  "focus": {
+    "start": "Empezar",
+    "open": "Abrir temporizador",
+    "minimize": "Minimizar",
+    "working": "En curso",
+    "paused": "En pausa",
+    "part": "Parte {{n}} de {{count}}",
+    "timeUp": "Se acabó el tiempo",
+    "timeUpHint": "¿Listo? Si no, toma 10 minutos más.",
+    "workHint": "Solo esta tarea. Lo demás puede esperar.",
+    "workHintParts": "Solo esta parte. Después, {{time}} de descanso.",
+    "resting": "Descanso",
+    "restHint": "Levántate, estírate, mira por la ventana.",
+    "restOver": "Se acabó el descanso",
+    "restOverHint": "¿Seguimos? Ahora viene la parte {{n}} de {{count}}.",
+    "skipRest": "Saltar el descanso",
+    "nextPart": "Empezar parte {{n}}",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "partDone": "Parte terminada",
+    "taskDone": "Tarea terminada",
+    "extend": "10 minutos más",
+    "stop": "Dejarlo por ahora",
+    "error": "No ha funcionado. Inténtalo de nuevo.",
+    "tracked": "{{time}} trabajados de {{plan}}, sin contar descansos",
+    "diary": "Tiempo del temporizador",
+    "signal": {
+      "rest": "Parte terminada. Toca descansar",
+      "back": "Se acabó el descanso. ¿Seguimos?",
+      "timeUp": "Se acabó el tiempo",
+      "finished": "Tarea terminada",
+      "next": "Parte terminada. Ahora la siguiente"
+    },
+    "split": {
+      "title": "¿Dividirla en partes?",
+      "body": "La tarea dura {{time}}. Con descansos cortos es más fácil concentrarse.",
+      "yes": "{{count}} × {{time}}, con descansos",
+      "no": "Sin descansos"
+    },
+    "report": {
+      "title": "Tarea terminada",
+      "close": "Cerrar",
+      "plan": "Previsto",
+      "real": "Real",
+      "exact": "Justo lo previsto.",
+      "faster": "{{time}} menos de lo previsto.",
+      "longer": "{{time}} más de lo previsto.",
+      "ok": "Genial"
+    },
+    "workHintNext": "Solo esta parte. La siguiente empieza enseguida.",
+    "free": {
+      "card": "Temporizador",
+      "hint": "Para lo que quieras, sin tarea",
+      "setup": "Ajustar temporizador",
+      "title": "¿Cuánto tiempo?",
+      "what": "¿Qué vas a hacer? (opcional)",
+      "breaks": "Descanso entre partes",
+      "breaksHint": "Te recordaremos parar 3–5 minutos",
+      "start": "Iniciar",
+      "less": "Menos tiempo",
+      "more": "Más tiempo",
+      "name": "Mi temporizador",
+      "done": "Listo",
+      "workHint": "Oirás una señal cuando se acabe el tiempo."
+    },
+    "silence": "Apagar la señal",
+    "clear": {
+      "title": "¿Borrar el tiempo?",
+      "body": "Se quitará de la tarea el tiempo del temporizador: {{time}}. Las partes marcadas se quedan.",
+      "yes": "Borrar"
+    },
+    "sound": "Sonido",
+    "channel": "Temporizador de tareas",
+    "notifyOff": "Las notificaciones están desactivadas: la señal solo suena con MindKeep abierto."
   }
 }

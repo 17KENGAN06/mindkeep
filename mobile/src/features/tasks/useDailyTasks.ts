@@ -38,6 +38,12 @@ function restoreCachedTasks(queryClient: QueryClient, snapshot: TaskCacheSnapsho
   for (const [key, data] of snapshot ?? []) queryClient.setQueryData(key, data);
 }
 
+/** The server stops the timer of a task changed by hand: ask where it stands. */
+function refreshFocus(queryClient: QueryClient, id: string) {
+  const cached = queryClient.getQueryData<{ focus: { taskId: string | null } | null }>(['focus']);
+  if (cached?.focus?.taskId === id) void queryClient.invalidateQueries({ queryKey: ['focus'] });
+}
+
 export function useTasksPeriod(year: number, month: number, enabled = true) {
   return useQuery({
     queryKey: [...tasksKey, 'period', year, month],
@@ -72,7 +78,8 @@ export function useToggleTask(date?: string) {
       ),
     }),
     onError: (_error, _variables, context) => restoreCachedTasks(queryClient, context?.snapshot),
-    onSuccess: (_data, { completed }) => {
+    onSuccess: (_data, { id, completed }) => {
+      refreshFocus(queryClient, id);
       void invalidateTasks(queryClient);
       void queryClient.invalidateQueries({ queryKey: ['notifications'] });
       if (date) {
@@ -88,7 +95,8 @@ export function useUpdateTask(date?: string) {
   return useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: UpdateDailyTaskPayload }) =>
       dailyTasksApi.update(id, payload),
-    onSuccess: () => {
+    onSuccess: (_data, { id }) => {
+      refreshFocus(queryClient, id);
       void invalidateTasks(queryClient);
       void queryClient.invalidateQueries({ queryKey: ['notifications'] });
       if (date) {
@@ -153,7 +161,8 @@ export function useDeleteTask() {
       ),
     }),
     onError: (_error, _variables, context) => restoreCachedTasks(queryClient, context?.snapshot),
-    onSuccess: () => {
+    onSuccess: (_data, id) => {
+      refreshFocus(queryClient, id);
       void invalidateTasks(queryClient);
       void queryClient.invalidateQueries({ queryKey: ['notifications'] });
     },

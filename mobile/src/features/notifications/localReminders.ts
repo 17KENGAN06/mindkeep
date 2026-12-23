@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 import type { TFunction } from 'i18next';
 import type { DailyTask } from '../../types/dailyTask';
 import { dateKeyInZone, isoToDateKey, shiftDateKey, zonedTime } from '../../utils/date';
-import { getNotifications } from './notificationsModule';
+import { FOCUS_NOTIFICATION_PREFIX, getNotifications } from './notificationsModule';
 
 /**
  * On-device reminders (no server push yet): tasks marked important (the day before and/or on the
@@ -59,9 +59,10 @@ export async function saveReminderSettings(settings: ReminderSettings): Promise<
 /** Show reminders as banners even while the app is open. Call once at startup. */
 export function configureNotificationHandler(): void {
   getNotifications()?.setNotificationHandler({
-    handleNotification: async () => ({
-      shouldShowBanner: true,
-      shouldShowList: true,
+    // The open app rings for the timer by itself.
+    handleNotification: async ({ request }) => ({
+      shouldShowBanner: !request.identifier.startsWith(FOCUS_NOTIFICATION_PREFIX),
+      shouldShowList: !request.identifier.startsWith(FOCUS_NOTIFICATION_PREFIX),
       shouldPlaySound: false,
       shouldSetBadge: false,
     }),
@@ -104,6 +105,7 @@ export async function requestPermission(channelName: string): Promise<Permission
   return toState((await Notifications.requestPermissionsAsync()).status);
 }
 
+/** Everything, the timer's signals too (sign-out). */
 export async function cancelReminders(): Promise<void> {
   await getNotifications()?.cancelAllScheduledNotificationsAsync();
 }
@@ -136,7 +138,10 @@ async function rebuild(input: ScheduleInput): Promise<number> {
   const { settings, timeZone, t } = input;
   const Notifications = getNotifications();
   if (!Notifications) return 0;
-  await cancelReminders();
+  for (const { identifier } of await Notifications.getAllScheduledNotificationsAsync()) {
+    if (identifier.startsWith(FOCUS_NOTIFICATION_PREFIX)) continue;
+    await Notifications.cancelScheduledNotificationAsync(identifier);
+  }
   const withTasks = settings.enabled && (settings.dayBefore || settings.onTheDay);
   if ((!withTasks && !input.diary) || (await getPermissionState()) !== 'granted') return 0;
   await ensureChannel(t('notifications.push.channel'));
@@ -195,8 +200,8 @@ async function rebuild(input: ScheduleInput): Promise<number> {
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: CHANNEL_ID },
     });
     scheduled += 1;
-    // Room is left for the diary evenings: iOS keeps 64 in all.
-    if (scheduled >= 45) break;
+    // Room is left for the diary evenings and the task timer: iOS keeps 64 in all.
+    if (scheduled >= 40) break;
   }
 
   return scheduled;

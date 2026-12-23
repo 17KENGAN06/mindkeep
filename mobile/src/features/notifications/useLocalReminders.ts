@@ -15,6 +15,7 @@ import {
   scheduleReminders,
   type ReminderSettings,
 } from './localReminders';
+import { requestFocusScreen } from '../focus/focusContext';
 import { getNotifications } from './notificationsModule';
 
 // Fixed for the app's lifetime, so picking the hook once keeps the hook order stable.
@@ -146,10 +147,15 @@ export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: str
   openRef.current = onOpen;
   useEffect(() => {
     if (!lastResponse) return;
-    const id = lastResponse.notification.request.identifier;
+    // The timer's signals reuse their identifiers, so the time tells them apart.
+    const id = `${lastResponse.notification.request.identifier} ${lastResponse.notification.date}`;
     if (handled.current === id) return;
     handled.current = id;
     const data = lastResponse.notification.request.content.data;
+    if (data?.target === 'Focus') {
+      requestFocusScreen();
+      return;
+    }
     const date = typeof data?.date === 'string' ? data.date : undefined;
     openRef.current(
       data?.target === 'TasksHome' || data?.target === 'Diary' ? data.target : 'ReviewInbox',

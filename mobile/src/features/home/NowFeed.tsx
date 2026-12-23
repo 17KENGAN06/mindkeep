@@ -35,6 +35,8 @@ type NowFeedProps = {
   /** Shown under "All done" instead of the generic hint: what the day added up to. */
   doneSummary?: string | null;
   busyTaskId: string | null;
+  /** Drawn at the end of a task row (start of the timer). */
+  taskAction?: (id: string) => React.ReactNode;
   onToggleTask: (id: string) => void;
   busyHabitId?: string | null;
   onCheckHabit?: (id: string) => void;
@@ -121,6 +123,7 @@ export function NowFeed({
   doneToday,
   doneSummary,
   busyTaskId,
+  taskAction,
   onToggleTask,
   busyHabitId = null,
   onCheckHabit,
@@ -158,12 +161,13 @@ export function NowFeed({
   };
 
   const taskRow = (item: TaskItem) => (
+    <View style={styles.taskLine}>
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked: false, busy: busyTaskId === item.id }}
       disabled={busyTaskId === item.id}
       onPress={() => onToggleTask(item.id)}
-      style={({ pressed }) => [styles.row, pressed && { backgroundColor: `${colors.brand}0f` }]}
+      style={({ pressed }) => [styles.row, styles.grow, pressed && { backgroundColor: `${colors.brand}0f` }]}
     >
       <View style={[styles.check, { borderColor: item.important ? colors.warn : colors.line }]}>
         {busyTaskId === item.id ? <ActivityIndicator size="small" color={colors.brand} /> : null}
@@ -184,6 +188,8 @@ export function NowFeed({
         </Text>
       )}
     </Pressable>
+    {taskAction?.(item.id)}
+    </View>
   );
 
   const habitRow = (item: HabitItem) => (
@@ -304,6 +310,8 @@ const styles = StyleSheet.create({
   countText: { fontFamily: fonts.bold, fontSize: 11 },
   all: { alignItems: 'center', flexDirection: 'row', gap: 2, marginLeft: 'auto' },
   allText: { fontFamily: fonts.medium, fontSize: 12.5 },
+  taskLine: { alignItems: 'center', flexDirection: 'row', gap: 6 },
+  grow: { flex: 1 },
   row: {
     alignItems: 'center',
     borderRadius: 12,

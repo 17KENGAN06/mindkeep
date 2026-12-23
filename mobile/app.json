@@ -110,7 +110,20 @@
         "expo-notifications",
         {
           "icon": "./assets/android-icon-monochrome.png",
-          "color": "#8eefb4"
+          "color": "#8eefb4",
+          "sounds": [
+            "./assets/sounds/focus_work.wav",
+            "./assets/sounds/focus_rest.wav",
+            "./assets/sounds/focus_next.wav"
+          ]
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
         }
       ],
       "expo-apple-authentication",

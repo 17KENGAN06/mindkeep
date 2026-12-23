@@ -11,6 +11,7 @@ import Footprints from 'lucide-react-native/icons/footprints';
 import Repeat from 'lucide-react-native/icons/repeat';
 import Scale from 'lucide-react-native/icons/scale';
 import Target from 'lucide-react-native/icons/target';
+import Timer from 'lucide-react-native/icons/timer';
 import { fonts } from '../../config/fonts';
 import type { MoreStackParamList } from '../../navigation/types';
 import type { DiarySummary } from '../../types/diary';
@@ -87,6 +88,15 @@ export function DaySummaryCard({ summary, date }: { summary: DiarySummary; date:
                 label: t('diary.summary.tasks', { time: hoursLabel(tasks.minutesDone, t) }),
                 value: `${tasks.done}/${tasks.total}`,
                 met: tasks.done === tasks.total,
+                onPress: () => navigation.navigate('TasksHome', { date, at: Date.now() }),
+              }
+            : null,
+          tasks?.minutesTracked
+            ? {
+                key: 'tracked',
+                Icon: Timer,
+                label: t('focus.diary'),
+                value: hoursLabel(tasks.minutesTracked, t),
                 onPress: () => navigation.navigate('TasksHome', { date, at: Date.now() }),
               }
             : null,

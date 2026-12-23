@@ -47,6 +47,9 @@ import type { DailyTask } from '../types/dailyTask';
 import { useAccountToday, useTodayRollover } from '../features/time/useAccountToday';
 import { formatDate, formatMonthTitle } from '../utils/date';
 import { fonts } from '../config/fonts';
+import { begunShare } from '../features/focus/begunShare';
+import { FocusCard } from '../features/focus/FocusCard';
+import { FocusButton, TaskTime } from '../features/focus/FocusTaskParts';
 import { TourTarget } from '../features/aiSetup/TourTarget';
 
 function firstOfMonth(year: number, month: number): string {
@@ -430,8 +433,12 @@ export function TasksScreen() {
 
   // The add form and the month-plan link: under the day list on phones, under the calendar on
   // wide windows, so both columns are filled and start level.
+  const firstOpenId = dayTasks.find((task) => !task.completed)?.id;
   const addForm = (
     <>
+        <TourTarget id="tasks-timer">
+          <FocusCard />
+        </TourTarget>
         <TourTarget id="tasks-add">
         <View style={[styles.form, { backgroundColor: colors.panel, borderColor: colors.line }]}>
           <Text style={[styles.formTitle, { color: colors.ink }]}>{t('tasks.add')}</Text>
@@ -600,6 +607,7 @@ export function TasksScreen() {
                       ]}
                     >
                       <View style={styles.taskRow}>
+                        <View style={styles.taskHead}>
                         <Pressable
                           accessibilityRole="checkbox"
                           accessibilityState={{ checked: task.completed, busy: busyId === task.id }}
@@ -618,11 +626,22 @@ export function TasksScreen() {
                             >
                               {task.title}
                             </Text>
-                            <Text style={[styles.minutes, { color: colors.muted }]}>
-                              {task.minutes} {t('today.min')}
-                            </Text>
+                            {(task.spentSeconds ?? 0) >= 30 ? null : (
+                              <Text style={[styles.minutes, { color: colors.muted }]}>
+                                {task.minutes} {t('today.min')}
+                              </Text>
+                            )}
                           </View>
                         </Pressable>
+                          {task.id === firstOpenId ? (
+                            <TourTarget id="task-start">
+                              <FocusButton task={task} disabled={busyId === task.id} />
+                            </TourTarget>
+                          ) : (
+                            <FocusButton task={task} disabled={busyId === task.id} />
+                          )}
+                        </View>
+                        <TaskTime task={task} style={styles.taskTime} />
                         <View style={styles.taskActions}>
                           <Pressable
                             disabled={busyId === task.id}
@@ -672,6 +691,7 @@ export function TasksScreen() {
                           {Array.from({ length: splitCount }, (_, index) => {
                             const step = index + 1;
                             const filled = step <= splitDone;
+                            const begun = begunShare(task, index);
                             return (
                               <Pressable accessibilityRole="button"
                                 key={step}
@@ -682,6 +702,14 @@ export function TasksScreen() {
                                   { backgroundColor: filled ? colors.brand : `${colors.brand}22` },
                                 ]}
                               >
+                                {begun ? (
+                                  <View
+                                    style={[
+                                      styles.splitBegun,
+                                      { backgroundColor: `${colors.brand}66`, width: `${begun * 100}%` },
+                                    ]}
+                                  />
+                                ) : null}
                                 <Text style={[styles.splitChipText, { color: filled ? colors.onBrand : colors.ink }]}>
                                   {step}
                                 </Text>
@@ -799,8 +827,13 @@ const styles = StyleSheet.create({
   taskRow: {
     gap: 8,
   },
+  taskHead: { alignItems: 'center', flexDirection: 'row', paddingRight: 10 },
+  // Under the title, past the checkbox.
+  taskTime: { marginLeft: 56, marginTop: -10 },
+  splitBegun: { bottom: 0, left: 0, position: 'absolute', top: 0 },
   taskMain: {
     alignItems: 'flex-start',
+    flex: 1,
     flexDirection: 'row',
     gap: 10,
     minHeight: 52,
@@ -849,6 +882,7 @@ const styles = StyleSheet.create({
     minHeight: 32,
     justifyContent: 'center',
     minWidth: 32,
+    overflow: 'hidden',
     paddingHorizontal: 8,
   },
   splitChipText: { fontSize: 13, fontFamily: fonts.bold },

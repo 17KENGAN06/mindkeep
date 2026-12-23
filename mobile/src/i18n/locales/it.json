@@ -1002,6 +1002,10 @@
         "body": "Aggiungi un’attività con titolo e minuti. Se non deve sfuggire, tocca Importante: compare subito nelle notifiche per ricordartelo in anticipo, e il calendario segna quel giorno con una bandiera."
       },
       {
+        "title": "Lavora con il timer",
+        "body": "Premi ▶ su un’attività e parte il conto. Per un’attività da 40 minuti in su, Mindkeep propone tratti di 20 o 30 minuti e ti avvisa con un segnale quando è ora di riposare. Nella pagina delle attività c’è anche un timer a parte, per tutto il resto."
+      },
+      {
         "title": "Salva ciò che hai imparato",
         "body": "Dopo una lezione o una pratica, aggiungi un materiale. Mindkeep programma i ripassi per i giorni 3, 7 e 30."
       },
@@ -1035,6 +1039,14 @@
       {
         "question": "Cosa fa Importante su un’attività?",
         "answer": "Segna l’attività come molto importante. Una notifica compare subito nella campanella e il calendario delle attività marca il giorno — per ricordartelo in anticipo."
+      },
+      {
+        "question": "Come funzionano le pause del timer?",
+        "answer": "Più lungo è il tratto, più lunga è la pausa: 4 minuti dopo 20, 5 dopo 30. Puoi saltare una pausa, e non conta come tempo lavorato."
+      },
+      {
+        "question": "Come azzero il tempo di un’attività?",
+        "answer": "Ferma il timer e premi il tempo accanto all’attività. Le parti spuntate restano."
       },
       {
         "question": "Cosa posso aggiungere come materiali?",
@@ -1824,6 +1836,14 @@
           "plan": {
             "title": "$t(tasks.planTitle)",
             "text": "Apre tutto il mese in una volta: comodo per pianificare in anticipo e vedere quali giorni sono già pieni."
+          },
+          "play": {
+            "title": "Lavorare con il timer",
+            "text": "Premi ▶ su un’attività e parte il suo tempo. Un’attività da 40 minuti in su si può fare a tratti di 20 o 30 minuti con pause, e un segnale ti ricorda ognuna. Accanto all’attività vedi il tempo lavorato: premilo per azzerarlo."
+          },
+          "timer": {
+            "title": "Un timer senza attività",
+            "text": "Per qualsiasi cosa: premi «Imposta il timer», scegli il tempo e i tratti. Puoi ridurlo a icona e continua ad andare."
           }
         },
         "review": {
@@ -1885,7 +1905,8 @@
       "hints": {
         "tasks": {
           "calendar": "Scegli un giorno e sotto compaiono le sue attività.",
-          "add": "Scrivi cosa fare e quanti minuti richiede. Spuntala quando hai finito."
+          "add": "Scrivi cosa fare e quanti minuti richiede. Spuntala quando hai finito.",
+          "timer": "Imposta un tempo per qualsiasi cosa o premi ▶ su un’attività. Puoi lavorare a tratti di 20 o 30 minuti con pause."
         },
         "habits": {
           "add": "Scrivi un’abitudine, per esempio «Leggere 20 minuti», e tocca «$t(rhythm.add)». Poi segna i giorni con un tocco."
@@ -2108,5 +2129,80 @@
       "addWords": "Aggiungi",
       "close": "Chiudi"
     }
+  },
+  "focus": {
+    "start": "Inizia",
+    "open": "Apri il timer",
+    "minimize": "Riduci",
+    "working": "In corso",
+    "paused": "In pausa",
+    "part": "Parte {{n}} di {{count}}",
+    "timeUp": "Tempo scaduto",
+    "timeUpHint": "Finito? Se no, prenditi altri 10 minuti.",
+    "workHint": "Solo questa attività. Il resto può aspettare.",
+    "workHintParts": "Solo questa parte. Poi {{time}} di riposo.",
+    "resting": "Riposo",
+    "restHint": "Alzati, allungati, guarda fuori dalla finestra.",
+    "restOver": "Il riposo è finito",
+    "restOverHint": "Continuiamo? Ora la parte {{n}} di {{count}}.",
+    "skipRest": "Salta il riposo",
+    "nextPart": "Inizia la parte {{n}}",
+    "pause": "Pausa",
+    "resume": "Continua",
+    "partDone": "Parte finita",
+    "taskDone": "Attività completata",
+    "extend": "Altri 10 minuti",
+    "stop": "Fermati per ora",
+    "error": "Non ha funzionato. Riprova.",
+    "tracked": "{{time}} di lavoro su {{plan}}, pause escluse",
+    "diary": "Tempo del timer",
+    "signal": {
+      "rest": "Parte finita. È ora di una pausa",
+      "back": "La pausa è finita. Continuiamo?",
+      "timeUp": "Tempo scaduto",
+      "finished": "Attività completata",
+      "next": "Parte finita. Si passa alla prossima"
+    },
+    "split": {
+      "title": "Dividerla in parti?",
+      "body": "L’attività dura {{time}}. Con brevi pause è più facile restare concentrati.",
+      "yes": "{{count}} × {{time}}, con pause",
+      "no": "Senza pause"
+    },
+    "report": {
+      "title": "Attività completata",
+      "close": "Chiudi",
+      "plan": "Previsto",
+      "real": "Effettivo",
+      "exact": "Esattamente come previsto.",
+      "faster": "{{time}} in meno del previsto.",
+      "longer": "{{time}} in più del previsto.",
+      "ok": "Ottimo"
+    },
+    "workHintNext": "Solo questa parte. La prossima inizia subito.",
+    "free": {
+      "card": "Timer",
+      "hint": "Per qualsiasi cosa, senza attività",
+      "setup": "Imposta il timer",
+      "title": "Quanto tempo?",
+      "what": "Cosa farai? (facoltativo)",
+      "breaks": "Pausa tra le parti",
+      "breaksHint": "Ti ricorderemo di fermarti 3–5 minuti",
+      "start": "Avvia",
+      "less": "Meno tempo",
+      "more": "Più tempo",
+      "name": "Il mio timer",
+      "done": "Fatto",
+      "workHint": "Sentirai un segnale allo scadere del tempo."
+    },
+    "silence": "Spegni il segnale",
+    "clear": {
+      "title": "Azzerare il tempo?",
+      "body": "Il tempo del timer ({{time}}) verrà tolto dall’attività. Le parti spuntate restano.",
+      "yes": "Azzera"
+    },
+    "sound": "Suono",
+    "channel": "Timer delle attività",
+    "notifyOff": "Le notifiche sono disattivate: il segnale suona solo con MindKeep aperto."
   }
 }

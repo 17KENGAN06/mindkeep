@@ -38,12 +38,15 @@ import LogOut from 'lucide-react-native/icons/log-out';
 import Mail from 'lucide-react-native/icons/mail';
 import Moon from 'lucide-react-native/icons/moon';
 import NotebookPen from 'lucide-react-native/icons/notebook-pen';
+import Pause from 'lucide-react-native/icons/pause';
+import Play from 'lucide-react-native/icons/play';
 import Plus from 'lucide-react-native/icons/plus';
 import RefreshCw from 'lucide-react-native/icons/refresh-cw';
 import Repeat from 'lucide-react-native/icons/repeat';
 import Search from 'lucide-react-native/icons/search';
 import Settings from 'lucide-react-native/icons/settings';
 import Shield from 'lucide-react-native/icons/shield';
+import SlidersHorizontal from 'lucide-react-native/icons/sliders-horizontal';
 import Smartphone from 'lucide-react-native/icons/smartphone';
 import SquareCheckBig from 'lucide-react-native/icons/square-check-big';
 import Sun from 'lucide-react-native/icons/sun';
@@ -108,8 +111,11 @@ const LUCIDE: Partial<Record<AppIconName, LucideIcon>> = {
   nutrition: Apple,
   'nutrition-outline': Apple,
   'open-outline': ExternalLink,
+  'options-outline': SlidersHorizontal,
+  pause: Pause,
   'person-outline': User,
   'phone-portrait-outline': Smartphone,
+  play: Play,
   'pricetags-outline': Tags,
   'repeat-outline': Repeat,
   'restaurant-outline': UtensilsCrossed,

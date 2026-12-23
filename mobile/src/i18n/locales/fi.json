@@ -1002,6 +1002,10 @@
         "body": "Lisää tehtävä: otsikko ja montako minuuttia se vie. Jos se ei saa unohtua, napauta Tärkeä: se näkyy heti ilmoituksissa, jotta muistutus tulee ajoissa, ja kalenteri merkitsee päivän lipulla."
       },
       {
+        "title": "Työskentele ajastimella",
+        "body": "Paina tehtävän ▶-painiketta, niin aika alkaa kulua. Vähintään 40 minuutin tehtävään Mindkeep ehdottaa 20 tai 30 minuutin jaksoja ja muistuttaa tauosta merkkiäänellä. Tehtäväsivulla on myös erillinen ajastin mihin tahansa muuhun."
+      },
+      {
         "title": "Tallenna oppimasi",
         "body": "Oppitunnin tai harjoituksen jälkeen lisää materiaali. Mindkeep ajastaa kertaukset päiville 3, 7 ja 30."
       },
@@ -1035,6 +1039,14 @@
       {
         "question": "Mitä Tärkeä tekee tehtävässä?",
         "answer": "Se merkitsee tehtävän erittäin tärkeäksi. Ilmoitus ilmestyy heti kelloon, ja tehtäväkalenteri merkitsee päivän — jotta muistutus tulee ennen kuin asia karkaa."
+      },
+      {
+        "question": "Miten ajastimen tauot toimivat?",
+        "answer": "Mitä pidempi jakso, sitä pidempi tauko: 20 minuutin jälkeen 4 minuuttia, 30 minuutin jälkeen 5. Tauon voi ohittaa, eikä sitä lasketa tehtyyn aikaan."
+      },
+      {
+        "question": "Miten tyhjennän tehtävän ajan?",
+        "answer": "Pysäytä ajastin ja paina tehtävän vieressä olevaa aikaa. Kuitatut osat säilyvät."
       },
       {
         "question": "Mitä voin lisätä materiaaleiksi?",
@@ -1824,6 +1836,14 @@
           "plan": {
             "title": "$t(tasks.planTitle)",
             "text": "Avaa koko kuukauden kerralla – kätevä suunnitella eteenpäin ja nähdä, mitkä päivät ovat jo täynnä."
+          },
+          "play": {
+            "title": "Työskentele ajastimella",
+            "text": "Paina tehtävän ▶-painiketta, niin sen aika alkaa. Vähintään 40 minuutin tehtävän voi tehdä 20 tai 30 minuutin jaksoissa tauoilla, ja merkkiääni muistuttaa jokaisesta tauosta. Tehty aika näkyy tehtävän vieressä: tyhjennä se painamalla sitä."
+          },
+          "timer": {
+            "title": "Ajastin ilman tehtävää",
+            "text": "Mihin tahansa: paina ”Aseta ajastin”, valitse aika ja jaksot. Ajastimen voi pienentää, ja se jatkaa käymistä."
           }
         },
         "review": {
@@ -1885,7 +1905,8 @@
       "hints": {
         "tasks": {
           "calendar": "Valitse päivä, niin sen tehtävät näkyvät alla.",
-          "add": "Kirjoita tehtävä ja kuinka monta minuuttia se vie. Merkitse se tehdyksi, kun olet valmis."
+          "add": "Kirjoita tehtävä ja kuinka monta minuuttia se vie. Merkitse se tehdyksi, kun olet valmis.",
+          "timer": "Aseta aika mihin tahansa tai paina tehtävän ▶-painiketta. Voit työskennellä 20 tai 30 minuutin jaksoissa tauoilla."
         },
         "habits": {
           "add": "Kirjoita tapa, esimerkiksi ”Lue 20 minuuttia”, ja napauta ”$t(rhythm.add)”. Merkitse sitten päivät yhdellä napautuksella."
@@ -2108,5 +2129,80 @@
       "addWords": "Lisää",
       "close": "Sulje"
     }
+  },
+  "focus": {
+    "start": "Aloita",
+    "open": "Avaa ajastin",
+    "minimize": "Pienennä",
+    "working": "Käynnissä",
+    "paused": "Tauolla",
+    "part": "Osa {{n}} / {{count}}",
+    "timeUp": "Aika on täynnä",
+    "timeUpHint": "Valmista? Jos ei, ota vielä 10 minuuttia.",
+    "workHint": "Vain tämä yksi tehtävä. Muu voi odottaa.",
+    "workHintParts": "Vain tämä osa. Sitten tauko, {{time}}.",
+    "resting": "Lepotauko",
+    "restHint": "Nouse ylös, venyttele, katso ulos ikkunasta.",
+    "restOver": "Tauko on ohi",
+    "restOverHint": "Jatketaanko? Seuraavaksi osa {{n}} / {{count}}.",
+    "skipRest": "Ohita tauko",
+    "nextPart": "Aloita osa {{n}}",
+    "pause": "Keskeytä",
+    "resume": "Jatka",
+    "partDone": "Osa valmis",
+    "taskDone": "Tehtävä valmis",
+    "extend": "10 minuuttia lisää",
+    "stop": "Lopeta tältä erää",
+    "error": "Ei onnistunut. Yritä uudelleen.",
+    "tracked": "Tehty {{time}}, suunniteltu {{plan}}, taukoja ei lasketa",
+    "diary": "Aika ajastimella",
+    "signal": {
+      "rest": "Osa valmis. Tauon aika",
+      "back": "Tauko on ohi. Jatketaanko?",
+      "timeUp": "Aika on täynnä",
+      "finished": "Tehtävä valmis",
+      "next": "Osa valmis. Seuraava alkaa"
+    },
+    "split": {
+      "title": "Jaetaanko osiin?",
+      "body": "Tehtävän kesto on {{time}}. Lyhyiden taukojen kanssa on helpompi keskittyä.",
+      "yes": "{{count}} × {{time}}, tauoilla",
+      "no": "Ilman taukoja"
+    },
+    "report": {
+      "title": "Tehtävä valmis",
+      "close": "Sulje",
+      "plan": "Suunniteltu",
+      "real": "Toteutunut",
+      "exact": "Täsmälleen suunnitellusti.",
+      "faster": "{{time}} vähemmän kuin suunniteltu.",
+      "longer": "{{time}} enemmän kuin suunniteltu.",
+      "ok": "Hienoa"
+    },
+    "workHintNext": "Vain tämä osa. Seuraava alkaa heti.",
+    "free": {
+      "card": "Ajastin",
+      "hint": "Mihin tahansa, ilman tehtävää",
+      "setup": "Aseta ajastin",
+      "title": "Kuinka kauan?",
+      "what": "Mitä aiot tehdä? (valinnainen)",
+      "breaks": "Tauko osien välissä",
+      "breaksHint": "Muistutamme 3–5 minuutin tauosta",
+      "start": "Käynnistä",
+      "less": "Vähemmän aikaa",
+      "more": "Enemmän aikaa",
+      "name": "Oma ajastin",
+      "done": "Valmis",
+      "workHint": "Kuulet merkkiäänen, kun aika on täynnä."
+    },
+    "silence": "Hiljennä merkkiääni",
+    "clear": {
+      "title": "Tyhjennetäänkö aika?",
+      "body": "Tehtävästä poistetaan ajastimen aika {{time}}. Merkityt osat säilyvät.",
+      "yes": "Tyhjennä"
+    },
+    "sound": "Ääni",
+    "channel": "Tehtäväajastin",
+    "notifyOff": "Ilmoitukset ovat pois päältä: merkkiääni kuuluu vain, kun MindKeep on auki."
   }
 }

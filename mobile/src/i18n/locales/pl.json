@@ -1002,6 +1002,10 @@
         "body": "Dodaj zadanie: tytuł i ile minut zajmuje. Jeśli nie może umknąć, naciśnij Ważne: od razu pojawi się w powiadomieniach, żeby przypomnieć z wyprzedzeniem, a kalendarz oznaczy ten dzień flagą."
       },
       {
+        "title": "Pracuj z minutnikiem",
+        "body": "Naciśnij ▶ przy zadaniu, a ruszy odliczanie. Przy zadaniu od 40 minut Mindkeep zaproponuje odcinki po 20 lub 30 minut i sygnałem przypomni o przerwie. Na stronie zadań jest też osobny minutnik do wszystkiego innego."
+      },
+      {
         "title": "Zapisz, czego się nauczyłeś",
         "body": "Po lekcji lub praktyce dodaj materiał. Mindkeep sam ustawi powtórki na dzień 3, 7 i 30."
       },
@@ -1035,6 +1039,14 @@
       {
         "question": "Co robi przycisk Ważne przy zadaniu?",
         "answer": "Oznacza zadanie jako bardzo ważne. Powiadomienie od razu pojawia się w dzwonku, a kalendarz zadań oznacza ten dzień — żeby przypomnieć z wyprzedzeniem."
+      },
+      {
+        "question": "Jak działają przerwy w minutniku?",
+        "answer": "Im dłuższy odcinek, tym dłuższa przerwa: 4 minuty po 20 minutach, 5 po 30. Przerwę można pominąć i nie wlicza się ona do przepracowanego czasu."
+      },
+      {
+        "question": "Jak wyczyścić czas zadania?",
+        "answer": "Zatrzymaj minutnik i naciśnij czas obok zadania. Odhaczone części zostaną."
       },
       {
         "question": "Co mogę dodawać jako materiały?",
@@ -1824,6 +1836,14 @@
           "plan": {
             "title": "$t(tasks.planTitle)",
             "text": "Otwiera cały miesiąc naraz – wygodne do planowania z wyprzedzeniem i sprawdzania, które dni są już zajęte."
+          },
+          "play": {
+            "title": "Praca z minutnikiem",
+            "text": "Naciśnij ▶ przy zadaniu, a ruszy jego czas. Zadanie od 40 minut można robić odcinkami po 20 lub 30 minut z przerwami, a o każdej przerwie przypomni sygnał. Obok zadania widać przepracowany czas: naciśnij go, aby wyczyścić."
+          },
+          "timer": {
+            "title": "Minutnik bez zadania",
+            "text": "Do wszystkiego: naciśnij „Ustaw minutnik”, wybierz czas i odcinki. Minutnik można zwinąć, a czas dalej płynie."
           }
         },
         "review": {
@@ -1885,7 +1905,8 @@
       "hints": {
         "tasks": {
           "calendar": "Wybierz dzień, a poniżej pojawią się jego zadania.",
-          "add": "Wpisz, co masz zrobić i ile minut to zajmie. Odhacz, gdy skończysz."
+          "add": "Wpisz, co masz zrobić i ile minut to zajmie. Odhacz, gdy skończysz.",
+          "timer": "Ustaw czas na cokolwiek albo naciśnij ▶ przy zadaniu. Możesz pracować odcinkami po 20 lub 30 minut z przerwami."
         },
         "habits": {
           "add": "Wpisz nawyk, na przykład „Czytać 20 minut”, i dotknij „$t(rhythm.add)”. Potem zaznaczaj dni jednym dotknięciem."
@@ -2108,5 +2129,80 @@
       "addWords": "Dopisz",
       "close": "Zamknij"
     }
+  },
+  "focus": {
+    "start": "Zacznij",
+    "open": "Otwórz minutnik",
+    "minimize": "Zwiń",
+    "working": "W toku",
+    "paused": "Wstrzymane",
+    "part": "Część {{n}} z {{count}}",
+    "timeUp": "Czas minął",
+    "timeUpHint": "Gotowe? Jeśli nie, weź jeszcze 10 minut.",
+    "workHint": "Tylko to jedno zadanie. Reszta poczeka.",
+    "workHintParts": "Tylko ta część. Potem {{time}} przerwy.",
+    "resting": "Odpoczynek",
+    "restHint": "Wstań, przeciągnij się, spójrz przez okno.",
+    "restOver": "Koniec przerwy",
+    "restOverHint": "Wracamy? Teraz część {{n}} z {{count}}.",
+    "skipRest": "Pomiń przerwę",
+    "nextPart": "Zacznij część {{n}}",
+    "pause": "Pauza",
+    "resume": "Wznów",
+    "partDone": "Część gotowa",
+    "taskDone": "Zadanie gotowe",
+    "extend": "Jeszcze 10 minut",
+    "stop": "Zakończ na teraz",
+    "error": "Nie udało się. Spróbuj ponownie.",
+    "tracked": "Przepracowano {{time}} z {{plan}}, przerwy się nie liczą",
+    "diary": "Czas z minutnika",
+    "signal": {
+      "rest": "Część gotowa. Czas na przerwę",
+      "back": "Koniec przerwy. Wracamy?",
+      "timeUp": "Czas minął",
+      "finished": "Zadanie gotowe",
+      "next": "Część gotowa. Teraz następna"
+    },
+    "split": {
+      "title": "Podzielić na części?",
+      "body": "Zadanie zajmie {{time}}. Z krótkimi przerwami łatwiej się skupić.",
+      "yes": "{{count}} × {{time}}, z przerwami",
+      "no": "Bez przerw"
+    },
+    "report": {
+      "title": "Zadanie gotowe",
+      "close": "Zamknij",
+      "plan": "Plan",
+      "real": "Wyszło",
+      "exact": "Dokładnie według planu.",
+      "faster": "O {{time}} krócej niż w planie.",
+      "longer": "O {{time}} dłużej niż w planie.",
+      "ok": "Świetnie"
+    },
+    "workHintNext": "Tylko ta część. Następna zacznie się od razu.",
+    "free": {
+      "card": "Minutnik",
+      "hint": "Do wszystkiego, bez zadania",
+      "setup": "Ustaw minutnik",
+      "title": "Ile czasu?",
+      "what": "Co będziesz robić? (opcjonalnie)",
+      "breaks": "Przerwa między częściami",
+      "breaksHint": "Przypomnimy o 3–5 minutach przerwy",
+      "start": "Uruchom",
+      "less": "Mniej czasu",
+      "more": "Więcej czasu",
+      "name": "Mój minutnik",
+      "done": "Gotowe",
+      "workHint": "Gdy czas minie, usłyszysz sygnał."
+    },
+    "silence": "Wyłącz sygnał",
+    "clear": {
+      "title": "Wyczyścić czas?",
+      "body": "Czas z minutnika ({{time}}) zniknie z zadania. Zaznaczone części zostaną.",
+      "yes": "Wyczyść"
+    },
+    "sound": "Dźwięk",
+    "channel": "Minutnik zadań",
+    "notifyOff": "Powiadomienia są wyłączone: sygnał zabrzmi tylko, gdy MindKeep jest otwarty."
   }
 }
