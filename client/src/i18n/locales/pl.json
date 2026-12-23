@@ -3464,7 +3464,7 @@
       "setup": "Ustaw minutnik",
       "title": "Ile czasu?",
       "what": "Co będziesz robić? (opcjonalnie)",
-      "breaks": "Przerwa co pół godziny",
+      "breaks": "Przerwa między częściami",
       "breaksHint": "Przypomnimy o 3–5 minutach przerwy",
       "start": "Uruchom",
       "less": "Mniej czasu",

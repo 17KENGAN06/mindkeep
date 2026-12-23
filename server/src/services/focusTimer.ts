@@ -71,7 +71,7 @@ function partPlanSeconds(task: Pick<TimedTask, 'minutes' | 'splitCount'>): numbe
 
 /**
  * Rest after a part, 0 = straight on. It follows the work done, not the number of parts: 3 × 5 min
- * have none, 8 × 15 min rest after every second part, 4 × 30 min after each (3 to 5 minutes).
+ * have none, 8 × 15 min rest after every second part, 3 × 20 or 4 × 30 min after each (3 to 5 minutes).
  */
 export function restAfter(task: Pick<TimedTask, 'minutes' | 'splitCount'>, part: number): number {
   const done = part + 1;

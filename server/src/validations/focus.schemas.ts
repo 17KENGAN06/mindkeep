@@ -21,8 +21,9 @@ export const focusActionSchema = z.discriminatedUnion('action', [
       action: z.literal('startFree'),
       title: z.string().trim().min(1).max(120),
       minutes: z.number().int().min(1).max(600),
-      /** Rests about every half an hour. */
+      /** With rests: `parts` stretches of work, or about half an hour each without it. */
       breaks: z.boolean(),
+      parts: z.number().int().min(2).max(30).optional(),
       deviceId,
     })
     .strict(),

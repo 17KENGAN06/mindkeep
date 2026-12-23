@@ -297,7 +297,7 @@ export const focusService = {
         taskId: null,
         title: input.title,
         minutes: input.minutes,
-        splitCount: input.breaks ? Math.ceil(input.minutes / 30) : 1,
+        splitCount: input.breaks ? (input.parts ?? Math.ceil(input.minutes / 30)) : 1,
         partSeconds: [],
       };
       const work = { ...own, splitDone: 0, spentSeconds: 0 };

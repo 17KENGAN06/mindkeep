@@ -3464,7 +3464,7 @@
       "setup": "Régler le minuteur",
       "title": "Combien de temps ?",
       "what": "Que vas-tu faire ? (facultatif)",
-      "breaks": "Pause toutes les demi-heures",
+      "breaks": "Pause entre les parties",
       "breaksHint": "On te rappellera de souffler 3 à 5 minutes",
       "start": "Lancer",
       "less": "Moins de temps",

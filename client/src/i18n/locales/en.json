@@ -3464,7 +3464,7 @@
       "setup": "Set a timer",
       "title": "How long?",
       "what": "What will you do? (optional)",
-      "breaks": "Rest every half hour",
+      "breaks": "Rest between parts",
       "breaksHint": "We’ll remind you to take 3–5 minutes",
       "start": "Start",
       "less": "Less time",

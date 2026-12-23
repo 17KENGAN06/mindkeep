@@ -167,7 +167,9 @@ export function FocusScreen({
         alerting={alerting}
       >
         <p
-          className="text-6xl font-semibold tracking-tight text-ink tabular-nums sm:text-7xl"
+          className={`font-semibold tracking-tight text-ink tabular-nums ${
+            left >= 3600 ? 'text-5xl sm:text-6xl' : 'text-6xl sm:text-7xl'
+          }`}
           role="timer"
         >
           {clockLabel(left)}

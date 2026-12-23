@@ -3464,7 +3464,7 @@
       "setup": "Ajustar temporizador",
       "title": "¿Cuánto tiempo?",
       "what": "¿Qué vas a hacer? (opcional)",
-      "breaks": "Descanso cada media hora",
+      "breaks": "Descanso entre partes",
       "breaksHint": "Te recordaremos parar 3–5 minutos",
       "start": "Iniciar",
       "less": "Menos tiempo",

@@ -37,8 +37,9 @@ export type FocusAction = 'pause' | 'resume' | 'extend' | 'done' | 'next' | 'sto
 export type FreeTimer = {
   title: string;
   minutes: number;
-  /** Rests about every half an hour. */
+  /** Work in `parts` with rests between them. */
   breaks: boolean;
+  parts?: number;
 };
 
 export const focusApi = {

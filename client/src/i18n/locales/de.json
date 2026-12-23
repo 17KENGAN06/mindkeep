@@ -3464,7 +3464,7 @@
       "setup": "Timer einstellen",
       "title": "Wie lange?",
       "what": "Was hast du vor? (optional)",
-      "breaks": "Pause jede halbe Stunde",
+      "breaks": "Pause zwischen den Teilen",
       "breaksHint": "Wir erinnern dich an 3–5 Minuten Pause",
       "start": "Starten",
       "less": "Weniger Zeit",

@@ -68,6 +68,8 @@ test('the rest follows the work done, not the number of parts', () => {
   assert.deepEqual(rests(30, 3), [0, 0, 0]);
   assert.deepEqual(rests(60, 4), [0, 5, 0, 0]);
   assert.deepEqual(rests(60, 3), [4, 4, 0]);
+  assert.deepEqual(rests(40, 2), [4, 0]);
+  assert.deepEqual(rests(90, 5), [4, 4, 4, 4, 0]);
   assert.deepEqual(rests(120, 4), [5, 5, 5, 0]);
   assert.deepEqual(rests(25, 1), [0]);
 });
@@ -108,6 +110,8 @@ test('actions: start names a task, the others a revision', () => {
   const free = { action: 'startFree', title: 'Game', minutes: 60, breaks: true };
   assert.equal(focusActionSchema.safeParse(free).success, true);
   assert.equal(focusActionSchema.safeParse({ ...free, minutes: 0 }).success, false);
+  assert.equal(focusActionSchema.safeParse({ ...free, parts: 3 }).success, true);
+  assert.equal(focusActionSchema.safeParse({ ...free, parts: 1 }).success, false);
   assert.equal(focusActionSchema.safeParse({ action: 'pause', rev: 3 }).success, true);
   assert.equal(focusActionSchema.safeParse({ action: 'pause' }).success, false);
   assert.equal(focusActionSchema.safeParse({ action: 'reset', rev: 1 }).success, false);

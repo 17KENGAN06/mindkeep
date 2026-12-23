@@ -1,15 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { hoursLabel } from '@/features/diary/format';
+import {
+  partsOptions,
+  preferredOption,
+  readFreeTimer,
+  saveFreeTimer,
+} from '@/features/focus/freeTimer';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import type { DailyTask } from '@/types/dailyTask';
-
-/** Parts of about half an hour, within what a task allows (2–8). */
-function partsFor(minutes: number): number {
-  return Math.min(8, Math.max(2, Math.round(minutes / 30)));
-}
 
 /** A long task: offers parts with rests, does not insist. */
 export function FocusSplitDialog({
@@ -34,7 +35,9 @@ export function FocusSplitDialog({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
-  const parts = partsFor(task.minutes);
+  const options = partsOptions(task.minutes, true);
+  const [stretch] = useState(() => readFreeTimer().stretch);
+  const usual = preferredOption(options, stretch);
   return createPortal(
     <div
       className="mk-overlay fixed inset-0 z-[90] flex items-end justify-center overscroll-none bg-ink/40 p-4 sm:items-center"
@@ -55,20 +58,30 @@ export function FocusSplitDialog({
           {t('focus.split.body', { time: hoursLabel(task.minutes, t) })}
         </p>
         <div className="mx-auto mt-5 flex max-w-64 gap-1.5" aria-hidden>
-          {Array.from({ length: parts }, (_, index) => (
+          {Array.from({ length: usual.parts }, (_, index) => (
             <span key={index} className="h-2 flex-1 rounded-full bg-brand-500" />
           ))}
         </div>
         <div className="mt-6 flex flex-col gap-2">
-          <Button
-            type="button"
-            className="w-full"
-            autoFocus
-            isLoading={busy}
-            onClick={() => onPick(parts)}
-          >
-            {t('focus.split.yes', { count: parts, time: hoursLabel(task.minutes / parts, t) })}
-          </Button>
+          {options.map((option) => (
+            <Button
+              key={option.stretch}
+              type="button"
+              variant={option === usual ? 'primary' : 'secondary'}
+              className="w-full"
+              autoFocus={option === usual}
+              disabled={busy}
+              onClick={() => {
+                if (options.length > 1) saveFreeTimer({ stretch: option.stretch });
+                onPick(option.parts);
+              }}
+            >
+              {t('focus.split.yes', {
+                count: option.parts,
+                time: hoursLabel(task.minutes / option.parts, t),
+              })}
+            </Button>
+          ))}
           <Button
             type="button"
             variant="ghost"

@@ -3464,7 +3464,7 @@
       "setup": "Aseta ajastin",
       "title": "Kuinka kauan?",
       "what": "Mitä aiot tehdä? (valinnainen)",
-      "breaks": "Tauko puolen tunnin välein",
+      "breaks": "Tauko osien välissä",
       "breaksHint": "Muistutamme 3–5 minuutin tauosta",
       "start": "Käynnistä",
       "less": "Vähemmän aikaa",

@@ -3464,7 +3464,7 @@
       "setup": "Imposta il timer",
       "title": "Quanto tempo?",
       "what": "Cosa farai? (facoltativo)",
-      "breaks": "Pausa ogni mezz’ora",
+      "breaks": "Pausa tra le parti",
       "breaksHint": "Ti ricorderemo di fermarti 3–5 minuti",
       "start": "Avvia",
       "less": "Meno tempo",

@@ -6,12 +6,26 @@ import type { FreeTimer } from '@/api/focus';
 import { SwitchRow } from '@/components/reminders/SwitchRow';
 import { Button } from '@/components/ui/Button';
 import { hoursLabel } from '@/features/diary/format';
-import { FREE_MAX, FREE_MIN, readFreeTimer, saveFreeTimer } from '@/features/focus/freeTimer';
+import {
+  FREE_MAX,
+  FREE_MIN,
+  partsOptions,
+  preferredOption,
+  readFreeTimer,
+  saveFreeTimer,
+} from '@/features/focus/freeTimer';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 
-const PRESETS = [10, 15, 25, 30, 45, 60, 90, 120];
+const PRESETS = [10, 15, 20, 30, 45, 60, 90, 120];
 /** Shorter timers need no rest inside. */
 const BREAKS_FROM = 31;
+
+const chip = (on: boolean) =>
+  `min-h-10 rounded-xl px-1 text-sm font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+    on
+      ? 'bg-brand-500 text-on-brand'
+      : 'text-muted ring-1 ring-line hover:text-ink hover:ring-brand-400'
+  }`;
 
 const STEP =
   'grid h-12 w-12 shrink-0 place-items-center rounded-full text-ink ring-1 ring-line transition hover:bg-brand-500/10 hover:ring-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 disabled:opacity-40';
@@ -27,6 +41,7 @@ export function FreeTimerDialog({
   const { t } = useTranslation();
   const [minutes, setMinutes] = useState(() => readFreeTimer().minutes);
   const [breaks, setBreaks] = useState(() => readFreeTimer().breaks);
+  const [stretch, setStretch] = useState(() => readFreeTimer().stretch);
   const [title, setTitle] = useState('');
   useLockBodyScroll(true);
   useEffect(() => {
@@ -43,6 +58,8 @@ export function FreeTimerDialog({
     setMinutes(Math.min(FREE_MAX, Math.max(FREE_MIN, next)));
   };
   const long = minutes >= BREAKS_FROM;
+  const options = partsOptions(minutes);
+  const chosen = preferredOption(options, stretch);
 
   return createPortal(
     <div
@@ -57,11 +74,11 @@ export function FreeTimerDialog({
         aria-labelledby="free-timer-title"
         onSubmit={(event) => {
           event.preventDefault();
-          saveFreeTimer({ minutes, breaks });
+          saveFreeTimer({ minutes, breaks, stretch });
           onStart({
             title: title.trim() || t('focus.free.name'),
             minutes,
-            breaks: breaks && long,
+            ...(breaks && long ? { breaks: true, parts: chosen.parts } : { breaks: false }),
           });
         }}
         className="w-full max-w-md animate-[rise-in_260ms_ease-out] rounded-3xl bg-panel p-5 shadow-lg ring-1 ring-line sm:p-7"
@@ -114,11 +131,7 @@ export function FreeTimerDialog({
               type="button"
               aria-pressed={preset === minutes}
               onClick={() => setMinutes(preset)}
-              className={`min-h-10 rounded-xl px-1 text-sm font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
-                preset === minutes
-                  ? 'bg-brand-500 text-on-brand'
-                  : 'text-muted ring-1 ring-line hover:text-ink hover:ring-brand-400'
-              }`}
+              className={chip(preset === minutes)}
             >
               {hoursLabel(preset, t)}
             </button>
@@ -143,6 +156,21 @@ export function FreeTimerDialog({
             on={breaks}
             onToggle={() => setBreaks(!breaks)}
           />
+          <div
+            className={`mt-3 grid auto-cols-fr grid-flow-col gap-1.5 ${breaks ? '' : 'invisible'}`}
+          >
+            {options.map((option) => (
+              <button
+                key={option.stretch}
+                type="button"
+                aria-pressed={option === chosen}
+                onClick={() => setStretch(option.stretch)}
+                className={chip(option === chosen)}
+              >
+                {option.parts} × {hoursLabel(minutes / option.parts, t)}
+              </button>
+            ))}
+          </div>
         </div>
 
         <Button type="submit" className="mt-5 w-full">

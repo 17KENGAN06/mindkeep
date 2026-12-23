@@ -24,7 +24,7 @@ import { useUpdateDailyTask } from '@/features/tasks/useDailyTasks';
 import type { DailyTask } from '@/types/dailyTask';
 
 /** From this length on we suggest working in parts. */
-const LONG_MINUTES = 50;
+const LONG_MINUTES = 40;
 const TITLE_MARK = '\u2009·\u2009';
 const plainTitle = () => document.title.split(TITLE_MARK).pop() ?? '';
 /** An unnoticed signal rings and blinks this long. */
@@ -194,7 +194,7 @@ export function FocusProvider({ children }: { children: ReactNode }) {
       setOpen(true);
       return;
     }
-    if (task.splitCount < 2 && task.minutes > LONG_MINUTES && !task.spentSeconds) {
+    if (task.splitCount < 2 && task.minutes >= LONG_MINUTES && (task.spentSeconds ?? 0) < 60) {
       setSplitFailed(false);
       setSplitting(task);
       return;
