@@ -68,6 +68,7 @@ export type DiarySummaryInput = {
     important: boolean;
     splitCount: number;
     splitDone: number;
+    spentSeconds?: number;
   }[];
   habits: { targetPerWeek: number; done: boolean }[];
   reviews: { done: number; due: number };
@@ -109,6 +110,10 @@ export function buildDiarySummary(input: DiarySummaryInput) {
     importantDone: tasks.filter((task) => task.important && task.completed).length,
     minutesPlanned: tasks.reduce((sum, task) => sum + task.minutes, 0),
     minutesDone,
+    /** Real time from the task timer. */
+    minutesTracked: Math.round(
+      tasks.reduce((sum, task) => sum + (task.spentSeconds ?? 0), 0) / 60,
+    ),
   };
 
   const habits = habitsOn ? input.habits : [];
@@ -190,7 +195,7 @@ async function loadSummaryInputs(
     await Promise.all([
       prisma.dailyTask.findMany({
         where: { userId, date: range },
-        select: { date: true, completed: true, minutes: true, important: true, splitCount: true, splitDone: true },
+        select: { date: true, completed: true, minutes: true, important: true, splitCount: true, splitDone: true, spentSeconds: true },
       }),
       prisma.habit.findMany({
         where: { userId, isActive: true, createdAt: { lte: endUtc } },

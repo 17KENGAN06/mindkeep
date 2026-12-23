@@ -482,6 +482,16 @@ html[data-theme='light'] {
   }
 }
 
+@keyframes focus-breath {
+  0%,
+  100% {
+    transform: scale(0.94);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

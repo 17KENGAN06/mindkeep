@@ -2,12 +2,27 @@ import cron from 'node-cron';
 import { env } from '@/config/env.js';
 import { logger } from '@/config/logger.js';
 import { vapidDetails } from '@/config/webPush.js';
+import { runFocusPushJob } from '@/jobs/focusPushJob.js';
 import { runPushReminderJob } from '@/jobs/pushReminderJob.js';
 import { runReminderJob } from '@/jobs/reminderJob.js';
 import { pruneAdminAudit } from '@/services/audit.service.js';
 
 let started = false;
 let pushStarted = false;
+
+/** Repeats a job, never starting it again while the last run is still busy. */
+function every(ms: number, failure: string, job: () => Promise<unknown>): void {
+  let running = false;
+  setInterval(() => {
+    if (running) return;
+    running = true;
+    job()
+      .catch((error: unknown) => logger.error(failure, error))
+      .finally(() => {
+        running = false;
+      });
+  }, ms).unref();
+}
 
 /**
  * Browser reminders need minutes, not the hourly external cron, so the API process ticks itself.
@@ -20,16 +35,8 @@ export function startPushReminders(): void {
     return;
   }
   pushStarted = true;
-  let running = false;
-  setInterval(() => {
-    if (running) return;
-    running = true;
-    runPushReminderJob()
-      .catch((error: unknown) => logger.error('Push reminder job failed', error))
-      .finally(() => {
-        running = false;
-      });
-  }, 60_000).unref();
+  every(60_000, 'Push reminder job failed', runPushReminderJob);
+  every(10_000, 'Focus push job failed', runFocusPushJob);
   logger.info('Browser push reminders started');
 }
 

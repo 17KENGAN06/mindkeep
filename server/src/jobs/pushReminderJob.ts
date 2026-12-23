@@ -107,24 +107,22 @@ async function claim(id: string, kind: Kind, key: string): Promise<boolean> {
   return count > 0;
 }
 
-async function send(
-  target: Target,
-  kind: Kind,
-  key: string,
+type PushDevice = Pick<Target, 'id' | 'pushEndpoint' | 'pushP256dh' | 'pushAuth'>;
+
+/** Sends one notification to a browser and forgets an address that is no longer valid. */
+export async function deliverPush(
+  device: PushDevice,
+  payload: { title: string; body: string; kind: string; tag: string },
+  ttlSeconds: number,
   vapid: VapidDetails,
 ): Promise<boolean> {
-  const { pushEndpoint, pushP256dh, pushAuth } = target;
+  const { pushEndpoint, pushP256dh, pushAuth } = device;
   if (!pushEndpoint || !pushP256dh || !pushAuth) return false;
-  const payload = {
-    ...reminderPushCopy(kind, resolveAppLocale(target.locale)),
-    kind,
-    tag: `mindkeep-${kind}-${key.slice(0, 10)}`,
-  };
   try {
     await sendNotification(
       { endpoint: pushEndpoint, keys: { p256dh: pushP256dh, auth: pushAuth } },
       JSON.stringify(payload),
-      { vapidDetails: vapid, TTL: kind === 'water' ? 20 * 60 : 2 * 60 * 60, timeout: 10_000 },
+      { vapidDetails: vapid, TTL: ttlSeconds, timeout: 10_000 },
     );
     return true;
   } catch (error) {
@@ -132,14 +130,23 @@ async function send(
     if (status === 404 || status === 410) {
       // The browser dropped the address (permission taken back, data cleared).
       await prisma.reminderDevice.updateMany({
-        where: { id: target.id, pushEndpoint },
+        where: { id: device.id, pushEndpoint },
         data: { pushEndpoint: null, pushP256dh: null, pushAuth: null },
       });
     } else {
-      logger.warn('Push reminder was not delivered', { kind, status });
+      logger.warn('Push was not delivered', { kind: payload.kind, status });
     }
     return false;
   }
+}
+
+function send(target: Target, kind: Kind, key: string, vapid: VapidDetails): Promise<boolean> {
+  const payload = {
+    ...reminderPushCopy(kind, resolveAppLocale(target.locale)),
+    kind,
+    tag: `mindkeep-${kind}-${key.slice(0, 10)}`,
+  };
+  return deliverPush(target, payload, kind === 'water' ? 20 * 60 : 2 * 60 * 60, vapid);
 }
 
 /** Runs every minute: water and diary reminders for browsers, also with the site closed. */

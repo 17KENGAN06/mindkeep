@@ -45,6 +45,8 @@ function optimistic<T>(
 type Switches = Partial<Record<ReminderKind, boolean>>;
 type SwitchRequest = { switches: Switches; access: Promise<unknown> | null };
 
+const anyOn = ({ water, diary, focus }: ReminderDeviceState['device']) => water || diary || focus;
+
 /** Switches reminders on or off in this browser only. */
 export function useSwitchReminders() {
   const queryClient = useQueryClient();
@@ -56,7 +58,7 @@ export function useSwitchReminders() {
       if (access) {
         // The switch is saved already; the push address follows once the person answered.
         void access.then(() => syncPush(queryClient, state));
-      } else if (!state.device.water && !state.device.diary && state.device.push) {
+      } else if (!anyOn(state.device) && state.device.push) {
         state = await reminderDeviceApi.update(getDeviceId(), { push: null });
         await unsubscribeFromPush();
       }
@@ -64,7 +66,12 @@ export function useSwitchReminders() {
     },
     ...optimistic<SwitchRequest>(queryClient, (state, { switches }) => ({
       ...state,
-      device: { ...state.device, ...switches, known: true },
+      device: {
+        ...state.device,
+        ...switches,
+        // The timer's signal is not an answer to "remind here too?".
+        known: state.device.known || !('focus' in switches),
+      },
     })),
   });
 
@@ -95,7 +102,7 @@ export async function syncPush(
   queryClient: QueryClient,
   state: ReminderDeviceState,
 ): Promise<void> {
-  if (!state.device.water && !state.device.diary) return;
+  if (!anyOn(state.device)) return;
   const push = await subscribeToPush(state.pushKey);
   if (!push && !state.device.push) return;
   try {

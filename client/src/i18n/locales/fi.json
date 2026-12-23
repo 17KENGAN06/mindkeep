@@ -3400,6 +3400,59 @@
       "body": "Muistutukset ovat päällä toisella laitteella. Täällä ne ovat vielä hiljaa.",
       "yes": "Ota käyttöön",
       "no": "Ei kiitos"
+    },
+    "focus": {
+      "title": "Tehtäväajastin",
+      "hint": "Kun osa tai tauko päättyy"
+    }
+  },
+  "focus": {
+    "start": "Aloita",
+    "open": "Avaa ajastin",
+    "minimize": "Pienennä",
+    "working": "Käynnissä",
+    "paused": "Tauolla",
+    "part": "Osa {{n}} / {{count}}",
+    "timeUp": "Aika on täynnä",
+    "timeUpHint": "Valmista? Jos ei, ota vielä 10 minuuttia.",
+    "workHint": "Vain tämä yksi tehtävä. Muu voi odottaa.",
+    "workHintParts": "Vain tämä osa. Sitten 5 minuutin tauko.",
+    "resting": "Lepotauko",
+    "restHint": "Nouse ylös, venyttele, katso ulos ikkunasta.",
+    "restOver": "Tauko on ohi",
+    "restOverHint": "Jatketaanko? Seuraavaksi osa {{n}} / {{count}}.",
+    "skipRest": "Ohita tauko",
+    "nextPart": "Aloita osa {{n}}",
+    "pause": "Keskeytä",
+    "resume": "Jatka",
+    "partDone": "Osa valmis",
+    "taskDone": "Tehtävä valmis",
+    "extend": "10 minuuttia lisää",
+    "stop": "Lopeta tältä erää",
+    "error": "Ei onnistunut. Yritä uudelleen.",
+    "tracked": "toteutui {{time}}",
+    "diary": "Aika ajastimella",
+    "signal": {
+      "rest": "Osa valmis. Lepää 5 minuuttia",
+      "back": "Tauko on ohi. Jatketaanko?",
+      "timeUp": "Aika on täynnä",
+      "finished": "Tehtävä valmis"
+    },
+    "split": {
+      "title": "Jaetaanko osiin?",
+      "body": "Tehtävän kesto on {{time}}. Lyhyiden taukojen kanssa on helpompi keskittyä.",
+      "yes": "{{count}} × {{time}}, tauoilla",
+      "no": "Ilman taukoja"
+    },
+    "report": {
+      "title": "Tehtävä valmis",
+      "close": "Sulje",
+      "plan": "Suunniteltu",
+      "real": "Toteutunut",
+      "exact": "Täsmälleen suunnitellusti.",
+      "faster": "{{time}} vähemmän kuin suunniteltu.",
+      "longer": "{{time}} enemmän kuin suunniteltu.",
+      "ok": "Hienoa"
     }
   }
 }

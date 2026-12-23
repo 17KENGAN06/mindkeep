@@ -71,9 +71,10 @@ export const reminderDeviceService = {
     return {
       schedule,
       device: {
-        known: own !== null,
+        known: own?.answered ?? false,
         water: own?.water ?? false,
         diary: own?.diary ?? false,
+        focus: own?.focus ?? false,
         push: Boolean(own?.pushEndpoint),
       },
       elsewhere: {
@@ -87,8 +88,14 @@ export const reminderDeviceService = {
   async updateDevice(caller: Caller, input: ReminderDeviceInput) {
     const { userId, deviceId } = caller;
     const { push, ...flags } = input;
+    // Switching the task timer's signal or sending the push address says nothing about reminders.
+    const answered =
+      input.water !== undefined ||
+      input.diary !== undefined ||
+      (input.focus === undefined && push === undefined);
     const data = {
       ...flags,
+      ...(answered ? { answered } : {}),
       sessionId: caller.sessionId,
       locale: caller.locale,
       ...(push === undefined
@@ -109,7 +116,7 @@ export const reminderDeviceService = {
       }
       await tx.reminderDevice.upsert({
         where: { userId_deviceId: { userId, deviceId } },
-        create: { userId, deviceId, ...data },
+        create: { userId, deviceId, ...data, answered },
         update: data,
       });
       const extra = await tx.reminderDevice.findMany({

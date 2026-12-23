@@ -11,6 +11,7 @@ import { TrialOfferHost } from '@/components/billing/TrialOfferDialog';
 import { PAGE_SHELL_Y } from '@/config/layout';
 import { dashboardNav } from '@/config/dashboardNav';
 import { AiSetupHost } from '@/features/aiSetup/AiSetupHost';
+import { FocusProvider } from '@/features/focus/FocusProvider';
 import { useAuth } from '@/features/auth/useAuth';
 
 export function DashboardLayout() {
@@ -20,6 +21,7 @@ export function DashboardLayout() {
 
   return (
     <AiSetupHost>
+    <FocusProvider>
     <div className="dash-shell flex min-h-dvh flex-col overflow-x-clip">
       <div className={`dash-main ${PAGE_SHELL_Y} flex w-full flex-1 flex-col gap-6 px-4 sm:px-6 lg:px-8 2xl:px-10`}>
         <header className="relative z-40 min-[1200px]:hidden">
@@ -60,6 +62,7 @@ export function DashboardLayout() {
         onLogout={() => void logout()}
       />
     </div>
+    </FocusProvider>
     </AiSetupHost>
   );
 }

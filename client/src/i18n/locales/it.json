@@ -3400,6 +3400,59 @@
       "body": "I promemoria sono attivi su un altro dispositivo. Qui per ora sono in silenzio.",
       "yes": "Attiva",
       "no": "No, grazie"
+    },
+    "focus": {
+      "title": "Timer delle attività",
+      "hint": "Quando finisce una parte o una pausa"
+    }
+  },
+  "focus": {
+    "start": "Inizia",
+    "open": "Apri il timer",
+    "minimize": "Riduci",
+    "working": "In corso",
+    "paused": "In pausa",
+    "part": "Parte {{n}} di {{count}}",
+    "timeUp": "Tempo scaduto",
+    "timeUpHint": "Finito? Se no, prenditi altri 10 minuti.",
+    "workHint": "Solo questa attività. Il resto può aspettare.",
+    "workHintParts": "Solo questa parte. Poi 5 minuti di riposo.",
+    "resting": "Riposo",
+    "restHint": "Alzati, allungati, guarda fuori dalla finestra.",
+    "restOver": "Il riposo è finito",
+    "restOverHint": "Continuiamo? Ora la parte {{n}} di {{count}}.",
+    "skipRest": "Salta il riposo",
+    "nextPart": "Inizia la parte {{n}}",
+    "pause": "Pausa",
+    "resume": "Continua",
+    "partDone": "Parte finita",
+    "taskDone": "Attività completata",
+    "extend": "Altri 10 minuti",
+    "stop": "Fermati per ora",
+    "error": "Non ha funzionato. Riprova.",
+    "tracked": "effettivo: {{time}}",
+    "diary": "Tempo del timer",
+    "signal": {
+      "rest": "Parte finita. Riposa 5 minuti",
+      "back": "La pausa è finita. Continuiamo?",
+      "timeUp": "Tempo scaduto",
+      "finished": "Attività completata"
+    },
+    "split": {
+      "title": "Dividerla in parti?",
+      "body": "L’attività dura {{time}}. Con brevi pause è più facile restare concentrati.",
+      "yes": "{{count}} × {{time}}, con pause",
+      "no": "Senza pause"
+    },
+    "report": {
+      "title": "Attività completata",
+      "close": "Chiudi",
+      "plan": "Previsto",
+      "real": "Effettivo",
+      "exact": "Esattamente come previsto.",
+      "faster": "{{time}} in meno del previsto.",
+      "longer": "{{time}} in più del previsto.",
+      "ok": "Ottimo"
     }
   }
 }

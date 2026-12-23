@@ -3400,6 +3400,59 @@
       "body": "Przypomnienia są włączone na innym urządzeniu. Tutaj na razie milczą.",
       "yes": "Włącz",
       "no": "Nie, dziękuję"
+    },
+    "focus": {
+      "title": "Minutnik zadań",
+      "hint": "Gdy skończy się część lub przerwa"
+    }
+  },
+  "focus": {
+    "start": "Zacznij",
+    "open": "Otwórz minutnik",
+    "minimize": "Zwiń",
+    "working": "W toku",
+    "paused": "Wstrzymane",
+    "part": "Część {{n}} z {{count}}",
+    "timeUp": "Czas minął",
+    "timeUpHint": "Gotowe? Jeśli nie, weź jeszcze 10 minut.",
+    "workHint": "Tylko to jedno zadanie. Reszta poczeka.",
+    "workHintParts": "Tylko ta część. Potem 5 minut przerwy.",
+    "resting": "Odpoczynek",
+    "restHint": "Wstań, przeciągnij się, spójrz przez okno.",
+    "restOver": "Koniec przerwy",
+    "restOverHint": "Wracamy? Teraz część {{n}} z {{count}}.",
+    "skipRest": "Pomiń przerwę",
+    "nextPart": "Zacznij część {{n}}",
+    "pause": "Pauza",
+    "resume": "Wznów",
+    "partDone": "Część gotowa",
+    "taskDone": "Zadanie gotowe",
+    "extend": "Jeszcze 10 minut",
+    "stop": "Zakończ na teraz",
+    "error": "Nie udało się. Spróbuj ponownie.",
+    "tracked": "wyszło {{time}}",
+    "diary": "Czas z minutnika",
+    "signal": {
+      "rest": "Część gotowa. Odpocznij 5 minut",
+      "back": "Koniec przerwy. Wracamy?",
+      "timeUp": "Czas minął",
+      "finished": "Zadanie gotowe"
+    },
+    "split": {
+      "title": "Podzielić na części?",
+      "body": "Zadanie zajmie {{time}}. Z krótkimi przerwami łatwiej się skupić.",
+      "yes": "{{count}} × {{time}}, z przerwami",
+      "no": "Bez przerw"
+    },
+    "report": {
+      "title": "Zadanie gotowe",
+      "close": "Zamknij",
+      "plan": "Plan",
+      "real": "Wyszło",
+      "exact": "Dokładnie według planu.",
+      "faster": "O {{time}} krócej niż w planie.",
+      "longer": "O {{time}} dłużej niż w planie.",
+      "ok": "Świetnie"
     }
   }
 }

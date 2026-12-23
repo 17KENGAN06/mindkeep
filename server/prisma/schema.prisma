@@ -147,6 +147,33 @@ model User {
   storeSubscription  StoreSubscription?
   reminderSchedule   ReminderSchedule?
   reminderDevices    ReminderDevice[]
+  taskFocus          TaskFocus?
+}
+
+/// The running task timer, one per account (rules: services/focusTimer.ts).
+model TaskFocus {
+  userId       String    @id
+  taskId       String    @unique
+  /// Device that started it: the one to notify
+  deviceId     String?
+  /// "work" or "rest"
+  phase        String
+  part         Int
+  planSeconds  Int
+  doneSeconds  Int       @default(0)
+  /// null = paused
+  runningSince DateTime?
+  endsAt       DateTime?
+  /// The end of this phase was announced
+  signalled    Boolean   @default(false)
+  rev          Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task DailyTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([endsAt])
 }
 
 /// When to remind (shared by the account). Whether to remind is chosen on each device: ReminderDevice.
@@ -173,6 +200,10 @@ model ReminderDevice {
   kind         String   @default("web")
   water        Boolean  @default(false)
   diary        Boolean  @default(false)
+  /// Notify here when a part of a task or a rest is over
+  focus        Boolean  @default(false)
+  /// The person chose about water / diary here, so "remind here too?" is not asked
+  answered     Boolean  @default(true)
   locale       String   @default("en")
   sessionId    String?
   pushEndpoint String?  @unique
@@ -460,12 +491,16 @@ model DailyTask {
   splitCount  Int       @default(1)
   splitDone   Int       @default(0)
   important   Boolean   @default(false)
+  /** Real time from the task timer, in seconds: in all and per part (empty after a new split) */
+  spentSeconds Int      @default(0)
+  partSeconds  Int[]    @default([])
   userId      String
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
   user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   notifications Notification[]
+  focus         TaskFocus?
 
   @@index([userId])
   @@index([userId, date])

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, CalendarCheck, Droplets, Flame, Footprints, Repeat, Scale, Target, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarCheck, Droplets, Flame, Footprints, Repeat, Scale, Target, Timer, type LucideIcon } from 'lucide-react';
 import { hoursLabel } from '@/features/diary/format';
 import type { DiarySummary } from '@/types/diary';
 
@@ -98,6 +98,9 @@ export function DaySummaryCard({ summary }: { summary: DiarySummary }) {
               met={tasks.done === tasks.total}
               to="/tasks"
             />
+          ) : null}
+          {tasks?.minutesTracked ? (
+            <Row Icon={Timer} label={t('focus.diary')} value={hoursLabel(tasks.minutesTracked, t)} to="/tasks" />
           ) : null}
           {habits && habits.total > 0 ? (
             <Row

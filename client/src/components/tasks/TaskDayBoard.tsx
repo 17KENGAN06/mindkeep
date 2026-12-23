@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
+import { FocusButton, TrackedTime } from '@/components/focus/FocusTaskParts';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { useDailyTasksPeriod, useUpdateDailyTask } from '@/features/tasks/useDailyTasks';
@@ -406,6 +407,7 @@ export function TaskDayBoard({
                           {task.title}
                         </p>
                         {task.note ? <p className="mt-0.5 text-xs leading-relaxed break-words text-muted">{task.note}</p> : null}
+                        <TrackedTime task={task} />
 
                         {count > 1 ? (
                           <div className="mt-2.5 flex max-w-md items-center gap-3">
@@ -472,6 +474,7 @@ export function TaskDayBoard({
                           {formatMinutes(task.minutes, t)}
                         </span>
                       </span>
+                      <FocusButton task={task} compact disabled={busy} />
 
                       <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition group-focus-within/task:opacity-100 group-hover/task:opacity-100 pointer-coarse:opacity-100">
                         <button

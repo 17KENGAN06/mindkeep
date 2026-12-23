@@ -3400,6 +3400,59 @@
       "body": "Erinnerungen sind auf einem anderen Gerät an. Hier sind sie noch stumm.",
       "yes": "Einschalten",
       "no": "Nein danke"
+    },
+    "focus": {
+      "title": "Aufgaben-Timer",
+      "hint": "Wenn ein Teil oder eine Pause vorbei ist"
+    }
+  },
+  "focus": {
+    "start": "Starten",
+    "open": "Timer öffnen",
+    "minimize": "Minimieren",
+    "working": "Läuft",
+    "paused": "Pausiert",
+    "part": "Teil {{n}} von {{count}}",
+    "timeUp": "Die Zeit ist um",
+    "timeUpHint": "Fertig? Wenn nicht, nimm dir noch 10 Minuten.",
+    "workHint": "Nur diese eine Aufgabe. Der Rest kann warten.",
+    "workHintParts": "Nur dieser Teil. Danach 5 Minuten Pause.",
+    "resting": "Pause",
+    "restHint": "Steh auf, streck dich, schau aus dem Fenster.",
+    "restOver": "Pause vorbei",
+    "restOverHint": "Weiter geht’s? Als Nächstes Teil {{n}} von {{count}}.",
+    "skipRest": "Pause überspringen",
+    "nextPart": "Teil {{n}} starten",
+    "pause": "Anhalten",
+    "resume": "Weiter",
+    "partDone": "Teil fertig",
+    "taskDone": "Aufgabe erledigt",
+    "extend": "Noch 10 Minuten",
+    "stop": "Für jetzt beenden",
+    "error": "Das hat nicht geklappt. Versuch es noch einmal.",
+    "tracked": "tatsächlich {{time}}",
+    "diary": "Zeit laut Timer",
+    "signal": {
+      "rest": "Teil fertig. 5 Minuten Pause",
+      "back": "Pause vorbei. Weiter geht’s?",
+      "timeUp": "Die Zeit ist um",
+      "finished": "Aufgabe erledigt"
+    },
+    "split": {
+      "title": "In Teile aufteilen?",
+      "body": "Die Aufgabe dauert {{time}}. Mit kurzen Pausen bleibst du leichter konzentriert.",
+      "yes": "{{count}} × {{time}}, mit Pausen",
+      "no": "Ohne Pausen"
+    },
+    "report": {
+      "title": "Aufgabe erledigt",
+      "close": "Schließen",
+      "plan": "Geplant",
+      "real": "Tatsächlich",
+      "exact": "Genau wie geplant.",
+      "faster": "{{time}} weniger als geplant.",
+      "longer": "{{time}} mehr als geplant.",
+      "ok": "Super"
     }
   }
 }

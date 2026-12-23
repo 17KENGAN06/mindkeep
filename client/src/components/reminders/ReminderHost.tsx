@@ -31,7 +31,8 @@ export function ReminderHost() {
   const [now, setNow] = useState(() => new Date());
   const withWater = Boolean(user) && userHasModule(user, 'nutrition');
   const withDiary = Boolean(user) && userHasModule(user, 'notes');
-  const { data } = useReminderDevice(withWater || withDiary);
+  const withTasks = Boolean(user) && userHasModule(user, 'tasks');
+  const { data } = useReminderDevice(withWater || withDiary || withTasks);
   const { switchReminders } = useSwitchReminders();
   const anyOn = Boolean(data?.device.water || data?.device.diary);
 
@@ -49,12 +50,13 @@ export function ReminderHost() {
   }, [anyOn]);
 
   // Once per visit: the push address can change, or the server got its keys only later.
+  const pushWanted = anyOn || Boolean(data?.device.focus);
   const synced = useRef(false);
   useEffect(() => {
-    if (!data || !anyOn || synced.current) return;
+    if (!data || !pushWanted || synced.current) return;
     synced.current = true;
     void syncPush(queryClient, data);
-  }, [data, anyOn, queryClient]);
+  }, [data, pushWanted, queryClient]);
 
   // The reminder already worked in this browser when it was one switch for the account.
   const known = data?.device.known;
@@ -93,7 +95,7 @@ export function ReminderHost() {
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-3 sm:right-auto sm:left-5 sm:w-96">
+    <div className="pointer-events-none fixed inset-x-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+var(--focus-pill,0px))] z-50 flex flex-col gap-3 sm:right-auto sm:left-5 sm:w-96">
       {!device.known && !keepDiary && (offer.water || offer.diary) ? (
         <ReminderOffer onAnswer={(yes) => switchReminders(yes ? offer : {})} />
       ) : null}

@@ -42,6 +42,17 @@ export function setSoundOn(on: boolean): void {
   write(SOUND_KEY, on ? 'on' : 'off');
 }
 
+const FOCUS_KEY = 'mk_focus_signals';
+
+/** Notifications of the task timer: on unless switched off in this browser. */
+export function focusSignalsWanted(): boolean {
+  return read(FOCUS_KEY) !== 'off';
+}
+
+export function setFocusSignalsWanted(on: boolean): void {
+  write(FOCUS_KEY, on ? 'on' : 'off');
+}
+
 /** The diary reminder already worked in this browser before it became a per-device switch. */
 export function hadDiaryReminder(userId: string): boolean {
   return read(`mk_diary_reminder:${userId}`) !== null;

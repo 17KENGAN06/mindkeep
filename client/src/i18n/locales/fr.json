@@ -3400,6 +3400,59 @@
       "body": "Les rappels sont activés sur un autre appareil. Ici, ils restent silencieux.",
       "yes": "Activer",
       "no": "Non merci"
+    },
+    "focus": {
+      "title": "Minuteur de tâches",
+      "hint": "Quand une partie ou une pause est finie"
+    }
+  },
+  "focus": {
+    "start": "Commencer",
+    "open": "Ouvrir le minuteur",
+    "minimize": "Réduire",
+    "working": "En cours",
+    "paused": "En pause",
+    "part": "Partie {{n}} sur {{count}}",
+    "timeUp": "Le temps est écoulé",
+    "timeUpHint": "C’est fini ? Sinon, prends encore 10 minutes.",
+    "workHint": "Juste cette tâche. Le reste peut attendre.",
+    "workHintParts": "Juste cette partie. Ensuite, 5 minutes de repos.",
+    "resting": "Repos",
+    "restHint": "Lève-toi, étire-toi, regarde par la fenêtre.",
+    "restOver": "Le repos est fini",
+    "restOverHint": "On continue ? Ensuite, partie {{n}} sur {{count}}.",
+    "skipRest": "Passer le repos",
+    "nextPart": "Commencer la partie {{n}}",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "partDone": "Partie terminée",
+    "taskDone": "Tâche terminée",
+    "extend": "10 minutes de plus",
+    "stop": "Arrêter pour l’instant",
+    "error": "Ça n’a pas marché. Réessaie.",
+    "tracked": "réel : {{time}}",
+    "diary": "Temps au minuteur",
+    "signal": {
+      "rest": "Partie terminée. 5 minutes de pause",
+      "back": "La pause est finie. On continue ?",
+      "timeUp": "Le temps est écoulé",
+      "finished": "Tâche terminée"
+    },
+    "split": {
+      "title": "La faire en plusieurs parties ?",
+      "body": "La tâche dure {{time}}. Avec de courtes pauses, on reste concentré plus facilement.",
+      "yes": "{{count}} × {{time}}, avec pauses",
+      "no": "Sans pauses"
+    },
+    "report": {
+      "title": "Tâche terminée",
+      "close": "Fermer",
+      "plan": "Prévu",
+      "real": "Réel",
+      "exact": "Exactement comme prévu.",
+      "faster": "{{time}} de moins que prévu.",
+      "longer": "{{time}} de plus que prévu.",
+      "ok": "Super"
     }
   }
 }

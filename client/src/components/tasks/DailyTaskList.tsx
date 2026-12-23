@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Flag, Pencil, Split, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { DailyTask } from '@/types/dailyTask';
+import { FocusButton, TrackedTime } from '@/components/focus/FocusTaskParts';
 import { buttonClasses } from '@/components/ui/Button';
 
 const SPLIT_CHOICES = [2, 3, 4, 5, 6, 7, 8] as const;
@@ -230,6 +231,7 @@ export function DailyTaskList({
 
             {parts.split ? (
               <div className="flex min-w-0 flex-wrap items-center gap-2 pl-0 sm:pl-14">
+                <FocusButton task={task} disabled={busy} />
                 <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
                   {Array.from({ length: parts.count }, (_, index) => {
                     const step = index + 1;
@@ -254,6 +256,7 @@ export function DailyTaskList({
                   <span className="ml-1 text-sm font-semibold text-brand-500">
                     {t('tasks.splitProgress', { done: parts.done, count: parts.count })}
                   </span>
+                  <TrackedTime task={task} />
                 </div>
                 <button
                   type="button"
@@ -290,7 +293,8 @@ export function DailyTaskList({
                 </button>
               </div>
             ) : (
-              <div className="pl-0 sm:pl-14">
+              <div className="flex flex-wrap items-center gap-2 pl-0 sm:pl-14">
+                <FocusButton task={task} disabled={busy} />
                 <button
                   type="button"
                   disabled={busy}
@@ -300,6 +304,7 @@ export function DailyTaskList({
                   <Split className="h-3.5 w-3.5" aria-hidden />
                   {t('tasks.split')}
                 </button>
+                <TrackedTime task={task} />
               </div>
             )}
           </li>

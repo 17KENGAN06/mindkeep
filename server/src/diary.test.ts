@@ -56,6 +56,7 @@ test('tasks count done, planned and worked minutes (split tasks count their done
     importantDone: 1,
     minutesPlanned: 240,
     minutesDone: 120,
+    minutesTracked: 0,
   });
 });
 

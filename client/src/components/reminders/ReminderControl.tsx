@@ -1,10 +1,10 @@
-import { BellRing, Droplet, Volume2, type LucideIcon } from 'lucide-react';
+import { BellRing, Droplet, Timer, Volume2, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ReminderKind, ReminderSchedule } from '@/api/reminderDevice';
 import { Select } from '@/components/ui/Select';
 import { playChime } from '@/features/reminders/chime';
-import { setSoundOn, soundIsOn } from '@/features/reminders/localState';
+import { setFocusSignalsWanted, setSoundOn, soundIsOn } from '@/features/reminders/localState';
 import { notificationAccess } from '@/features/reminders/push';
 import {
   useReminderDevice,
@@ -16,7 +16,7 @@ import { waterSlots } from '@/features/reminders/waterSlots';
 const DIARY_TIMES = ['19:00', '20:00', '21:00', '22:00', '23:00'];
 const WATER_EVERY = [60, 90, 120, 180];
 const HOURS = Array.from({ length: 18 }, (_, index) => `${String(index + 6).padStart(2, '0')}:00`);
-const ICONS: Record<ReminderKind, LucideIcon> = { water: Droplet, diary: BellRing };
+const ICONS: Record<ReminderKind, LucideIcon> = { water: Droplet, diary: BellRing, focus: Timer };
 
 function withValue(options: string[], value: string): string[] {
   return options.includes(value) ? options : [...options, value].sort();
@@ -171,15 +171,16 @@ export function ReminderControl({ kind, note = true }: { kind: ReminderKind; not
         hint={t(`reminders.${kind}.hint`)}
         on={on}
         onToggle={() => {
-          if (!on) playChime(kind);
+          if (!on) playChime(kind === 'focus' ? 'workEnd' : kind);
+          if (kind === 'focus') setFocusSignalsWanted(!on);
           switchReminders({ [kind]: !on });
         }}
       />
-      {on ? (
+      {on && (kind !== 'focus' || note) ? (
         <div className="mt-3 space-y-2.5">
           {kind === 'water' ? (
             <WaterTimes schedule={data.schedule} onChange={(change) => schedule.mutate(change)} />
-          ) : (
+          ) : kind === 'diary' ? (
             <Chips
               label={t('diary.reminder.time')}
               options={withValue(DIARY_TIMES, data.schedule.diaryAt)}
@@ -187,7 +188,7 @@ export function ReminderControl({ kind, note = true }: { kind: ReminderKind; not
               text={(time) => time}
               onPick={(diaryAt) => schedule.mutate({ diaryAt })}
             />
-          )}
+          ) : null}
           {note ? <DeliveryNote /> : null}
         </div>
       ) : null}

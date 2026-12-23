@@ -27,6 +27,8 @@ export type DiarySummary = {
     importantDone: number;
     minutesPlanned: number;
     minutesDone: number;
+    /** Real time from the task timer. */
+    minutesTracked?: number;
   } | null;
   habits: { total: number; done: number } | null;
   reviews: { done: number; due: number } | null;

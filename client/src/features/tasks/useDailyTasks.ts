@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import {
   dailyTasksApi,
   type CreateDailyTaskPayload,
@@ -10,6 +10,12 @@ import { touchPlanUsage } from '@/features/billing/planLimit';
 
 const tasksKey = ['daily-tasks'] as const;
 const updateTaskKey = ['daily-tasks', 'update'] as const;
+
+/** The server stops the timer of a task that was ticked, split or deleted by hand. */
+function refreshFocus(queryClient: QueryClient, id: string) {
+  const cached = queryClient.getQueryData<{ focus: { taskId: string } | null }>(['focus']);
+  if (cached?.focus?.taskId === id) void queryClient.invalidateQueries({ queryKey: ['focus'] });
+}
 
 type TaskProgress = Pick<DailyTask, 'completed' | 'splitDone'>;
 
@@ -127,7 +133,8 @@ export function useUpdateDailyTask() {
         patchTask(old, id, (task) => ({ ...task, ...before })),
       );
     },
-    onSettled: () => {
+    onSettled: (_data, _error, { id }) => {
+      refreshFocus(queryClient, id);
       // Reload after the last pending save: an earlier reload would undo newer ticks on screen.
       if (queryClient.isMutating({ mutationKey: updateTaskKey }) > 1) return;
       void queryClient.invalidateQueries({ queryKey: tasksKey });
@@ -151,7 +158,8 @@ export function useDeleteDailyTask() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => dailyTasksApi.remove(id),
-    onSuccess: () => {
+    onSuccess: (_data, id) => {
+      refreshFocus(queryClient, id);
       void queryClient.invalidateQueries({ queryKey: tasksKey });
       void queryClient.invalidateQueries({ queryKey: ['notifications'] });
       touchPlanUsage(queryClient);

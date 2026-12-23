@@ -9,6 +9,9 @@ export type DailyTask = {
   splitCount: number;
   splitDone: number;
   important: boolean;
+  /** Real time from the task timer, in seconds. */
+  spentSeconds?: number;
+  partSeconds?: number[];
   userId: string;
   createdAt: string;
   updatedAt: string;

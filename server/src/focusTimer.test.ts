@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  elapsedSeconds,
+  endsAt,
+  EXTEND_SECONDS,
+  extend,
+  isAbandoned,
+  isOver,
+  pause,
+  resume,
+  startRest,
+  startWork,
+  trackedTime,
+} from '@/services/focusTimer.js';
+import { focusActionSchema } from '@/validations/focus.schemas.js';
+
+const T0 = new Date('2026-12-23T10:00:00.000Z');
+const later = (seconds: number) => new Date(T0.getTime() + seconds * 1000);
+const task = (over = {}) => ({
+  minutes: 120,
+  splitCount: 4,
+  splitDone: 0,
+  partSeconds: [] as number[],
+  spentSeconds: 0,
+  ...over,
+});
+
+test('a split task runs one part at a time: 2 h in 4 parts = 30 minutes each', () => {
+  const state = startWork(task({ splitDone: 2 }), T0);
+  assert.equal(state.part, 2);
+  assert.equal(state.planSeconds, 1800);
+  assert.deepEqual(endsAt(state), later(1800));
+  assert.equal(isOver(state, later(1799)), false);
+  assert.equal(isOver(state, later(1800)), true);
+});
+
+test('pause keeps the time and a forgotten timer never counts more than planned', () => {
+  const paused = pause(startWork(task(), T0), later(600));
+  assert.equal(endsAt(paused), null);
+  assert.equal(elapsedSeconds(paused, later(9999)), 600);
+  const again = resume(paused, later(5000));
+  assert.deepEqual(endsAt(again), later(5000 + 1200));
+  assert.equal(elapsedSeconds(again, later(99999)), 1800);
+});
+
+test('tracked time is set per part, so writing it twice changes nothing', () => {
+  const state = startWork(task({ splitDone: 1, partSeconds: [1700], spentSeconds: 1700 }), T0);
+  const once = trackedTime({ partSeconds: [1700], spentSeconds: 1700 }, state, later(900));
+  assert.deepEqual(once, { partSeconds: [1700, 900], spentSeconds: 2600 });
+  assert.deepEqual(trackedTime(once, state, later(900)), once);
+  assert.deepEqual(trackedTime(once, startRest(2, T0), later(200)), once);
+});
+
+test('starting again continues the part; when its time is used up, 10 minutes are added', () => {
+  const resumed = startWork(task({ partSeconds: [600], spentSeconds: 600 }), T0);
+  assert.deepEqual(endsAt(resumed), later(1200));
+  const used = startWork(task({ partSeconds: [1800], spentSeconds: 1800 }), T0);
+  assert.deepEqual(endsAt(used), later(EXTEND_SECONDS));
+});
+
+test('ten more minutes after the time is up start from now', () => {
+  const state = startWork(task({ minutes: 25, splitCount: 1 }), T0);
+  const longer = extend(state, later(4000));
+  assert.equal(elapsedSeconds(longer, later(4000)), 1500);
+  assert.deepEqual(endsAt(longer), later(4000 + EXTEND_SECONDS));
+});
+
+test('a timer left alone for half a day is abandoned', () => {
+  const state = startWork(task(), T0);
+  assert.equal(isAbandoned(state, T0, later(3600)), false);
+  assert.equal(isAbandoned(state, T0, later(1800 + 13 * 3600)), true);
+  assert.equal(isAbandoned(pause(state, later(60)), later(60), later(3600)), false);
+  assert.equal(isAbandoned(pause(state, later(60)), later(60), later(14 * 3600)), true);
+});
+
+test('actions: start names a task, the others a revision', () => {
+  assert.equal(focusActionSchema.safeParse({ action: 'start', taskId: 't1' }).success, true);
+  assert.equal(focusActionSchema.safeParse({ action: 'pause', rev: 3 }).success, true);
+  assert.equal(focusActionSchema.safeParse({ action: 'pause' }).success, false);
+  assert.equal(focusActionSchema.safeParse({ action: 'reset', rev: 1 }).success, false);
+});

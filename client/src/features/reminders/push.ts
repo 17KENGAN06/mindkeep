@@ -66,6 +66,30 @@ export async function unsubscribeFromPush(): Promise<void> {
   }
 }
 
+/** System notification from a tab the person is not looking at; works on Android too. */
+export async function showHiddenNotification(input: {
+  title: string;
+  body: string;
+  tag: string;
+  url: string;
+}): Promise<void> {
+  if (document.visibilityState === 'visible' && document.hasFocus()) return;
+  if (notificationAccess() !== 'granted') return;
+  try {
+    if (!('serviceWorker' in navigator)) throw new Error('no worker');
+    await navigator.serviceWorker.register('/sw.js');
+    const registration = await navigator.serviceWorker.ready;
+    await registration.showNotification(input.title, {
+      body: input.body,
+      icon: '/favicon.png',
+      tag: input.tag,
+      data: { url: input.url },
+    });
+  } catch {
+    showPageNotification({ ...input, onOpen: () => undefined });
+  }
+}
+
 /** System pop-up from an open but hidden tab, for browsers without push. */
 export function showPageNotification(input: {
   title: string;

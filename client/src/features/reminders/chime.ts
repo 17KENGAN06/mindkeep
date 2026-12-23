@@ -1,7 +1,7 @@
 import { soundIsOn } from '@/features/reminders/localState';
 
 /** Soft sounds made in the browser, so there are no files to load. */
-export type Chime = 'water' | 'diary';
+export type Chime = 'water' | 'diary' | 'workEnd' | 'restEnd';
 
 type Note = { at: number; hz: number; to?: number; length: number; level: number };
 
@@ -16,6 +16,17 @@ const NOTES: Record<Chime, Note[]> = {
     { at: 0, hz: 392, length: 1.1, level: 0.09 },
     { at: 0.16, hz: 493.88, length: 1.1, level: 0.08 },
     { at: 0.32, hz: 587.33, length: 1.4, level: 0.08 },
+  ],
+  // A part is done: three bells coming down to rest.
+  workEnd: [
+    { at: 0, hz: 783.99, length: 1.3, level: 0.12 },
+    { at: 0.28, hz: 659.25, length: 1.4, level: 0.11 },
+    { at: 0.56, hz: 523.25, length: 2.2, level: 0.12 },
+  ],
+  // The rest is over: two light notes going up.
+  restEnd: [
+    { at: 0, hz: 523.25, length: 0.7, level: 0.11 },
+    { at: 0.18, hz: 783.99, length: 1.5, level: 0.11 },
   ],
 };
 

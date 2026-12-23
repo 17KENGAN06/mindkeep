@@ -22,6 +22,7 @@ import {
   idIn,
   maybeCapMonthly,
 } from '@/services/entitlements.service.js';
+import { focusService } from '@/services/focus.service.js';
 import { notificationService } from '@/services/notificationService.js';
 
 function parseDateOnly(value: string): Date {
@@ -66,6 +67,8 @@ export class DailyTaskService {
     splitCount: number;
     splitDone: number;
     important: boolean;
+    spentSeconds: number;
+    partSeconds: number[];
     userId: string;
     createdAt: Date;
     updatedAt: Date;
@@ -324,6 +327,13 @@ export class DailyTaskService {
   }
 
   async update(userId: string, id: string, input: UpdateDailyTaskInput, locale: AppLocale = 'en') {
+    if (
+      input.splitCount !== undefined ||
+      input.splitDone !== undefined ||
+      input.completed !== undefined
+    ) {
+      await focusService.release(userId, id);
+    }
     const existing = requireOwned(
       await prisma.dailyTask.findFirst({ where: { id, userId } }),
       'Task not found',
@@ -374,6 +384,8 @@ export class DailyTaskService {
         ...(input.important !== undefined ? { important: input.important } : {}),
         splitCount,
         splitDone,
+        // Other parts now: the time per part no longer fits, the total stays.
+        ...(splitCount !== existing.splitCount ? { partSeconds: [] } : {}),
         completed,
         completedAt: completed
           ? existing.completed && existing.completedAt

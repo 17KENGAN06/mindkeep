@@ -2,7 +2,7 @@
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
-const PAGES = { water: '/nutrition#nutrition-water', diary: '/diary' };
+const PAGES = { water: '/nutrition#nutrition-water', diary: '/diary', focus: '/tasks' };
 
 // Safari takes the permission back when a push shows nothing, so there it is always shown.
 const mustShow = !/Chrome|Firefox/.test(self.navigator.userAgent);

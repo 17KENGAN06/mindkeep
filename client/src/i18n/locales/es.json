@@ -3400,6 +3400,59 @@
       "body": "Los recordatorios están activados en otro dispositivo. Aquí aún no suenan.",
       "yes": "Activar",
       "no": "No, gracias"
+    },
+    "focus": {
+      "title": "Temporizador de tareas",
+      "hint": "Cuando termina una parte o un descanso"
+    }
+  },
+  "focus": {
+    "start": "Empezar",
+    "open": "Abrir temporizador",
+    "minimize": "Minimizar",
+    "working": "En curso",
+    "paused": "En pausa",
+    "part": "Parte {{n}} de {{count}}",
+    "timeUp": "Se acabó el tiempo",
+    "timeUpHint": "¿Listo? Si no, toma 10 minutos más.",
+    "workHint": "Solo esta tarea. Lo demás puede esperar.",
+    "workHintParts": "Solo esta parte. Después, 5 minutos de descanso.",
+    "resting": "Descanso",
+    "restHint": "Levántate, estírate, mira por la ventana.",
+    "restOver": "Se acabó el descanso",
+    "restOverHint": "¿Seguimos? Ahora viene la parte {{n}} de {{count}}.",
+    "skipRest": "Saltar el descanso",
+    "nextPart": "Empezar parte {{n}}",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "partDone": "Parte terminada",
+    "taskDone": "Tarea terminada",
+    "extend": "10 minutos más",
+    "stop": "Dejarlo por ahora",
+    "error": "No ha funcionado. Inténtalo de nuevo.",
+    "tracked": "real: {{time}}",
+    "diary": "Tiempo del temporizador",
+    "signal": {
+      "rest": "Parte terminada. Descansa 5 minutos",
+      "back": "Se acabó el descanso. ¿Seguimos?",
+      "timeUp": "Se acabó el tiempo",
+      "finished": "Tarea terminada"
+    },
+    "split": {
+      "title": "¿Dividirla en partes?",
+      "body": "La tarea dura {{time}}. Con descansos cortos es más fácil concentrarse.",
+      "yes": "{{count}} × {{time}}, con descansos",
+      "no": "Sin descansos"
+    },
+    "report": {
+      "title": "Tarea terminada",
+      "close": "Cerrar",
+      "plan": "Previsto",
+      "real": "Real",
+      "exact": "Justo lo previsto.",
+      "faster": "{{time}} menos de lo previsto.",
+      "longer": "{{time}} más de lo previsto.",
+      "ok": "Genial"
     }
   }
 }

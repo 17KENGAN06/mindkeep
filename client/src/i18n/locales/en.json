@@ -3400,6 +3400,59 @@
       "body": "Reminders are on on another device. Here they are silent for now.",
       "yes": "Turn on",
       "no": "No thanks"
+    },
+    "focus": {
+      "title": "Task timer",
+      "hint": "When a part or a rest is over"
+    }
+  },
+  "focus": {
+    "start": "Start",
+    "open": "Open timer",
+    "minimize": "Minimize",
+    "working": "In progress",
+    "paused": "Paused",
+    "part": "Part {{n}} of {{count}}",
+    "timeUp": "Time is up",
+    "timeUpHint": "Finished? If not, take another 10 minutes.",
+    "workHint": "Just this one task. Everything else can wait.",
+    "workHintParts": "Just this part. A 5-minute rest comes next.",
+    "resting": "Resting",
+    "restHint": "Get up, stretch, look out of the window.",
+    "restOver": "Rest is over",
+    "restOverHint": "Ready to go on? Part {{n}} of {{count}} is next.",
+    "skipRest": "Skip the rest",
+    "nextPart": "Start part {{n}}",
+    "pause": "Pause",
+    "resume": "Continue",
+    "partDone": "Part done",
+    "taskDone": "Task done",
+    "extend": "10 more minutes",
+    "stop": "Stop for now",
+    "error": "That didn’t work. Please try again.",
+    "tracked": "actual: {{time}}",
+    "diary": "Time on the timer",
+    "signal": {
+      "rest": "Part done. Rest for 5 minutes",
+      "back": "Rest is over. Shall we continue?",
+      "timeUp": "Time is up",
+      "finished": "Task done"
+    },
+    "split": {
+      "title": "Work in parts?",
+      "body": "The task takes {{time}}. With short rests it is easier to stay focused.",
+      "yes": "{{count}} parts of {{time}}",
+      "no": "Without breaks"
+    },
+    "report": {
+      "title": "Task done",
+      "close": "Close",
+      "plan": "Planned",
+      "real": "Actual",
+      "exact": "Exactly as planned.",
+      "faster": "{{time}} less than planned.",
+      "longer": "{{time}} more than planned.",
+      "ok": "Great"
     }
   }
 }

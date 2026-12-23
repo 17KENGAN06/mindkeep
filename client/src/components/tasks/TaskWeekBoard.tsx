@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { ChevronLeft, ChevronRight, Flag, Plus, Split, Timer, Trophy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { FocusButton, TrackedTime } from '@/components/focus/FocusTaskParts';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
@@ -535,7 +536,11 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                         >
                           <Split className="h-3 w-3" aria-hidden />
                         </button>
+                          <FocusButton task={task} compact="small" quiet={!isToday} disabled={splitBusy === task.id} />
                         </span>
+                      </div>
+                      <div className="ml-7 leading-none">
+                        <TrackedTime task={task} />
                       </div>
                       {picking ? (
                         <div

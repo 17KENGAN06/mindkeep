@@ -53,6 +53,7 @@ import {
   useUpdateDailyTask,
 } from '@/features/tasks/useDailyTasks';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
+import { FocusButton } from '@/components/focus/FocusTaskParts';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
 import type { AppLanguage } from '@/i18n';
 import type { DailyTask } from '@/types/dailyTask';
@@ -523,6 +524,7 @@ export function DashboardPage() {
                   <span className="shrink-0 text-xs font-medium whitespace-nowrap text-muted tabular-nums">
                     {minutesLabel(task.minutes, t)}
                   </span>
+                  <FocusButton task={task} compact disabled={busyTaskId === task.id} />
                   <button
                     type="button"
                     aria-pressed={Boolean(task.important)}
