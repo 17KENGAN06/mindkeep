@@ -3432,7 +3432,7 @@
     "extend": "Altri 10 minuti",
     "stop": "Fermati per ora",
     "error": "Non ha funzionato. Riprova.",
-    "tracked": "effettivo: {{time}}",
+    "tracked": "{{time}} di lavoro su {{plan}}, pause escluse",
     "diary": "Tempo del timer",
     "signal": {
       "rest": "Parte finita. È ora di una pausa",
@@ -3472,6 +3472,7 @@
       "name": "Il mio timer",
       "done": "Fatto",
       "workHint": "Sentirai un segnale allo scadere del tempo."
-    }
+    },
+    "silence": "Spegni il segnale"
   }
 }

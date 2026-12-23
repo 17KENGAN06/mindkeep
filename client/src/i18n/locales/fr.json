@@ -3432,7 +3432,7 @@
     "extend": "10 minutes de plus",
     "stop": "Arrêter pour l’instant",
     "error": "Ça n’a pas marché. Réessaie.",
-    "tracked": "réel : {{time}}",
+    "tracked": "{{time}} de travail sur {{plan}}, pauses non comprises",
     "diary": "Temps au minuteur",
     "signal": {
       "rest": "Partie terminée. C’est l’heure de la pause",
@@ -3472,6 +3472,7 @@
       "name": "Mon minuteur",
       "done": "Terminé",
       "workHint": "Tu entendras un signal à la fin du temps."
-    }
+    },
+    "silence": "Couper le signal"
   }
 }

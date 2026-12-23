@@ -128,6 +128,25 @@ export function trackedTime(
   return { partSeconds, spentSeconds: task.spentSeconds + Math.max(0, seconds - before) };
 }
 
+/**
+ * The task is divided anew or put back together: the time worked moves along. It fills the new parts
+ * in order, and the full ones are done: 8 of 15 minutes in 3 parts = the first part and 3 minutes of
+ * the second. The last part is never ticked for the person.
+ */
+export function divideTime(
+  task: Pick<TimedTask, 'minutes' | 'splitCount' | 'spentSeconds'>,
+): Pick<TimedTask, 'partSeconds' | 'splitDone'> {
+  const parts = partsOf(task);
+  const plan = partPlanSeconds(task);
+  if (task.spentSeconds <= 0) return { partSeconds: [], splitDone: 0 };
+  const splitDone = Math.min(parts - 1, Math.floor(task.spentSeconds / plan));
+  const rest = task.spentSeconds - splitDone * plan;
+  return {
+    partSeconds: [...Array<number>(splitDone).fill(plan), ...(rest > 0 ? [rest] : [])],
+    splitDone,
+  };
+}
+
 export function isAbandoned(state: FocusState, updatedAt: Date, now: Date): boolean {
   const last = endsAt(state) ?? updatedAt;
   return now.getTime() - last.getTime() > ABANDONED_MS;

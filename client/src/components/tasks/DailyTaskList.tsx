@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Check, Flag, Pencil, Split, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { DailyTask } from '@/types/dailyTask';
-import { FocusButton, TrackedTime } from '@/components/focus/FocusTaskParts';
+import { FocusButton, TaskTime } from '@/components/focus/FocusTaskParts';
+import { begunShare } from '@/features/focus/begunShare';
 import { buttonClasses } from '@/components/ui/Button';
 
 const SPLIT_CHOICES = [2, 3, 4, 5, 6, 7, 8] as const;
@@ -20,14 +21,6 @@ type TaskListProps = {
   /** A task opened from the bell / notifications: outlined for a few seconds. */
   highlightId?: string | null;
 };
-
-function formatMinutes(minutes: number, t: (key: string, opts?: Record<string, unknown>) => string) {
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  if (hours > 0 && rest > 0) return t('tasks.durationHoursMinutes', { hours, minutes: rest });
-  if (hours > 0) return t('tasks.durationHours', { hours });
-  return t('tasks.durationMinutes', { minutes });
-}
 
 function splitOf(task: DailyTask) {
   const count = Math.max(1, task.splitCount ?? 1);
@@ -137,7 +130,7 @@ export function DailyTaskList({
                       task.completed ? 'text-emerald-400' : 'text-brand-500'
                     }`}
                   >
-                    {formatMinutes(task.minutes, t)}
+                    <TaskTime task={task} />
                   </p>
                   <button
                     type="button"
@@ -183,7 +176,7 @@ export function DailyTaskList({
                   task.completed ? 'text-emerald-400' : 'text-brand-500'
                 }`}
               >
-                {formatMinutes(task.minutes, t)}
+                <TaskTime task={task} />
               </p>
 
               <div className="hidden shrink-0 items-center gap-1 sm:flex">
@@ -236,6 +229,7 @@ export function DailyTaskList({
                   {Array.from({ length: parts.count }, (_, index) => {
                     const step = index + 1;
                     const filled = step <= parts.done;
+                    const begun = begunShare(task, index);
                     return (
                       <button
                         key={step}
@@ -243,20 +237,22 @@ export function DailyTaskList({
                         disabled={busy}
                         aria-label={t('tasks.splitPart', { n: step, count: parts.count })}
                         onClick={() => onSetPart(task, parts.done === step ? step - 1 : step)}
-                        className={`inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                        className={`relative inline-flex h-9 min-w-9 items-center justify-center overflow-hidden rounded-xl px-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                           filled
                             ? 'bg-brand-500 text-on-brand shadow-sm'
                             : 'bg-line/50 text-muted hover:bg-brand-100 hover:text-ink'
                         }`}
                       >
-                        {step}
+                        {begun ? (
+                          <span className="absolute inset-y-0 left-0 bg-brand-500/35" style={{ width: `${begun * 100}%` }} aria-hidden />
+                        ) : null}
+                        <span className="relative">{step}</span>
                       </button>
                     );
                   })}
                   <span className="ml-1 text-sm font-semibold text-brand-500">
                     {t('tasks.splitProgress', { done: parts.done, count: parts.count })}
                   </span>
-                  <TrackedTime task={task} />
                 </div>
                 <button
                   type="button"
@@ -304,7 +300,6 @@ export function DailyTaskList({
                   <Split className="h-3.5 w-3.5" aria-hidden />
                   {t('tasks.split')}
                 </button>
-                <TrackedTime task={task} />
               </div>
             )}
           </li>

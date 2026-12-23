@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import type { FocusAction, FocusReport, FocusTimer } from '@/api/focus';
 import { FocusRing } from '@/components/focus/FocusRing';
+import { SilenceButton } from '@/components/focus/SilenceButton';
 import { Button } from '@/components/ui/Button';
 import { hoursLabel } from '@/features/diary/format';
 import { clockLabel } from '@/features/focus/useFocus';
@@ -37,11 +38,14 @@ function Shell({
   label,
   closeLabel,
   onClose,
+  onSilence,
   children,
 }: {
   label: string;
   closeLabel: string;
   onClose: () => void;
+  /** Set while a signal rings. */
+  onSilence?: () => void;
   children: React.ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -66,7 +70,7 @@ function Shell({
       className="fixed inset-0 z-[85] flex animate-[fade-in_260ms_ease-out] flex-col overflow-y-auto bg-surface pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] outline-none"
     >
       <div className="flex items-center justify-between px-3 sm:px-5">
-        <SoundButton />
+        {onSilence ? <SilenceButton onClick={onSilence} className="my-1" /> : <SoundButton />}
         <button
           type="button"
           onClick={onClose}
@@ -108,6 +112,7 @@ type ScreenProps = {
   focus: FocusTimer;
   left: number;
   alerting: boolean;
+  onSilence?: () => void;
   busy: boolean;
   failed: boolean;
   onAct: (action: FocusAction) => void;
@@ -115,7 +120,16 @@ type ScreenProps = {
 };
 
 /** One task, one circle, at most two buttons at a time. */
-export function FocusScreen({ focus, left, alerting, busy, failed, onAct, onClose }: ScreenProps) {
+export function FocusScreen({
+  focus,
+  left,
+  alerting,
+  onSilence,
+  busy,
+  failed,
+  onAct,
+  onClose,
+}: ScreenProps) {
   const { t } = useTranslation();
   const resting = focus.phase === 'rest';
   const over = left <= 0;
@@ -133,7 +147,12 @@ export function FocusScreen({ focus, left, alerting, busy, failed, onAct, onClos
           : t('focus.working');
 
   return (
-    <Shell label={focus.title} closeLabel={t('focus.minimize')} onClose={onClose}>
+    <Shell
+      label={focus.title}
+      closeLabel={t('focus.minimize')}
+      onClose={onClose}
+      onSilence={onSilence}
+    >
       <div className="flex w-full flex-col items-center gap-3">
         <h2 className="line-clamp-3 text-xl font-semibold break-words text-ink sm:text-2xl">
           {focus.title}
@@ -238,9 +257,11 @@ export function FocusScreen({ focus, left, alerting, busy, failed, onAct, onClos
 /** How long it really took, next to the plan. */
 export function FocusReportScreen({
   report,
+  onSilence,
   onClose,
 }: {
   report: FocusReport;
+  onSilence?: () => void;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
@@ -252,7 +273,12 @@ export function FocusReportScreen({
   const planned = report.minutes / Math.max(1, report.partSeconds.length);
   const scale = Math.max(planned, ...partMinutes, 1);
   return (
-    <Shell label={t('focus.report.title')} closeLabel={t('focus.report.close')} onClose={onClose}>
+    <Shell
+      label={t('focus.report.title')}
+      closeLabel={t('focus.report.close')}
+      onClose={onClose}
+      onSilence={onSilence}
+    >
       <span className="grid h-20 w-20 animate-[rise-in_420ms_ease-out] place-items-center rounded-full bg-brand-500 text-on-brand">
         <Check className="h-9 w-9" aria-hidden />
       </span>

@@ -3432,7 +3432,7 @@
     "extend": "Jeszcze 10 minut",
     "stop": "Zakończ na teraz",
     "error": "Nie udało się. Spróbuj ponownie.",
-    "tracked": "wyszło {{time}}",
+    "tracked": "Przepracowano {{time}} z {{plan}}, przerwy się nie liczą",
     "diary": "Czas z minutnika",
     "signal": {
       "rest": "Część gotowa. Czas na przerwę",
@@ -3472,6 +3472,7 @@
       "name": "Mój minutnik",
       "done": "Gotowe",
       "workHint": "Gdy czas minie, usłyszysz sygnał."
-    }
+    },
+    "silence": "Wyłącz sygnał"
   }
 }

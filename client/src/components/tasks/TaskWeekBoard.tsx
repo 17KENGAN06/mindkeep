@@ -9,7 +9,8 @@ import {
 } from 'react';
 import { ChevronLeft, ChevronRight, Flag, Plus, Split, Timer, Trophy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { FocusButton, TrackedTime } from '@/components/focus/FocusTaskParts';
+import { FocusButton, TaskTime } from '@/components/focus/FocusTaskParts';
+import { begunShare } from '@/features/focus/begunShare';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
@@ -539,9 +540,11 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                           <FocusButton task={task} compact="small" quiet={!isToday} disabled={splitBusy === task.id} />
                         </span>
                       </div>
-                      <div className="ml-7 leading-none">
-                        <TrackedTime task={task} />
-                      </div>
+                      {count === 1 && (task.spentSeconds ?? 0) >= 60 ? (
+                        <p className="ml-7 text-[0.6875rem] leading-4 text-muted tabular-nums">
+                          <TaskTime task={task} />
+                        </p>
+                      ) : null}
                       {picking ? (
                         <div
                           className="mt-2 ml-7 rounded-lg bg-brand-500/[0.06] p-1.5 ring-1 ring-line"
@@ -585,6 +588,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                             {Array.from({ length: count }, (_, index) => {
                               const done = index < partsDone;
                               const next = index === partsDone;
+                              const begun = begunShare(task, index);
                               return (
                                 <button
                                   key={index}
@@ -605,7 +609,15 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                                         ? 'bg-brand-500/20 ring-1 ring-brand-500/60 ring-inset hover:bg-brand-500/35'
                                         : 'bg-brand-500/[0.12] hover:bg-brand-500/25'
                                   }`}
-                                />
+                                >
+                                  {next && begun ? (
+                                    <span
+                                      className="pointer-events-none absolute inset-y-0 left-0 bg-brand-500/45"
+                                      style={{ width: `${begun * 100}%` }}
+                                      aria-hidden
+                                    />
+                                  ) : null}
+                                </button>
                               );
                             })}
                           </div>
@@ -613,10 +625,16 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                             <span className={partsDone === count ? 'font-semibold text-brand-500' : 'font-semibold text-ink'}>
                               {partsDone}/{count}
                             </span>
-                            {/* Time done of the task's total, as on the day page (not one part's time). */}
+                            {/* Time done of the task's total, as on the day page; worked time once the timer ran. */}
                             <span className="inline-flex items-center gap-1 whitespace-nowrap">
                               <Timer className="hidden h-3 w-3 @min-[72rem]:block" aria-hidden />
-                              {Math.round((task.minutes * partsDone) / count)}/{task.minutes} {t('tasks.minShort')}
+                              {(task.spentSeconds ?? 0) >= 60 ? (
+                                <TaskTime task={task} />
+                              ) : (
+                                <>
+                                  {Math.round((task.minutes * partsDone) / count)}/{task.minutes} {t('tasks.minShort')}
+                                </>
+                              )}
                             </span>
                           </div>
                         </div>

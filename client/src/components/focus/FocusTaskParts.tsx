@@ -65,14 +65,23 @@ export function FocusButton({
   );
 }
 
-/** Real time from the timer, next to the plan. */
-export function TrackedTime({ task }: { task: DailyTask }) {
+/** Planned time; once the timer has run, the time worked stands before it: "8 / 15 min". */
+export function TaskTime({ task }: { task: DailyTask }) {
   const { t } = useTranslation();
-  const seconds = task.spentSeconds ?? 0;
-  if (seconds < 60) return null;
+  const plan = hoursLabel(task.minutes, t);
+  const worked = Math.round((task.spentSeconds ?? 0) / 60);
+  if (worked < 1) return <>{plan}</>;
+  const time = hoursLabel(worked, t);
+  const hint = t('focus.tracked', { time, plan });
   return (
-    <span className="text-xs font-medium text-brand-500 tabular-nums">
-      {t('focus.tracked', { time: hoursLabel(seconds / 60, t) })}
+    <span title={hint}>
+      <span className="sr-only">{hint}</span>
+      <span aria-hidden>
+        <span className="font-semibold text-brand-500">
+          {worked < 60 && task.minutes < 60 ? worked : time}
+        </span>
+        {` / ${plan}`}
+      </span>
     </span>
   );
 }

@@ -3432,7 +3432,7 @@
     "extend": "10 minutos más",
     "stop": "Dejarlo por ahora",
     "error": "No ha funcionado. Inténtalo de nuevo.",
-    "tracked": "real: {{time}}",
+    "tracked": "{{time}} trabajados de {{plan}}, sin contar descansos",
     "diary": "Tiempo del temporizador",
     "signal": {
       "rest": "Parte terminada. Toca descansar",
@@ -3472,6 +3472,7 @@
       "name": "Mi temporizador",
       "done": "Listo",
       "workHint": "Oirás una señal cuando se acabe el tiempo."
-    }
+    },
+    "silence": "Apagar la señal"
   }
 }

@@ -4,6 +4,7 @@ import { focusApi, type FocusAction, type FreeTimer } from '@/api/focus';
 import { FocusPill } from '@/components/focus/FocusPill';
 import { FocusReportScreen, FocusScreen } from '@/components/focus/FocusScreen';
 import { FocusSplitDialog } from '@/components/focus/FocusSplitDialog';
+import { SilenceButton } from '@/components/focus/SilenceButton';
 import { userHasModule } from '@/config/appModules';
 import { useAuth } from '@/features/auth/useAuth';
 import { FocusContext, FocusLeftContext } from '@/features/focus/focusContext';
@@ -16,7 +17,7 @@ import {
   useRefreshAfterFocus,
 } from '@/features/focus/useFocus';
 import { playChime, stopChime } from '@/features/reminders/chime';
-import { focusSignalsWanted } from '@/features/reminders/localState';
+import { focusSignalsWanted, soundIsOn } from '@/features/reminders/localState';
 import { askNotificationAccess, showHiddenNotification } from '@/features/reminders/push';
 import { useReminderDevice, useSwitchReminders } from '@/features/reminders/useReminderDevice';
 import { useUpdateDailyTask } from '@/features/tasks/useDailyTasks';
@@ -26,8 +27,12 @@ import type { DailyTask } from '@/types/dailyTask';
 const LONG_MINUTES = 50;
 const TITLE_MARK = '\u2009·\u2009';
 const plainTitle = () => document.title.split(TITLE_MARK).pop() ?? '';
-/** How long an unnoticed signal keeps blinking. */
-const ALERT_MS = 60_000;
+/** An unnoticed signal rings and blinks this long. */
+const ALERT_SECONDS = 60;
+/** The next part runs already, nothing to answer: a short ring. */
+const PASSING_SECONDS = 5;
+/** Written when the signal is noticed, so other MindKeep tabs fall silent too. */
+const NOTICED_KEY = 'mk_focus_noticed';
 
 /** The task timer on every signed-in page: the screen, the small pill, the signals. */
 export function FocusProvider({ children }: { children: ReactNode }) {
@@ -42,8 +47,9 @@ export function FocusProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [splitting, setSplitting] = useState<DailyTask | null>(null);
   const [splitFailed, setSplitFailed] = useState(false);
-  /** Text of a signal nobody reacted to yet. */
-  const [alert, setAlert] = useState<string | null>(null);
+  /** A signal nobody reacted to yet; `waits` = it rings until switched off. */
+  const [signal, setSignal] = useState<{ text: string; waits: boolean } | null>(null);
+  const alert = signal?.text ?? null;
   useRefreshAfterFocus(data);
 
   const focus = data?.focus ?? null;
@@ -66,10 +72,10 @@ export function FocusProvider({ children }: { children: ReactNode }) {
             : focus.restSeconds > 0
               ? 'rest'
               : 'next';
-      // The next part runs already: a short reminder is enough. Otherwise MindKeep waits for an answer.
-      playChime(resting ? 'restEnd' : 'workEnd', key === 'next' ? 2 : 5);
+      const waits = key !== 'next';
+      playChime(resting ? 'restEnd' : 'workEnd', waits ? ALERT_SECONDS : PASSING_SECONDS);
       navigator.vibrate?.([250, 150, 250]);
-      setAlert(t(`focus.signal.${key}`));
+      setSignal({ text: t(`focus.signal.${key}`), waits });
       if (focusSignalsWanted()) {
         void showHiddenNotification({
           title: t(`focus.signal.${key}`),
@@ -116,7 +122,7 @@ export function FocusProvider({ children }: { children: ReactNode }) {
     };
   }, [clock, alert]);
 
-  // A signal blinks here and in the tab strip and repeats its sound until the person clicks.
+  // A signal blinks here and in the tab strip and rings until the person reacts.
   useEffect(() => {
     if (!alert) return undefined;
     let shown = false;
@@ -125,17 +131,40 @@ export function FocusProvider({ children }: { children: ReactNode }) {
       document.title = `${shown ? '🔔' : '○'} ${alert}${TITLE_MARK}${plainTitle()}`;
     };
     blink();
-    const noticed = () => {
+    const silence = () => {
       stopChime();
-      setAlert(null);
+      setSignal(null);
     };
+    const noticed = () => {
+      silence();
+      try {
+        localStorage.setItem(NOTICED_KEY, String(Date.now()));
+      } catch {
+        // Private mode: other tabs ring on.
+      }
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === NOTICED_KEY) silence();
+    };
+    // A click on the system notification.
+    const onWorker = (event: MessageEvent<{ type?: string } | null>) => {
+      if (event.data?.type === 'mindkeep-open') noticed();
+    };
+    const worker = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
     const timer = window.setInterval(blink, 1000);
-    const end = window.setTimeout(() => setAlert(null), ALERT_MS);
-    window.addEventListener('pointerdown', noticed);
+    const end = window.setTimeout(() => setSignal(null), ALERT_SECONDS * 1000);
+    // Not pointerdown: on a touch screen the button would vanish before the tap lands on it.
+    window.addEventListener('click', noticed, true);
+    window.addEventListener('keydown', noticed);
+    window.addEventListener('storage', onStorage);
+    worker?.addEventListener('message', onWorker);
     return () => {
       window.clearInterval(timer);
       window.clearTimeout(end);
-      window.removeEventListener('pointerdown', noticed);
+      window.removeEventListener('click', noticed, true);
+      window.removeEventListener('keydown', noticed);
+      window.removeEventListener('storage', onStorage);
+      worker?.removeEventListener('message', onWorker);
       document.title = plainTitle();
     };
   }, [alert]);
@@ -203,12 +232,19 @@ export function FocusProvider({ children }: { children: ReactNode }) {
 
   const act = (action: FocusAction) => {
     if (!focus) return;
-    // Keyboard presses have no pointerdown.
     stopChime();
-    setAlert(null);
+    setSignal(null);
     run({ action, rev: focus.rev });
     if (action === 'stop') setOpen(false);
   };
+
+  const onSilence =
+    signal?.waits && soundIsOn()
+      ? () => {
+          stopChime();
+          setSignal(null);
+        }
+      : undefined;
 
   return (
     <FocusContext.Provider value={value}>
@@ -228,6 +264,7 @@ export function FocusProvider({ children }: { children: ReactNode }) {
       {report ? (
         <FocusReportScreen
           report={report}
+          onSilence={onSilence}
           onClose={() => {
             setOpen(false);
             dismissReport();
@@ -238,6 +275,7 @@ export function FocusProvider({ children }: { children: ReactNode }) {
           focus={focus}
           left={left}
           alerting={alert !== null}
+          onSilence={onSilence}
           busy={isPending}
           failed={isError}
           onAct={act}
@@ -247,6 +285,12 @@ export function FocusProvider({ children }: { children: ReactNode }) {
         <FocusPill focus={focus} left={left} alert={alert} onOpen={() => setOpen(true)} />
       ) : isError ? (
         <FocusPill focus={null} left={0} alert={null} onOpen={() => dismissReport()} />
+      ) : null}
+      {onSilence && !report && !(focus && open) ? (
+        <SilenceButton
+          onClick={onSilence}
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.5rem)] left-3 z-[60] shadow-lg sm:left-5"
+        />
       ) : null}
     </FocusContext.Provider>
   );

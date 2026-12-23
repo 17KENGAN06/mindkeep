@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  divideTime,
   elapsedSeconds,
   endsAt,
   EXTEND_SECONDS,
@@ -69,6 +70,22 @@ test('the rest follows the work done, not the number of parts', () => {
   assert.deepEqual(rests(60, 3), [4, 4, 0]);
   assert.deepEqual(rests(120, 4), [5, 5, 5, 0]);
   assert.deepEqual(rests(25, 1), [0]);
+});
+
+test('dividing anew keeps the time worked', () => {
+  const divide = (minutes: number, splitCount: number, spentSeconds: number) =>
+    divideTime({ minutes, splitCount, spentSeconds });
+  assert.deepEqual(divide(15, 1, 480), { partSeconds: [480], splitDone: 0 });
+  assert.deepEqual(divide(15, 3, 480), { partSeconds: [300, 180], splitDone: 1 });
+  assert.deepEqual(divide(15, 3, 600), { partSeconds: [300, 300], splitDone: 2 });
+  assert.deepEqual(divide(15, 3, 1200), { partSeconds: [300, 300, 600], splitDone: 2 });
+  assert.deepEqual(divide(15, 3, 0), { partSeconds: [], splitDone: 0 });
+  const again = startWork(
+    task({ minutes: 15, splitCount: 3, spentSeconds: 480, ...divide(15, 3, 480) }),
+    T0,
+  );
+  assert.equal(again.part, 1);
+  assert.deepEqual(endsAt(again), later(120));
 });
 
 test('ten more minutes after the time is up start from now', () => {

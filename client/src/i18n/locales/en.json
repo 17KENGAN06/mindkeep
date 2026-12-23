@@ -3432,7 +3432,7 @@
     "extend": "10 more minutes",
     "stop": "Stop for now",
     "error": "That didn’t work. Please try again.",
-    "tracked": "actual: {{time}}",
+    "tracked": "{{time}} worked of {{plan}} planned, rests not counted",
     "diary": "Time on the timer",
     "signal": {
       "rest": "Part done. Time to rest",
@@ -3472,6 +3472,7 @@
       "name": "My timer",
       "done": "Done",
       "workHint": "You’ll hear a signal when the time is up."
-    }
+    },
+    "silence": "Turn off the signal"
   }
 }

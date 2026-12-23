@@ -3432,7 +3432,7 @@
     "extend": "10 minuuttia lisää",
     "stop": "Lopeta tältä erää",
     "error": "Ei onnistunut. Yritä uudelleen.",
-    "tracked": "toteutui {{time}}",
+    "tracked": "Tehty {{time}}, suunniteltu {{plan}}, taukoja ei lasketa",
     "diary": "Aika ajastimella",
     "signal": {
       "rest": "Osa valmis. Tauon aika",
@@ -3472,6 +3472,7 @@
       "name": "Oma ajastin",
       "done": "Valmis",
       "workHint": "Kuulet merkkiäänen, kun aika on täynnä."
-    }
+    },
+    "silence": "Hiljennä merkkiääni"
   }
 }

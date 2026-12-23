@@ -23,6 +23,7 @@ import {
   maybeCapMonthly,
 } from '@/services/entitlements.service.js';
 import { focusService } from '@/services/focus.service.js';
+import { divideTime } from '@/services/focusTimer.js';
 import { notificationService } from '@/services/notificationService.js';
 
 function parseDateOnly(value: string): Date {
@@ -343,6 +344,7 @@ export class DailyTaskService {
     let splitCount = existing.splitCount ?? 1;
     let splitDone = existing.splitDone ?? 0;
     let completed = existing.completed;
+    let partSeconds = existing.partSeconds;
 
     if (input.splitCount !== undefined) {
       splitCount = input.splitCount;
@@ -351,6 +353,16 @@ export class DailyTaskService {
         splitDone = completed ? 1 : 0;
       } else if (completed) {
         splitDone = splitCount;
+      }
+      // Other parts now: the time worked is laid out over them, so the timer goes on from there.
+      if (splitCount !== existing.splitCount && existing.spentSeconds > 0) {
+        const divided = divideTime({
+          minutes: input.minutes ?? existing.minutes,
+          splitCount,
+          spentSeconds: existing.spentSeconds,
+        });
+        partSeconds = divided.partSeconds;
+        if (splitCount > 1 && !completed) splitDone = divided.splitDone;
       }
     }
 
@@ -384,8 +396,7 @@ export class DailyTaskService {
         ...(input.important !== undefined ? { important: input.important } : {}),
         splitCount,
         splitDone,
-        // Other parts now: the time per part no longer fits, the total stays.
-        ...(splitCount !== existing.splitCount ? { partSeconds: [] } : {}),
+        partSeconds,
         completed,
         completedAt: completed
           ? existing.completed && existing.completedAt

@@ -30,6 +30,9 @@ const NOTES: Record<Chime, Note[]> = {
   ],
 };
 
+/** A new round starts while the last note of the one before still fades, so there is no silence. */
+const ROUND_SECONDS: Record<Chime, number> = { water: 1, diary: 1.4, workEnd: 2.2, restEnd: 1.4 };
+
 let context: AudioContext | null = null;
 
 /** Browsers allow sound only after the person touched the page. */
@@ -59,20 +62,22 @@ export function prepareChimes(): () => void {
 
 let hush: (() => void) | null = null;
 
-/** Stops a repeated chime: the person noticed it. */
+/** Stops a long chime: the person noticed it. */
 export function stopChime(): void {
   hush?.();
   hush = null;
 }
 
 /**
- * Plays a chime, `times` in a row with pauses. The repeats are planned on the sound card's own
- * clock, so they stay on time in a hidden tab, where page timers are slowed down.
+ * Plays a chime once, or softly on and on for about `seconds`. The rounds are planned on the sound
+ * card's own clock, so they stay on time in a hidden tab, where page timers are slowed down.
  */
-export function playChime(chime: Chime, times = 1, everySeconds = 6): void {
+export function playChime(chime: Chime, seconds = 0): void {
   stopChime();
   if (!soundIsOn() || !context || context.state === 'closed') return;
   const audio = context;
+  const every = ROUND_SECONDS[chime];
+  const rounds = Math.max(1, Math.ceil(seconds / every));
   const output = audio.createGain();
   output.connect(audio.destination);
   let stopped = false;
@@ -83,8 +88,8 @@ export function playChime(chime: Chime, times = 1, everySeconds = 6): void {
   };
   const play = () => {
     if (stopped) return;
-    for (let round = 0; round < times; round += 1) {
-      const start = audio.currentTime + 0.03 + round * everySeconds;
+    for (let round = 0; round < rounds; round += 1) {
+      const start = audio.currentTime + 0.03 + round * every;
       for (const note of NOTES[chime]) {
         const wave = audio.createOscillator();
         const volume = audio.createGain();

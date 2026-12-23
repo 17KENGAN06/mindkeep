@@ -17,7 +17,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { FocusCard } from '@/components/focus/FocusCard';
-import { FocusButton, TrackedTime } from '@/components/focus/FocusTaskParts';
+import { FocusButton, TaskTime } from '@/components/focus/FocusTaskParts';
+import { begunShare } from '@/features/focus/begunShare';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { useDailyTasksPeriod, useUpdateDailyTask } from '@/features/tasks/useDailyTasks';
@@ -408,7 +409,6 @@ export function TaskDayBoard({
                           {task.title}
                         </p>
                         {task.note ? <p className="mt-0.5 text-xs leading-relaxed break-words text-muted">{task.note}</p> : null}
-                        <TrackedTime task={task} />
 
                         {count > 1 ? (
                           <div className="mt-2.5 flex max-w-md items-center gap-3">
@@ -416,6 +416,7 @@ export function TaskDayBoard({
                               {Array.from({ length: count }, (_, index) => {
                                 const step = index + 1;
                                 const filled = step <= partsDone;
+                                const begun = begunShare(task, index);
                                 return (
                                   <button
                                     key={step}
@@ -423,10 +424,14 @@ export function TaskDayBoard({
                                     disabled={busy}
                                     aria-label={t('tasks.splitPart', { n: step, count })}
                                     onClick={() => onSetPart(task, partsDone === step ? step - 1 : step)}
-                                    className={`h-2 flex-1 rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                                    className={`h-2 flex-1 overflow-hidden rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                                       filled ? 'bg-brand-500' : 'bg-ink/[0.09] hover:bg-brand-500/40'
                                     }`}
-                                  />
+                                  >
+                                    {begun ? (
+                                      <span className="block h-full rounded-full bg-brand-500/60" style={{ width: `${begun * 100}%` }} aria-hidden />
+                                    ) : null}
+                                  </button>
                                 );
                               })}
                             </div>
@@ -469,10 +474,10 @@ export function TaskDayBoard({
                       </div>
 
                       {/* Fixed-width slot, chip at its right edge: times line up in one column. */}
-                      <span className="mt-0.5 flex w-28 shrink-0 justify-end">
+                      <span className="mt-0.5 flex min-w-28 shrink-0 justify-end">
                         <span className="inline-flex items-center gap-1 rounded-lg bg-ink/[0.05] px-2 py-1 text-xs font-medium whitespace-nowrap text-muted tabular-nums">
                           <Timer className="h-3.5 w-3.5" aria-hidden />
-                          {formatMinutes(task.minutes, t)}
+                          <TaskTime task={task} />
                         </span>
                       </span>
                       <FocusButton task={task} compact disabled={busy} />
