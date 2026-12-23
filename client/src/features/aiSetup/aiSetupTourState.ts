@@ -15,6 +15,15 @@ export type AiSetupTourSpot = {
   path: string | null;
   /** CSS selectors tried in order; the first one on screen is lit. [] = a centred card. */
   targets: string[];
+} & SpotScreen;
+
+type SpotScreen = {
+  /** Only on phones, or only on wider screens: the page has no such part on the other one. */
+  only?: 'phone' | 'wide';
+  /** The text differs on phones: the key `phone` (hints: `<key>Phone`). */
+  phoneText?: boolean;
+  /** The part lives in the day view of the tasks: open today there. */
+  day?: boolean;
 };
 
 const tour = (id: string) => `[data-tour-id="${id}"]`;
@@ -42,11 +51,14 @@ const MENU_ID: Record<AppModule, string> = {
 };
 
 /** What to explain in each section, after its intro, in page order. */
-const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; path?: string }>> = {
+const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; path?: string } & SpotScreen>> = {
   tasks: [
-    { key: 'board', targets: [tour('tasks-board'), tour('tasks-day')] },
-    { key: 'views', targets: [tour('tasks-layout')] },
-    { key: 'stats', targets: [tour('tasks-stats')] },
+    { key: 'board', targets: [tour('tasks-board'), '#tasks-phone-calendar'], phoneText: true },
+    { key: 'views', targets: [tour('tasks-layout')], only: 'wide' },
+    // An empty day has no start button: the whole list is lit then.
+    { key: 'play', targets: [tour('task-start'), tour('tasks-list')], day: true },
+    { key: 'timer', targets: [tour('tasks-timer')], phoneText: true, day: true },
+    { key: 'stats', targets: [tour('tasks-stats')], only: 'phone' },
     { key: 'ai', targets: [tour('tasks-ai')] },
   ],
   habits: [
@@ -93,9 +105,9 @@ const CLOSING_SPOT: AiSetupTourSpot = {
   targets: [tour('ai-setup'), tour('tasks-ai'), tour('ai-setup-card')],
 };
 
-/** First-visit hints: at most three per section, only things that are on an empty page too. */
+/** First-visit hints: three or four per section at most, only things that are on an empty page too. */
 const HINT_SPOTS: Record<AppModule, string[]> = {
-  tasks: ['board', 'views', 'ai'],
+  tasks: ['board', 'views', 'timer', 'ai'],
   habits: ['add'],
   nutrition: ['goals', 'add', 'water'],
   notes: ['weather', 'writing', 'stats'],
@@ -114,18 +126,22 @@ export type AiSetupTourState = {
   hints?: boolean;
 };
 
-export function tourSpots({ steps, hints }: Pick<AiSetupTourState, 'steps' | 'hints'>): AiSetupTourSpot[] {
+export function tourSpots(
+  { steps, hints }: Pick<AiSetupTourState, 'steps' | 'hints'>,
+  phone: boolean,
+): AiSetupTourSpot[] {
+  const here = (spot: SpotScreen) => !spot.only || spot.only === (phone ? 'phone' : 'wide');
   if (hints) {
     return steps.flatMap((module) =>
       SECTION_SPOTS[module]
-        .filter((spot) => HINT_SPOTS[module].includes(spot.key))
+        .filter((spot) => here(spot) && HINT_SPOTS[module].includes(spot.key))
         .map((spot) => ({ ...spot, module, path: MODULE_PATH[module] })),
     );
   }
   return [
     ...steps.flatMap((module) => [
       { module, key: 'intro', path: MODULE_PATH[module], targets: [tour(MENU_ID[module])] },
-      ...SECTION_SPOTS[module].map((spot) => ({ ...spot, module, path: spot.path ?? MODULE_PATH[module] })),
+      ...SECTION_SPOTS[module].filter(here).map((spot) => ({ ...spot, module, path: spot.path ?? MODULE_PATH[module] })),
     ]),
     CLOSING_SPOT,
   ];

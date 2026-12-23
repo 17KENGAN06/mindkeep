@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdminAuditEvent } from '@/api/admin';
+import { Pager } from '@/components/admin/Pager';
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { AppLanguage } from '@/i18n';
 import { formatDate } from '@/utils/date';
@@ -46,6 +47,8 @@ const OUTCOME_TEXT: Record<AttemptOutcome, string> = {
   unfinished: 'text-amber-600',
 };
 
+const PAGE_SIZE = 10;
+
 const ROW =
   'px-4 py-3 md:grid md:grid-cols-[minmax(0,1fr)_14rem_8rem_10rem_6rem] md:items-start md:gap-4';
 
@@ -55,9 +58,13 @@ export function AuthLogList({ events }: { events: AdminAuditEvent[] }) {
   const language = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
   const [filter, setFilter] = useState<LogFilter>('users');
   const [open, setOpen] = useState<string | null>(null);
+  const [page, setPage] = useState(0);
 
   const entries = useMemo(() => groupAuthAttempts(events), [events]);
-  const shown = entries.filter((entry) => matches(entry, filter));
+  const matching = entries.filter((entry) => matches(entry, filter));
+  // A refreshed log can be shorter than before.
+  const current = Math.min(page, Math.max(0, Math.ceil(matching.length / PAGE_SIZE) - 1));
+  const shown = matching.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
 
   const clientLabel = (client: string | null | undefined): string | null => {
     if (!client) return null;
@@ -137,7 +144,10 @@ export function AuthLogList({ events }: { events: AdminAuditEvent[] }) {
           <button
             key={value}
             type="button"
-            onClick={() => setFilter(value)}
+            onClick={() => {
+              setFilter(value);
+              setPage(0);
+            }}
             aria-pressed={filter === value}
             className={`rounded-full border px-3 py-1 text-xs transition-colors ${
               filter === value
@@ -248,6 +258,7 @@ export function AuthLogList({ events }: { events: AdminAuditEvent[] }) {
               );
             })}
           </ul>
+          <Pager page={current} pageSize={PAGE_SIZE} total={matching.length} onChange={setPage} />
         </>
       )}
     </>

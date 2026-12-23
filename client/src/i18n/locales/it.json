@@ -671,6 +671,10 @@
         "body": "Aggiungi un’attività con titolo e minuti. Se non deve sfuggire, tocca Importante: compare subito nelle notifiche per ricordartelo in anticipo, e il calendario segna quel giorno con una bandiera."
       },
       {
+        "title": "Lavora con il timer",
+        "body": "Premi ▶ su un’attività e parte il conto. Per un’attività da 40 minuti in su, Mindkeep propone tratti di 20 o 30 minuti e ti avvisa con un segnale quando è ora di riposare. Nella pagina delle attività c’è anche un timer a parte, per tutto il resto."
+      },
+      {
         "title": "Salva ciò che hai imparato",
         "body": "Dopo una lezione o una pratica, aggiungi un materiale. Mindkeep programma i ripassi per i giorni 3, 7 e 30."
       },
@@ -704,6 +708,14 @@
       {
         "question": "Cosa fa Importante su un’attività?",
         "answer": "Segna l’attività come molto importante. Una notifica compare subito nella campanella e il calendario delle attività marca il giorno — per ricordartelo in anticipo."
+      },
+      {
+        "question": "Come funzionano le pause del timer?",
+        "answer": "Più lungo è il tratto, più lunga è la pausa: 4 minuti dopo 20, 5 dopo 30. Puoi saltare una pausa, e non conta come tempo lavorato."
+      },
+      {
+        "question": "Come azzero il tempo di un’attività?",
+        "answer": "Ferma il timer e premi il tempo accanto all’attività. Le parti spuntate restano."
       },
       {
         "question": "Cosa posso aggiungere come materiali?",
@@ -908,6 +920,12 @@
       "native": "App",
       "web": "Sito",
       "web-mobile": "Sito da telefono"
+    },
+    "auditKept": "Chi è entrato e come. Le voci più vecchie di 30 giorni si eliminano da sole.",
+    "pager": {
+      "range": "{{from}}–{{to}} di {{total}}",
+      "prev": "Pagina precedente",
+      "next": "Pagina successiva"
     }
   },
   "auth": {
@@ -2975,7 +2993,8 @@
           },
           "board": {
             "title": "Giorni e attività",
-            "text": "Ogni colonna è un giorno. Premi «Aggiungi attività», scrivi un nome e quanti minuti richiede. Fatto? Spuntala. Ogni attività ha una bandierina «Importante» (arriva subito nelle notifiche), una matita per modificarla e «Dividi» per spezzare un’attività grande. «Copia giorno» ripete il piano di un giorno in altri giorni."
+            "text": "Ogni colonna è un giorno. Premi «Aggiungi attività», scrivi un nome e quanti minuti richiede. Fatto? Spuntala. Ogni attività ha una bandierina «Importante» (arriva subito nelle notifiche), una matita per modificarla e «Dividi» per spezzare un’attività grande. «Copia giorno» ripete il piano di un giorno in altri giorni.",
+            "phone": "Scegli un giorno nel calendario e sotto si apre la sua lista. La nuova attività si aggiunge in basso: un nome e quanti minuti richiede. Fatto? Spuntala. Un’attività grande si può dividere in parti."
           },
           "views": {
             "title": "Giorno, settimana o mese",
@@ -2988,6 +3007,15 @@
           "ai": {
             "title": "Pianifica con l’IA",
             "text": "Scrivi con parole tue cosa vuoi fare e l’IA distribuisce le attività sui giorni. Non si salva nulla finché non controlli il piano e premi «Approva»."
+          },
+          "play": {
+            "title": "Lavorare con il timer",
+            "text": "Premi ▶ su un’attività e parte il suo tempo. Un’attività da 40 minuti in su si può fare a tratti di 20 o 30 minuti con pause, e un segnale ti ricorda ognuna. Accanto all’attività vedi il tempo lavorato: premilo per azzerarlo."
+          },
+          "timer": {
+            "title": "Un timer senza attività",
+            "text": "Per qualsiasi cosa: premi «Imposta il timer», scegli il tempo e i tratti. Puoi ridurlo a icona e continua ad andare. Lo trovi nella vista «Giorno».",
+            "phone": "Per qualsiasi cosa: premi «Imposta il timer», scegli il tempo e i tratti. Puoi ridurlo a icona e continua ad andare."
           }
         },
         "habits": {
@@ -3148,7 +3176,9 @@
         "tasks": {
           "board": "Ogni colonna è un giorno. Aggiungi un’attività al giorno che vuoi e spuntala quando è fatta.",
           "views": "Qui cambi la vista: giorno, settimana o mese.",
-          "ai": "Scrivi con parole tue cosa vuoi fare e l’IA distribuisce le attività nei giorni."
+          "ai": "Scrivi con parole tue cosa vuoi fare e l’IA distribuisce le attività nei giorni.",
+          "boardPhone": "Scegli un giorno nel calendario. Aggiungi un’attività in basso e spuntala quando è fatta.",
+          "timer": "Imposta un tempo per qualsiasi cosa o premi ▶ su un’attività. Puoi lavorare a tratti di 20 o 30 minuti con pause."
         },
         "habits": {
           "add": "Scrivi un’abitudine, per esempio «Leggere 20 minuti», e premi Invio. Poi segna ogni giorno con un clic."

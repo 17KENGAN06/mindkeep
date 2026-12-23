@@ -335,7 +335,7 @@ export function TaskDayBoard({
         </section>
 
         {/* Task list. */}
-        <section className="dash-card overflow-hidden rounded-3xl bg-panel shadow-sm ring-1 ring-line">
+        <section data-tour-id="tasks-list" className="dash-card overflow-hidden rounded-3xl bg-panel shadow-sm ring-1 ring-line">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
             <h2 className="text-base font-semibold text-ink">
               {t('tasks.day.tasks')} <span className="ml-1 text-sm font-medium text-muted tabular-nums">{day.total}</span>

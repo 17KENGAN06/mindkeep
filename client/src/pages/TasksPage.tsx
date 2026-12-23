@@ -563,6 +563,7 @@ export function TasksPage() {
             </div>
           ) : (
           <>
+          <div id="tasks-phone-calendar" className="min-w-0">
           <Calendar
             compact
             year={year}
@@ -575,6 +576,7 @@ export function TasksPage() {
             }}
             onSelectDate={setSelectedDate}
           />
+          </div>
 
           <section data-tour-id="tasks-day" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -594,6 +596,7 @@ export function TasksPage() {
               ) : null}
             </div>
 
+            <div data-tour-id="tasks-list" className="min-w-0">
             <DailyTaskList
               tasks={dayTasks}
               onToggle={(task) => void onToggle(task)}
@@ -608,6 +611,7 @@ export function TasksPage() {
               busyId={busyId}
               highlightId={highlightId}
             />
+            </div>
 
             <FocusCard />
 

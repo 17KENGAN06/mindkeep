@@ -34,6 +34,7 @@ export function FocusButton({
     return (
       <button
         type="button"
+        data-tour-id="task-start"
         aria-label={`${label}: ${task.title}`}
         title={label}
         disabled={disabled}
@@ -58,6 +59,7 @@ export function FocusButton({
   return (
     <button
       type="button"
+      data-tour-id="task-start"
       disabled={disabled}
       onClick={() => timer.begin(task)}
       className={buttonClasses({ size: 'sm', className: 'gap-1.5' })}

@@ -671,6 +671,10 @@
         "body": "Ajoute une tâche avec un titre et le nombre de minutes. Si elle ne doit pas filer, appuie sur Important : elle apparaît tout de suite dans les notifications pour te le rappeler à l’avance, et le calendrier marque ce jour d’un drapeau."
       },
       {
+        "title": "Travaille avec le minuteur",
+        "body": "Appuie sur ▶ à côté d’une tâche et le décompte démarre. Pour une tâche de 40 minutes ou plus, Mindkeep propose des tranches de 20 ou 30 minutes et te signale quand faire une pause. La page des tâches a aussi un minuteur à part, pour tout le reste."
+      },
+      {
         "title": "Garder ce que tu as appris",
         "body": "Après une leçon ou une pratique, ajoute un matériel. Mindkeep programme les révisions aux jours 3, 7 et 30."
       },
@@ -704,6 +708,14 @@
       {
         "question": "Que fait Important sur une tâche ?",
         "answer": "Ça marque la tâche comme très importante. Une notification apparaît tout de suite dans la cloche, et le calendrier des tâches marque le jour — pour te le rappeler avant qu’elle ne glisse."
+      },
+      {
+        "question": "Comment fonctionnent les pauses du minuteur ?",
+        "answer": "Plus la tranche est longue, plus la pause l’est aussi : 4 minutes après 20 minutes, 5 après 30. Tu peux passer une pause, et elle ne compte pas dans le temps travaillé."
+      },
+      {
+        "question": "Comment effacer le temps d’une tâche ?",
+        "answer": "Arrête le minuteur et appuie sur le temps à côté de la tâche. Les parties cochées restent."
       },
       {
         "question": "Que puis-je ajouter comme matériels ?",
@@ -908,6 +920,12 @@
       "native": "App",
       "web": "Site",
       "web-mobile": "Site sur téléphone"
+    },
+    "auditKept": "Qui s’est connecté et comment. Les entrées de plus de 30 jours sont supprimées automatiquement.",
+    "pager": {
+      "range": "{{from}}–{{to}} sur {{total}}",
+      "prev": "Page précédente",
+      "next": "Page suivante"
     }
   },
   "auth": {
@@ -2975,7 +2993,8 @@
           },
           "board": {
             "title": "Jours et tâches",
-            "text": "Chaque colonne est un jour. Appuie sur « Ajouter une tâche », saisis un nom et le nombre de minutes. C’est fait ? Coche-la. Chaque tâche a un drapeau « Important » (envoyé tout de suite dans les notifications), un crayon pour la modifier et « Découper » pour la diviser en parties. « Copier le jour » reprend le plan d’un jour sur d’autres jours."
+            "text": "Chaque colonne est un jour. Appuie sur « Ajouter une tâche », saisis un nom et le nombre de minutes. C’est fait ? Coche-la. Chaque tâche a un drapeau « Important » (envoyé tout de suite dans les notifications), un crayon pour la modifier et « Découper » pour la diviser en parties. « Copier le jour » reprend le plan d’un jour sur d’autres jours.",
+            "phone": "Choisis un jour dans le calendrier, sa liste s’ouvre dessous. Une nouvelle tâche s’ajoute en bas : un nom et le nombre de minutes. C’est fait ? Coche-la. Une grande tâche peut être découpée en parties."
           },
           "views": {
             "title": "Jour, semaine ou mois",
@@ -2988,6 +3007,15 @@
           "ai": {
             "title": "Planifier avec l’IA",
             "text": "Écris avec tes mots ce que tu veux faire, et l’IA répartit les tâches sur les jours. Rien n’est enregistré tant que tu n’as pas vérifié le plan et appuyé sur « Valider »."
+          },
+          "play": {
+            "title": "Travailler avec le minuteur",
+            "text": "Appuie sur ▶ à côté d’une tâche et son temps démarre. Une tâche de 40 minutes ou plus peut se faire par tranches de 20 ou 30 minutes avec des pauses, et un signal te rappelle chacune d’elles. Le temps travaillé s’affiche à côté de la tâche : appuie dessus pour l’effacer."
+          },
+          "timer": {
+            "title": "Un minuteur sans tâche",
+            "text": "Pour tout ce que tu fais : appuie sur « Régler le minuteur », choisis la durée et les tranches. Tu peux le réduire, il continue de tourner. Il se trouve dans la vue « Jour ».",
+            "phone": "Pour tout ce que tu fais : appuie sur « Régler le minuteur », choisis la durée et les tranches. Tu peux le réduire, il continue de tourner."
           }
         },
         "habits": {
@@ -3148,7 +3176,9 @@
         "tasks": {
           "board": "Chaque colonne est un jour. Ajoute une tâche au jour voulu et coche-la une fois terminée.",
           "views": "Change la vue ici : jour, semaine ou mois.",
-          "ai": "Écris avec tes mots ce que tu veux faire, et l’IA répartit les tâches sur les jours."
+          "ai": "Écris avec tes mots ce que tu veux faire, et l’IA répartit les tâches sur les jours.",
+          "boardPhone": "Choisis un jour dans le calendrier. Ajoute une tâche en bas et coche-la une fois terminée.",
+          "timer": "Règle une durée pour ce que tu veux ou appuie sur ▶ à côté d’une tâche. Tu peux travailler par tranches de 20 ou 30 minutes avec des pauses."
         },
         "habits": {
           "add": "Écris une habitude, par exemple « Lire 20 minutes », et appuie sur Entrée. Ensuite, coche chaque jour d’un clic."

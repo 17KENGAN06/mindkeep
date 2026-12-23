@@ -22,7 +22,7 @@ export function FocusRing({
 }) {
   const visible = resting ? 1 - share : share;
   return (
-    <div className="relative mx-auto aspect-square w-[min(19rem,72vw,44dvh)]">
+    <div className="relative mx-auto aspect-square w-[min(19rem,72vw,44dvh)] sideways:col-start-1 sideways:row-span-5 sideways:row-start-1 sideways:w-[62dvh]">
       {alerting ? (
         <span
           aria-hidden

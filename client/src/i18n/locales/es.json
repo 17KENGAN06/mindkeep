@@ -671,6 +671,10 @@
         "body": "Añade una tarea con título y minutos. Si no puede escaparse, pulsa Importante: aparece al momento en notificaciones para recordártelo con antelación, y el calendario marca ese día con una bandera."
       },
       {
+        "title": "Trabaja con el temporizador",
+        "body": "Pulsa ▶ en una tarea y empieza la cuenta. Para una tarea de 40 minutos o más, Mindkeep propone tramos de 20 o 30 minutos y te avisa con una señal cuando toca descansar. En la página de tareas también hay un temporizador aparte para cualquier otra cosa."
+      },
+      {
         "title": "Guarda lo que aprendiste",
         "body": "Después de una clase o práctica, añade un material. Mindkeep programa repasos para los días 3, 7 y 30."
       },
@@ -704,6 +708,14 @@
       {
         "question": "¿Qué hace Importante en una tarea?",
         "answer": "Marca la tarea como muy importante. Una notificación aparece al momento en la campana y el calendario de tareas marca el día — para recordártelo antes de que se escape."
+      },
+      {
+        "question": "¿Cómo funcionan los descansos del temporizador?",
+        "answer": "Cuanto más largo es el tramo, más largo es el descanso: 4 minutos después de 20 y 5 después de 30. Puedes saltarte un descanso, y no cuenta como tiempo trabajado."
+      },
+      {
+        "question": "¿Cómo borro el tiempo de una tarea?",
+        "answer": "Detén el temporizador y pulsa el tiempo junto a la tarea. Las partes marcadas se conservan."
       },
       {
         "question": "¿Qué puedo añadir como materiales?",
@@ -908,6 +920,12 @@
       "native": "App",
       "web": "Web",
       "web-mobile": "Web en el móvil"
+    },
+    "auditKept": "Quién entró y cómo. Los registros de más de 30 días se eliminan solos.",
+    "pager": {
+      "range": "{{from}}–{{to}} de {{total}}",
+      "prev": "Página anterior",
+      "next": "Página siguiente"
     }
   },
   "auth": {
@@ -2975,7 +2993,8 @@
           },
           "board": {
             "title": "Días y tareas",
-            "text": "Cada columna es un día. Pulsa «Añadir tarea», escribe un nombre y cuántos minutos lleva. ¿Hecha? Márcala. Cada tarea tiene una bandera de «Importante» (llega al instante a las notificaciones), un lápiz para editarla y «Dividir» para partir una tarea grande. «Copiar día» repite el plan de un día en otros días."
+            "text": "Cada columna es un día. Pulsa «Añadir tarea», escribe un nombre y cuántos minutos lleva. ¿Hecha? Márcala. Cada tarea tiene una bandera de «Importante» (llega al instante a las notificaciones), un lápiz para editarla y «Dividir» para partir una tarea grande. «Copiar día» repite el plan de un día en otros días.",
+            "phone": "Elige un día en el calendario y su lista se abre debajo. La tarea nueva se añade abajo: un nombre y cuántos minutos lleva. ¿Hecha? Márcala. Una tarea grande se puede dividir en partes."
           },
           "views": {
             "title": "Día, semana o mes",
@@ -2988,6 +3007,15 @@
           "ai": {
             "title": "Planificar con IA",
             "text": "Escribe con tus palabras lo que quieres hacer y la IA reparte las tareas por días. No se guarda nada hasta que revises el plan y pulses «Aprobar»."
+          },
+          "play": {
+            "title": "Trabajar con temporizador",
+            "text": "Pulsa ▶ en una tarea y empieza a contar su tiempo. Una tarea de 40 minutos o más se puede hacer en tramos de 20 o 30 minutos con descansos, y una señal te avisa de cada uno. Junto a la tarea ves el tiempo trabajado: púlsalo para borrarlo."
+          },
+          "timer": {
+            "title": "Temporizador sin tarea",
+            "text": "Para lo que quieras: pulsa «Ajustar temporizador», elige el tiempo y los tramos. Puedes minimizarlo y seguirá contando. Lo encontrarás en la vista «Día».",
+            "phone": "Para lo que quieras: pulsa «Ajustar temporizador», elige el tiempo y los tramos. Puedes minimizarlo y seguirá contando."
           }
         },
         "habits": {
@@ -3148,7 +3176,9 @@
         "tasks": {
           "board": "Cada columna es un día. Añade una tarea al día que quieras y márcala cuando la termines.",
           "views": "Aquí cambias la vista: día, semana o mes.",
-          "ai": "Escribe con tus palabras lo que quieres hacer y la IA repartirá las tareas por días."
+          "ai": "Escribe con tus palabras lo que quieres hacer y la IA repartirá las tareas por días.",
+          "boardPhone": "Elige un día en el calendario. Añade una tarea abajo y márcala cuando la termines.",
+          "timer": "Pon un tiempo para lo que quieras o pulsa ▶ en una tarea. Puedes trabajar en tramos de 20 o 30 minutos con descansos."
         },
         "habits": {
           "add": "Escribe un hábito, por ejemplo «Leer 20 minutos», y pulsa Enter. Después marca cada día con un clic."

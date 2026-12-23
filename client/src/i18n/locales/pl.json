@@ -671,6 +671,10 @@
         "body": "Dodaj zadanie: tytuł i ile minut zajmuje. Jeśli nie może umknąć, naciśnij Ważne: od razu pojawi się w powiadomieniach, żeby przypomnieć z wyprzedzeniem, a kalendarz oznaczy ten dzień flagą."
       },
       {
+        "title": "Pracuj z minutnikiem",
+        "body": "Naciśnij ▶ przy zadaniu, a ruszy odliczanie. Przy zadaniu od 40 minut Mindkeep zaproponuje odcinki po 20 lub 30 minut i sygnałem przypomni o przerwie. Na stronie zadań jest też osobny minutnik do wszystkiego innego."
+      },
+      {
         "title": "Zapisz, czego się nauczyłeś",
         "body": "Po lekcji lub praktyce dodaj materiał. Mindkeep sam ustawi powtórki na dzień 3, 7 i 30."
       },
@@ -704,6 +708,14 @@
       {
         "question": "Co robi przycisk Ważne przy zadaniu?",
         "answer": "Oznacza zadanie jako bardzo ważne. Powiadomienie od razu pojawia się w dzwonku, a kalendarz zadań oznacza ten dzień — żeby przypomnieć z wyprzedzeniem."
+      },
+      {
+        "question": "Jak działają przerwy w minutniku?",
+        "answer": "Im dłuższy odcinek, tym dłuższa przerwa: 4 minuty po 20 minutach, 5 po 30. Przerwę można pominąć i nie wlicza się ona do przepracowanego czasu."
+      },
+      {
+        "question": "Jak wyczyścić czas zadania?",
+        "answer": "Zatrzymaj minutnik i naciśnij czas obok zadania. Odhaczone części zostaną."
       },
       {
         "question": "Co mogę dodawać jako materiały?",
@@ -908,6 +920,12 @@
       "native": "Aplikacja",
       "web": "Strona",
       "web-mobile": "Strona na telefonie"
+    },
+    "auditKept": "Kto i jak się logował. Wpisy starsze niż 30 dni usuwają się same.",
+    "pager": {
+      "range": "{{from}}–{{to}} z {{total}}",
+      "prev": "Poprzednia strona",
+      "next": "Następna strona"
     }
   },
   "auth": {
@@ -2975,7 +2993,8 @@
           },
           "board": {
             "title": "Dni i zadania",
-            "text": "Każda kolumna to jeden dzień. Naciśnij „Dodaj zadanie”, wpisz nazwę i ile minut zajmie. Zrobione? Odhacz. Każde zadanie ma flagę „Ważne” (od razu trafia do powiadomień), ołówek do edycji i „Podziel”, by rozbić duże zadanie na części. „Kopiuj dzień” powtarza plan dnia w inne dni."
+            "text": "Każda kolumna to jeden dzień. Naciśnij „Dodaj zadanie”, wpisz nazwę i ile minut zajmie. Zrobione? Odhacz. Każde zadanie ma flagę „Ważne” (od razu trafia do powiadomień), ołówek do edycji i „Podziel”, by rozbić duże zadanie na części. „Kopiuj dzień” powtarza plan dnia w inne dni.",
+            "phone": "Wybierz dzień w kalendarzu, a pod nim otworzy się jego lista. Nowe zadanie dodasz na dole: nazwa i ile minut zajmie. Zrobione? Odhacz. Duże zadanie można podzielić na części."
           },
           "views": {
             "title": "Dzień, tydzień lub miesiąc",
@@ -2988,6 +3007,15 @@
           "ai": {
             "title": "Zaplanuj z AI",
             "text": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni. Nic się nie zapisze, dopóki nie sprawdzisz planu i nie naciśniesz „Zatwierdź”."
+          },
+          "play": {
+            "title": "Praca z minutnikiem",
+            "text": "Naciśnij ▶ przy zadaniu, a ruszy jego czas. Zadanie od 40 minut można robić odcinkami po 20 lub 30 minut z przerwami, a o każdej przerwie przypomni sygnał. Obok zadania widać przepracowany czas: naciśnij go, aby wyczyścić."
+          },
+          "timer": {
+            "title": "Minutnik bez zadania",
+            "text": "Do wszystkiego: naciśnij „Ustaw minutnik”, wybierz czas i odcinki. Minutnik można zwinąć, a czas dalej płynie. Znajdziesz go w widoku „Dzień”.",
+            "phone": "Do wszystkiego: naciśnij „Ustaw minutnik”, wybierz czas i odcinki. Minutnik można zwinąć, a czas dalej płynie."
           }
         },
         "habits": {
@@ -3148,7 +3176,9 @@
         "tasks": {
           "board": "Każda kolumna to dzień. Dodaj zadanie w wybranym dniu i odhacz je, gdy będzie zrobione.",
           "views": "Tutaj zmienisz widok: dzień, tydzień albo miesiąc.",
-          "ai": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni."
+          "ai": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni.",
+          "boardPhone": "Wybierz dzień w kalendarzu. Dodaj zadanie na dole i odhacz je, gdy będzie zrobione.",
+          "timer": "Ustaw czas na cokolwiek albo naciśnij ▶ przy zadaniu. Możesz pracować odcinkami po 20 lub 30 minut z przerwami."
         },
         "habits": {
           "add": "Wpisz nawyk, na przykład „Czytać 20 minut”, i naciśnij Enter. Potem zaznaczaj dni jednym kliknięciem."

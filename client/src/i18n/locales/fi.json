@@ -671,6 +671,10 @@
         "body": "Lisää tehtävä: otsikko ja montako minuuttia se vie. Jos se ei saa unohtua, napauta Tärkeä: se näkyy heti ilmoituksissa, jotta muistutus tulee ajoissa, ja kalenteri merkitsee päivän lipulla."
       },
       {
+        "title": "Työskentele ajastimella",
+        "body": "Paina tehtävän ▶-painiketta, niin aika alkaa kulua. Vähintään 40 minuutin tehtävään Mindkeep ehdottaa 20 tai 30 minuutin jaksoja ja muistuttaa tauosta merkkiäänellä. Tehtäväsivulla on myös erillinen ajastin mihin tahansa muuhun."
+      },
+      {
         "title": "Tallenna oppimasi",
         "body": "Oppitunnin tai harjoituksen jälkeen lisää materiaali. Mindkeep ajastaa kertaukset päiville 3, 7 ja 30."
       },
@@ -704,6 +708,14 @@
       {
         "question": "Mitä Tärkeä tekee tehtävässä?",
         "answer": "Se merkitsee tehtävän erittäin tärkeäksi. Ilmoitus ilmestyy heti kelloon, ja tehtäväkalenteri merkitsee päivän — jotta muistutus tulee ennen kuin asia karkaa."
+      },
+      {
+        "question": "Miten ajastimen tauot toimivat?",
+        "answer": "Mitä pidempi jakso, sitä pidempi tauko: 20 minuutin jälkeen 4 minuuttia, 30 minuutin jälkeen 5. Tauon voi ohittaa, eikä sitä lasketa tehtyyn aikaan."
+      },
+      {
+        "question": "Miten tyhjennän tehtävän ajan?",
+        "answer": "Pysäytä ajastin ja paina tehtävän vieressä olevaa aikaa. Kuitatut osat säilyvät."
       },
       {
         "question": "Mitä voin lisätä materiaaleiksi?",
@@ -908,6 +920,12 @@
       "native": "Sovellus",
       "web": "Verkkosivu",
       "web-mobile": "Verkkosivu puhelimella"
+    },
+    "auditKept": "Kuka kirjautui ja miten. Yli 30 päivää vanhat merkinnät poistetaan automaattisesti.",
+    "pager": {
+      "range": "{{from}}–{{to}} / {{total}}",
+      "prev": "Edellinen sivu",
+      "next": "Seuraava sivu"
     }
   },
   "auth": {
@@ -2975,7 +2993,8 @@
           },
           "board": {
             "title": "Päivät ja tehtävät",
-            "text": "Jokainen sarake on yksi päivä. Paina ”Lisää tehtävä”, kirjoita nimi ja montako minuuttia se vie. Tehty? Kuittaa. Jokaisessa tehtävässä on lippu ”Tärkeä” (menee heti ilmoituksiin), kynä muokkaamiseen ja ”Jaa”, jolla iso tehtävä jaetaan osiin. ”Kopioi päivä” toistaa päivän suunnitelman muille päiville."
+            "text": "Jokainen sarake on yksi päivä. Paina ”Lisää tehtävä”, kirjoita nimi ja montako minuuttia se vie. Tehty? Kuittaa. Jokaisessa tehtävässä on lippu ”Tärkeä” (menee heti ilmoituksiin), kynä muokkaamiseen ja ”Jaa”, jolla iso tehtävä jaetaan osiin. ”Kopioi päivä” toistaa päivän suunnitelman muille päiville.",
+            "phone": "Valitse päivä kalenterista, niin sen lista avautuu alle. Uusi tehtävä lisätään alhaalla: kirjoita nimi ja montako minuuttia se vie. Tehty? Kuittaa. Ison tehtävän voi jakaa osiin."
           },
           "views": {
             "title": "Päivä, viikko tai kuukausi",
@@ -2988,6 +3007,15 @@
           "ai": {
             "title": "Suunnittele AI:n kanssa",
             "text": "Kirjoita omin sanoin, mitä haluat saada tehdyksi, ja AI jakaa tehtävät päiville. Mitään ei tallenneta, ennen kuin tarkistat suunnitelman ja painat ”Hyväksy”."
+          },
+          "play": {
+            "title": "Työskentele ajastimella",
+            "text": "Paina tehtävän ▶-painiketta, niin sen aika alkaa. Vähintään 40 minuutin tehtävän voi tehdä 20 tai 30 minuutin jaksoissa tauoilla, ja merkkiääni muistuttaa jokaisesta tauosta. Tehty aika näkyy tehtävän vieressä: tyhjennä se painamalla sitä."
+          },
+          "timer": {
+            "title": "Ajastin ilman tehtävää",
+            "text": "Mihin tahansa: paina ”Aseta ajastin”, valitse aika ja jaksot. Ajastimen voi pienentää, ja se jatkaa käymistä. Löydät sen ”Päivä”-näkymästä.",
+            "phone": "Mihin tahansa: paina ”Aseta ajastin”, valitse aika ja jaksot. Ajastimen voi pienentää, ja se jatkaa käymistä."
           }
         },
         "habits": {
@@ -3148,7 +3176,9 @@
         "tasks": {
           "board": "Jokainen sarake on yksi päivä. Lisää tehtävä haluamallesi päivälle ja merkitse se, kun se on tehty.",
           "views": "Vaihda näkymä tästä: päivä, viikko tai kuukausi.",
-          "ai": "Kirjoita omin sanoin, mitä haluat saada tehtyä, niin AI jakaa tehtävät päiville."
+          "ai": "Kirjoita omin sanoin, mitä haluat saada tehtyä, niin AI jakaa tehtävät päiville.",
+          "boardPhone": "Valitse päivä kalenterista. Lisää tehtävä alhaalla ja kuittaa se, kun se on tehty.",
+          "timer": "Aseta aika mihin tahansa tai paina tehtävän ▶-painiketta. Voit työskennellä 20 tai 30 minuutin jaksoissa tauoilla."
         },
         "habits": {
           "add": "Kirjoita tapa, esimerkiksi ”Lue 20 minuuttia”, ja paina Enter. Merkitse sitten päivät yhdellä napsautuksella."

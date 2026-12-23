@@ -671,6 +671,10 @@
         "body": "Füge eine Aufgabe mit Titel und Minuten hinzu. Wenn sie nicht untergehen darf, tippe auf Wichtig: Sie erscheint sofort in den Benachrichtigungen, damit du rechtzeitig erinnert wirst, und der Kalender markiert den Tag mit einer Flagge."
       },
       {
+        "title": "Arbeite mit dem Timer",
+        "body": "Drücke ▶ bei einer Aufgabe, und die Zeit läuft. Bei Aufgaben ab 40 Minuten schlägt Mindkeep Abschnitte von 20 oder 30 Minuten vor und erinnert dich mit einem Signal an die Pause. Auf der Aufgabenseite gibt es auch einen eigenen Timer für alles andere."
+      },
+      {
         "title": "Speichere, was du gelernt hast",
         "body": "Nach einer Lektion oder Übung füge ein Material hinzu. Mindkeep plant Wiederholungen für Tag 3, 7 und 30."
       },
@@ -704,6 +708,14 @@
       {
         "question": "Was macht Wichtig bei einer Aufgabe?",
         "answer": "Es markiert die Aufgabe als sehr wichtig. Eine Benachrichtigung erscheint sofort in der Glocke, und der Aufgabenkalender markiert den Tag — damit du rechtzeitig erinnert wirst."
+      },
+      {
+        "question": "Wie funktionieren die Pausen im Timer?",
+        "answer": "Je länger der Abschnitt, desto länger die Pause: 4 Minuten nach 20 Minuten, 5 nach 30. Du kannst eine Pause überspringen, und sie zählt nicht zur gearbeiteten Zeit."
+      },
+      {
+        "question": "Wie lösche ich die Zeit einer Aufgabe?",
+        "answer": "Stoppe den Timer und drücke auf die Zeit neben der Aufgabe. Abgehakte Teile bleiben erhalten."
       },
       {
         "question": "Was kann ich als Material hinzufügen?",
@@ -908,6 +920,12 @@
       "native": "App",
       "web": "Website",
       "web-mobile": "Website am Handy"
+    },
+    "auditKept": "Wer sich wie angemeldet hat. Einträge, die älter als 30 Tage sind, werden automatisch gelöscht.",
+    "pager": {
+      "range": "{{from}}–{{to}} von {{total}}",
+      "prev": "Vorherige Seite",
+      "next": "Nächste Seite"
     }
   },
   "auth": {
@@ -2975,7 +2993,8 @@
           },
           "board": {
             "title": "Tage und Aufgaben",
-            "text": "Jede Spalte ist ein Tag. Drücke „Aufgabe hinzufügen“, gib einen Namen und die Minuten ein. Erledigt? Abhaken. Jede Aufgabe hat eine Flagge für „Wichtig“ (geht sofort in die Benachrichtigungen), einen Stift zum Bearbeiten und „Teilen“, um eine große Aufgabe aufzuteilen. „Tag kopieren“ übernimmt den Plan eines Tages auf andere Tage."
+            "text": "Jede Spalte ist ein Tag. Drücke „Aufgabe hinzufügen“, gib einen Namen und die Minuten ein. Erledigt? Abhaken. Jede Aufgabe hat eine Flagge für „Wichtig“ (geht sofort in die Benachrichtigungen), einen Stift zum Bearbeiten und „Teilen“, um eine große Aufgabe aufzuteilen. „Tag kopieren“ übernimmt den Plan eines Tages auf andere Tage.",
+            "phone": "Wähle einen Tag im Kalender, darunter öffnet sich seine Liste. Neue Aufgaben fügst du unten hinzu: Name und Minuten. Erledigt? Abhaken. Eine große Aufgabe lässt sich in Teile aufteilen."
           },
           "views": {
             "title": "Tag, Woche oder Monat",
@@ -2988,6 +3007,15 @@
           "ai": {
             "title": "Mit KI planen",
             "text": "Schreib in eigenen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage. Nichts wird gespeichert, bevor du den Plan prüfst und „Übernehmen“ drückst."
+          },
+          "play": {
+            "title": "Mit Timer arbeiten",
+            "text": "Drücke ▶ bei einer Aufgabe, und ihre Zeit läuft. Aufgaben ab 40 Minuten kannst du in Abschnitten von 20 oder 30 Minuten mit Pausen erledigen, ein Signal erinnert dich an jede Pause. Neben der Aufgabe steht die gearbeitete Zeit: Drücke darauf, um sie zu löschen."
+          },
+          "timer": {
+            "title": "Timer ohne Aufgabe",
+            "text": "Für alles, was du tust: Drücke „Timer einstellen“, wähle Zeit und Abschnitte. Du kannst den Timer minimieren, er läuft weiter. Du findest ihn in der Ansicht „Tag“.",
+            "phone": "Für alles, was du tust: Drücke „Timer einstellen“, wähle Zeit und Abschnitte. Du kannst den Timer minimieren, er läuft weiter."
           }
         },
         "habits": {
@@ -3148,7 +3176,9 @@
         "tasks": {
           "board": "Jede Spalte ist ein Tag. Füge am passenden Tag eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist.",
           "views": "Hier wechselst du die Ansicht: Tag, Woche oder Monat.",
-          "ai": "Schreib in deinen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage."
+          "ai": "Schreib in deinen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage.",
+          "boardPhone": "Wähle einen Tag im Kalender. Füge unten eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist.",
+          "timer": "Stelle eine Zeit für irgendetwas ein oder drücke ▶ bei einer Aufgabe. Du kannst in Abschnitten von 20 oder 30 Minuten mit Pausen arbeiten."
         },
         "habits": {
           "add": "Gib eine Gewohnheit ein, etwa „20 Minuten lesen“, und drück Enter. Danach markierst du die Tage mit einem Klick."

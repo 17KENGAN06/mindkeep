@@ -39,6 +39,7 @@ function Shell({
   closeLabel,
   onClose,
   onSilence,
+  ring = false,
   children,
 }: {
   label: string;
@@ -46,6 +47,8 @@ function Shell({
   onClose: () => void;
   /** Set while a signal rings. */
   onSilence?: () => void;
+  /** On a phone turned on its side the circle stands left of the rest. */
+  ring?: boolean;
   children: React.ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -80,7 +83,13 @@ function Shell({
           <ChevronDown className="h-4 w-4" aria-hidden />
         </button>
       </div>
-      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-5 text-center sm:gap-8">
+      <div
+        className={`mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-5 text-center sm:gap-8 ${
+          ring
+            ? 'sideways:grid sideways:max-w-3xl sideways:grid-cols-[auto_minmax(0,1fr)] sideways:content-center sideways:justify-items-center sideways:gap-x-8 sideways:gap-y-3'
+            : 'sideways:gap-4'
+        }`}
+      >
         {children}
       </div>
     </div>,
@@ -150,6 +159,7 @@ export function FocusScreen({
     <Shell
       label={focus.title}
       closeLabel={t('focus.minimize')}
+      ring
       onClose={onClose}
       onSilence={onSilence}
     >
@@ -168,7 +178,9 @@ export function FocusScreen({
       >
         <p
           className={`font-semibold tracking-tight text-ink tabular-nums ${
-            left >= 3600 ? 'text-5xl sm:text-6xl' : 'text-6xl sm:text-7xl'
+            left >= 3600
+              ? 'text-5xl sm:text-6xl sideways:text-5xl'
+              : 'text-6xl sm:text-7xl sideways:text-6xl'
           }`}
           role="timer"
         >

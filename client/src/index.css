@@ -5,6 +5,9 @@
   Both cover Latin + Cyrillic (ru/uk) and Finnish.
 */
 
+/* A phone turned on its side: wide, but very little height. */
+@custom-variant sideways (@media (orientation: landscape) and (max-height: 500px));
+
 @theme {
   --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Unbounded', 'Manrope', ui-sans-serif, sans-serif;

@@ -671,6 +671,10 @@
         "body": "Add a task with a title and how many minutes it takes. If it must not slip, tap Important: it appears in notifications at once so you are reminded in advance, and the calendar marks that day with a flag."
       },
       {
+        "title": "Work with a timer",
+        "body": "Press ▶ on a task and the countdown starts. For a task of 40 minutes or more, Mindkeep offers stretches of 20 or 30 minutes and signals when it is time to rest. The tasks page also has a separate timer for anything else."
+      },
+      {
         "title": "Save what you learned",
         "body": "After a lesson or practice, add a material. Mindkeep schedules reviews for day 3, 7, and 30."
       },
@@ -704,6 +708,14 @@
       {
         "question": "What does Important on a task do?",
         "answer": "It flags the task as very important. A notification appears at once in the bell, and the task calendar marks that day, so you are reminded before it slips."
+      },
+      {
+        "question": "How do rests in the timer work?",
+        "answer": "The longer the stretch, the longer the rest: 4 minutes after 20 minutes, 5 after 30. You can skip a rest, and rests do not count as time worked."
+      },
+      {
+        "question": "How do I clear the time on a task?",
+        "answer": "Stop the timer and press the time next to the task. The parts you ticked stay."
       },
       {
         "question": "What can I add as materials?",
@@ -908,6 +920,12 @@
       "native": "App",
       "web": "Website",
       "web-mobile": "Website on a phone"
+    },
+    "auditKept": "Who signed in and how. Records older than 30 days are deleted automatically.",
+    "pager": {
+      "range": "{{from}}–{{to}} of {{total}}",
+      "prev": "Previous page",
+      "next": "Next page"
     }
   },
   "auth": {
@@ -2975,7 +2993,8 @@
           },
           "board": {
             "title": "Days and tasks",
-            "text": "Each column is one day. Press \"Add task\", type a name and how many minutes it takes. Done? Tick it. Each task has a flag for \"Important\" (it goes to notifications right away), a pencil to edit it, and \"Split\" to break a big task into parts. \"Copy day\" repeats a day’s plan on other days."
+            "text": "Each column is one day. Press \"Add task\", type a name and how many minutes it takes. Done? Tick it. Each task has a flag for \"Important\" (it goes to notifications right away), a pencil to edit it, and \"Split\" to break a big task into parts. \"Copy day\" repeats a day’s plan on other days.",
+            "phone": "Pick a day in the calendar and its list opens below. Add a new task at the bottom: a name and how many minutes it takes. Done? Tick it. A big task can be split into parts."
           },
           "views": {
             "title": "Day, week or month",
@@ -2988,6 +3007,15 @@
           "ai": {
             "title": "Plan with AI",
             "text": "Write in your own words what you want to get done, and AI spreads the tasks over the days. Nothing is saved until you check the plan and press \"Approve\"."
+          },
+          "play": {
+            "title": "Work with a timer",
+            "text": "Press ▶ on a task and its time starts. A task of 40 minutes or more can be done in stretches of 20 or 30 minutes with rests, and a signal reminds you of each one. The time worked is shown next to the task: press it to clear it."
+          },
+          "timer": {
+            "title": "A timer without a task",
+            "text": "For anything you do: press \"Set a timer\", choose the time and the stretches. You can minimize the timer and it keeps running. You will find it in the \"Day\" view.",
+            "phone": "For anything you do: press \"Set a timer\", choose the time and the stretches. You can minimize the timer and it keeps running."
           }
         },
         "habits": {
@@ -3148,7 +3176,9 @@
         "tasks": {
           "board": "Each column is a day. Add a task to the day you want and tick it off when it is done.",
           "views": "Switch the view here: day, week or month.",
-          "ai": "Write in your own words what you want to get done, and AI spreads the tasks over the days."
+          "ai": "Write in your own words what you want to get done, and AI spreads the tasks over the days.",
+          "boardPhone": "Pick a day in the calendar. Add a task at the bottom and tick it off when it is done.",
+          "timer": "Set a time for anything, or press ▶ on a task. You can work in stretches of 20 or 30 minutes with rests."
         },
         "habits": {
           "add": "Type a habit, such as “Read for 20 minutes”, and press Enter. Then mark each day with one click."

@@ -22,7 +22,10 @@ export function FocusCard() {
   const share = focus && focus.planSeconds > 0 ? left / focus.planSeconds : 1;
   const Icon = focus ? Play : SlidersHorizontal;
   return (
-    <section className="dash-card rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
+    <section
+      data-tour-id="tasks-timer"
+      className="dash-card rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line"
+    >
       <div className="flex items-center gap-4">
         <div className="relative h-20 w-20 shrink-0 text-brand-500">
           <svg viewBox="0 0 60 60" className="h-full w-full -rotate-90" aria-hidden>

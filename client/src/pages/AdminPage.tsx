@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
+import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { adminApi, type AdminUser } from '@/api/admin';
 import { AuthLogList } from '@/components/admin/AuthLogList';
+import { Pager } from '@/components/admin/Pager';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Loader } from '@/components/ui/Loader';
@@ -14,6 +16,7 @@ import type { AppLanguage } from '@/i18n';
 import { formatDate } from '@/utils/date';
 
 const BETA_SEARCH_LIMIT = 8;
+const USERS_PAGE_SIZE = 10;
 
 export function AdminPage() {
   const { t, i18n } = useTranslation();
@@ -23,6 +26,8 @@ export function AdminPage() {
   const queryClient = useQueryClient();
   const [betaUserId, setBetaUserId] = useState('');
   const [betaQuery, setBetaQuery] = useState('');
+  const [auditOpen, setAuditOpen] = useState(false);
+  const [usersPage, setUsersPage] = useState(0);
 
   const overviewQuery = useQuery({
     queryKey: ['admin', 'overview'],
@@ -51,7 +56,8 @@ export function AdminPage() {
   const auditQuery = useQuery({
     queryKey: ['admin', 'audit'],
     queryFn: async () => (await adminApi.audit()).events,
-    enabled: user?.role === 'ADMIN',
+    // The log is long: it loads only when it is opened.
+    enabled: user?.role === 'ADMIN' && auditOpen,
   });
 
   const setBeta = useMutation({
@@ -72,8 +78,7 @@ export function AdminPage() {
     overviewQuery.isLoading ||
     usersQuery.isLoading ||
     subscribersQuery.isLoading ||
-    testersQuery.isLoading ||
-    auditQuery.isLoading
+    testersQuery.isLoading
   ) {
     return <Loader />;
   }
@@ -82,8 +87,7 @@ export function AdminPage() {
     overviewQuery.isError ||
     usersQuery.isError ||
     subscribersQuery.isError ||
-    testersQuery.isError ||
-    auditQuery.isError
+    testersQuery.isError
   ) {
     return <ErrorMessage message={t('admin.loadError')} />;
   }
@@ -95,7 +99,7 @@ export function AdminPage() {
     (a, b) => Number(Boolean(a.test)) - Number(Boolean(b.test)),
   );
   const testers = testersQuery.data ?? [];
-  const auditEvents = auditQuery.data ?? [];
+  const usersShownPage = Math.min(usersPage, Math.max(0, Math.ceil(users.length / USERS_PAGE_SIZE) - 1));
   const betaMatches = matchBetaUsers(
     users.filter((item) => item.role !== 'ADMIN' && !item.betaTester),
     betaQuery,
@@ -281,11 +285,38 @@ export function AdminPage() {
       </section>
 
       <section className="overflow-hidden rounded-3xl border border-line bg-panel">
-        <div className="border-b border-line px-4 py-3">
-          <h2 className="text-sm font-semibold text-ink">{t('admin.auditTitle')}</h2>
-          <p className="mt-1 text-xs text-muted">{t('admin.auditHint')}</p>
-        </div>
-        <AuthLogList events={auditEvents} />
+        <h2>
+          <button
+            type="button"
+            aria-expanded={auditOpen}
+            aria-controls="admin-audit"
+            onClick={() => setAuditOpen((value) => !value)}
+            className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition hover:bg-brand-500/5 focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:outline-none focus-visible:ring-inset"
+          >
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-ink">{t('admin.auditTitle')}</span>
+              <span className="mt-1 block text-xs font-normal text-muted">{t('admin.auditKept')}</span>
+            </span>
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-brand-500 transition-transform ${auditOpen ? 'rotate-180' : ''}`}
+              aria-hidden
+            />
+          </button>
+        </h2>
+        {auditOpen ? (
+          <div id="admin-audit" className="border-t border-line">
+            <p className="px-4 pt-3 pb-1 text-xs text-muted">{t('admin.auditHint')}</p>
+            {auditQuery.isError ? (
+              <div className="p-4">
+                <ErrorMessage message={t('admin.loadError')} />
+              </div>
+            ) : auditQuery.data ? (
+              <AuthLogList events={auditQuery.data} />
+            ) : (
+              <Loader />
+            )}
+          </div>
+        ) : null}
       </section>
 
       <section className="overflow-hidden rounded-3xl border border-line bg-panel">
@@ -312,7 +343,9 @@ export function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {users.map((item) => (
+                {users
+                  .slice(usersShownPage * USERS_PAGE_SIZE, (usersShownPage + 1) * USERS_PAGE_SIZE)
+                  .map((item) => (
                   <tr
                     key={item.id}
                     className="cursor-pointer border-t border-line hover:bg-brand-50/70"
@@ -360,11 +393,17 @@ export function AdminPage() {
                       <span className="text-sm font-medium text-brand-500">{t('admin.openStats')}</span>
                     </td>
                   </tr>
-                ))}
+                  ))}
               </tbody>
             </table>
           </div>
         )}
+        <Pager
+          page={usersShownPage}
+          pageSize={USERS_PAGE_SIZE}
+          total={users.length}
+          onChange={setUsersPage}
+        />
       </section>
     </div>
   );
