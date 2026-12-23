@@ -29,6 +29,7 @@ self.addEventListener('push', (event) => {
         icon: '/favicon.png',
         tag: data.tag || 'mindkeep',
         renotify: true,
+        requireInteraction: data.kind === 'focus',
         data: { url: PAGES[data.kind] || '/dashboard' },
       });
     })(),

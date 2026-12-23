@@ -83,6 +83,8 @@ export async function showHiddenNotification(input: {
       body: input.body,
       icon: '/favicon.png',
       tag: input.tag,
+      // Stays until the person reacts.
+      requireInteraction: true,
       data: { url: input.url },
     });
   } catch {

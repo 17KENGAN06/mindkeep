@@ -3396,10 +3396,12 @@
       "device": "Switched on separately on each device; the times are shared."
     },
     "offer": {
-      "title": "Remind you here too?",
-      "body": "Reminders are on on another device. Here they are silent for now.",
+      "body": "It is switched on on another device, but not on this one yet.",
       "yes": "Turn on",
-      "no": "No thanks"
+      "no": "No thanks",
+      "water": "Remind you about water here too?",
+      "diary": "Remind you about the diary here too?",
+      "both": "Remind you about water and the diary here too?"
     },
     "focus": {
       "title": "Task timer",
@@ -3416,7 +3418,7 @@
     "timeUp": "Time is up",
     "timeUpHint": "Finished? If not, take another 10 minutes.",
     "workHint": "Just this one task. Everything else can wait.",
-    "workHintParts": "Just this part. A 5-minute rest comes next.",
+    "workHintParts": "Just this part. Then a rest of {{time}}.",
     "resting": "Resting",
     "restHint": "Get up, stretch, look out of the window.",
     "restOver": "Rest is over",
@@ -3433,10 +3435,11 @@
     "tracked": "actual: {{time}}",
     "diary": "Time on the timer",
     "signal": {
-      "rest": "Part done. Rest for 5 minutes",
+      "rest": "Part done. Time to rest",
       "back": "Rest is over. Shall we continue?",
       "timeUp": "Time is up",
-      "finished": "Task done"
+      "finished": "Task done",
+      "next": "Part done. On to the next one"
     },
     "split": {
       "title": "Work in parts?",
@@ -3453,6 +3456,22 @@
       "faster": "{{time}} less than planned.",
       "longer": "{{time}} more than planned.",
       "ok": "Great"
+    },
+    "workHintNext": "Just this part. The next one follows at once.",
+    "free": {
+      "card": "Timer",
+      "hint": "For anything, no task needed",
+      "setup": "Set a timer",
+      "title": "How long?",
+      "what": "What will you do? (optional)",
+      "breaks": "Rest every half hour",
+      "breaksHint": "We’ll remind you to take 3–5 minutes",
+      "start": "Start",
+      "less": "Less time",
+      "more": "More time",
+      "name": "My timer",
+      "done": "Done",
+      "workHint": "You’ll hear a signal when the time is up."
     }
   }
 }

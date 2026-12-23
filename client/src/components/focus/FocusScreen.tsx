@@ -107,6 +107,7 @@ function PartsLine({ focus }: { focus: FocusTimer }) {
 type ScreenProps = {
   focus: FocusTimer;
   left: number;
+  alerting: boolean;
   busy: boolean;
   failed: boolean;
   onAct: (action: FocusAction) => void;
@@ -114,7 +115,7 @@ type ScreenProps = {
 };
 
 /** One task, one circle, at most two buttons at a time. */
-export function FocusScreen({ focus, left, busy, failed, onAct, onClose }: ScreenProps) {
+export function FocusScreen({ focus, left, alerting, busy, failed, onAct, onClose }: ScreenProps) {
   const { t } = useTranslation();
   const resting = focus.phase === 'rest';
   const over = left <= 0;
@@ -144,6 +145,7 @@ export function FocusScreen({ focus, left, busy, failed, onAct, onClose }: Scree
         share={focus.planSeconds > 0 ? left / focus.planSeconds : 0}
         resting={resting}
         still={over || !focus.running}
+        alerting={alerting}
       >
         <p
           className="text-6xl font-semibold tracking-tight text-ink tabular-nums sm:text-7xl"
@@ -162,8 +164,10 @@ export function FocusScreen({ focus, left, busy, failed, onAct, onClose }: Scree
           : over
             ? t('focus.timeUpHint')
             : focus.parts > 1 && !lastPart
-              ? t('focus.workHintParts')
-              : t('focus.workHint')}
+              ? focus.restSeconds > 0
+                ? t('focus.workHintParts', { time: hoursLabel(focus.restSeconds / 60, t) })
+                : t('focus.workHintNext')
+              : t(focus.taskId ? 'focus.workHint' : 'focus.free.workHint')}
       </p>
 
       <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:justify-center">
@@ -181,7 +185,9 @@ export function FocusScreen({ focus, left, busy, failed, onAct, onClose }: Scree
               onClick={() => onAct('done')}
             >
               <Check className="h-4 w-4" aria-hidden />
-              {t(lastPart ? 'focus.taskDone' : 'focus.partDone')}
+              {t(
+                !lastPart ? 'focus.partDone' : focus.taskId ? 'focus.taskDone' : 'focus.free.done',
+              )}
             </Button>
             {over ? (
               <Button
@@ -251,7 +257,9 @@ export function FocusReportScreen({
         <Check className="h-9 w-9" aria-hidden />
       </span>
       <div>
-        <h2 className="text-2xl font-semibold text-ink">{t('focus.report.title')}</h2>
+        <h2 className="text-2xl font-semibold text-ink">
+          {t(report.taskId ? 'focus.report.title' : 'focus.timeUp')}
+        </h2>
         <p className="mt-1.5 line-clamp-3 break-words text-muted">{report.title}</p>
       </div>
       <dl className="grid w-full max-w-sm grid-cols-2 gap-3">

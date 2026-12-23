@@ -71,7 +71,7 @@ export const reminderDeviceService = {
     return {
       schedule,
       device: {
-        known: own?.answered ?? false,
+        known: own ? own.answered || own.water || own.diary : false,
         water: own?.water ?? false,
         diary: own?.diary ?? false,
         focus: own?.focus ?? false,

@@ -153,7 +153,12 @@ model User {
 /// The running task timer, one per account (rules: services/focusTimer.ts).
 model TaskFocus {
   userId       String    @id
-  taskId       String    @unique
+  /// null = a timer without a task; then the next four fields describe it
+  taskId       String?   @unique
+  title        String    @default("")
+  minutes      Int       @default(0)
+  splitCount   Int       @default(1)
+  partSeconds  Int[]     @default([])
   /// Device that started it: the one to notify
   deviceId     String?
   /// "work" or "rest"
@@ -171,7 +176,7 @@ model TaskFocus {
   updatedAt    DateTime  @updatedAt
 
   user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  task DailyTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  task DailyTask? @relation(fields: [taskId], references: [id], onDelete: Cascade)
 
   @@index([endsAt])
 }

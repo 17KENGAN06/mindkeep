@@ -3396,10 +3396,12 @@
       "device": "Kytketään päälle erikseen joka laitteella, ajat ovat yhteiset."
     },
     "offer": {
-      "title": "Muistutetaanko täälläkin?",
-      "body": "Muistutukset ovat päällä toisella laitteella. Täällä ne ovat vielä hiljaa.",
+      "body": "Tämä on päällä toisella laitteellasi, mutta ei vielä tällä.",
       "yes": "Ota käyttöön",
-      "no": "Ei kiitos"
+      "no": "Ei kiitos",
+      "water": "Muistutetaanko vedestä täälläkin?",
+      "diary": "Muistutetaanko päiväkirjasta täälläkin?",
+      "both": "Muistutetaanko vedestä ja päiväkirjasta täälläkin?"
     },
     "focus": {
       "title": "Tehtäväajastin",
@@ -3416,7 +3418,7 @@
     "timeUp": "Aika on täynnä",
     "timeUpHint": "Valmista? Jos ei, ota vielä 10 minuuttia.",
     "workHint": "Vain tämä yksi tehtävä. Muu voi odottaa.",
-    "workHintParts": "Vain tämä osa. Sitten 5 minuutin tauko.",
+    "workHintParts": "Vain tämä osa. Sitten tauko, {{time}}.",
     "resting": "Lepotauko",
     "restHint": "Nouse ylös, venyttele, katso ulos ikkunasta.",
     "restOver": "Tauko on ohi",
@@ -3433,10 +3435,11 @@
     "tracked": "toteutui {{time}}",
     "diary": "Aika ajastimella",
     "signal": {
-      "rest": "Osa valmis. Lepää 5 minuuttia",
+      "rest": "Osa valmis. Tauon aika",
       "back": "Tauko on ohi. Jatketaanko?",
       "timeUp": "Aika on täynnä",
-      "finished": "Tehtävä valmis"
+      "finished": "Tehtävä valmis",
+      "next": "Osa valmis. Seuraava alkaa"
     },
     "split": {
       "title": "Jaetaanko osiin?",
@@ -3453,6 +3456,22 @@
       "faster": "{{time}} vähemmän kuin suunniteltu.",
       "longer": "{{time}} enemmän kuin suunniteltu.",
       "ok": "Hienoa"
+    },
+    "workHintNext": "Vain tämä osa. Seuraava alkaa heti.",
+    "free": {
+      "card": "Ajastin",
+      "hint": "Mihin tahansa, ilman tehtävää",
+      "setup": "Aseta ajastin",
+      "title": "Kuinka kauan?",
+      "what": "Mitä aiot tehdä? (valinnainen)",
+      "breaks": "Tauko puolen tunnin välein",
+      "breaksHint": "Muistutamme 3–5 minuutin tauosta",
+      "start": "Käynnistä",
+      "less": "Vähemmän aikaa",
+      "more": "Enemmän aikaa",
+      "name": "Oma ajastin",
+      "done": "Valmis",
+      "workHint": "Kuulet merkkiäänen, kun aika on täynnä."
     }
   }
 }

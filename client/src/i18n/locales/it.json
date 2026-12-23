@@ -3396,10 +3396,12 @@
       "device": "Si attiva separatamente su ogni dispositivo; gli orari sono comuni."
     },
     "offer": {
-      "title": "Ricordartelo anche qui?",
-      "body": "I promemoria sono attivi su un altro dispositivo. Qui per ora sono in silenzio.",
+      "body": "Sull’altro dispositivo è attivo, su questo non ancora.",
       "yes": "Attiva",
-      "no": "No, grazie"
+      "no": "No, grazie",
+      "water": "Ricordarti l’acqua anche qui?",
+      "diary": "Ricordarti il diario anche qui?",
+      "both": "Ricordarti l’acqua e il diario anche qui?"
     },
     "focus": {
       "title": "Timer delle attività",
@@ -3416,7 +3418,7 @@
     "timeUp": "Tempo scaduto",
     "timeUpHint": "Finito? Se no, prenditi altri 10 minuti.",
     "workHint": "Solo questa attività. Il resto può aspettare.",
-    "workHintParts": "Solo questa parte. Poi 5 minuti di riposo.",
+    "workHintParts": "Solo questa parte. Poi {{time}} di riposo.",
     "resting": "Riposo",
     "restHint": "Alzati, allungati, guarda fuori dalla finestra.",
     "restOver": "Il riposo è finito",
@@ -3433,10 +3435,11 @@
     "tracked": "effettivo: {{time}}",
     "diary": "Tempo del timer",
     "signal": {
-      "rest": "Parte finita. Riposa 5 minuti",
+      "rest": "Parte finita. È ora di una pausa",
       "back": "La pausa è finita. Continuiamo?",
       "timeUp": "Tempo scaduto",
-      "finished": "Attività completata"
+      "finished": "Attività completata",
+      "next": "Parte finita. Si passa alla prossima"
     },
     "split": {
       "title": "Dividerla in parti?",
@@ -3453,6 +3456,22 @@
       "faster": "{{time}} in meno del previsto.",
       "longer": "{{time}} in più del previsto.",
       "ok": "Ottimo"
+    },
+    "workHintNext": "Solo questa parte. La prossima inizia subito.",
+    "free": {
+      "card": "Timer",
+      "hint": "Per qualsiasi cosa, senza attività",
+      "setup": "Imposta il timer",
+      "title": "Quanto tempo?",
+      "what": "Cosa farai? (facoltativo)",
+      "breaks": "Pausa ogni mezz’ora",
+      "breaksHint": "Ti ricorderemo di fermarti 3–5 minuti",
+      "start": "Avvia",
+      "less": "Meno tempo",
+      "more": "Più tempo",
+      "name": "Il mio timer",
+      "done": "Fatto",
+      "workHint": "Sentirai un segnale allo scadere del tempo."
     }
   }
 }

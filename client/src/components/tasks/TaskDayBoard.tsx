@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
+import { FocusCard } from '@/components/focus/FocusCard';
 import { FocusButton, TrackedTime } from '@/components/focus/FocusTaskParts';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
@@ -648,6 +649,8 @@ export function TaskDayBoard({
             </div>
           </dl>
         </section>
+
+        <FocusCard />
       </aside>
     </div>
   );

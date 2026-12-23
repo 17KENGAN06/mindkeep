@@ -1,5 +1,6 @@
 /** Rules of the task timer, without the database: a part of work, then a rest, then the next part. */
-export const REST_SECONDS = 5 * 60;
+/** Short parts run one after another; a rest comes after about this much work. */
+const WORK_BEFORE_REST_SECONDS = 30 * 60;
 export const EXTEND_SECONDS = 10 * 60;
 /** A timer nobody came back to for this long is closed; its time is kept. */
 export const ABANDONED_MS = 12 * 60 * 60_000;
@@ -53,7 +54,7 @@ export function partsOf(task: Pick<TimedTask, 'splitCount'>): number {
 export function startWork(task: TimedTask, now: Date): FocusState {
   const parts = partsOf(task);
   const part = parts > 1 ? Math.min(task.splitDone, parts - 1) : 0;
-  const plan = Math.max(60, Math.round((task.minutes * 60) / parts));
+  const plan = partPlanSeconds(task);
   const done = task.partSeconds[part] ?? 0;
   return {
     phase: 'work',
@@ -64,11 +65,28 @@ export function startWork(task: TimedTask, now: Date): FocusState {
   };
 }
 
-export function startRest(nextPart: number, at: Date): FocusState {
+function partPlanSeconds(task: Pick<TimedTask, 'minutes' | 'splitCount'>): number {
+  return Math.max(60, Math.round((task.minutes * 60) / partsOf(task)));
+}
+
+/**
+ * Rest after a part, 0 = straight on. It follows the work done, not the number of parts: 3 × 5 min
+ * have none, 8 × 15 min rest after every second part, 4 × 30 min after each (3 to 5 minutes).
+ */
+export function restAfter(task: Pick<TimedTask, 'minutes' | 'splitCount'>, part: number): number {
+  const done = part + 1;
+  if (done >= partsOf(task)) return 0;
+  const plan = partPlanSeconds(task);
+  const inRow = Math.max(1, Math.floor(WORK_BEFORE_REST_SECONDS / plan));
+  if (done % inRow !== 0) return 0;
+  return Math.min(5, Math.max(3, Math.round((plan * inRow) / 300))) * 60;
+}
+
+export function startRest(nextPart: number, at: Date, seconds: number): FocusState {
   return {
     phase: 'rest',
     part: nextPart,
-    planSeconds: REST_SECONDS,
+    planSeconds: seconds,
     doneSeconds: 0,
     runningSince: at,
   };

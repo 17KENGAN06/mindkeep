@@ -8,6 +8,7 @@ export function FocusRing({
   share,
   resting,
   still,
+  alerting,
   children,
 }: {
   /** 0–1 of the phase that is left. */
@@ -15,11 +16,19 @@ export function FocusRing({
   resting: boolean;
   /** Paused or over: no glow. */
   still: boolean;
+  /** A signal waiting to be noticed: the circle pulses. */
+  alerting: boolean;
   children: ReactNode;
 }) {
   const visible = resting ? 1 - share : share;
   return (
     <div className="relative mx-auto aspect-square w-[min(19rem,72vw,44dvh)]">
+      {alerting ? (
+        <span
+          aria-hidden
+          className="absolute inset-2 animate-[focus-alert_1.4s_ease-in-out_infinite] rounded-full"
+        />
+      ) : null}
       <div
         aria-hidden
         className={`absolute inset-6 rounded-full bg-brand-500/15 blur-3xl transition-opacity duration-1000 ${

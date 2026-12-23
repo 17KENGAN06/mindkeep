@@ -3396,10 +3396,12 @@
       "device": "Wird auf jedem Gerät einzeln eingeschaltet, die Zeiten gelten überall."
     },
     "offer": {
-      "title": "Auch hier erinnern?",
-      "body": "Erinnerungen sind auf einem anderen Gerät an. Hier sind sie noch stumm.",
+      "body": "Auf deinem anderen Gerät ist das an, auf diesem noch nicht.",
       "yes": "Einschalten",
-      "no": "Nein danke"
+      "no": "Nein danke",
+      "water": "Auch hier ans Trinken erinnern?",
+      "diary": "Auch hier ans Tagebuch erinnern?",
+      "both": "Auch hier an Wasser und Tagebuch erinnern?"
     },
     "focus": {
       "title": "Aufgaben-Timer",
@@ -3416,7 +3418,7 @@
     "timeUp": "Die Zeit ist um",
     "timeUpHint": "Fertig? Wenn nicht, nimm dir noch 10 Minuten.",
     "workHint": "Nur diese eine Aufgabe. Der Rest kann warten.",
-    "workHintParts": "Nur dieser Teil. Danach 5 Minuten Pause.",
+    "workHintParts": "Nur dieser Teil. Danach {{time}} Pause.",
     "resting": "Pause",
     "restHint": "Steh auf, streck dich, schau aus dem Fenster.",
     "restOver": "Pause vorbei",
@@ -3433,10 +3435,11 @@
     "tracked": "tatsächlich {{time}}",
     "diary": "Zeit laut Timer",
     "signal": {
-      "rest": "Teil fertig. 5 Minuten Pause",
+      "rest": "Teil fertig. Zeit für eine Pause",
       "back": "Pause vorbei. Weiter geht’s?",
       "timeUp": "Die Zeit ist um",
-      "finished": "Aufgabe erledigt"
+      "finished": "Aufgabe erledigt",
+      "next": "Teil fertig. Weiter mit dem nächsten"
     },
     "split": {
       "title": "In Teile aufteilen?",
@@ -3453,6 +3456,22 @@
       "faster": "{{time}} weniger als geplant.",
       "longer": "{{time}} mehr als geplant.",
       "ok": "Super"
+    },
+    "workHintNext": "Nur dieser Teil. Der nächste beginnt sofort.",
+    "free": {
+      "card": "Timer",
+      "hint": "Für alles, auch ohne Aufgabe",
+      "setup": "Timer einstellen",
+      "title": "Wie lange?",
+      "what": "Was hast du vor? (optional)",
+      "breaks": "Pause jede halbe Stunde",
+      "breaksHint": "Wir erinnern dich an 3–5 Minuten Pause",
+      "start": "Starten",
+      "less": "Weniger Zeit",
+      "more": "Mehr Zeit",
+      "name": "Mein Timer",
+      "done": "Fertig",
+      "workHint": "Wenn die Zeit um ist, hörst du ein Signal."
     }
   }
 }

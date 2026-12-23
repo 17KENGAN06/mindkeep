@@ -482,6 +482,16 @@ html[data-theme='light'] {
   }
 }
 
+@keyframes focus-alert {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand-500) 70%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 1.1rem transparent;
+  }
+}
+
 @keyframes focus-breath {
   0%,
   100% {

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Sparkles } from 'lucide-react';
 import { ApiError } from '@/api/client';
 import { Calendar } from '@/components/Calendar';
+import { FocusCard } from '@/components/focus/FocusCard';
 import { DailyTaskList } from '@/components/tasks/DailyTaskList';
 import { TaskPeriodControls } from '@/components/tasks/TaskPeriodControls';
 import { TaskDayBoard } from '@/components/tasks/TaskDayBoard';
@@ -607,6 +608,8 @@ export function TasksPage() {
               busyId={busyId}
               highlightId={highlightId}
             />
+
+            <FocusCard />
 
             <section className="rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">
               <div className="flex flex-wrap items-center justify-between gap-2">

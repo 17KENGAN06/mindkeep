@@ -1,6 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { focusApi, type FocusAction, type FocusResponse, type FocusTimer } from '@/api/focus';
+import {
+  focusApi,
+  type FocusAction,
+  type FocusResponse,
+  type FocusTimer,
+  type FreeTimer,
+} from '@/api/focus';
 import { getDeviceId } from '@/features/reminders/localState';
 
 const KEY = ['focus'];
@@ -44,10 +50,14 @@ export function useFocusActions() {
   );
   const { mutate, isPending, isError, reset } = useMutation({
     scope: { id: 'focus' },
-    mutationFn: (input: { taskId: string } | { action: FocusAction; rev: number }) =>
+    mutationFn: (
+      input: { taskId: string } | { free: FreeTimer } | { action: FocusAction; rev: number },
+    ) =>
       'taskId' in input
         ? focusApi.start(input.taskId, getDeviceId())
-        : focusApi.act(input.action, input.rev),
+        : 'free' in input
+          ? focusApi.startFree(input.free, getDeviceId())
+          : focusApi.act(input.action, input.rev),
     onMutate: () => queryClient.cancelQueries({ queryKey: KEY }),
     onSuccess: apply,
     onError: () => queryClient.invalidateQueries({ queryKey: KEY }),

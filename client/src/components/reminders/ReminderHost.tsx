@@ -9,8 +9,13 @@ import { Button } from '@/components/ui/Button';
 import { userHasModule } from '@/config/appModules';
 import { useAuth } from '@/features/auth/useAuth';
 import { clockInZone } from '@/features/diary/useDiaryReminder';
+import { useFocusTimer } from '@/features/focus/focusContext';
 import { prepareChimes } from '@/features/reminders/chime';
-import { hadDiaryReminder } from '@/features/reminders/localState';
+import {
+  hadDiaryReminder,
+  offerAnswered,
+  rememberOfferAnswer,
+} from '@/features/reminders/localState';
 import {
   syncPush,
   useReminderDevice,
@@ -34,6 +39,10 @@ export function ReminderHost() {
   const withTasks = Boolean(user) && userHasModule(user, 'tasks');
   const { data } = useReminderDevice(withWater || withDiary || withTasks);
   const { switchReminders } = useSwitchReminders();
+  // Next to the task timer a question about water and the diary only confuses: it waits for another visit.
+  const timerOn = Boolean(useFocusTimer()?.focus);
+  const [timerUsed, setTimerUsed] = useState(false);
+  if (timerOn && !timerUsed) setTimerUsed(true);
   const anyOn = Boolean(data?.device.water || data?.device.diary);
 
   useEffect(() => prepareChimes(), []);
@@ -96,8 +105,18 @@ export function ReminderHost() {
 
   return (
     <div className="pointer-events-none fixed inset-x-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+var(--focus-pill,0px))] z-50 flex flex-col gap-3 sm:right-auto sm:left-5 sm:w-96">
-      {!device.known && !keepDiary && (offer.water || offer.diary) ? (
-        <ReminderOffer onAnswer={(yes) => switchReminders(yes ? offer : {})} />
+      {!device.known &&
+      !keepDiary &&
+      !timerUsed &&
+      (offer.water || offer.diary) &&
+      !offerAnswered(user.id) ? (
+        <ReminderOffer
+          about={offer.water && offer.diary ? 'both' : offer.water ? 'water' : 'diary'}
+          onAnswer={(yes) => {
+            rememberOfferAnswer(user.id);
+            switchReminders(yes ? offer : {});
+          }}
+        />
       ) : null}
       {slot ? (
         <WaterReminderPrompt
@@ -122,12 +141,18 @@ export function ReminderHost() {
 }
 
 /** Asked once per browser when reminders are on on another device. */
-function ReminderOffer({ onAnswer }: { onAnswer: (yes: boolean) => void }) {
+function ReminderOffer({
+  about,
+  onAnswer,
+}: {
+  about: 'water' | 'diary' | 'both';
+  onAnswer: (yes: boolean) => void;
+}) {
   const { t } = useTranslation();
   return (
     <ReminderPanel
-      label={t('reminders.offer.title')}
-      title={t('reminders.offer.title')}
+      label={t(`reminders.offer.${about}`)}
+      title={t(`reminders.offer.${about}`)}
       body={t('reminders.offer.body')}
       closeLabel={t('reminders.offer.no')}
       onClose={() => onAnswer(false)}

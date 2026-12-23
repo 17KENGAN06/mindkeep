@@ -3396,10 +3396,12 @@
       "device": "Włącza się osobno na każdym urządzeniu, godziny są wspólne."
     },
     "offer": {
-      "title": "Przypominać też tutaj?",
-      "body": "Przypomnienia są włączone na innym urządzeniu. Tutaj na razie milczą.",
+      "body": "Na innym urządzeniu jest to włączone, na tym jeszcze nie.",
       "yes": "Włącz",
-      "no": "Nie, dziękuję"
+      "no": "Nie, dziękuję",
+      "water": "Przypominać o wodzie także tutaj?",
+      "diary": "Przypominać o dzienniku także tutaj?",
+      "both": "Przypominać o wodzie i dzienniku także tutaj?"
     },
     "focus": {
       "title": "Minutnik zadań",
@@ -3416,7 +3418,7 @@
     "timeUp": "Czas minął",
     "timeUpHint": "Gotowe? Jeśli nie, weź jeszcze 10 minut.",
     "workHint": "Tylko to jedno zadanie. Reszta poczeka.",
-    "workHintParts": "Tylko ta część. Potem 5 minut przerwy.",
+    "workHintParts": "Tylko ta część. Potem {{time}} przerwy.",
     "resting": "Odpoczynek",
     "restHint": "Wstań, przeciągnij się, spójrz przez okno.",
     "restOver": "Koniec przerwy",
@@ -3433,10 +3435,11 @@
     "tracked": "wyszło {{time}}",
     "diary": "Czas z minutnika",
     "signal": {
-      "rest": "Część gotowa. Odpocznij 5 minut",
+      "rest": "Część gotowa. Czas na przerwę",
       "back": "Koniec przerwy. Wracamy?",
       "timeUp": "Czas minął",
-      "finished": "Zadanie gotowe"
+      "finished": "Zadanie gotowe",
+      "next": "Część gotowa. Teraz następna"
     },
     "split": {
       "title": "Podzielić na części?",
@@ -3453,6 +3456,22 @@
       "faster": "O {{time}} krócej niż w planie.",
       "longer": "O {{time}} dłużej niż w planie.",
       "ok": "Świetnie"
+    },
+    "workHintNext": "Tylko ta część. Następna zacznie się od razu.",
+    "free": {
+      "card": "Minutnik",
+      "hint": "Do wszystkiego, bez zadania",
+      "setup": "Ustaw minutnik",
+      "title": "Ile czasu?",
+      "what": "Co będziesz robić? (opcjonalnie)",
+      "breaks": "Przerwa co pół godziny",
+      "breaksHint": "Przypomnimy o 3–5 minutach przerwy",
+      "start": "Uruchom",
+      "less": "Mniej czasu",
+      "more": "Więcej czasu",
+      "name": "Mój minutnik",
+      "done": "Gotowe",
+      "workHint": "Gdy czas minie, usłyszysz sygnał."
     }
   }
 }

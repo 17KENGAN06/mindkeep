@@ -8,6 +8,7 @@ import {
   isAbandoned,
   isOver,
   pause,
+  restAfter,
   resume,
   startRest,
   startWork,
@@ -49,7 +50,7 @@ test('tracked time is set per part, so writing it twice changes nothing', () => 
   const once = trackedTime({ partSeconds: [1700], spentSeconds: 1700 }, state, later(900));
   assert.deepEqual(once, { partSeconds: [1700, 900], spentSeconds: 2600 });
   assert.deepEqual(trackedTime(once, state, later(900)), once);
-  assert.deepEqual(trackedTime(once, startRest(2, T0), later(200)), once);
+  assert.deepEqual(trackedTime(once, startRest(2, T0, 300), later(200)), once);
 });
 
 test('starting again continues the part; when its time is used up, 10 minutes are added', () => {
@@ -57,6 +58,17 @@ test('starting again continues the part; when its time is used up, 10 minutes ar
   assert.deepEqual(endsAt(resumed), later(1200));
   const used = startWork(task({ partSeconds: [1800], spentSeconds: 1800 }), T0);
   assert.deepEqual(endsAt(used), later(EXTEND_SECONDS));
+});
+
+test('the rest follows the work done, not the number of parts', () => {
+  const rests = (minutes: number, splitCount: number) =>
+    Array.from({ length: splitCount }, (_, part) => restAfter({ minutes, splitCount }, part) / 60);
+  assert.deepEqual(rests(15, 3), [0, 0, 0]);
+  assert.deepEqual(rests(30, 3), [0, 0, 0]);
+  assert.deepEqual(rests(60, 4), [0, 5, 0, 0]);
+  assert.deepEqual(rests(60, 3), [4, 4, 0]);
+  assert.deepEqual(rests(120, 4), [5, 5, 5, 0]);
+  assert.deepEqual(rests(25, 1), [0]);
 });
 
 test('ten more minutes after the time is up start from now', () => {
@@ -76,6 +88,9 @@ test('a timer left alone for half a day is abandoned', () => {
 
 test('actions: start names a task, the others a revision', () => {
   assert.equal(focusActionSchema.safeParse({ action: 'start', taskId: 't1' }).success, true);
+  const free = { action: 'startFree', title: 'Game', minutes: 60, breaks: true };
+  assert.equal(focusActionSchema.safeParse(free).success, true);
+  assert.equal(focusActionSchema.safeParse({ ...free, minutes: 0 }).success, false);
   assert.equal(focusActionSchema.safeParse({ action: 'pause', rev: 3 }).success, true);
   assert.equal(focusActionSchema.safeParse({ action: 'pause' }).success, false);
   assert.equal(focusActionSchema.safeParse({ action: 'reset', rev: 1 }).success, false);

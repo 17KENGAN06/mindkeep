@@ -8,22 +8,26 @@ import {
   isOver,
   partsOf,
   pause,
+  restAfter,
   resume,
   startRest,
   startWork,
   trackedTime,
   type FocusState,
+  type TimedTask,
 } from '@/services/focusTimer.js';
 import { notificationService } from '@/services/notificationService.js';
 import { AppError } from '@/utils/AppError.js';
 import { requireOwned } from '@/utils/owned.js';
 import type { FocusActionInput } from '@/validations/focus.schemas.js';
 
-type ActiveFocus = TaskFocus & { task: DailyTask };
+/** What the timer runs for: a task, or a timer of its own described in the TaskFocus row. */
+type Work = TimedTask & { id: string | null; title: string };
+type ActiveFocus = TaskFocus & { work: Work };
 
 /** Shown once when the last part (or an undivided task) is done. */
 export type FocusReport = {
-  taskId: string;
+  taskId: string | null;
   title: string;
   minutes: number;
   spentSeconds: number;
@@ -44,13 +48,26 @@ function stateOf(focus: TaskFocus): FocusState {
 
 const toRow = (state: FocusState) => ({ ...state, endsAt: endsAt(state), signalled: false });
 
-function load(userId: string): Promise<ActiveFocus | null> {
-  return prisma.taskFocus.findUnique({ where: { userId }, include: { task: true } });
+async function load(userId: string): Promise<ActiveFocus | null> {
+  const row = await prisma.taskFocus.findUnique({ where: { userId }, include: { task: true } });
+  if (!row) return null;
+  const { task, ...focus } = row;
+  const work: Work = task ?? {
+    id: null,
+    title: focus.title,
+    minutes: focus.minutes,
+    splitCount: focus.splitCount,
+    // Parts of a free timer are not ticked anywhere else: the ones before this one are done.
+    splitDone: focus.part,
+    partSeconds: focus.partSeconds,
+    spentSeconds: focus.partSeconds.reduce((sum, seconds) => sum + seconds, 0),
+  };
+  return { ...focus, work };
 }
 
 function serialize(focus: ActiveFocus, now: Date) {
   const state = stateOf(focus);
-  const { task } = focus;
+  const { work: task } = focus;
   const tracked = trackedTime(task, state, now);
   return {
     rev: focus.rev,
@@ -62,6 +79,8 @@ function serialize(focus: ActiveFocus, now: Date) {
     phase: state.phase,
     part: state.part,
     planSeconds: state.planSeconds,
+    /** Rest that follows this part; 0 = the next part starts at once. */
+    restSeconds: state.phase === 'work' ? restAfter(task, state.part) : 0,
     elapsedSeconds: elapsedSeconds(state, now),
     running: state.runningSince !== null,
     partSeconds: tracked.partSeconds,
@@ -79,38 +98,46 @@ async function commit(
   task: Partial<
     Pick<DailyTask, 'partSeconds' | 'spentSeconds' | 'splitDone' | 'completed' | 'completedAt'>
   >,
-): Promise<DailyTask> {
+): Promise<DailyTask | null> {
   return prisma.$transaction(async (tx) => {
     const where = { userId: focus.userId, rev: focus.rev, taskId: focus.taskId };
+    const own = focus.taskId === null && task.partSeconds ? { partSeconds: task.partSeconds } : {};
     const { count } = next
-      ? await tx.taskFocus.updateMany({ where, data: { ...toRow(next), rev: focus.rev + 1 } })
+      ? await tx.taskFocus.updateMany({
+          where,
+          data: { ...toRow(next), ...own, rev: focus.rev + 1 },
+        })
       : await tx.taskFocus.deleteMany({ where });
     if (count === 0) throw new StaleFocusError();
-    return tx.dailyTask.update({ where: { id: focus.taskId }, data: task });
+    return focus.taskId === null
+      ? null
+      : tx.dailyTask.update({ where: { id: focus.taskId }, data: task });
   });
 }
 
-/** The current part is finished: time saved, part ticked, then a rest or the end of the task. */
+/** The current part is finished: time saved, part ticked, then a rest, the next part or the end. */
 async function finishPart(focus: ActiveFocus, at: Date): Promise<FocusReport | null> {
-  const { task } = focus;
+  const { work: task } = focus;
   const parts = partsOf(task);
   const tracked = trackedTime(task, stateOf(focus), at);
   const splitDone = parts > 1 ? Math.min(parts, focus.part + 1) : 1;
   const completed = splitDone >= parts;
-  const saved = await commit(focus, completed ? null : startRest(splitDone, at), {
+  const rest = restAfter(task, focus.part);
+  const next = completed
+    ? null
+    : rest > 0
+      ? startRest(splitDone, at, rest)
+      : startWork({ ...task, ...tracked, splitDone }, at);
+  const saved = await commit(focus, next, {
     ...tracked,
     splitDone,
     ...(completed ? { completed: true, completedAt: at } : {}),
   });
   if (!completed) return null;
-  await notificationService.syncTaskNotification(saved, 'en');
-  return {
-    taskId: saved.id,
-    title: saved.title,
-    minutes: saved.minutes,
-    spentSeconds: saved.spentSeconds,
-    partSeconds: saved.partSeconds,
-  };
+  if (saved) await notificationService.syncTaskNotification(saved, 'en');
+  // An undivided timer without a task has nothing to report: the person closed it.
+  else if (parts < 2) return null;
+  return { taskId: task.id, title: task.title, minutes: task.minutes, ...tracked };
 }
 
 /** Catches up with the clock: a part that ended while nobody looked is ticked at the time it ended. */
@@ -119,15 +146,14 @@ async function settle(
   now: Date,
 ): Promise<{ focus: ActiveFocus | null; report: FocusReport | null; moved: boolean }> {
   const state = stateOf(focus);
-  const { task, userId } = focus;
+  const { work: task, userId } = focus;
   if (state.phase === 'work' && partsOf(task) > 1 && isOver(state, now)) {
     const report = await finishPart(focus, endsAt(state)!);
     const next = await load(userId);
-    if (next && isAbandoned(stateOf(next), next.updatedAt, now)) {
-      await commit(next, null, {});
-      return { focus: null, report, moved: true };
-    }
-    return { focus: next, report, moved: true };
+    if (!next) return { focus: null, report, moved: true };
+    // Short parts follow each other without a rest, so several may have ended.
+    const later = await settle(next, now);
+    return { ...later, moved: true };
   }
   if (isAbandoned(state, focus.updatedAt, now)) {
     await commit(focus, null, trackedTime(task, state, now));
@@ -150,6 +176,22 @@ async function respond(userId: string, now: Date, report: FocusReport | null = n
   return { focus: focus ? serialize(focus, now) : null, report };
 }
 
+async function place(
+  userId: string,
+  deviceId: string | undefined,
+  state: FocusState,
+  work: Pick<TaskFocus, 'taskId'> & Partial<TaskFocus>,
+  now: Date,
+) {
+  const row = { ...work, deviceId: deviceId ?? null, ...toRow(state) };
+  await prisma.taskFocus.upsert({
+    where: { userId },
+    // A start value of its own, so a press from an older timer never fits this one.
+    create: { userId, ...row, rev: Math.floor(now.getTime() / 1000) },
+    update: { ...row, rev: { increment: 1 } },
+  });
+}
+
 export const focusService = {
   async get(userId: string, now: Date = new Date()) {
     return withRetry(async () => {
@@ -165,6 +207,7 @@ export const focusService = {
 
   async act(userId: string, input: FocusActionInput, now: Date = new Date()) {
     if (input.action === 'start') return this.start(userId, input, now);
+    if (input.action === 'startFree') return this.startFree(userId, input, now);
     return withRetry(async () => {
       const loaded = await load(userId);
       if (!loaded) return { focus: null, report: null };
@@ -173,7 +216,7 @@ export const focusService = {
       if (!focus || moved || focus.rev !== input.rev) return respond(userId, now, report);
 
       const state = stateOf(focus);
-      const tracked = trackedTime(focus.task, state, now);
+      const tracked = trackedTime(focus.work, state, now);
       switch (input.action) {
         case 'pause':
           // Nothing left to pause once the time is up; a rest simply runs.
@@ -191,7 +234,7 @@ export const focusService = {
           if (state.phase === 'work') return respond(userId, now, await finishPart(focus, now));
           break;
         case 'next':
-          if (state.phase === 'rest') await commit(focus, startWork(focus.task, now), {});
+          if (state.phase === 'rest') await commit(focus, startWork(focus.work, now), {});
           break;
         case 'seen':
           // An open page rang already: no push for this end.
@@ -230,21 +273,35 @@ export const focusService = {
         }
       } else if (current) {
         // One timer at a time: the other task keeps its time.
-        await commit(current, null, trackedTime(current.task, stateOf(current), now));
+        await commit(current, null, trackedTime(current.work, stateOf(current), now));
       }
       const fresh = await prisma.dailyTask.findUniqueOrThrow({ where: { id: task.id } });
       if (fresh.completed) return respond(userId, now);
-      const row = {
-        taskId: task.id,
-        deviceId: input.deviceId ?? null,
-        ...toRow(startWork(fresh, now)),
+      await place(userId, input.deviceId, startWork(fresh, now), { taskId: task.id }, now);
+      return respond(userId, now);
+    });
+  },
+
+  /** A timer for anything: nothing is ticked and no statistics change. */
+  async startFree(
+    userId: string,
+    input: Extract<FocusActionInput, { action: 'startFree' }>,
+    now: Date,
+  ) {
+    return withRetry(async () => {
+      const current = await load(userId);
+      if (current) {
+        await commit(current, null, trackedTime(current.work, stateOf(current), now));
+      }
+      const own = {
+        taskId: null,
+        title: input.title,
+        minutes: input.minutes,
+        splitCount: input.breaks ? Math.ceil(input.minutes / 30) : 1,
+        partSeconds: [],
       };
-      await prisma.taskFocus.upsert({
-        where: { userId },
-        // A start value of its own, so a press from an older timer never fits this one.
-        create: { userId, ...row, rev: Math.floor(now.getTime() / 1000) },
-        update: { ...row, rev: { increment: 1 } },
-      });
+      const work = { ...own, splitDone: 0, spentSeconds: 0 };
+      await place(userId, input.deviceId, startWork(work, now), own, now);
       return respond(userId, now);
     });
   },
@@ -254,7 +311,7 @@ export const focusService = {
     await withRetry(async () => {
       const focus = await load(userId);
       if (focus?.taskId !== taskId) return;
-      await commit(focus, null, trackedTime(focus.task, stateOf(focus), now));
+      await commit(focus, null, trackedTime(focus.work, stateOf(focus), now));
     });
   },
 
@@ -263,11 +320,18 @@ export const focusService = {
     const focus = await load(userId);
     if (!focus || focus.signalled || !isOver(stateOf(focus), now)) return null;
     const endedAt = endsAt(stateOf(focus))!;
-    const base = { title: focus.task.title, deviceId: focus.deviceId, endedAt };
+    const base = { title: focus.work.title, deviceId: focus.deviceId, endedAt };
     const settled = await settle(focus, now);
-    if (settled.report) return { ...base, kind: 'finished' as const };
+    if (settled.report) {
+      return { ...base, kind: focus.taskId ? ('finished' as const) : ('timeUp' as const) };
+    }
     if (!settled.focus) return null;
-    if (settled.moved) return { ...base, kind: 'rest' as const };
+    if (settled.moved) {
+      return {
+        ...base,
+        kind: settled.focus.phase === 'rest' ? ('rest' as const) : ('next' as const),
+      };
+    }
     const { count } = await prisma.taskFocus.updateMany({
       where: { userId, rev: focus.rev, signalled: false },
       data: { signalled: true },

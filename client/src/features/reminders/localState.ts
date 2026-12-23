@@ -53,6 +53,17 @@ export function setFocusSignalsWanted(on: boolean): void {
   write(FOCUS_KEY, on ? 'on' : 'off');
 }
 
+const offerKey = (userId: string) => `mk_reminder_offer:${userId}`;
+
+/** "Remind here too?" is asked once in a browser, whatever happens to the answer on the server. */
+export function offerAnswered(userId: string): boolean {
+  return read(offerKey(userId)) !== null;
+}
+
+export function rememberOfferAnswer(userId: string): void {
+  write(offerKey(userId), '1');
+}
+
 /** The diary reminder already worked in this browser before it became a per-device switch. */
 export function hadDiaryReminder(userId: string): boolean {
   return read(`mk_diary_reminder:${userId}`) !== null;

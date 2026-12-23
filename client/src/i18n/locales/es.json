@@ -3396,10 +3396,12 @@
       "device": "Se activa por separado en cada dispositivo; el horario es común."
     },
     "offer": {
-      "title": "¿Avisar aquí también?",
-      "body": "Los recordatorios están activados en otro dispositivo. Aquí aún no suenan.",
+      "body": "En tu otro dispositivo está activado; en este, todavía no.",
       "yes": "Activar",
-      "no": "No, gracias"
+      "no": "No, gracias",
+      "water": "¿Recordarte el agua aquí también?",
+      "diary": "¿Recordarte el diario aquí también?",
+      "both": "¿Recordarte el agua y el diario aquí también?"
     },
     "focus": {
       "title": "Temporizador de tareas",
@@ -3416,7 +3418,7 @@
     "timeUp": "Se acabó el tiempo",
     "timeUpHint": "¿Listo? Si no, toma 10 minutos más.",
     "workHint": "Solo esta tarea. Lo demás puede esperar.",
-    "workHintParts": "Solo esta parte. Después, 5 minutos de descanso.",
+    "workHintParts": "Solo esta parte. Después, {{time}} de descanso.",
     "resting": "Descanso",
     "restHint": "Levántate, estírate, mira por la ventana.",
     "restOver": "Se acabó el descanso",
@@ -3433,10 +3435,11 @@
     "tracked": "real: {{time}}",
     "diary": "Tiempo del temporizador",
     "signal": {
-      "rest": "Parte terminada. Descansa 5 minutos",
+      "rest": "Parte terminada. Toca descansar",
       "back": "Se acabó el descanso. ¿Seguimos?",
       "timeUp": "Se acabó el tiempo",
-      "finished": "Tarea terminada"
+      "finished": "Tarea terminada",
+      "next": "Parte terminada. Ahora la siguiente"
     },
     "split": {
       "title": "¿Dividirla en partes?",
@@ -3453,6 +3456,22 @@
       "faster": "{{time}} menos de lo previsto.",
       "longer": "{{time}} más de lo previsto.",
       "ok": "Genial"
+    },
+    "workHintNext": "Solo esta parte. La siguiente empieza enseguida.",
+    "free": {
+      "card": "Temporizador",
+      "hint": "Para lo que quieras, sin tarea",
+      "setup": "Ajustar temporizador",
+      "title": "¿Cuánto tiempo?",
+      "what": "¿Qué vas a hacer? (opcional)",
+      "breaks": "Descanso cada media hora",
+      "breaksHint": "Te recordaremos parar 3–5 minutos",
+      "start": "Iniciar",
+      "less": "Menos tiempo",
+      "more": "Más tiempo",
+      "name": "Mi temporizador",
+      "done": "Listo",
+      "workHint": "Oirás una señal cuando se acabe el tiempo."
     }
   }
 }

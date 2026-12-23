@@ -57,25 +57,51 @@ export function prepareChimes(): () => void {
   return stop;
 }
 
-export function playChime(chime: Chime): void {
+let hush: (() => void) | null = null;
+
+/** Stops a repeated chime: the person noticed it. */
+export function stopChime(): void {
+  hush?.();
+  hush = null;
+}
+
+/**
+ * Plays a chime, `times` in a row with pauses. The repeats are planned on the sound card's own
+ * clock, so they stay on time in a hidden tab, where page timers are slowed down.
+ */
+export function playChime(chime: Chime, times = 1, everySeconds = 6): void {
+  stopChime();
   if (!soundIsOn() || !context || context.state === 'closed') return;
   const audio = context;
+  const output = audio.createGain();
+  output.connect(audio.destination);
+  let stopped = false;
+  hush = () => {
+    stopped = true;
+    output.gain.setTargetAtTime(0, audio.currentTime, 0.08);
+    window.setTimeout(() => output.disconnect(), 600);
+  };
   const play = () => {
-    const start = audio.currentTime + 0.03;
-    for (const note of NOTES[chime]) {
-      const wave = audio.createOscillator();
-      const volume = audio.createGain();
-      const from = start + note.at;
-      const until = from + note.length;
-      wave.type = 'sine';
-      wave.frequency.setValueAtTime(note.hz, from);
-      if (note.to) wave.frequency.exponentialRampToValueAtTime(note.to, from + note.length * 0.4);
-      volume.gain.setValueAtTime(0.0001, from);
-      volume.gain.exponentialRampToValueAtTime(note.level, from + 0.02);
-      volume.gain.exponentialRampToValueAtTime(0.0001, until);
-      wave.connect(volume).connect(audio.destination);
-      wave.start(from);
-      wave.stop(until + 0.05);
+    if (stopped) return;
+    for (let round = 0; round < times; round += 1) {
+      const start = audio.currentTime + 0.03 + round * everySeconds;
+      for (const note of NOTES[chime]) {
+        const wave = audio.createOscillator();
+        const volume = audio.createGain();
+        const from = start + note.at;
+        const until = from + note.length;
+        wave.type = 'sine';
+        wave.frequency.setValueAtTime(note.hz, from);
+        if (note.to) {
+          wave.frequency.exponentialRampToValueAtTime(note.to, from + note.length * 0.4);
+        }
+        volume.gain.setValueAtTime(0.0001, from);
+        volume.gain.exponentialRampToValueAtTime(note.level, from + 0.02);
+        volume.gain.exponentialRampToValueAtTime(0.0001, until);
+        wave.connect(volume).connect(output);
+        wave.start(from);
+        wave.stop(until + 0.05);
+      }
     }
   };
   if (audio.state === 'running') play();

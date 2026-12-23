@@ -10,10 +10,13 @@ const LENGTH = 2 * Math.PI * R;
 export function FocusPill({
   focus,
   left,
+  alert,
   onOpen,
 }: {
   focus: FocusTimer | null;
   left: number;
+  /** A signal waiting to be noticed. */
+  alert: string | null;
   onOpen: () => void;
 }) {
   const { t } = useTranslation();
@@ -32,20 +35,26 @@ export function FocusPill({
   const resting = focus?.phase === 'rest';
   const text = !focus
     ? t('focus.error')
-    : resting
-      ? t(over ? 'focus.restOver' : 'focus.resting')
-      : over
-        ? t('focus.timeUp')
-        : focus.running
-          ? focus.title
-          : t('focus.paused');
+    : alert
+      ? alert
+      : resting
+        ? t(over ? 'focus.restOver' : 'focus.resting')
+        : over
+          ? t('focus.timeUp')
+          : focus.running
+            ? focus.title
+            : t('focus.paused');
   return (
     <button
       type="button"
       onClick={onOpen}
       aria-label={focus ? `${t('focus.open')}: ${focus.title}` : text}
-      className={`fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-50 flex min-h-14 max-w-[calc(100vw-1.5rem)] animate-[rise-in_320ms_ease-out] items-center gap-3 rounded-full bg-panel py-2 pr-5 pl-2.5 text-left shadow-lg ring-1 transition hover:ring-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:left-5 sm:max-w-96 ${
-        focus && over ? 'ring-brand-400' : 'ring-line'
+      className={`fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-50 flex min-h-14 max-w-[calc(100vw-1.5rem)] items-center gap-3 rounded-full bg-panel py-2 pr-5 pl-2.5 text-left shadow-lg ring-1 transition hover:ring-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:left-5 sm:max-w-96 ${
+        alert
+          ? 'animate-[focus-alert_1.4s_ease-in-out_infinite] ring-brand-400'
+          : focus && over
+            ? 'ring-brand-400'
+            : 'ring-line'
       }`}
     >
       {focus ? (
