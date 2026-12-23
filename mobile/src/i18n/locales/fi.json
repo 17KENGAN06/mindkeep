@@ -1787,7 +1787,7 @@
           },
           "water": {
             "title": "Vesi",
-            "text": "Joit lasillisen? Napauta sitä, niin se merkitään. Päivän lasimäärää muutetaan kohdassa ”$t(fuel.goalsOpen)”."
+            "text": "Joit lasillisen? Napauta sitä, niin se merkitään. Päivän lasimäärää muutetaan kohdassa ”$t(fuel.goalsOpen)”. Alempana voit laittaa päälle muistutukset veden juomisesta."
           },
           "steps": {
             "title": "Askeleet",
@@ -2115,10 +2115,7 @@
       "goodDay": "Tänään on {{day}} – yleensä yksi parhaista päivistäsi. Hyvä hetki tärkeille asioille."
     },
     "reminder": {
-      "title": "Iltamuistutus",
-      "hint": "Kysymme, miten päivä meni, jos sivu on vielä tyhjä",
       "time": "Muistutuksen aika",
-      "where": "Tulee ilmoituksena puhelimeen, jos päivää ei ole vielä merkitty.",
       "question": "Miten päiväsi meni?",
       "body": "Merkitse yhdellä napautuksella tai kirjoita muutama sana.",
       "later": "Tunnin päästä",
@@ -2204,5 +2201,39 @@
     "sound": "Ääni",
     "channel": "Tehtäväajastin",
     "notifyOff": "Ilmoitukset ovat pois päältä: merkkiääni kuuluu vain, kun MindKeep on auki."
+  },
+  "reminders": {
+    "saveError": "Tallennus ei onnistunut. Yritä uudelleen.",
+    "water": {
+      "title": "Muistuta juomaan vettä",
+      "hint": "Kunnes päivän tavoite täyttyy",
+      "every": "Kuinka usein",
+      "hours": "{{value}} h",
+      "from": "Alkaen",
+      "to": "Asti",
+      "question": "Aika juoda vettä",
+      "body": "Juo lasillinen ja merkitse se yhdellä napautuksella.",
+      "drink": "+1 lasillinen"
+    },
+    "diary": {
+      "title": "Muistuta päiväkirjasta",
+      "hint": "Kysymme, miten päivä meni, jos sivu on vielä tyhjä"
+    },
+    "sound": {
+      "title": "Ääni",
+      "hint": "Pehmeä merkkiääni ilmoituksen kanssa"
+    },
+    "note": {
+      "phone": "Tulee ilmoituksena puhelimeen, vaikka sovellus olisi suljettu.",
+      "device": "Kytketään päälle erikseen joka laitteella, ajat ovat yhteiset."
+    },
+    "offer": {
+      "body": "Tämä on päällä toisella laitteellasi, mutta ei vielä tällä.",
+      "yes": "Ota käyttöön",
+      "no": "Ei kiitos",
+      "water": "Muistutetaanko vedestä täälläkin?",
+      "diary": "Muistutetaanko päiväkirjasta täälläkin?",
+      "both": "Muistutetaanko vedestä ja päiväkirjasta täälläkin?"
+    }
   }
 }

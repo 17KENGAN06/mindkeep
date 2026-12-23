@@ -34,6 +34,7 @@ import { OverviewTiles, type OverviewTile } from '../features/home/OverviewTiles
 import { QuickActions, type QuickAction } from '../features/home/QuickActions';
 import { StartCard } from '../features/home/StartCard';
 import { StarterCard, type StarterStep } from '../features/home/StarterCard';
+import { ReminderOfferCard } from '../features/notifications/ReminderOfferCard';
 import { useReminderSettings } from '../features/notifications/useLocalReminders';
 import { useNotes } from '../features/notes/useNotes';
 import { useNutritionPeriod, useSetWater, useWaterGlasses } from '../features/nutrition/useNutrition';
@@ -733,6 +734,7 @@ export function TodayScreen() {
             <Text style={[styles.error, { color: colors.danger }]}>{t('today.error')}</Text>
           ) : null}
 
+          {freshAccount ? null : <ReminderOfferCard />}
           {freshAccount ? (
             <StartCard withSections={isStarting} onOpen={(screen) => open(screen)} />
           ) : null}

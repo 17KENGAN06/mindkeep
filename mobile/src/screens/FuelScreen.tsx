@@ -49,6 +49,7 @@ import {
   useUpdateMeal,
   useUpdateNutritionSettings,
 } from '../features/nutrition/useNutrition';
+import { DeviceReminder } from '../features/notifications/DeviceReminder';
 import { useRefreshOnFocus } from '../features/sync/useRefreshOnFocus';
 import { useTheme } from '../features/theme/useTheme';
 import type { AppLanguage } from '../i18n';
@@ -759,10 +760,9 @@ export function FuelScreen() {
             style={[styles.pair, roomy && styles.pairWide]}
           >
             <View
-              ref={waterTarget}
-              collapsable={false}
               style={[styles.card, roomy && styles.pairCard, { backgroundColor: colors.panel, borderColor: colors.line }]}
             >
+              <View ref={waterTarget} collapsable={false} style={styles.waterCount}>
               <CardHeader icon="water-outline" title={t('fuel.waterTitle')} />
               <Text style={[styles.muted, { color: colors.muted }]}>{t('fuel.waterHint')}</Text>
               <View style={styles.progressRow}>
@@ -780,6 +780,10 @@ export function FuelScreen() {
                 // Not blocked while saving: taps show at once and are queued (useSetWater).
                 onChange={(next) => void onWaterChange(next)}
               />
+              </View>
+              <View style={[styles.waterReminder, { borderTopColor: colors.line }]}>
+                <DeviceReminder kind="water" />
+              </View>
             </View>
 
             <View
@@ -980,6 +984,8 @@ const styles = StyleSheet.create({
   dayHead: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   dayTitle: { flex: 1, fontSize: 18, fontFamily: fonts.bold },
   tourBlock: { gap: 10 },
+  waterCount: { gap: 10 },
+  waterReminder: { borderTopWidth: StyleSheet.hairlineWidth, marginTop: 4, paddingTop: 14 },
   card: {
     borderRadius: 16,
     borderWidth: 1,

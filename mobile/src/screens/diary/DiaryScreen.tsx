@@ -12,7 +12,7 @@ import { fonts } from '../../config/fonts';
 import { TourTarget } from '../../features/aiSetup/TourTarget';
 import { DaySummaryCard } from '../../features/diary/DaySummaryCard';
 import { DiaryCard } from '../../features/diary/DiaryCard';
-import { DiaryReminderCard } from '../../features/diary/DiaryReminderCard';
+import { DeviceReminderCard } from '../../features/notifications/DeviceReminder';
 import { DiaryTabs } from '../../features/diary/DiaryTabs';
 import { DiaryWriting } from '../../features/diary/DiaryWriting';
 import { OverloadNotice } from '../../features/diary/OverloadCard';
@@ -176,7 +176,7 @@ export function DiaryScreen({ route }: NativeStackScreenProps<MoreStackParamList
             <TourTarget id="diary-summary">
               <DaySummaryCard summary={data.summary} date={date} />
             </TourTarget>
-            {isToday ? <DiaryReminderCard /> : null}
+            {isToday ? <DeviceReminderCard kind="diary" /> : null}
           </SplitColumn>
         </SplitRow>
       ) : null}

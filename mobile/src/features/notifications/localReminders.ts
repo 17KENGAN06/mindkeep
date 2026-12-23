@@ -3,13 +3,15 @@ import type { PermissionStatus } from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { TFunction } from 'i18next';
 import type { DailyTask } from '../../types/dailyTask';
+import type { ReminderKind } from '../../api/reminderDevice';
 import { dateKeyInZone, isoToDateKey, shiftDateKey, zonedTime } from '../../utils/date';
 import { FOCUS_NOTIFICATION_PREFIX, getNotifications } from './notificationsModule';
+import { planWater, type WaterSchedule } from './waterPlan';
 
 /**
  * On-device reminders (no server push yet): tasks marked important (the day before and/or on the
- * day, at the chosen time) and, when switched on, the diary's evening question. Reviews never come
- * as phone notifications; they live in the in-app bell. Rebuilt from fresh data every time the app
+ * day, at the chosen time) and, when switched on on this phone, water during the day and the
+ * diary's evening question. Reviews never come as phone notifications; they live in the in-app bell. Rebuilt from fresh data every time the app
  * is opened or the data changes.
  */
 
@@ -19,6 +21,16 @@ const CHANNEL_ID = 'reminders';
 const HORIZON_DAYS = 30;
 /** Evenings ahead with a diary reminder; opening the app moves the window on. */
 const DIARY_DAYS = 14;
+/** iOS keeps 64 pending notifications; ten of them are left to the task timer. */
+const MAX_PENDING = 54;
+/** With water switched on the others look less far ahead, so water has room for some days. */
+const WITH_WATER = { tasks: 20, diary: 10 };
+/** Android ties the sound to the channel, so every sound has its own. */
+const CHIME_CHANNELS = { water: 'reminders_water', diary: 'reminders_diary' } as const;
+const SILENT_CHANNEL = 'reminders_silent';
+const WATER_CATEGORY = 'water';
+/** The "+1 glass" button on a water notification. */
+export const DRINK_ACTION = 'drink';
 
 export type ReminderSettings = {
   enabled: boolean;
@@ -30,6 +42,8 @@ export type ReminderSettings = {
   onTheDay: boolean;
   /** The in-app "turn on reminders?" prompt was answered (either way). */
   asked: boolean;
+  /** Soft sound of the water and diary reminders. */
+  chime: boolean;
 };
 
 export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
@@ -39,6 +53,7 @@ export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
   dayBefore: true,
   onTheDay: true,
   asked: false,
+  chime: true,
 };
 
 export async function loadReminderSettings(): Promise<ReminderSettings> {
@@ -63,7 +78,7 @@ export function configureNotificationHandler(): void {
     handleNotification: async ({ request }) => ({
       shouldShowBanner: !request.identifier.startsWith(FOCUS_NOTIFICATION_PREFIX),
       shouldShowList: !request.identifier.startsWith(FOCUS_NOTIFICATION_PREFIX),
-      shouldPlaySound: false,
+      shouldPlaySound: ['Water', 'Diary'].includes(String(request.content.data?.target)),
       shouldSetBadge: false,
     }),
   });
@@ -110,6 +125,23 @@ export async function cancelReminders(): Promise<void> {
   await getNotifications()?.cancelAllScheduledNotificationsAsync();
 }
 
+/** Up to 1.2.x this phone took the diary reminder from the account: is one waiting here? */
+export async function diaryIsScheduled(): Promise<boolean> {
+  const planned = (await getNotifications()?.getAllScheduledNotificationsAsync()) ?? [];
+  return planned.some(({ content }) => content.data?.target === 'Diary');
+}
+
+/** The app is open: water reminders still lying in the phone's list are old news. */
+export async function clearShownWater(): Promise<void> {
+  const Notifications = getNotifications();
+  if (!Notifications) return;
+  for (const { request } of await Notifications.getPresentedNotificationsAsync()) {
+    if (request.content.data?.target === 'Water') {
+      await Notifications.dismissNotificationAsync(request.identifier);
+    }
+  }
+}
+
 type ScheduleInput = {
   settings: ReminderSettings;
   timeZone: string;
@@ -117,6 +149,8 @@ type ScheduleInput = {
   tasks: DailyTask[];
   /** Evening diary reminder; null = off. */
   diary: { time: string; todayFilled: boolean } | null;
+  /** Water during the day; null = off. */
+  water: { schedule: WaterSchedule; goalMet: boolean; quietUntil: number } | null;
   t: TFunction;
 };
 
@@ -143,11 +177,25 @@ async function rebuild(input: ScheduleInput): Promise<number> {
     await Notifications.cancelScheduledNotificationAsync(identifier);
   }
   const withTasks = settings.enabled && (settings.dayBefore || settings.onTheDay);
-  if ((!withTasks && !input.diary) || (await getPermissionState()) !== 'granted') return 0;
+  if ((!withTasks && !input.diary && !input.water) || (await getPermissionState()) !== 'granted') return 0;
   await ensureChannel(t('notifications.push.channel'));
-  if (input.diary) await scheduleDiary(input.diary, timeZone, t);
-  if (!withTasks) return 0;
+  let pending = 0;
+  if (input.diary || input.water) await ensureChimes(t);
+  if (input.diary) {
+    const days = input.water ? WITH_WATER.diary : DIARY_DAYS;
+    pending += await scheduleDiary(input.diary, days, settings.chime, timeZone, t);
+  }
+  if (withTasks) pending += await scheduleTasks(input, input.water ? WITH_WATER.tasks : 40);
+  // Whatever is left goes to water: usually about a week ahead.
+  if (input.water) {
+    pending += await scheduleWater(input.water, MAX_PENDING - pending, settings.chime, timeZone, t);
+  }
+  return pending;
+}
 
+async function scheduleTasks({ settings, timeZone, tasks, t }: ScheduleInput, limit: number): Promise<number> {
+  const Notifications = getNotifications();
+  if (!Notifications) return 0;
   const now = new Date();
   const todayKey = dateKeyInZone(now, timeZone);
   const lastKey = shiftDateKey(todayKey, HORIZON_DAYS);
@@ -165,7 +213,7 @@ async function rebuild(input: ScheduleInput): Promise<number> {
     return entry;
   };
   const seen = new Set<string>();
-  for (const task of input.tasks) {
+  for (const task of tasks) {
     if (!task.important || task.completed || seen.has(task.id)) continue;
     seen.add(task.id);
     const key = isoToDateKey(task.date);
@@ -200,25 +248,88 @@ async function rebuild(input: ScheduleInput): Promise<number> {
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: CHANNEL_ID },
     });
     scheduled += 1;
-    // Room is left for the diary evenings and the task timer: iOS keeps 64 in all.
-    if (scheduled >= 40) break;
+    if (scheduled >= limit) break;
   }
 
   return scheduled;
 }
 
+/** Channels with the soft sounds (Android) and the button under a water reminder. */
+async function ensureChimes(t: TFunction): Promise<void> {
+  const Notifications = getNotifications();
+  if (!Notifications) return;
+  await Notifications.setNotificationCategoryAsync(WATER_CATEGORY, [
+    {
+      identifier: DRINK_ACTION,
+      buttonTitle: t('reminders.water.drink'),
+      // The glass is saved by the app itself, so it has to open.
+      options: { opensAppToForeground: true },
+    },
+  ]);
+  if (Platform.OS !== 'android') return;
+  for (const kind of ['water', 'diary'] as const) {
+    await Notifications.setNotificationChannelAsync(CHIME_CHANNELS[kind], {
+      name: t(`reminders.${kind}.title`),
+      importance: Notifications.AndroidImportance.DEFAULT,
+      sound: `reminder_${kind}.wav`,
+      lightColor: '#8fe6c0',
+    });
+  }
+  await Notifications.setNotificationChannelAsync(SILENT_CHANNEL, {
+    name: `${t('notifications.push.channel')} 🔇`,
+    importance: Notifications.AndroidImportance.DEFAULT,
+    sound: null,
+    lightColor: '#8fe6c0',
+  });
+}
+
+const chimeOf = (kind: ReminderKind, chime: boolean) => ({
+  sound: chime ? `reminder_${kind}.wav` : (false as const),
+  channelId: chime ? CHIME_CHANNELS[kind] : SILENT_CHANNEL,
+});
+
+async function scheduleWater(
+  water: NonNullable<ScheduleInput['water']>,
+  limit: number,
+  chime: boolean,
+  timeZone: string,
+  t: TFunction,
+): Promise<number> {
+  const Notifications = getNotifications();
+  if (!Notifications) return 0;
+  const { sound, channelId } = chimeOf('water', chime);
+  const plan = planWater({ ...water, timeZone, now: Date.now(), limit });
+  for (const { key, when } of plan) {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: t('reminders.water.question'),
+        body: t('reminders.water.body'),
+        sound,
+        categoryIdentifier: WATER_CATEGORY,
+        data: { target: 'Water', date: key },
+      },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId },
+    });
+  }
+  return plan.length;
+}
+
 /** "How was your day?" on each of the next evenings; today is skipped once the day is filled in. */
 async function scheduleDiary(
   diary: { time: string; todayFilled: boolean },
+  days: number,
+  chime: boolean,
   timeZone: string,
   t: TFunction,
-): Promise<void> {
+): Promise<number> {
   const Notifications = getNotifications();
   const [hour, minute] = diary.time.split(':').map(Number);
-  if (!Notifications || !Number.isInteger(hour) || !Number.isInteger(minute)) return;
+  if (!Notifications || !Number.isInteger(hour) || !Number.isInteger(minute)) return 0;
+  const { sound, channelId } = chimeOf('diary', chime);
+  let scheduled = 0;
   const now = new Date();
   const todayKey = dateKeyInZone(now, timeZone);
-  for (let day = diary.todayFilled ? 1 : 0; day < DIARY_DAYS; day += 1) {
+  for (let day = diary.todayFilled ? 1 : 0; day < days; day += 1) {
     const key = shiftDateKey(todayKey, day);
     const when = zonedTime(key, hour!, minute!, timeZone);
     if (when.getTime() <= now.getTime() + 30_000) continue;
@@ -226,9 +337,12 @@ async function scheduleDiary(
       content: {
         title: t('diary.reminder.question'),
         body: t('diary.reminder.body'),
+        sound,
         data: { target: 'Diary', date: key },
       },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: CHANNEL_ID },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId },
     });
+    scheduled += 1;
   }
+  return scheduled;
 }

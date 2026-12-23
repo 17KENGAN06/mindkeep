@@ -1787,7 +1787,7 @@
           },
           "water": {
             "title": "Woda",
-            "text": "Wypiłeś szklankę? Dotknij jej, a zostanie zaznaczona. Ile szklanek dziennie potrzebujesz, zmienisz w „$t(fuel.goalsOpen)”."
+            "text": "Wypiłeś szklankę? Dotknij jej, a zostanie zaznaczona. Ile szklanek dziennie potrzebujesz, zmienisz w „$t(fuel.goalsOpen)”. Niżej możesz włączyć przypomnienia o piciu wody."
           },
           "steps": {
             "title": "Kroki",
@@ -2115,10 +2115,7 @@
       "goodDay": "Dziś {{day}} — zwykle jeden z twoich najlepszych dni. Dobry czas na coś ważnego."
     },
     "reminder": {
-      "title": "Wieczorne przypomnienie",
-      "hint": "Zapytamy, jak minął dzień, jeśli strona jest pusta",
       "time": "Godzina przypomnienia",
-      "where": "Przyjdzie jako powiadomienie na telefon, jeśli dzień nie jest jeszcze oznaczony.",
       "question": "Jak minął dzień?",
       "body": "Zaznacz jednym dotknięciem albo napisz kilka słów.",
       "later": "Za godzinę",
@@ -2204,5 +2201,39 @@
     "sound": "Dźwięk",
     "channel": "Minutnik zadań",
     "notifyOff": "Powiadomienia są wyłączone: sygnał zabrzmi tylko, gdy MindKeep jest otwarty."
+  },
+  "reminders": {
+    "saveError": "Nie udało się zapisać. Spróbuj ponownie.",
+    "water": {
+      "title": "Przypominaj o piciu wody",
+      "hint": "Do osiągnięcia dziennego celu",
+      "every": "Jak często",
+      "hours": "{{value}} godz.",
+      "from": "Od",
+      "to": "Do",
+      "question": "Czas na wodę",
+      "body": "Wypij szklankę i zaznacz ją jednym dotknięciem.",
+      "drink": "+1 szklanka"
+    },
+    "diary": {
+      "title": "Przypominaj o dzienniku",
+      "hint": "Zapytamy, jak minął dzień, jeśli strona jest pusta"
+    },
+    "sound": {
+      "title": "Dźwięk",
+      "hint": "Łagodny dźwięk razem z powiadomieniem"
+    },
+    "note": {
+      "phone": "Przyjdzie jako powiadomienie na telefon, nawet gdy aplikacja jest zamknięta.",
+      "device": "Włącza się osobno na każdym urządzeniu, godziny są wspólne."
+    },
+    "offer": {
+      "body": "Na innym urządzeniu jest to włączone, na tym jeszcze nie.",
+      "yes": "Włącz",
+      "no": "Nie, dziękuję",
+      "water": "Przypominać o wodzie także tutaj?",
+      "diary": "Przypominać o dzienniku także tutaj?",
+      "both": "Przypominać o wodzie i dzienniku także tutaj?"
+    }
   }
 }

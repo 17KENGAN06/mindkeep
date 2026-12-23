@@ -114,7 +114,9 @@
           "sounds": [
             "./assets/sounds/focus_work.wav",
             "./assets/sounds/focus_rest.wav",
-            "./assets/sounds/focus_next.wav"
+            "./assets/sounds/focus_next.wav",
+            "./assets/sounds/reminder_water.wav",
+            "./assets/sounds/reminder_diary.wav"
           ]
         }
       ],

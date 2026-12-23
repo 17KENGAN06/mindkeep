@@ -1787,7 +1787,7 @@
           },
           "water": {
             "title": "Acqua",
-            "text": "Hai bevuto un bicchiere? Toccalo ed è segnato. Quanti bicchieri al giorno ti servono si cambia in «$t(fuel.goalsOpen)»."
+            "text": "Hai bevuto un bicchiere? Toccalo ed è segnato. Quanti bicchieri al giorno ti servono si cambia in «$t(fuel.goalsOpen)». Più sotto puoi attivare i promemoria per bere acqua."
           },
           "steps": {
             "title": "Passi",
@@ -2115,10 +2115,7 @@
       "goodDay": "Oggi è {{day}}: di solito uno dei tuoi giorni migliori. Un buon momento per le cose importanti."
     },
     "reminder": {
-      "title": "Promemoria serale",
-      "hint": "Ti chiediamo com’è andata la giornata se la pagina è ancora vuota",
       "time": "Ora del promemoria",
-      "where": "Arriva come notifica sul telefono se la giornata non è ancora segnata.",
       "question": "Com’è andata la giornata?",
       "body": "Segnala con un tocco o scrivi due parole.",
       "later": "Tra un’ora",
@@ -2204,5 +2201,39 @@
     "sound": "Suono",
     "channel": "Timer delle attività",
     "notifyOff": "Le notifiche sono disattivate: il segnale suona solo con MindKeep aperto."
+  },
+  "reminders": {
+    "saveError": "Salvataggio non riuscito. Riprova.",
+    "water": {
+      "title": "Ricordami di bere acqua",
+      "hint": "Fino all’obiettivo del giorno",
+      "every": "Ogni quanto",
+      "hours": "{{value}} h",
+      "from": "Dalle",
+      "to": "Alle",
+      "question": "È ora di bere",
+      "body": "Bevi un bicchiere d’acqua e segnalo con un tocco.",
+      "drink": "+1 bicchiere"
+    },
+    "diary": {
+      "title": "Ricordami il diario",
+      "hint": "Ti chiediamo com’è andata la giornata se la pagina è ancora vuota"
+    },
+    "sound": {
+      "title": "Suono",
+      "hint": "Un suono delicato con la notifica"
+    },
+    "note": {
+      "phone": "Arriva come notifica sul telefono, anche con l'app chiusa.",
+      "device": "Si attiva separatamente su ogni dispositivo; gli orari sono comuni."
+    },
+    "offer": {
+      "body": "Sull’altro dispositivo è attivo, su questo non ancora.",
+      "yes": "Attiva",
+      "no": "No, grazie",
+      "water": "Ricordarti l’acqua anche qui?",
+      "diary": "Ricordarti il diario anche qui?",
+      "both": "Ricordarti l’acqua e il diario anche qui?"
+    }
   }
 }

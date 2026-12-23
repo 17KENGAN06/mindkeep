@@ -1787,7 +1787,7 @@
           },
           "water": {
             "title": "Water",
-            "text": "Drank a glass? Tap it and it's marked. Change how many glasses a day you need in \"$t(fuel.goalsOpen)\"."
+            "text": "Drank a glass? Tap it and it's marked. Change how many glasses a day you need in \"$t(fuel.goalsOpen)\". Below you can switch on reminders to drink water."
           },
           "steps": {
             "title": "Steps",
@@ -2115,10 +2115,7 @@
       "goodDay": "It’s {{day}}: usually one of your best days. A good time for something important."
     },
     "reminder": {
-      "title": "Evening reminder",
-      "hint": "We ask how your day was if the page is still empty",
       "time": "Reminder time",
-      "where": "Comes as a phone notification if the day is not marked yet.",
       "question": "How was your day?",
       "body": "Mark it with one tap or write a few words.",
       "later": "In an hour",
@@ -2204,5 +2201,39 @@
     "sound": "Sound",
     "channel": "Task timer",
     "notifyOff": "Notifications are off: the signal sounds only while MindKeep is open."
+  },
+  "reminders": {
+    "saveError": "Could not save. Please try again.",
+    "water": {
+      "title": "Remind me to drink water",
+      "hint": "Until the daily goal is reached",
+      "every": "How often",
+      "hours": "{{value}} h",
+      "from": "From",
+      "to": "Until",
+      "question": "Time for some water",
+      "body": "Drink a glass and mark it in one tap.",
+      "drink": "+1 glass"
+    },
+    "diary": {
+      "title": "Remind me about the diary",
+      "hint": "We ask how your day was if the page is still empty"
+    },
+    "sound": {
+      "title": "Sound",
+      "hint": "A soft chime with the notification"
+    },
+    "note": {
+      "phone": "Comes as a phone notification, even when the app is closed.",
+      "device": "Switched on separately on each device; the times are shared."
+    },
+    "offer": {
+      "body": "It is switched on on another device, but not on this one yet.",
+      "yes": "Turn on",
+      "no": "No thanks",
+      "water": "Remind you about water here too?",
+      "diary": "Remind you about the diary here too?",
+      "both": "Remind you about water and the diary here too?"
+    }
   }
 }

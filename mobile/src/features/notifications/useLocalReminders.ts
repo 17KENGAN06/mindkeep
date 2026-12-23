@@ -5,11 +5,14 @@ import { useTranslation } from 'react-i18next';
 import { userHasModule } from '../../config/appModules';
 import { useAuth } from '../auth/useAuth';
 import { useDiaryDay } from '../diary/useDiary';
-import { dayIsFilled, useDiaryReminder } from '../diary/useDiaryReminder';
+import { dayIsFilled } from '../diary/dayIsFilled';
+import { useNutritionPeriod, useWaterGlasses } from '../nutrition/useNutrition';
 import { useTasksPeriod } from '../tasks/useDailyTasks';
 import { useAccountToday } from '../time/useAccountToday';
 import {
+  clearShownWater,
   DEFAULT_REMINDER_SETTINGS,
+  DRINK_ACTION,
   loadReminderSettings,
   saveReminderSettings,
   scheduleReminders,
@@ -17,6 +20,11 @@ import {
 } from './localReminders';
 import { requestFocusScreen } from '../focus/focusContext';
 import { getNotifications } from './notificationsModule';
+import { useDrinkFromReminder } from './useDrinkFromReminder';
+import { useReminderDevice } from './useReminderDevice';
+
+/** A glass logged this recently makes the next water reminder pointless (same as on the server). */
+const WATER_QUIET_MS = 30 * 60_000;
 
 // Fixed for the app's lifetime, so picking the hook once keeps the hook order stable.
 const useLastResponse: () => NotificationResponse | null | undefined =
@@ -59,7 +67,7 @@ export function useReminderSettings(): ReminderSettings | null {
   return settings;
 }
 
-export type ReminderTarget = 'ReviewInbox' | 'TasksHome' | 'Diary';
+export type ReminderTarget = 'ReviewInbox' | 'TasksHome' | 'Diary' | 'Fuel';
 
 const rebuildListeners = new Set<() => void>();
 
@@ -70,7 +78,8 @@ export function rebuildReminders(): void {
 
 /**
  * Keeps the on-device schedule in step with the account's important tasks (this month and the
- * next, enough for the 30-day horizon) and the diary's evening reminder, and opens the right section when a reminder is tapped.
+ * next, enough for the 30-day horizon) and with the water and diary reminders switched on on this
+ * phone, and opens the right section when a reminder is tapped.
  * Reviews are not scheduled: they stay in the in-app bell. Mount once inside the signed-in app.
  */
 export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: string) => void) {
@@ -86,8 +95,26 @@ export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: str
   const nextMonthTasks = useTasksPeriod(nextYear, nextMonth, wanted);
 
   const withDiary = userHasModule(user, 'notes');
-  const diaryReminder = useDiaryReminder(withDiary);
-  const diaryTime = withDiary ? (diaryReminder.data?.time ?? null) : null;
+  const withWater = userHasModule(user, 'nutrition');
+  const { data: device } = useReminderDevice(withDiary || withWater);
+  const diaryTime = withDiary && device?.device.diary ? device.schedule.diaryAt : null;
+  const waterOn = withWater && Boolean(device?.device.water);
+  const nutrition = useNutritionPeriod(year, month, waterOn);
+  const glasses = useWaterGlasses(
+    today,
+    nutrition.data?.water.find((row) => row.date === today)?.glasses ?? 0,
+  );
+  const goalMet = glasses >= (nutrition.data?.settings.waterGoal ?? 8);
+  // A glass added while the app is open puts the next reminder off for a while.
+  const [quietUntil, setQuietUntil] = useState(0);
+  const lastGlasses = useRef<{ day: string; glasses: number } | null>(null);
+  const counted = nutrition.data !== undefined;
+  useEffect(() => {
+    if (!counted) return;
+    const last = lastGlasses.current;
+    if (last?.day === today && glasses > last.glasses) setQuietUntil(Date.now() + WATER_QUIET_MS);
+    lastGlasses.current = { day: today, glasses };
+  }, [counted, today, glasses]);
   const diaryDay = useDiaryDay(today, diaryTime !== null);
   const todayFilled = dayIsFilled(diaryDay.data?.day ?? null);
 
@@ -95,9 +122,12 @@ export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: str
   const [version, setVersion] = useState(0);
   useEffect(() => {
     const bump = () => setVersion((value) => value + 1);
+    void clearShownWater().catch(() => undefined);
     rebuildListeners.add(bump);
     const subscription = AppState.addEventListener('change', (state) => {
-      if (state === 'active') bump();
+      if (state !== 'active') return;
+      bump();
+      void clearShownWater().catch(() => undefined);
     });
     return () => {
       rebuildListeners.delete(bump);
@@ -108,8 +138,10 @@ export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: str
   const ready =
     settings !== null &&
     (!wanted || (thisMonthTasks.data && nextMonthTasks.data)) &&
-    (!withDiary || diaryReminder.data !== undefined) &&
+    (!(withDiary || withWater) || device !== undefined) &&
+    (!waterOn || counted) &&
     (diaryTime === null || !diaryDay.isLoading);
+  const schedule = device?.schedule;
   useEffect(() => {
     if (!ready || !settings) return;
     // Small delay: several queries often settle at once after a refresh.
@@ -121,6 +153,7 @@ export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: str
           ? [...(thisMonthTasks.data?.tasks ?? []), ...(nextMonthTasks.data?.tasks ?? [])]
           : [],
         diary: diaryTime ? { time: diaryTime, todayFilled } : null,
+        water: waterOn && schedule ? { schedule, goalMet, quietUntil } : null,
         t,
       }).catch(() => undefined);
     }, 400);
@@ -134,6 +167,10 @@ export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: str
     nextMonthTasks.data,
     diaryTime,
     todayFilled,
+    waterOn,
+    schedule,
+    goalMet,
+    quietUntil,
     today,
     version,
     t,
@@ -145,6 +182,7 @@ export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: str
   const handled = useRef<string | null>(null);
   const openRef = useRef(onOpen);
   openRef.current = onOpen;
+  const drink = useDrinkFromReminder(today);
   useEffect(() => {
     if (!lastResponse) return;
     // The timer's signals reuse their identifiers, so the time tells them apart.
@@ -157,11 +195,16 @@ export function useLocalReminderSync(onOpen: (target: ReminderTarget, date?: str
       return;
     }
     const date = typeof data?.date === 'string' ? data.date : undefined;
+    if (data?.target === 'Water') {
+      if (lastResponse.actionIdentifier === DRINK_ACTION) void drink(id, date).catch(() => undefined);
+      openRef.current('Fuel');
+      return;
+    }
     openRef.current(
       data?.target === 'TasksHome' || data?.target === 'Diary' ? data.target : 'ReviewInbox',
       date,
     );
-  }, [lastResponse]);
+  }, [lastResponse, drink]);
 }
 
 export { DEFAULT_REMINDER_SETTINGS };

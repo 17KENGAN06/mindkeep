@@ -1787,7 +1787,7 @@
           },
           "water": {
             "title": "Eau",
-            "text": "Tu as bu un verre ? Touche-le et il est coché. Le nombre de verres par jour se change dans « $t(fuel.goalsOpen) »."
+            "text": "Tu as bu un verre ? Touche-le et il est coché. Le nombre de verres par jour se change dans « $t(fuel.goalsOpen) ». Plus bas, tu peux activer des rappels pour boire de l’eau."
           },
           "steps": {
             "title": "Pas",
@@ -2115,10 +2115,7 @@
       "goodDay": "Nous sommes {{day}} : souvent l’un de vos meilleurs jours. Un bon moment pour l’important."
     },
     "reminder": {
-      "title": "Rappel du soir",
-      "hint": "On te demande comment était ta journée si la page est encore vide",
       "time": "Heure du rappel",
-      "where": "Arrive en notification sur le téléphone si la journée n’est pas encore notée.",
       "question": "Comment était ta journée ?",
       "body": "Note-la d’une touche ou écris quelques mots.",
       "later": "Dans une heure",
@@ -2204,5 +2201,39 @@
     "sound": "Son",
     "channel": "Minuteur de tâches",
     "notifyOff": "Les notifications sont désactivées : le signal ne sonne que si MindKeep est ouvert."
+  },
+  "reminders": {
+    "saveError": "Échec de l’enregistrement. Réessaie.",
+    "water": {
+      "title": "Me rappeler de boire de l’eau",
+      "hint": "Jusqu’à l’objectif du jour",
+      "every": "Fréquence",
+      "hours": "{{value}} h",
+      "from": "De",
+      "to": "À",
+      "question": "C’est l’heure de boire",
+      "body": "Bois un verre d’eau et note-le d’un geste.",
+      "drink": "+1 verre"
+    },
+    "diary": {
+      "title": "Me rappeler le journal",
+      "hint": "On te demande comment était ta journée si la page est encore vide"
+    },
+    "sound": {
+      "title": "Son",
+      "hint": "Un son doux avec la notification"
+    },
+    "note": {
+      "phone": "Arrive en notification sur le téléphone, même si l'app est fermée.",
+      "device": "S’active séparément sur chaque appareil ; les horaires sont communs."
+    },
+    "offer": {
+      "body": "C’est activé sur ton autre appareil, mais pas encore sur celui-ci.",
+      "yes": "Activer",
+      "no": "Non merci",
+      "water": "Te rappeler de boire ici aussi ?",
+      "diary": "Te rappeler le journal ici aussi ?",
+      "both": "Te rappeler l’eau et le journal ici aussi ?"
+    }
   }
 }

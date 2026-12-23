@@ -1787,7 +1787,7 @@
           },
           "water": {
             "title": "Wasser",
-            "text": "Ein Glas getrunken? Tippe es an, dann ist es markiert. Wie viele Gläser du am Tag brauchst, änderst du unter „$t(fuel.goalsOpen)“."
+            "text": "Ein Glas getrunken? Tippe es an, dann ist es markiert. Wie viele Gläser du am Tag brauchst, änderst du unter „$t(fuel.goalsOpen)“. Darunter kannst du Erinnerungen ans Trinken einschalten."
           },
           "steps": {
             "title": "Schritte",
@@ -2115,10 +2115,7 @@
       "goodDay": "Heute ist {{day}} – meist einer deiner besten Tage. Eine gute Zeit für Wichtiges."
     },
     "reminder": {
-      "title": "Erinnerung am Abend",
-      "hint": "Wir fragen, wie dein Tag war, wenn die Seite noch leer ist",
       "time": "Uhrzeit der Erinnerung",
-      "where": "Kommt als Mitteilung aufs Handy, wenn der Tag noch nicht eingetragen ist.",
       "question": "Wie war dein Tag?",
       "body": "Mit einem Tipp markieren oder ein paar Worte schreiben.",
       "later": "In einer Stunde",
@@ -2204,5 +2201,39 @@
     "sound": "Ton",
     "channel": "Aufgaben-Timer",
     "notifyOff": "Mitteilungen sind aus: Das Signal ertönt nur, solange MindKeep geöffnet ist."
+  },
+  "reminders": {
+    "saveError": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+    "water": {
+      "title": "Ans Wassertrinken erinnern",
+      "hint": "Bis das Tagesziel erreicht ist",
+      "every": "Wie oft",
+      "hours": "{{value}} Std.",
+      "from": "Von",
+      "to": "Bis",
+      "question": "Zeit für Wasser",
+      "body": "Trink ein Glas und markiere es mit einem Tipp.",
+      "drink": "+1 Glas"
+    },
+    "diary": {
+      "title": "Ans Tagebuch erinnern",
+      "hint": "Wir fragen, wie dein Tag war, wenn die Seite noch leer ist"
+    },
+    "sound": {
+      "title": "Ton",
+      "hint": "Ein sanfter Ton mit der Mitteilung"
+    },
+    "note": {
+      "phone": "Kommt als Mitteilung aufs Handy, auch wenn die App geschlossen ist.",
+      "device": "Wird auf jedem Gerät einzeln eingeschaltet, die Zeiten gelten überall."
+    },
+    "offer": {
+      "body": "Auf deinem anderen Gerät ist das an, auf diesem noch nicht.",
+      "yes": "Einschalten",
+      "no": "Nein danke",
+      "water": "Auch hier ans Trinken erinnern?",
+      "diary": "Auch hier ans Tagebuch erinnern?",
+      "both": "Auch hier an Wasser und Tagebuch erinnern?"
+    }
   }
 }

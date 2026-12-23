@@ -1787,7 +1787,7 @@
           },
           "water": {
             "title": "Agua",
-            "text": "¿Te has bebido un vaso? Tócalo y queda marcado. Cuántos vasos necesitas al día se cambia en «$t(fuel.goalsOpen)»."
+            "text": "¿Te has bebido un vaso? Tócalo y queda marcado. Cuántos vasos necesitas al día se cambia en «$t(fuel.goalsOpen)». Más abajo puedes activar recordatorios para beber agua."
           },
           "steps": {
             "title": "Pasos",
@@ -2115,10 +2115,7 @@
       "goodDay": "Hoy es {{day}}: suele ser uno de tus mejores días. Buen momento para algo importante."
     },
     "reminder": {
-      "title": "Recordatorio de la noche",
-      "hint": "Te preguntamos cómo fue el día si la página sigue vacía",
       "time": "Hora del recordatorio",
-      "where": "Llega como notificación al móvil si aún no has marcado el día.",
       "question": "¿Cómo fue tu día?",
       "body": "Márcalo con un toque o escribe unas palabras.",
       "later": "En una hora",
@@ -2204,5 +2201,39 @@
     "sound": "Sonido",
     "channel": "Temporizador de tareas",
     "notifyOff": "Las notificaciones están desactivadas: la señal solo suena con MindKeep abierto."
+  },
+  "reminders": {
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "water": {
+      "title": "Recordarme beber agua",
+      "hint": "Hasta llegar al objetivo del día",
+      "every": "Cada cuánto",
+      "hours": "{{value}} h",
+      "from": "Desde",
+      "to": "Hasta",
+      "question": "Hora de beber agua",
+      "body": "Bebe un vaso y márcalo con un toque.",
+      "drink": "+1 vaso"
+    },
+    "diary": {
+      "title": "Recordarme el diario",
+      "hint": "Te preguntamos cómo fue el día si la página sigue vacía"
+    },
+    "sound": {
+      "title": "Sonido",
+      "hint": "Un sonido suave con la notificación"
+    },
+    "note": {
+      "phone": "Llega como notificación al teléfono, aunque la app esté cerrada.",
+      "device": "Se activa por separado en cada dispositivo; el horario es común."
+    },
+    "offer": {
+      "body": "En tu otro dispositivo está activado; en este, todavía no.",
+      "yes": "Activar",
+      "no": "No, gracias",
+      "water": "¿Recordarte el agua aquí también?",
+      "diary": "¿Recordarte el diario aquí también?",
+      "both": "¿Recordarte el agua y el diario aquí también?"
+    }
   }
 }
