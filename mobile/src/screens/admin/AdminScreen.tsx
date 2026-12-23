@@ -22,6 +22,8 @@ import {
   useSetBetaTester,
 } from '../../features/admin/useAdmin';
 import { AppButton } from '../../components/ui';
+import { AppIcon } from '../../components/AppIcon';
+import { clampPage, Pager } from '../../features/admin/Pager';
 import { AuthLogList } from '../../features/admin/AuthLogList';
 import type { AdminUser } from '../../api/admin';
 import { useTheme } from '../../features/theme/useTheme';
@@ -31,6 +33,7 @@ import { formatDate } from '../../utils/date';
 import { fonts } from '../../config/fonts';
 
 const BETA_SEARCH_LIMIT = 8;
+const USERS_PAGE_SIZE = 10;
 
 /** Same ranking as the site: exact, prefix, email local part, then substring. */
 function matchBetaUsers(users: AdminUser[], query: string): AdminUser[] {
@@ -64,7 +67,10 @@ export function AdminScreen() {
   const usersQuery = useAdminUsers(enabled);
   const subscribersQuery = useAdminSubscribers(enabled);
   const testersQuery = useAdminBetaTesters(enabled);
-  const auditQuery = useAdminAudit(enabled);
+  const [auditOpen, setAuditOpen] = useState(false);
+  const [usersPage, setUsersPage] = useState(0);
+  // The log is long: it loads only when it is opened.
+  const auditQuery = useAdminAudit(enabled && auditOpen);
   const setBeta = useSetBetaTester();
   const [betaQuery, setBetaQuery] = useState('');
   const loading =
@@ -89,6 +95,11 @@ export function AdminScreen() {
 
   const overview = overviewQuery.data;
   const users = usersQuery.data ?? [];
+  const usersShownPage = clampPage(usersPage, USERS_PAGE_SIZE, users.length);
+  // Real paying people first; sandbox, review and team purchases after them.
+  const subscribers = [...(subscribersQuery.data ?? [])].sort(
+    (a, b) => Number(Boolean(a.test)) - Number(Boolean(b.test)),
+  );
 
   return (
     <SectionScrollView
@@ -102,7 +113,7 @@ export function AdminScreen() {
             void usersQuery.refetch();
             void subscribersQuery.refetch();
             void testersQuery.refetch();
-            void auditQuery.refetch();
+            if (auditOpen) void auditQuery.refetch();
           }}
           tintColor={colors.brand}
         />
@@ -136,23 +147,30 @@ export function AdminScreen() {
       {/* Subscribers */}
       <Text style={[styles.section, { color: colors.ink }]}>{t('admin.subscribersTitle')}</Text>
       <Text style={[styles.meta, { color: colors.muted }]}>{t('admin.subscribersHint')}</Text>
-      {(subscribersQuery.data ?? []).length === 0 ? (
+      {subscribers.length === 0 ? (
         <Text style={[styles.empty, { color: colors.muted }]}>{t('admin.subscribersEmpty')}</Text>
       ) : (
-        (subscribersQuery.data ?? []).map((item) => (
+        subscribers.map((item) => (
           <Pressable accessibilityRole="button"
             key={item.id}
             onPress={() => navigation.navigate('AdminUser', { id: item.id })}
             style={[styles.card, { backgroundColor: colors.panel, borderColor: colors.line }]}
           >
-            <Text style={[styles.cardTitle, { color: colors.ink }]} numberOfLines={1}>{item.name}</Text>
+            <Text style={[styles.cardTitle, { color: colors.ink }]} numberOfLines={1}>
+              {item.name}
+              {item.test ? (
+                <Text style={[styles.meta, { color: colors.muted }]}> · {t('admin.testTag')}</Text>
+              ) : null}
+            </Text>
             <Text style={[styles.meta, { color: colors.muted }]}>{item.email}</Text>
             <Text style={[styles.meta, { color: colors.ink }]}>
+              {item.plan === 'PLUS' ? t('billing.plusLabel') : t('billing.proLabel')}
               {item.planInterval === 'YEAR'
-                ? t('billing.yearCard')
+                ? ` · ${t('billing.yearCard')}`
                 : item.planInterval === 'MONTH'
-                  ? t('billing.monthCard')
-                  : t('billing.proLabel')}
+                  ? ` · ${t('billing.monthCard')}`
+                  : ''}
+              {` · ${t(`admin.sources.${item.source ?? 'stripe'}`)}`}
               {item.planExpiresAt
                 ? ` · ${formatDate(item.planExpiresAt, language)}${item.cancelAtPeriodEnd ? ` · ${t('billing.cancelScheduled')}` : ''}`
                 : ''}
@@ -218,15 +236,40 @@ export function AdminScreen() {
       )}
 
       {/* Audit log */}
-      <Text style={[styles.section, { color: colors.ink }]}>{t('admin.auditTitle')}</Text>
-      <Text style={[styles.meta, { color: colors.muted }]}>{t('admin.auditHint')}</Text>
-      <AuthLogList events={auditQuery.data ?? []} />
+      <View style={[styles.card, styles.audit, { backgroundColor: colors.panel, borderColor: colors.line }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: auditOpen }}
+          onPress={() => setAuditOpen((value) => !value)}
+          style={({ pressed }) => [styles.auditHead, { opacity: pressed ? 0.6 : 1 }]}
+        >
+          <View style={styles.matchCopy}>
+            <Text style={[styles.cardTitle, { color: colors.ink }]}>{t('admin.auditTitle')}</Text>
+            <Text style={[styles.meta, { color: colors.muted }]}>{t('admin.auditKept')}</Text>
+          </View>
+          <View style={auditOpen ? styles.turned : null}>
+            <AppIcon name="chevron-down" color={colors.brand} size={20} />
+          </View>
+        </Pressable>
+        {auditOpen ? (
+          <>
+            <Text style={[styles.meta, { color: colors.muted }]}>{t('admin.auditHint')}</Text>
+            {auditQuery.data ? (
+              <AuthLogList events={auditQuery.data} />
+            ) : auditQuery.isError ? (
+              <Text style={[styles.error, { color: colors.danger }]}>{t('admin.loadError')}</Text>
+            ) : (
+              <ActivityIndicator color={colors.brand} />
+            )}
+          </>
+        ) : null}
+      </View>
 
       <Text style={[styles.section, { color: colors.ink }]}>{t('admin.usersTitle')}</Text>
       {users.length === 0 ? (
         <Text style={[styles.empty, { color: colors.muted }]}>{t('admin.empty')}</Text>
       ) : (
-        users.map((item) => {
+        users.slice(usersShownPage * USERS_PAGE_SIZE, (usersShownPage + 1) * USERS_PAGE_SIZE).map((item) => {
           const modules = item.modules ?? [];
           return (
             <Pressable accessibilityRole="button"
@@ -254,6 +297,7 @@ export function AdminScreen() {
           );
         })
       )}
+      <Pager page={usersShownPage} pageSize={USERS_PAGE_SIZE} total={users.length} onChange={setUsersPage} />
     </SectionScrollView>
   );
 }
@@ -276,6 +320,9 @@ const styles = StyleSheet.create({
   statValue: { fontSize: 24, fontFamily: fonts.display, marginTop: 6 },
   section: { fontSize: 16, fontFamily: fonts.bold, marginTop: 8 },
   card: { borderRadius: 16, borderWidth: 1, gap: 6, padding: 14 },
+  audit: { gap: 14, marginTop: 8 },
+  auditHead: { alignItems: 'center', flexDirection: 'row', gap: 12, minHeight: 44 },
+  turned: { transform: [{ rotate: '180deg' }] },
   cardTitle: { fontSize: 16, fontFamily: fonts.bold },
   meta: { fontFamily: fonts.regular, fontSize: 13 },
   label: { fontSize: 14, fontFamily: fonts.semibold },

@@ -1085,11 +1085,14 @@
       "reminders": "Нагадування",
       "uses": "Чим користується",
       "lastActivity": "Активність",
-      "created": "Створено"
+      "created": "Створено",
+      "interval": "План",
+      "expires": "Продовження"
     },
     "roles": {
       "admin": "Адмін",
-      "user": "Користувач"
+      "user": "Користувач",
+      "beta": "Бета-тест"
     },
     "backToUsers": "До користувачів",
     "activitySubtitle": "Повна статистика використання. Тексти, суми, вага і назви записів приховані.",
@@ -1139,7 +1142,7 @@
       "checked": "позначив"
     },
     "subscribersTitle": "Платні підписники",
-    "subscribersHint": "Акаунти з активною підпискою Stripe.",
+    "subscribersHint": "Платні Plus і Pro з сайту, App Store і Google Play. Тестові покупки (sandbox, акаунт для перевірки, команда) позначені й ідуть наприкінці.",
     "subscribersEmpty": "Платних підписників ще немає",
     "betaTitle": "Бета-тестери",
     "betaHint": "Знайдіть користувача за імʼям або поштою. У нього буде повний доступ як у Pro, а в кабінеті статус Бета-тест — не Адмін.",
@@ -1150,7 +1153,7 @@
     "betaSelectPlaceholder": "Імʼя або email",
     "betaSearchEmpty": "Нікого не знайдено",
     "auditTitle": "Журнал входів",
-    "auditHint": "Входи та реєстрації, а якщо щось не вдалося — причина. Паролі й повні email не зберігаються.",
+    "auditHint": "Один рядок — одна спроба входу чи реєстрації: хто, чи вдалося і чому ні, спосіб, звідки. Кроки спроби можна розгорнути. Паролі та повні email не зберігаються.",
     "auditEmpty": "Поки немає подій",
     "auditAnonymous": "Невідомий акаунт",
     "auditActions": {
@@ -1170,8 +1173,6 @@
       "APPLE_LOGIN": "Увійшов через Apple",
       "APPLE_LOGIN_FAILED": "Вхід через Apple не вдався"
     },
-    "auditFilterAll": "Усі",
-    "auditFilterProblems": "Лише проблеми",
     "auditReasons": {
       "NO_ACCOUNT": "Акаунта з таким email немає",
       "WRONG_PASSWORD": "Неправильний пароль",
@@ -1203,6 +1204,50 @@
       "native": "Застосунок",
       "web": "Сайт",
       "web-mobile": "Сайт з телефона"
+    },
+    "auditMethods": {
+      "password": "Пароль + код",
+      "register": "Реєстрація",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Увійшов",
+      "registered": "Зареєструвався",
+      "failed": "Не увійшов",
+      "unfinished": "Не завершив"
+    },
+    "auditUnfinished": {
+      "password": "Код надіслано на пошту, але не введено",
+      "register": "Лист надіслано, пошту не підтверджено",
+      "google": "Відкрив Google і не повернувся",
+      "apple": "Не повернувся з Apple"
+    },
+    "auditFailuresBefore": "Перед цим невдалих кроків: {{n}} ({{reason}})",
+    "auditFailedTimes": "Невдалих кроків: {{n}}",
+    "auditSteps": "Кроки: {{n}}",
+    "auditFilters": {
+      "users": "Реальні користувачі",
+      "test": "Перевірка й команда",
+      "problems": "Проблеми",
+      "all": "Усі"
+    },
+    "audience": {
+      "review": "Перевірка магазину",
+      "team": "Команда"
+    },
+    "testTag": "Тест",
+    "sourceColumn": "Де",
+    "sources": {
+      "stripe": "Сайт",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
+    "auditKept": "Хто і як входив. Записи, старші за 30 днів, видаляються самі.",
+    "pager": {
+      "range": "{{from}}–{{to}} із {{total}}",
+      "prev": "Попередня сторінка",
+      "next": "Наступна сторінка"
     }
   },
   "statistics": {

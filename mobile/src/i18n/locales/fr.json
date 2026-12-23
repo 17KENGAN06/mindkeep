@@ -1085,11 +1085,14 @@
       "reminders": "Rappels",
       "uses": "Usages",
       "lastActivity": "Activité",
-      "created": "Créé"
+      "created": "Créé",
+      "interval": "Offre",
+      "expires": "Renouvelle"
     },
     "roles": {
       "admin": "Admin",
-      "user": "Utilisateur"
+      "user": "Utilisateur",
+      "beta": "Bêta-test"
     },
     "backToUsers": "Retour aux utilisateurs",
     "activitySubtitle": "Statistiques d'usage complètes. Textes, montants, poids et titres d'entrées restent masqués.",
@@ -1139,7 +1142,7 @@
       "checked": "s'est pointé"
     },
     "subscribersTitle": "Abonnés payants",
-    "subscribersHint": "Comptes avec un abonnement Stripe actif.",
+    "subscribersHint": "Plus et Pro payants depuis le site, l’App Store et Google Play. Les achats de test (sandbox, compte de revue, équipe) sont marqués et listés à la fin.",
     "subscribersEmpty": "Pas encore d’abonnés payants",
     "betaTitle": "Bêta-testeurs",
     "betaHint": "Cherchez un utilisateur par nom ou e-mail. Il aura l’accès Pro complet, et le compte affichera Bêta-test — pas Admin.",
@@ -1150,7 +1153,7 @@
     "betaSelectPlaceholder": "Nom ou e-mail",
     "betaSearchEmpty": "Aucun résultat",
     "auditTitle": "Journal des connexions",
-    "auditHint": "Connexions et inscriptions, avec la raison en cas d’échec. Ni mots de passe ni emails complets ne sont stockés.",
+    "auditHint": "Une ligne par tentative de connexion ou d’inscription : qui, si cela a marché et pourquoi pas, comment et d’où. Les étapes peuvent être dépliées. Les mots de passe et e-mails complets ne sont pas conservés.",
     "auditEmpty": "Aucun événement pour l'instant",
     "auditAnonymous": "Compte inconnu",
     "auditActions": {
@@ -1170,8 +1173,6 @@
       "APPLE_LOGIN": "Connecté avec Apple",
       "APPLE_LOGIN_FAILED": "Connexion Apple échouée"
     },
-    "auditFilterAll": "Tout",
-    "auditFilterProblems": "Problèmes uniquement",
     "auditReasons": {
       "NO_ACCOUNT": "Aucun compte avec cet email",
       "WRONG_PASSWORD": "Mot de passe incorrect",
@@ -1203,6 +1204,50 @@
       "native": "App",
       "web": "Site",
       "web-mobile": "Site sur téléphone"
+    },
+    "auditMethods": {
+      "password": "Mot de passe + code",
+      "register": "Inscription",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Connecté",
+      "registered": "Inscrit",
+      "failed": "Échec",
+      "unfinished": "Non terminé"
+    },
+    "auditUnfinished": {
+      "password": "Code envoyé mais jamais saisi",
+      "register": "E-mail envoyé, adresse non confirmée",
+      "google": "A ouvert Google sans revenir",
+      "apple": "N’est pas revenu d’Apple"
+    },
+    "auditFailuresBefore": "Étapes échouées avant : {{n}} ({{reason}})",
+    "auditFailedTimes": "Étapes échouées : {{n}}",
+    "auditSteps": "Étapes : {{n}}",
+    "auditFilters": {
+      "users": "Vrais utilisateurs",
+      "test": "Revue et équipe",
+      "problems": "Problèmes",
+      "all": "Tout"
+    },
+    "audience": {
+      "review": "Revue du store",
+      "team": "Équipe"
+    },
+    "testTag": "Test",
+    "sourceColumn": "Où",
+    "sources": {
+      "stripe": "Site",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
+    "auditKept": "Qui s’est connecté et comment. Les entrées de plus de 30 jours sont supprimées automatiquement.",
+    "pager": {
+      "range": "{{from}}–{{to}} sur {{total}}",
+      "prev": "Page précédente",
+      "next": "Page suivante"
     }
   },
   "statistics": {

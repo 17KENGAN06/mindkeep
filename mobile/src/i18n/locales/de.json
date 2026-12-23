@@ -1085,11 +1085,14 @@
       "reminders": "Erinnerungen",
       "uses": "Nutzungen",
       "lastActivity": "Aktivität",
-      "created": "Erstellt"
+      "created": "Erstellt",
+      "interval": "Plan",
+      "expires": "Verlängert"
     },
     "roles": {
       "admin": "Admin",
-      "user": "Nutzer"
+      "user": "Nutzer",
+      "beta": "Beta-Test"
     },
     "backToUsers": "Zurück zu den Nutzern",
     "activitySubtitle": "Vollständige Nutzungsstatistik. Texte, Beträge, Gewichtswerte und Eintragstitel bleiben verborgen.",
@@ -1139,7 +1142,7 @@
       "checked": "hat eingecheckt"
     },
     "subscribersTitle": "Zahlende Abonnenten",
-    "subscribersHint": "Konten mit aktivem Stripe-Abo.",
+    "subscribersHint": "Bezahltes Plus und Pro von Website, App Store und Google Play. Testkäufe (Sandbox, Prüfkonto, Team) sind markiert und stehen am Ende.",
     "subscribersEmpty": "Noch keine zahlenden Abonnenten",
     "betaTitle": "Beta-Tester",
     "betaHint": "Suchen Sie einen Nutzer nach Name oder E-Mail. Er bekommt vollen Pro-Zugang, und im Konto steht Beta-Test — nicht Admin.",
@@ -1150,7 +1153,7 @@
     "betaSelectPlaceholder": "Name oder E-Mail",
     "betaSearchEmpty": "Keine Treffer",
     "auditTitle": "Anmeldeprotokoll",
-    "auditHint": "Anmeldungen und Registrierungen, bei Fehlern mit Grund. Passwörter und vollständige E-Mails werden nicht gespeichert.",
+    "auditHint": "Eine Zeile pro Anmelde- oder Registrierungsversuch: wer, ob es geklappt hat und warum nicht, wie und von wo. Die Schritte lassen sich aufklappen. Passwörter und vollständige E-Mails werden nicht gespeichert.",
     "auditEmpty": "Noch keine Protokolleinträge",
     "auditAnonymous": "Unbekanntes Konto",
     "auditActions": {
@@ -1170,8 +1173,6 @@
       "APPLE_LOGIN": "Mit Apple angemeldet",
       "APPLE_LOGIN_FAILED": "Apple-Anmeldung fehlgeschlagen"
     },
-    "auditFilterAll": "Alle",
-    "auditFilterProblems": "Nur Probleme",
     "auditReasons": {
       "NO_ACCOUNT": "Kein Konto mit dieser E-Mail",
       "WRONG_PASSWORD": "Falsches Passwort",
@@ -1203,6 +1204,50 @@
       "native": "App",
       "web": "Website",
       "web-mobile": "Website am Handy"
+    },
+    "auditMethods": {
+      "password": "Passwort + Code",
+      "register": "Registrierung",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Angemeldet",
+      "registered": "Registriert",
+      "failed": "Fehlgeschlagen",
+      "unfinished": "Nicht abgeschlossen"
+    },
+    "auditUnfinished": {
+      "password": "Code gemailt, aber nie eingegeben",
+      "register": "E-Mail gesendet, Adresse nicht bestätigt",
+      "google": "Google geöffnet und nicht zurückgekehrt",
+      "apple": "Nicht von Apple zurückgekehrt"
+    },
+    "auditFailuresBefore": "Fehlgeschlagene Schritte davor: {{n}} ({{reason}})",
+    "auditFailedTimes": "Fehlgeschlagene Schritte: {{n}}",
+    "auditSteps": "Schritte: {{n}}",
+    "auditFilters": {
+      "users": "Echte Nutzer",
+      "test": "Prüfung & Team",
+      "problems": "Probleme",
+      "all": "Alle"
+    },
+    "audience": {
+      "review": "Store-Prüfung",
+      "team": "Team"
+    },
+    "testTag": "Test",
+    "sourceColumn": "Wo",
+    "sources": {
+      "stripe": "Website",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
+    "auditKept": "Wer sich wie angemeldet hat. Einträge, die älter als 30 Tage sind, werden automatisch gelöscht.",
+    "pager": {
+      "range": "{{from}}–{{to}} von {{total}}",
+      "prev": "Vorherige Seite",
+      "next": "Nächste Seite"
     }
   },
   "statistics": {

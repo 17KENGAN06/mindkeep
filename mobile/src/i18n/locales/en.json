@@ -1085,11 +1085,14 @@
       "reminders": "Reminders",
       "uses": "Uses",
       "lastActivity": "Activity",
-      "created": "Created"
+      "created": "Created",
+      "interval": "Plan",
+      "expires": "Renews"
     },
     "roles": {
       "admin": "Admin",
-      "user": "User"
+      "user": "User",
+      "beta": "Beta test"
     },
     "backToUsers": "Back to users",
     "activitySubtitle": "Full usage statistics. Texts, amounts, weight values, and entry titles stay hidden.",
@@ -1139,7 +1142,7 @@
       "checked": "checked in"
     },
     "subscribersTitle": "Paid subscribers",
-    "subscribersHint": "Accounts with an active Stripe subscription.",
+    "subscribersHint": "Paid Plus and Pro from the website, App Store and Google Play. Test purchases (sandbox, review account, team) are marked and listed last.",
     "subscribersEmpty": "No paid subscribers yet",
     "betaTitle": "Beta testers",
     "betaHint": "Search any user by name or email. They get full Pro access without paying, and Account will show Beta test instead of Admin.",
@@ -1150,7 +1153,7 @@
     "betaSelectPlaceholder": "Type a name or email",
     "betaSearchEmpty": "No matching users",
     "auditTitle": "Sign-in log",
-    "auditHint": "Sign-ins and sign-ups with the reason when something failed. Passwords and full emails are not stored.",
+    "auditHint": "One row per sign-in or sign-up attempt: who, whether it worked and why not, how, and from where. Expand a row to see its steps. Passwords and full emails are not stored.",
     "auditEmpty": "No audit events yet",
     "auditAnonymous": "Unknown account",
     "auditActions": {
@@ -1170,8 +1173,6 @@
       "APPLE_LOGIN": "Signed in with Apple",
       "APPLE_LOGIN_FAILED": "Apple sign-in failed"
     },
-    "auditFilterAll": "All",
-    "auditFilterProblems": "Problems only",
     "auditReasons": {
       "NO_ACCOUNT": "No account with this email",
       "WRONG_PASSWORD": "Wrong password",
@@ -1203,6 +1204,50 @@
       "native": "App",
       "web": "Website",
       "web-mobile": "Website on a phone"
+    },
+    "auditMethods": {
+      "password": "Password + code",
+      "register": "Sign-up",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Signed in",
+      "registered": "Signed up",
+      "failed": "Failed",
+      "unfinished": "Not finished"
+    },
+    "auditUnfinished": {
+      "password": "Code emailed but never entered",
+      "register": "Email sent, address not confirmed",
+      "google": "Opened Google and never came back",
+      "apple": "Never came back from Apple"
+    },
+    "auditFailuresBefore": "Failed steps before: {{n}} ({{reason}})",
+    "auditFailedTimes": "Failed steps: {{n}}",
+    "auditSteps": "Steps: {{n}}",
+    "auditFilters": {
+      "users": "Real users",
+      "test": "Review & team",
+      "problems": "Problems",
+      "all": "All"
+    },
+    "audience": {
+      "review": "Store review",
+      "team": "Team"
+    },
+    "testTag": "Test",
+    "sourceColumn": "Where",
+    "sources": {
+      "stripe": "Website",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
+    "auditKept": "Who signed in and how. Records older than 30 days are deleted automatically.",
+    "pager": {
+      "range": "{{from}}–{{to}} of {{total}}",
+      "prev": "Previous page",
+      "next": "Next page"
     }
   },
   "statistics": {

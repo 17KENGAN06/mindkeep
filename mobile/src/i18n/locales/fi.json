@@ -1085,11 +1085,14 @@
       "reminders": "Muistutukset",
       "uses": "Käyttää",
       "lastActivity": "Aktiivisuus",
-      "created": "Luotu"
+      "created": "Luotu",
+      "interval": "Paketti",
+      "expires": "Uusiutuu"
     },
     "roles": {
       "admin": "Admin",
-      "user": "Käyttäjä"
+      "user": "Käyttäjä",
+      "beta": "Beta-testi"
     },
     "backToUsers": "Takaisin käyttäjiin",
     "activitySubtitle": "Täysi käyttötilasto. Tekstit, summat, painoarvot ja otsikot pysyvät piilossa.",
@@ -1139,7 +1142,7 @@
       "checked": "merkitsi"
     },
     "subscribersTitle": "Maksavat tilaajat",
-    "subscribersHint": "Tilit, joilla on aktiivinen Stripe-tilaus.",
+    "subscribersHint": "Maksulliset Plus ja Pro sivustolta, App Storesta ja Google Playsta. Testiostot (sandbox, tarkastustili, tiimi) on merkitty ja listattu viimeisinä.",
     "subscribersEmpty": "Ei vielä maksavia tilaajia",
     "betaTitle": "Beta-testaajat",
     "betaHint": "Hae käyttäjää nimellä tai sähköpostilla. Hän saa täyden Pro-oikeuden, ja Tilillä näkyy Beta-testi — ei Admin.",
@@ -1150,7 +1153,7 @@
     "betaSelectPlaceholder": "Nimi tai sähköposti",
     "betaSearchEmpty": "Ei osumia",
     "auditTitle": "Kirjautumisloki",
-    "auditHint": "Kirjautumiset ja rekisteröitymiset, epäonnistuessa syyn kanssa. Salasanoja tai kokonaisia sähköposteja ei tallenneta.",
+    "auditHint": "Yksi rivi per kirjautumis- tai rekisteröitymisyritys: kuka, onnistuiko ja miksi ei, tapa ja mistä. Rivin vaiheet voi avata. Salasanoja ja kokonaisia sähköposteja ei tallenneta.",
     "auditEmpty": "Ei tapahtumia vielä",
     "auditAnonymous": "Tuntematon tili",
     "auditActions": {
@@ -1170,8 +1173,6 @@
       "APPLE_LOGIN": "Kirjautui Applella",
       "APPLE_LOGIN_FAILED": "Apple-kirjautuminen epäonnistui"
     },
-    "auditFilterAll": "Kaikki",
-    "auditFilterProblems": "Vain ongelmat",
     "auditReasons": {
       "NO_ACCOUNT": "Tällä sähköpostilla ei ole tiliä",
       "WRONG_PASSWORD": "Väärä salasana",
@@ -1203,6 +1204,50 @@
       "native": "Sovellus",
       "web": "Verkkosivu",
       "web-mobile": "Verkkosivu puhelimella"
+    },
+    "auditMethods": {
+      "password": "Salasana + koodi",
+      "register": "Rekisteröityminen",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Kirjautui",
+      "registered": "Rekisteröityi",
+      "failed": "Epäonnistui",
+      "unfinished": "Kesken"
+    },
+    "auditUnfinished": {
+      "password": "Koodi lähetettiin, mutta sitä ei syötetty",
+      "register": "Viesti lähetettiin, sähköpostia ei vahvistettu",
+      "google": "Avasi Googlen eikä palannut",
+      "apple": "Ei palannut Applesta"
+    },
+    "auditFailuresBefore": "Epäonnistuneita vaiheita ennen: {{n}} ({{reason}})",
+    "auditFailedTimes": "Epäonnistuneita vaiheita: {{n}}",
+    "auditSteps": "Vaiheet: {{n}}",
+    "auditFilters": {
+      "users": "Oikeat käyttäjät",
+      "test": "Tarkastus ja tiimi",
+      "problems": "Ongelmat",
+      "all": "Kaikki"
+    },
+    "audience": {
+      "review": "Kaupan tarkastus",
+      "team": "Tiimi"
+    },
+    "testTag": "Testi",
+    "sourceColumn": "Missä",
+    "sources": {
+      "stripe": "Sivusto",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
+    "auditKept": "Kuka kirjautui ja miten. Yli 30 päivää vanhat merkinnät poistetaan automaattisesti.",
+    "pager": {
+      "range": "{{from}}–{{to}} / {{total}}",
+      "prev": "Edellinen sivu",
+      "next": "Seuraava sivu"
     }
   },
   "statistics": {

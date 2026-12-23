@@ -1085,11 +1085,14 @@
       "reminders": "Напоминания",
       "uses": "Чем пользуется",
       "lastActivity": "Активность",
-      "created": "Создан"
+      "created": "Создан",
+      "interval": "План",
+      "expires": "Продление"
     },
     "roles": {
       "admin": "Админ",
-      "user": "Пользователь"
+      "user": "Пользователь",
+      "beta": "Бета-тест"
     },
     "backToUsers": "К пользователям",
     "activitySubtitle": "Полная статистика использования. Тексты, суммы, вес и названия записей скрыты.",
@@ -1139,7 +1142,7 @@
       "checked": "отметил"
     },
     "subscribersTitle": "Платные подписчики",
-    "subscribersHint": "Аккаунты с активной подпиской Stripe.",
+    "subscribersHint": "Платные Plus и Pro с сайта, App Store и Google Play. Тестовые покупки (sandbox, аккаунт для проверки, команда) отмечены и идут в конце.",
     "subscribersEmpty": "Платных подписчиков пока нет",
     "betaTitle": "Бета-тестеры",
     "betaHint": "Найдите пользователя по имени или почте. У него будет полный доступ как у Pro, а в кабинете статус Бета-тест — не Админ.",
@@ -1150,7 +1153,7 @@
     "betaSelectPlaceholder": "Имя или email",
     "betaSearchEmpty": "Никого не найдено",
     "auditTitle": "Журнал входов",
-    "auditHint": "Входы и регистрации, а если что-то не удалось — причина. Пароли и полные email не хранятся.",
+    "auditHint": "Одна строка — одна попытка входа или регистрации: кто, получилось ли и почему нет, способ, откуда. Шаги попытки можно раскрыть. Пароли и полные email не хранятся.",
     "auditEmpty": "Пока нет событий",
     "auditAnonymous": "Неизвестный аккаунт",
     "auditActions": {
@@ -1170,8 +1173,6 @@
       "APPLE_LOGIN": "Вошёл через Apple",
       "APPLE_LOGIN_FAILED": "Вход через Apple не удался"
     },
-    "auditFilterAll": "Все",
-    "auditFilterProblems": "Только проблемы",
     "auditReasons": {
       "NO_ACCOUNT": "Аккаунта с таким email нет",
       "WRONG_PASSWORD": "Неверный пароль",
@@ -1203,6 +1204,50 @@
       "native": "Приложение",
       "web": "Сайт",
       "web-mobile": "Сайт с телефона"
+    },
+    "auditMethods": {
+      "password": "Пароль + код",
+      "register": "Регистрация",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Вошёл",
+      "registered": "Зарегистрировался",
+      "failed": "Не вошёл",
+      "unfinished": "Не завершил"
+    },
+    "auditUnfinished": {
+      "password": "Код отправлен на почту, но не введён",
+      "register": "Письмо отправлено, почта не подтверждена",
+      "google": "Открыл Google и не вернулся",
+      "apple": "Не вернулся из Apple"
+    },
+    "auditFailuresBefore": "До этого неудачных шагов: {{n}} ({{reason}})",
+    "auditFailedTimes": "Неудачных шагов: {{n}}",
+    "auditSteps": "Шаги: {{n}}",
+    "auditFilters": {
+      "users": "Реальные пользователи",
+      "test": "Проверка и команда",
+      "problems": "Проблемы",
+      "all": "Все"
+    },
+    "audience": {
+      "review": "Проверка магазина",
+      "team": "Команда"
+    },
+    "testTag": "Тест",
+    "sourceColumn": "Где",
+    "sources": {
+      "stripe": "Сайт",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
+    "auditKept": "Кто и как входил. Записи старше 30 дней удаляются сами.",
+    "pager": {
+      "range": "{{from}}–{{to}} из {{total}}",
+      "prev": "Предыдущая страница",
+      "next": "Следующая страница"
     }
   },
   "statistics": {

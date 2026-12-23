@@ -1085,11 +1085,14 @@
       "reminders": "Promemoria",
       "uses": "Usi",
       "lastActivity": "Attività",
-      "created": "Creato"
+      "created": "Creato",
+      "interval": "Piano",
+      "expires": "Rinnovo"
     },
     "roles": {
       "admin": "Admin",
-      "user": "Utente"
+      "user": "Utente",
+      "beta": "Beta test"
     },
     "backToUsers": "Torna agli utenti",
     "activitySubtitle": "Statistiche d'uso complete. Testi, importi, valori di peso e titoli delle voci restano nascosti.",
@@ -1139,7 +1142,7 @@
       "checked": "ha fatto check-in"
     },
     "subscribersTitle": "Abbonati a pagamento",
-    "subscribersHint": "Account con abbonamento Stripe attivo.",
+    "subscribersHint": "Plus e Pro a pagamento dal sito, App Store e Google Play. Gli acquisti di prova (sandbox, account di revisione, team) sono segnati e in fondo.",
     "subscribersEmpty": "Nessun abbonato a pagamento per ora",
     "betaTitle": "Beta tester",
     "betaHint": "Cerca un utente per nome o email. Avrà l’accesso Pro completo e in Account vedrà Beta test — non Admin.",
@@ -1150,7 +1153,7 @@
     "betaSelectPlaceholder": "Nome o email",
     "betaSearchEmpty": "Nessun risultato",
     "auditTitle": "Registro di accessi",
-    "auditHint": "Accessi e registrazioni, con il motivo se qualcosa non va. Password ed email complete non vengono salvate.",
+    "auditHint": "Una riga per tentativo di accesso o registrazione: chi, se è riuscito e perché no, come e da dove. I passaggi si possono espandere. Password ed email complete non vengono salvate.",
     "auditEmpty": "Nessun evento ancora",
     "auditAnonymous": "Account sconosciuto",
     "auditActions": {
@@ -1170,8 +1173,6 @@
       "APPLE_LOGIN": "Accesso con Apple",
       "APPLE_LOGIN_FAILED": "Accesso con Apple non riuscito"
     },
-    "auditFilterAll": "Tutto",
-    "auditFilterProblems": "Solo problemi",
     "auditReasons": {
       "NO_ACCOUNT": "Nessun account con questa email",
       "WRONG_PASSWORD": "Password errata",
@@ -1203,6 +1204,50 @@
       "native": "App",
       "web": "Sito",
       "web-mobile": "Sito da telefono"
+    },
+    "auditMethods": {
+      "password": "Password + codice",
+      "register": "Registrazione",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "auditOutcomes": {
+      "success": "Accesso eseguito",
+      "registered": "Registrato",
+      "failed": "Non riuscito",
+      "unfinished": "Non completato"
+    },
+    "auditUnfinished": {
+      "password": "Codice inviato ma mai inserito",
+      "register": "Email inviata, indirizzo non confermato",
+      "google": "Ha aperto Google e non è tornato",
+      "apple": "Non è tornato da Apple"
+    },
+    "auditFailuresBefore": "Passaggi non riusciti prima: {{n}} ({{reason}})",
+    "auditFailedTimes": "Passaggi non riusciti: {{n}}",
+    "auditSteps": "Passaggi: {{n}}",
+    "auditFilters": {
+      "users": "Utenti reali",
+      "test": "Revisione e team",
+      "problems": "Problemi",
+      "all": "Tutti"
+    },
+    "audience": {
+      "review": "Revisione store",
+      "team": "Team"
+    },
+    "testTag": "Test",
+    "sourceColumn": "Dove",
+    "sources": {
+      "stripe": "Sito",
+      "app_store": "App Store",
+      "play_store": "Google Play"
+    },
+    "auditKept": "Chi è entrato e come. Le voci più vecchie di 30 giorni si eliminano da sole.",
+    "pager": {
+      "range": "{{from}}–{{to}} di {{total}}",
+      "prev": "Pagina precedente",
+      "next": "Pagina successiva"
     }
   },
   "statistics": {
