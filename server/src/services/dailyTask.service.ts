@@ -331,7 +331,8 @@ export class DailyTaskService {
     if (
       input.splitCount !== undefined ||
       input.splitDone !== undefined ||
-      input.completed !== undefined
+      input.completed !== undefined ||
+      input.clearTime
     ) {
       await focusService.release(userId, id);
     }
@@ -396,7 +397,8 @@ export class DailyTaskService {
         ...(input.important !== undefined ? { important: input.important } : {}),
         splitCount,
         splitDone,
-        partSeconds,
+        partSeconds: input.clearTime ? [] : partSeconds,
+        ...(input.clearTime ? { spentSeconds: 0 } : {}),
         completed,
         completedAt: completed
           ? existing.completed && existing.completedAt

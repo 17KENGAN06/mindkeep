@@ -3473,6 +3473,11 @@
       "done": "Done",
       "workHint": "You’ll hear a signal when the time is up."
     },
-    "silence": "Turn off the signal"
+    "silence": "Turn off the signal",
+    "clear": {
+      "title": "Clear the time worked?",
+      "body": "{{time}} on the timer will be removed from the task. Ticked parts stay.",
+      "yes": "Clear"
+    }
   }
 }

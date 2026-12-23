@@ -3473,6 +3473,11 @@
       "done": "Listo",
       "workHint": "Oirás una señal cuando se acabe el tiempo."
     },
-    "silence": "Apagar la señal"
+    "silence": "Apagar la señal",
+    "clear": {
+      "title": "¿Borrar el tiempo?",
+      "body": "Se quitará de la tarea el tiempo del temporizador: {{time}}. Las partes marcadas se quedan.",
+      "yes": "Borrar"
+    }
   }
 }

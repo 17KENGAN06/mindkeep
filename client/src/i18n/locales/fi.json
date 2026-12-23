@@ -3473,6 +3473,11 @@
       "done": "Valmis",
       "workHint": "Kuulet merkkiäänen, kun aika on täynnä."
     },
-    "silence": "Hiljennä merkkiääni"
+    "silence": "Hiljennä merkkiääni",
+    "clear": {
+      "title": "Tyhjennetäänkö aika?",
+      "body": "Tehtävästä poistetaan ajastimen aika {{time}}. Merkityt osat säilyvät.",
+      "yes": "Tyhjennä"
+    }
   }
 }

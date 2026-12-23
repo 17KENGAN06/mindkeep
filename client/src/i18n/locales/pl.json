@@ -3473,6 +3473,11 @@
       "done": "Gotowe",
       "workHint": "Gdy czas minie, usłyszysz sygnał."
     },
-    "silence": "Wyłącz sygnał"
+    "silence": "Wyłącz sygnał",
+    "clear": {
+      "title": "Wyczyścić czas?",
+      "body": "Czas z minutnika ({{time}}) zniknie z zadania. Zaznaczone części zostaną.",
+      "yes": "Wyczyść"
+    }
   }
 }

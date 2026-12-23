@@ -32,6 +32,8 @@ export type UpdateDailyTaskPayload = {
   important?: boolean;
   splitCount?: number;
   splitDone?: number;
+  /** Forget the time the timer counted. */
+  clearTime?: true;
   /** Move the task to another day (YYYY-MM-DD). */
   date?: string;
 };

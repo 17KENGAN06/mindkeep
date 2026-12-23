@@ -3473,6 +3473,11 @@
       "done": "Fatto",
       "workHint": "Sentirai un segnale allo scadere del tempo."
     },
-    "silence": "Spegni il segnale"
+    "silence": "Spegni il segnale",
+    "clear": {
+      "title": "Azzerare il tempo?",
+      "body": "Il tempo del timer ({{time}}) verrà tolto dall’attività. Le parti spuntate restano.",
+      "yes": "Azzera"
+    }
   }
 }

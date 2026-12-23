@@ -3473,6 +3473,11 @@
       "done": "Fertig",
       "workHint": "Wenn die Zeit um ist, hörst du ein Signal."
     },
-    "silence": "Signal ausschalten"
+    "silence": "Signal ausschalten",
+    "clear": {
+      "title": "Zeit löschen?",
+      "body": "{{time}} vom Timer werden aus der Aufgabe entfernt. Abgehakte Teile bleiben.",
+      "yes": "Löschen"
+    }
   }
 }

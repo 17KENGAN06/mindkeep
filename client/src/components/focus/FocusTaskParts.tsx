@@ -1,8 +1,11 @@
-import { Play } from 'lucide-react';
+import { Play, RotateCcw } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { buttonClasses } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { hoursLabel } from '@/features/diary/format';
 import { useFocusTimer } from '@/features/focus/focusContext';
+import { useUpdateDailyTask } from '@/features/tasks/useDailyTasks';
 import type { DailyTask } from '@/types/dailyTask';
 
 /** "Start" on a task row; for the task in work it opens the timer. */
@@ -65,23 +68,68 @@ export function FocusButton({
   );
 }
 
-/** Planned time; once the timer has run, the time worked stands before it: "8 / 15 min". */
+/**
+ * Planned time; once the timer has run, the time worked stands before it: "8 / 15 min". A press on it
+ * offers to clear the time worked.
+ */
 export function TaskTime({ task }: { task: DailyTask }) {
   const { t } = useTranslation();
+  const timer = useFocusTimer();
+  const update = useUpdateDailyTask();
+  const [asking, setAsking] = useState(false);
   const plan = hoursLabel(task.minutes, t);
   const worked = Math.round((task.spentSeconds ?? 0) / 60);
   if (worked < 1) return <>{plan}</>;
   const time = hoursLabel(worked, t);
   const hint = t('focus.tracked', { time, plan });
-  return (
-    <span title={hint}>
-      <span className="sr-only">{hint}</span>
-      <span aria-hidden>
-        <span className="font-semibold text-brand-500">
-          {worked < 60 && task.minutes < 60 ? worked : time}
-        </span>
-        {` / ${plan}`}
+  const label = (
+    <span>
+      <span className="font-semibold text-brand-500">
+        {worked < 60 && task.minutes < 60 ? worked : time}
       </span>
+      {` / ${plan}`}
+    </span>
+  );
+  // The running timer is still counting: it is stopped first.
+  if (timer?.focus?.taskId === task.id) {
+    return (
+      <span title={hint}>
+        <span className="sr-only">{hint}</span>
+        <span aria-hidden>{label}</span>
+      </span>
+    );
+  }
+  return (
+    // The dialog's events come up here too: they must not start dragging the task.
+    <span data-no-drag="" onPointerDown={(event) => event.stopPropagation()}>
+      <button
+        type="button"
+        title={`${hint}. ${t('focus.clear.title')}`}
+        aria-label={`${hint}. ${t('focus.clear.title')}`}
+        onClick={() => {
+          update.reset();
+          setAsking(true);
+        }}
+        className="relative inline-flex items-center gap-1 rounded-md transition after:absolute after:-inset-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:outline-none"
+      >
+        {label}
+        <RotateCcw className="h-3 w-3 shrink-0" aria-hidden />
+      </button>
+      <ConfirmDialog
+        open={asking}
+        title={t('focus.clear.title')}
+        description={update.isError ? t('focus.error') : t('focus.clear.body', { time })}
+        confirmLabel={t('focus.clear.yes')}
+        cancelLabel={t('common.cancel')}
+        isLoading={update.isPending}
+        onConfirm={() =>
+          update.mutate(
+            { id: task.id, payload: { clearTime: true } },
+            { onSuccess: () => setAsking(false) },
+          )
+        }
+        onCancel={() => setAsking(false)}
+      />
     </span>
   );
 }

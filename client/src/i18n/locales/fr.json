@@ -3473,6 +3473,11 @@
       "done": "Terminé",
       "workHint": "Tu entendras un signal à la fin du temps."
     },
-    "silence": "Couper le signal"
+    "silence": "Couper le signal",
+    "clear": {
+      "title": "Effacer le temps ?",
+      "body": "Le temps du minuteur ({{time}}) sera retiré de la tâche. Les parties cochées restent.",
+      "yes": "Effacer"
+    }
   }
 }
