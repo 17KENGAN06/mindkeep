@@ -1,9 +1,11 @@
 import { ChevronDown, Droplet, Flame, Footprints, Scale, Smartphone, Target, type LucideIcon } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 import { ApiError } from '@/api/client';
 import { Calendar, type DayMeter } from '@/components/Calendar';
 import { WaterGlasses } from '@/components/nutrition/WaterGlasses';
+import { ReminderControl } from '@/components/reminders/ReminderControl';
 import { WeightTrendChart } from '@/components/nutrition/WeightTrendChart';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -99,6 +101,19 @@ export function CaloriesPage() {
       setSelectedDate(`${year}-${String(month).padStart(2, '0')}-01`);
     }
   }
+
+  // A water reminder opens the page right at the water card.
+  const toWater = useLocation().hash === '#nutrition-water';
+  const loaded = periodQuery.data !== undefined;
+  useEffect(() => {
+    if (!toWater || !loaded) return undefined;
+    // After the page's own jump to the top and its entrance animation.
+    const timer = window.setTimeout(
+      () => document.getElementById('nutrition-water')?.scrollIntoView({ behavior: 'smooth' }),
+      400,
+    );
+    return () => window.clearTimeout(timer);
+  }, [toWater, loaded]);
 
   // Re-seed the weight input from the logged value when the data or the selected day changes.
   const [weightSeededFrom, setWeightSeededFrom] = useState<{ data: typeof periodQuery.data; date: string } | null>(null);
@@ -567,6 +582,9 @@ export function CaloriesPage() {
                 disabled={setWater.isPending}
                 onChange={(next) => void onWaterChange(next)}
               />
+              <div className="border-t border-line/70 pt-3">
+                <ReminderControl kind="water" />
+              </div>
             </section>
 
             <section id="nutrition-steps" className="scroll-mt-24 space-y-4 rounded-3xl bg-panel p-5 shadow-sm ring-1 ring-line">

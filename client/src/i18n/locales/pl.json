@@ -3352,10 +3352,7 @@
       "goodDay": "Dziś {{day}} — zwykle jeden z twoich najlepszych dni. Dobry czas na coś ważnego."
     },
     "reminder": {
-      "title": "Wieczorne przypomnienie",
-      "hint": "Zapytamy, jak minął dzień, jeśli strona jest pusta",
       "time": "Godzina przypomnienia",
-      "where": "Pojawi się na każdej stronie, gdy MindKeep jest otwarty w przeglądarce.",
       "question": "Jak minął dzień?",
       "body": "Zaznacz jednym dotknięciem albo napisz kilka słów.",
       "later": "Za godzinę",
@@ -3365,6 +3362,44 @@
       "thanksHint": "Dodaj kilka słów, póki dzień jest świeży.",
       "addWords": "Dopisz",
       "close": "Zamknij"
+    }
+  },
+  "reminders": {
+    "settingsTitle": "Przypomnienia na tym urządzeniu",
+    "saveError": "Nie udało się zapisać. Spróbuj ponownie.",
+    "water": {
+      "title": "Przypominaj o piciu wody",
+      "hint": "Do osiągnięcia dziennego celu",
+      "every": "Jak często",
+      "hours": "{{value}} godz.",
+      "from": "Od",
+      "to": "Do",
+      "question": "Czas na wodę",
+      "body": "Dziś {{glasses}} z {{goal}} szklanek.",
+      "drink": "+1 szklanka",
+      "skip": "Nie teraz",
+      "thanks": "Zapisano",
+      "goal": "Dzienny cel osiągnięty. Dziś już nie przypominamy."
+    },
+    "diary": {
+      "title": "Przypominaj o dzienniku",
+      "hint": "Wieczorem, jeśli strona dnia jest pusta"
+    },
+    "sound": {
+      "title": "Dźwięk",
+      "hint": "Delikatny sygnał, gdy MindKeep jest otwarty"
+    },
+    "note": {
+      "always": "Przyjdzie nawet przy zamkniętej karcie, jeśli przeglądarka działa.",
+      "openTab": "Pojawi się, gdy MindKeep jest otwarty w przeglądarce.",
+      "blocked": "Przeglądarka zablokowała powiadomienia. Zezwól na nie w ustawieniach strony, a na razie przypomnimy na otwartej stronie.",
+      "device": "Włącza się osobno na każdym urządzeniu, godziny są wspólne."
+    },
+    "offer": {
+      "title": "Przypominać też tutaj?",
+      "body": "Przypomnienia są włączone na innym urządzeniu. Tutaj na razie milczą.",
+      "yes": "Włącz",
+      "no": "Nie, dziękuję"
     }
   }
 }

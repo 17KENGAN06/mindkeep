@@ -5,6 +5,8 @@ import {
   type CreateMealPayload,
   type UpdateMealPayload,
 } from '@/api/nutrition';
+import { useAuth } from '@/features/auth/useAuth';
+import { writeWaterMemory } from '@/features/reminders/localState';
 import type { NutritionSettings } from '@/types/nutrition';
 
 const nutritionKey = ['nutrition'] as const;
@@ -74,10 +76,13 @@ export function useDeleteMeal() {
 
 export function useSetWater() {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
   return useMutation({
     mutationFn: ({ date, glasses }: { date: string; glasses: number }) =>
       nutritionApi.setWater(date, glasses),
     onSuccess: () => {
+      // A glass just now: the next water reminder may wait.
+      if (user) writeWaterMemory(user.id, { loggedAt: Date.now() });
       void queryClient.invalidateQueries({ queryKey: nutritionKey });
     },
   });

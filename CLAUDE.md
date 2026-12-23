@@ -71,6 +71,7 @@ npm run prisma:status  -w learning-reminder-server
 - Ownership: use helpers in `src/utils/owned.ts`; every resource is scoped to `req.user.id` (see `ownership.idor.test.ts`).
 - Plan limits: `src/config/entitlements.ts` (`FREE_LIMITS`, `throwPlanLimit` → 403 `PLAN_LIMIT`) + `services/entitlements.service.ts`. Enforce limits on the server, never only in UI.
 - Jobs: `jobs/reminderJob.ts` (hourly due/overdue + in-app notifications). Production triggers it via Railway Cron → `POST /api/internal/cron/reminders` with header `x-cron-secret`. `ENABLE_NODE_CRON=true` runs it in-process (local only).
+- Water and diary reminders (`/api/reminder-devices/:deviceId`, `ReminderSchedule` + `ReminderDevice`): the times belong to the account, the switches to each device. Browsers get web push (`jobs/pushReminderJob.ts`, ticks every minute inside the API process, each reminder is claimed in the DB before sending); `client/public/sw.js` shows it. Without `VAPID_*` keys reminders appear only in an open tab. `GET/PUT /api/diary/reminder` stays for apps up to 1.2.x.
 - Empty `src/modules/*` folders are leftover scaffolding.
 
 ## Communication: web ↔ API ↔ mobile
@@ -132,7 +133,7 @@ All apps call the same REST API (`/api/*`, production `https://api.mindkeep.clou
 
 Templates: `.env.example`, `server/.env.example`, `client/.env.example`, `mobile/.env.example`. Real `.env` files are gitignored.
 
-- **server**: `DATABASE_URL`, `JWT_SECRET`, `CRON_SECRET`, `NODE_ENV`, `PORT`, `CLIENT_URL`, `CLIENT_URLS`, `API_PUBLIC_URL`, `ENABLE_NODE_CRON`, `MAINTENANCE_MODE`, `ADMIN_EMAILS`, `REVIEW_LOGIN_EMAIL`, `REVIEW_LOGIN_CODE`, `GOOGLE_CLIENT_ID`, `APPLE_BUNDLE_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `EMAIL_FROM`, `RESEND_API_KEY`, `TELEGRAM_BOT_TOKEN` (unused), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`, `STRIPE_PRICE_PLUS_MONTHLY`, `STRIPE_PRICE_PLUS_YEARLY`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `GEMINI_API_KEY`, `GEMINI_MODEL`.
+- **server**: `DATABASE_URL`, `JWT_SECRET`, `CRON_SECRET`, `NODE_ENV`, `PORT`, `CLIENT_URL`, `CLIENT_URLS`, `API_PUBLIC_URL`, `ENABLE_NODE_CRON`, `MAINTENANCE_MODE`, `ADMIN_EMAILS`, `REVIEW_LOGIN_EMAIL`, `REVIEW_LOGIN_CODE`, `GOOGLE_CLIENT_ID`, `APPLE_BUNDLE_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `EMAIL_FROM`, `RESEND_API_KEY`, `TELEGRAM_BOT_TOKEN` (unused), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`, `STRIPE_PRICE_PLUS_MONTHLY`, `STRIPE_PRICE_PLUS_YEARLY`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`.
 - **client (build-time, public)**: `VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID`, `VITE_MAINTENANCE_MODE`.
 - **mobile (build-time, public)**: `EXPO_PUBLIC_API_URL`.
 - `VITE_*` and `EXPO_PUBLIC_*` values ship inside the bundle — never put secrets in them.

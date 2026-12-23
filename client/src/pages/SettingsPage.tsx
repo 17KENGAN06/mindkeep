@@ -2,9 +2,9 @@ import { Check } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppStrip } from '@/components/app/AppStrip';
-import { DiaryReminderControl } from '@/components/diary/DiaryReminderControl';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
+import { ReminderCard } from '@/components/reminders/ReminderControl';
 import { BrowserTimezoneHint } from '@/components/TimezoneSuggestion';
 import { Button } from '@/components/ui/Button';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
@@ -154,7 +154,13 @@ export function SettingsPage() {
         ) : null}
       </div>
 
-      {modules.includes('notes') ? <DiaryReminderControl /> : null}
+      <ReminderCard
+        titled
+        kinds={[
+          ...(modules.includes('nutrition') ? (['water'] as const) : []),
+          ...(modules.includes('notes') ? (['diary'] as const) : []),
+        ]}
+      />
 
       <div className="space-y-4 rounded-3xl border border-line bg-panel/80 p-5">
         <h2 className="text-base font-semibold text-ink">{t('settings.appearanceTitle')}</h2>

@@ -1,0 +1,72 @@
+import { soundIsOn } from '@/features/reminders/localState';
+
+/** Soft sounds made in the browser, so there are no files to load. */
+export type Chime = 'water' | 'diary';
+
+type Note = { at: number; hz: number; to?: number; length: number; level: number };
+
+const NOTES: Record<Chime, Note[]> = {
+  // Two drops: a short rise in pitch each.
+  water: [
+    { at: 0, hz: 520, to: 880, length: 0.28, level: 0.16 },
+    { at: 0.2, hz: 660, to: 1100, length: 0.42, level: 0.13 },
+  ],
+  // A calm rising chord.
+  diary: [
+    { at: 0, hz: 392, length: 1.1, level: 0.09 },
+    { at: 0.16, hz: 493.88, length: 1.1, level: 0.08 },
+    { at: 0.32, hz: 587.33, length: 1.4, level: 0.08 },
+  ],
+};
+
+let context: AudioContext | null = null;
+
+/** Browsers allow sound only after the person touched the page. */
+function unlock() {
+  try {
+    context ??= new AudioContext();
+    void context.resume().catch(() => undefined);
+  } catch {
+    // No Web Audio: reminders stay silent.
+  }
+}
+
+/** Call once from the signed-in layout; returns the cleanup. */
+export function prepareChimes(): () => void {
+  const stop = () => {
+    window.removeEventListener('pointerdown', touch);
+    window.removeEventListener('keydown', touch);
+  };
+  const touch = () => {
+    unlock();
+    stop();
+  };
+  window.addEventListener('pointerdown', touch);
+  window.addEventListener('keydown', touch);
+  return stop;
+}
+
+export function playChime(chime: Chime): void {
+  if (!soundIsOn() || !context || context.state === 'closed') return;
+  const audio = context;
+  const play = () => {
+    const start = audio.currentTime + 0.03;
+    for (const note of NOTES[chime]) {
+      const wave = audio.createOscillator();
+      const volume = audio.createGain();
+      const from = start + note.at;
+      const until = from + note.length;
+      wave.type = 'sine';
+      wave.frequency.setValueAtTime(note.hz, from);
+      if (note.to) wave.frequency.exponentialRampToValueAtTime(note.to, from + note.length * 0.4);
+      volume.gain.setValueAtTime(0.0001, from);
+      volume.gain.exponentialRampToValueAtTime(note.level, from + 0.02);
+      volume.gain.exponentialRampToValueAtTime(0.0001, until);
+      wave.connect(volume).connect(audio.destination);
+      wave.start(from);
+      wave.stop(until + 0.05);
+    }
+  };
+  if (audio.state === 'running') play();
+  else void audio.resume().then(play, () => undefined);
+}

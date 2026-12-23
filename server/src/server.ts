@@ -3,7 +3,7 @@ import { assertRequiredSecrets, env } from '@/config/env.js';
 import { logger } from '@/config/logger.js';
 import { connectDatabase } from '@/config/prisma.js';
 import { reviewLoginConfigProblem } from '@/config/reviewLogin.js';
-import { startNodeCronScheduler } from '@/jobs/scheduler.js';
+import { startNodeCronScheduler, startPushReminders } from '@/jobs/scheduler.js';
 
 assertRequiredSecrets();
 
@@ -30,6 +30,7 @@ async function bootstrap(): Promise<void> {
     });
 
     startNodeCronScheduler();
+    startPushReminders();
   });
 }
 

@@ -80,4 +80,8 @@ ErrorDocument 404 /app.html
   <FilesMatch "\.(?:js|css|woff2|png|svg|webp|ico)$">
     Header set Cache-Control "public, max-age=604800, immutable"
   </FilesMatch>
+  # The reminder service worker keeps one name, so browsers must always ask for the newest.
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
 </IfModule>

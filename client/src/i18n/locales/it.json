@@ -3352,10 +3352,7 @@
       "goodDay": "Oggi è {{day}}: di solito uno dei tuoi giorni migliori. Un buon momento per le cose importanti."
     },
     "reminder": {
-      "title": "Promemoria serale",
-      "hint": "Ti chiediamo com’è andata la giornata se la pagina è ancora vuota",
       "time": "Ora del promemoria",
-      "where": "Appare su ogni pagina finché MindKeep è aperto nel browser.",
       "question": "Com’è andata la giornata?",
       "body": "Segnala con un tocco o scrivi due parole.",
       "later": "Tra un’ora",
@@ -3365,6 +3362,44 @@
       "thanksHint": "Aggiungi due parole finché la giornata è fresca.",
       "addWords": "Aggiungi",
       "close": "Chiudi"
+    }
+  },
+  "reminders": {
+    "settingsTitle": "Promemoria su questo dispositivo",
+    "saveError": "Salvataggio non riuscito. Riprova.",
+    "water": {
+      "title": "Ricordami di bere acqua",
+      "hint": "Fino all’obiettivo del giorno",
+      "every": "Ogni quanto",
+      "hours": "{{value}} h",
+      "from": "Dalle",
+      "to": "Alle",
+      "question": "È ora di bere",
+      "body": "Oggi {{glasses}} bicchieri su {{goal}}.",
+      "drink": "+1 bicchiere",
+      "skip": "Non ora",
+      "thanks": "Salvato",
+      "goal": "Obiettivo di oggi raggiunto. Niente altri promemoria."
+    },
+    "diary": {
+      "title": "Ricordami il diario",
+      "hint": "La sera, se la pagina del giorno è vuota"
+    },
+    "sound": {
+      "title": "Suono",
+      "hint": "Un segnale morbido mentre MindKeep è aperto"
+    },
+    "note": {
+      "always": "Arriva anche con la scheda chiusa, se il browser è in esecuzione.",
+      "openTab": "Appare mentre MindKeep è aperto nel browser.",
+      "blocked": "Il browser ha bloccato le notifiche. Consentile nelle impostazioni del sito; intanto te lo ricordiamo sulla pagina aperta.",
+      "device": "Si attiva separatamente su ogni dispositivo; gli orari sono comuni."
+    },
+    "offer": {
+      "title": "Ricordartelo anche qui?",
+      "body": "I promemoria sono attivi su un altro dispositivo. Qui per ora sono in silenzio.",
+      "yes": "Attiva",
+      "no": "No, grazie"
     }
   }
 }

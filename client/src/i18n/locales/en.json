@@ -3352,10 +3352,7 @@
       "goodDay": "It’s {{day}}: usually one of your best days. A good time for something important."
     },
     "reminder": {
-      "title": "Evening reminder",
-      "hint": "We ask how your day was if the page is still empty",
       "time": "Reminder time",
-      "where": "Shows on any page while MindKeep is open in your browser.",
       "question": "How was your day?",
       "body": "Mark it with one tap or write a few words.",
       "later": "In an hour",
@@ -3365,6 +3362,44 @@
       "thanksHint": "Add a few words while the day is fresh.",
       "addWords": "Add words",
       "close": "Close"
+    }
+  },
+  "reminders": {
+    "settingsTitle": "Reminders on this device",
+    "saveError": "Could not save. Please try again.",
+    "water": {
+      "title": "Remind me to drink water",
+      "hint": "Until the daily goal is reached",
+      "every": "How often",
+      "hours": "{{value}} h",
+      "from": "From",
+      "to": "Until",
+      "question": "Time for some water",
+      "body": "{{glasses}} of {{goal}} glasses today.",
+      "drink": "+1 glass",
+      "skip": "Not now",
+      "thanks": "Saved",
+      "goal": "That is your goal for today. No more reminders."
+    },
+    "diary": {
+      "title": "Remind me about the diary",
+      "hint": "In the evening, if the day’s page is empty"
+    },
+    "sound": {
+      "title": "Sound",
+      "hint": "A soft signal while MindKeep is open"
+    },
+    "note": {
+      "always": "Comes even with the tab closed, as long as the browser is running.",
+      "openTab": "Appears while MindKeep is open in the browser.",
+      "blocked": "The browser blocked notifications. Allow them in the site settings; until then we remind you on the open page.",
+      "device": "Switched on separately on each device; the times are shared."
+    },
+    "offer": {
+      "title": "Remind you here too?",
+      "body": "Reminders are on on another device. Here they are silent for now.",
+      "yes": "Turn on",
+      "no": "No thanks"
     }
   }
 }

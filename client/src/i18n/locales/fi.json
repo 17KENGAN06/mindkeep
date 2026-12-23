@@ -3352,10 +3352,7 @@
       "goodDay": "Tänään on {{day}} – yleensä yksi parhaista päivistäsi. Hyvä hetki tärkeille asioille."
     },
     "reminder": {
-      "title": "Iltamuistutus",
-      "hint": "Kysymme, miten päivä meni, jos sivu on vielä tyhjä",
       "time": "Muistutuksen aika",
-      "where": "Näkyy kaikilla sivuilla, kun MindKeep on auki selaimessa.",
       "question": "Miten päiväsi meni?",
       "body": "Merkitse yhdellä napautuksella tai kirjoita muutama sana.",
       "later": "Tunnin päästä",
@@ -3365,6 +3362,44 @@
       "thanksHint": "Lisää muutama sana, kun päivä on tuoreena mielessä.",
       "addWords": "Lisää",
       "close": "Sulje"
+    }
+  },
+  "reminders": {
+    "settingsTitle": "Muistutukset tällä laitteella",
+    "saveError": "Tallennus ei onnistunut. Yritä uudelleen.",
+    "water": {
+      "title": "Muistuta juomaan vettä",
+      "hint": "Kunnes päivän tavoite täyttyy",
+      "every": "Kuinka usein",
+      "hours": "{{value}} h",
+      "from": "Alkaen",
+      "to": "Asti",
+      "question": "Aika juoda vettä",
+      "body": "Tänään {{glasses}}/{{goal}} lasillista.",
+      "drink": "+1 lasillinen",
+      "skip": "Ei nyt",
+      "thanks": "Tallennettu",
+      "goal": "Päivän tavoite on täynnä. Emme muistuta enää."
+    },
+    "diary": {
+      "title": "Muistuta päiväkirjasta",
+      "hint": "Illalla, jos päivän sivu on tyhjä"
+    },
+    "sound": {
+      "title": "Ääni",
+      "hint": "Pehmeä merkkiääni, kun MindKeep on auki"
+    },
+    "note": {
+      "always": "Tulee, vaikka välilehti on suljettu, kunhan selain on käynnissä.",
+      "openTab": "Näkyy, kun MindKeep on auki selaimessa.",
+      "blocked": "Selain esti ilmoitukset. Salli ne sivuston asetuksissa; siihen asti muistutamme avoimella sivulla.",
+      "device": "Kytketään päälle erikseen joka laitteella, ajat ovat yhteiset."
+    },
+    "offer": {
+      "title": "Muistutetaanko täälläkin?",
+      "body": "Muistutukset ovat päällä toisella laitteella. Täällä ne ovat vielä hiljaa.",
+      "yes": "Ota käyttöön",
+      "no": "Ei kiitos"
     }
   }
 }

@@ -3352,10 +3352,7 @@
       "goodDay": "Hoy es {{day}}: suele ser uno de tus mejores días. Buen momento para algo importante."
     },
     "reminder": {
-      "title": "Recordatorio de la noche",
-      "hint": "Te preguntamos cómo fue el día si la página sigue vacía",
       "time": "Hora del recordatorio",
-      "where": "Aparece en cualquier página mientras MindKeep esté abierto en el navegador.",
       "question": "¿Cómo fue tu día?",
       "body": "Márcalo con un toque o escribe unas palabras.",
       "later": "En una hora",
@@ -3365,6 +3362,44 @@
       "thanksHint": "Añade unas palabras mientras el día está fresco.",
       "addWords": "Añadir",
       "close": "Cerrar"
+    }
+  },
+  "reminders": {
+    "settingsTitle": "Recordatorios en este dispositivo",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "water": {
+      "title": "Recordarme beber agua",
+      "hint": "Hasta llegar al objetivo del día",
+      "every": "Cada cuánto",
+      "hours": "{{value}} h",
+      "from": "Desde",
+      "to": "Hasta",
+      "question": "Hora de beber agua",
+      "body": "Hoy {{glasses}} de {{goal}} vasos.",
+      "drink": "+1 vaso",
+      "skip": "Ahora no",
+      "thanks": "Guardado",
+      "goal": "Objetivo de hoy cumplido. No habrá más avisos."
+    },
+    "diary": {
+      "title": "Recordarme el diario",
+      "hint": "Por la noche, si la página del día está vacía"
+    },
+    "sound": {
+      "title": "Sonido",
+      "hint": "Una señal suave mientras MindKeep está abierto"
+    },
+    "note": {
+      "always": "Llega aunque la pestaña esté cerrada, si el navegador está en marcha.",
+      "openTab": "Aparece mientras MindKeep está abierto en el navegador.",
+      "blocked": "El navegador bloqueó las notificaciones. Permítelas en los ajustes del sitio; mientras tanto avisaremos en la página abierta.",
+      "device": "Se activa por separado en cada dispositivo; el horario es común."
+    },
+    "offer": {
+      "title": "¿Avisar aquí también?",
+      "body": "Los recordatorios están activados en otro dispositivo. Aquí aún no suenan.",
+      "yes": "Activar",
+      "no": "No, gracias"
     }
   }
 }

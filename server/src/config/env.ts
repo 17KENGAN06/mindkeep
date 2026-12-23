@@ -93,6 +93,9 @@ const envSchema = z.object({
     .trim()
     .optional()
     .transform((value) => (value && value.length > 0 ? value : undefined)),
+  /** Browser push reminders (config/webPush.ts); both unset = reminders only in an open tab. */
+  VAPID_PUBLIC_KEY: z.string().optional().transform((value) => value?.trim() || undefined),
+  VAPID_PRIVATE_KEY: z.string().optional().transform((value) => value?.trim() || undefined),
   /** Google AI Studio key. Food scan returns 503 until this is set. */
   GEMINI_API_KEY: z
     .string()

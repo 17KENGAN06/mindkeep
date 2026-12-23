@@ -303,6 +303,10 @@ export const diaryService = {
       data: { diaryReminderTime: time },
       select: { diaryReminderTime: true },
     });
+    // Apps up to 1.2.x change the time here; browsers read it from the shared schedule.
+    if (time) {
+      await prisma.reminderSchedule.updateMany({ where: { userId }, data: { diaryAt: time } });
+    }
     return { time: user.diaryReminderTime };
   },
 

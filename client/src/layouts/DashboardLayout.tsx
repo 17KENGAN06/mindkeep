@@ -1,11 +1,11 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { BrandLockup } from '@/components/brand/BrandLockup';
-import { DiaryReminderHost } from '@/components/diary/DiaryReminderHost';
 import { DashboardSidebar } from '@/components/layout/dashboard/DashboardSidebar';
 import { MobileNav } from '@/components/layout/dashboard/MobileNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { Reveal } from '@/components/motion/Reveal';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
+import { ReminderHost } from '@/components/reminders/ReminderHost';
 import { PlansCta } from '@/components/layout/PlansCta';
 import { TrialOfferHost } from '@/components/billing/TrialOfferDialog';
 import { PAGE_SHELL_Y } from '@/config/layout';
@@ -46,7 +46,7 @@ export function DashboardLayout() {
           </Reveal>
         </div>
         <TrialOfferHost />
-        <DiaryReminderHost />
+        <ReminderHost />
 
         <div className="dash-column mx-auto mt-auto w-full max-w-[73.75rem] pt-4">
           <SiteFooter embedded compact />

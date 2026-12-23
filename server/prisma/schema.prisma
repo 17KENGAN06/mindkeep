@@ -145,6 +145,48 @@ model User {
   auditEvents        AdminAuditEvent[]
   sessions           AuthSession[]
   storeSubscription  StoreSubscription?
+  reminderSchedule   ReminderSchedule?
+  reminderDevices    ReminderDevice[]
+}
+
+/// When to remind (shared by the account). Whether to remind is chosen on each device: ReminderDevice.
+model ReminderSchedule {
+  userId     String   @id
+  /// "HH:MM" in the account zone
+  diaryAt    String   @default("21:00")
+  waterFrom  String   @default("09:00")
+  waterTo    String   @default("21:00")
+  /// Minutes between two water reminders
+  waterEvery Int      @default(120)
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// A browser or a phone and the reminders switched on there. Browsers may also carry a web push
+/// address, so a reminder comes with the tab closed; it is used only while sessionId is active.
+model ReminderDevice {
+  id           String   @id @default(cuid())
+  userId       String
+  /// Random id kept by the device itself
+  deviceId     String
+  kind         String   @default("web")
+  water        Boolean  @default(false)
+  diary        Boolean  @default(false)
+  locale       String   @default("en")
+  sessionId    String?
+  pushEndpoint String?  @unique
+  pushP256dh   String?
+  pushAuth     String?
+  /// Last reminder sent ("YYYY-MM-DD HH:MM"), so each one goes out once
+  lastWaterKey String?
+  lastDiaryKey String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deviceId])
 }
 
 model AuthSession {

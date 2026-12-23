@@ -3352,10 +3352,7 @@
       "goodDay": "Nous sommes {{day}} : souvent l’un de vos meilleurs jours. Un bon moment pour l’important."
     },
     "reminder": {
-      "title": "Rappel du soir",
-      "hint": "On te demande comment était ta journée si la page est encore vide",
       "time": "Heure du rappel",
-      "where": "Apparaît sur toutes les pages tant que MindKeep est ouvert dans le navigateur.",
       "question": "Comment était ta journée ?",
       "body": "Note-la d’une touche ou écris quelques mots.",
       "later": "Dans une heure",
@@ -3365,6 +3362,44 @@
       "thanksHint": "Ajoute quelques mots tant que la journée est fraîche.",
       "addWords": "Compléter",
       "close": "Fermer"
+    }
+  },
+  "reminders": {
+    "settingsTitle": "Rappels sur cet appareil",
+    "saveError": "Échec de l’enregistrement. Réessaie.",
+    "water": {
+      "title": "Me rappeler de boire de l’eau",
+      "hint": "Jusqu’à l’objectif du jour",
+      "every": "Fréquence",
+      "hours": "{{value}} h",
+      "from": "De",
+      "to": "À",
+      "question": "C’est l’heure de boire",
+      "body": "Aujourd’hui : {{glasses}} verres sur {{goal}}.",
+      "drink": "+1 verre",
+      "skip": "Pas maintenant",
+      "thanks": "Enregistré",
+      "goal": "Objectif du jour atteint. Plus de rappels aujourd’hui."
+    },
+    "diary": {
+      "title": "Me rappeler le journal",
+      "hint": "Le soir, si la page du jour est vide"
+    },
+    "sound": {
+      "title": "Son",
+      "hint": "Un signal doux tant que MindKeep est ouvert"
+    },
+    "note": {
+      "always": "Arrive même si l’onglet est fermé, tant que le navigateur tourne.",
+      "openTab": "S’affiche tant que MindKeep est ouvert dans le navigateur.",
+      "blocked": "Le navigateur bloque les notifications. Autorise-les dans les réglages du site ; en attendant, le rappel s’affiche sur la page ouverte.",
+      "device": "S’active séparément sur chaque appareil ; les horaires sont communs."
+    },
+    "offer": {
+      "title": "Te le rappeler ici aussi ?",
+      "body": "Les rappels sont activés sur un autre appareil. Ici, ils restent silencieux.",
+      "yes": "Activer",
+      "no": "Non merci"
     }
   }
 }
