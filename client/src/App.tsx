@@ -1,5 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';
+import { Analytics } from '@/components/analytics/Analytics';
 import { AndroidAppBanner } from '@/components/app/AndroidAppBanner';
 import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop';
 import { Preloader } from '@/components/layout/Preloader';
@@ -20,6 +21,7 @@ export default function App() {
           <AuthProvider>
             <ScrollManager />
             <SeoHead />
+            <Analytics />
             <AndroidAppBanner />
             <AppRoutes />
           </AuthProvider>

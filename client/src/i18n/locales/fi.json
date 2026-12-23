@@ -1713,8 +1713,8 @@
   "privacy": {
     "eyebrow": "Oikeudellinen",
     "title": "Tietosuojaseloste",
-    "updated": "Päivitetty: 22. joulukuuta 2026",
-    "intro": "Tämä seloste kertoo, mitä tietoja Mindkeep kerää osoitteessa mindkeep.cloud ja Mindkeep-sovelluksissa iPhonelle ja Androidille, miksi tarvitsemme niitä, kuka auttaa niiden käsittelyssä ja mitä voit tehdä niille. Mindkeepissä ei ole mainoksia, emmekä myy tietojasi tai käytä niitä seurantaan.",
+    "updated": "Päivitetty: 23. joulukuuta 2026",
+    "intro": "Tämä seloste kertoo, mitä tietoja Mindkeep kerää osoitteessa mindkeep.cloud ja Mindkeep-sovelluksissa iPhonelle ja Androidille, miksi tarvitsemme niitä, kuka auttaa niiden käsittelyssä ja mitä voit tehdä niille. Mindkeepissä ei ole mainoksia, emmekä myy tietojasi tai käytä niitä mainosseurantaan.",
     "contactLabel": "Tietopyynnöt:",
     "sections": [
       {
@@ -1735,7 +1735,8 @@
           "Sivuston puhesyöttö käyttää selaimesi puheentunnistusta: selaimen valmistaja voi käsitellä ääntä omilla palvelimillaan. Me saamme vain tekstin, emme koskaan tallennetta.",
           "Tilaus: tilaus, laskutusjakso ja Stripen asiakastunnukset, jos ostat tilauksen verkkosivustolta; jos tilaat sovelluksessa, App Store- tai Google Play -tilaus (tuote, kauppa, voimassaolo ja uusiutumisen tila). Korttitiedot käsittelee Stripe, Apple tai Google, eivätkä ne tule meille.",
           "Tekniset tiedot: kirjautumisistunnot (näet ja voit päättää ne Tili-osiossa) sekä turvallisuuden ja luotettavuuden vaatimat perustason palvelinlokit.",
-          "Emme kerää sijaintia, yhteystietoja, mainostunnisteita tai analytiikkaa, eikä sovelluksissa ole mainos- tai seuranta-SDK:ita."
+          "Sivuston tilastot, vain suostumuksellasi: Google Analytics tallentaa, mitä julkisia sivuja avaat, mistä tulit, sovelluskauppalinkkien napautukset, tilin luomisen, likimääräisen alueesi sekä laite- ja selaintyypin. Se ei toimi tilisi sisällä, joten tehtäviä, päiväkirjaa, ravintotietoja tai budjettia ei koskaan lähetetä sille.",
+          "Emme kerää tarkkaa sijaintia, yhteystietoja tai mainostunnisteita, eikä sovelluksissa ole analytiikka-, mainos- tai seuranta-SDK:ita."
         ]
       },
       {
@@ -1744,6 +1745,7 @@
           "Palvelun tarjoamiseen: tilisi ylläpitoon, päiviesi näyttämiseen, kertausten ajoittamiseen 3, 7 ja 30 päivän päähän ja palvelun sisäisiin ilmoituksiin. Puhelimen muistutukset tärkeistä tehtävistä ajoitetaan laitteellasi.",
           "Kirjautumiseen, tilisi suojaamiseen ja väärinkäytösten estämiseen.",
           "Verkkosivustolta ostetun tilauksen käsittelyyn ja viesteihisi vastaamiseen.",
+          "Ymmärtääksemme, mitkä sivuston julkiset sivut ovat hyödyllisiä ja miten ihmiset löytävät sen – vain suostumuksellasi, jonka voit perua milloin tahansa sivuston alareunan kohdasta ”Evästeasetukset”.",
           "Oikeusperusteet EU:ssa/ETA:ssa: sopimuksen täyttäminen kanssasi; oikeutettu etumme turvallisuuteen; sekä nimenomainen suostumuksesi ravinto- ja kehotietoihin, jonka annat syöttämällä ne ja jonka voit perua milloin tahansa poistamalla ne."
         ]
       },
@@ -1763,6 +1765,7 @@
           "Hostinger: verkkosivuston ylläpito.",
           "Resend: kirjautumiskoodien ja palvelusähköpostien toimitus.",
           "Google Gemini: ateria- ja kuittikuvat lähetetään vain kalorien arviointiin tai tapahtumien lukemiseen, ja ne hävitetään sen jälkeen. Emme tallenna kuvia. Jos käytät tekoälyn tekemää suunnitelmaa, siinä antamasi teksti ja vastaukset lähetetään suunnitelman laatimiseen; tekstiä emme tallenna, vain hyväksymäsi suunnitelman.",
+          "Google Analytics: sivuston julkisten sivujen tilastot, vain suostumuksellasi. Mainosominaisuudet on poistettu käytöstä.",
           "Stripe: verkkosivustolta ostettujen tilausten maksut; Stripe saa sähköpostisi ja laskutustietosi.",
           "Google ja Apple: vain jos valitset kirjautumisen niiden kautta.",
           "Apple, Google ja RevenueCat: sovelluksessa ostetut tilaukset maksetaan App Storen tai Google Playn kautta. RevenueCat hallinnoi niitä puolestamme ja saa Mindkeep-tilisi tunnuksen ja kaupan ostotiedon, ei nimeäsi, sähköpostiasi tai korttiasi.",
@@ -1774,7 +1777,8 @@
         "body": [
           "Tietojasi säilytetään niin kauan kuin tilisi on olemassa.",
           "Kun poistat tilisi, profiilisi ja kaikki sisältö poistetaan tietokannastamme heti ja Kirjaudu Applella -käyttöoikeus perutaan. Varmuuskopioissa voi olla kopio rajoitetun ajan, kunnes ne korvautuvat.",
-          "Kirjautumiskoodit ja istunnot vanhenevat automaattisesti. Stripe säilyttää maksutiedot lain vaatiman ajan."
+          "Kirjautumiskoodit ja istunnot vanhenevat automaattisesti. Stripe säilyttää maksutiedot lain vaatiman ajan.",
+          "Google Analyticsin tietoja yksittäisistä käynneistä säilytetään enintään 14 kuukautta ja sen evästeitä enintään 6 kuukautta viimeisestä käynnistäsi."
         ]
       },
       {
@@ -1797,7 +1801,8 @@
         "body": [
           "Verkkosivusto tallentaa kirjautumisevästeen sekä kielen ja teeman selaimeesi.",
           "Sovellukset säilyttävät kirjautumistunnukset suojatussa tallennustilassa ja kielen, teeman ja muistutusasetukset laitteella.",
-          "Mitään näistä ei käytetä mainontaan tai seurantaan."
+          "Jos annat suostumuksen, myös Google Analytics asettaa evästeitä sivustolla. Sovellukset eivät käytä sitä.",
+          "Mitään näistä ei käytetä mainontaan."
         ]
       },
       {
@@ -2375,43 +2380,52 @@
   "cookies": {
     "eyebrow": "Lakitekstit",
     "title": "Evästekäytäntö",
-    "updated": "Päivitetty: 5. lokakuuta 2026",
+    "updated": "Päivitetty: 23. joulukuuta 2026",
     "intro": "Miten Mindkeep käyttää evästeitä. Ei mainosevästeitä, ei selailutietojen myyntiä.",
     "contactLabel": "Evästekysymykset:",
     "sections": [
       {
-        "title": "1. What we use",
+        "title": "1. Välttämättömät evästeet",
         "body": [
-          "Essential cookies keep you signed in on the website (a secure session) and help stop cross-site request forgery.",
-          "Without them, the signed-in workspace cannot run. They are not used to profile you for ads."
+          "Välttämättömät evästeet pitävät sinut kirjautuneena sivustolla (suojattu istunto) ja auttavat estämään sivustojen välisiä väärennettyjä pyyntöjä (CSRF).",
+          "Ilman niitä kirjautuneen käyttäjän työtila ei toimi. Niitä ei käytetä mainosprofilointiin."
         ]
       },
       {
-        "title": "2. Local storage",
+        "title": "2. Paikallinen tallennustila",
         "body": [
-          "The browser may keep interface language and theme locally so the product looks the same next time.",
-          "That storage stays on your device. You can clear it in the browser; you may need to choose language and theme again."
+          "Selain voi säilyttää kielen, teeman, käyttöliittymän asetukset ja vastauksesi tilastoista, jotta sivusto toimii samoin seuraavalla kerralla.",
+          "Voit tyhjentää tallennustilan selaimessa, jolloin valinnat on tehtävä uudelleen."
         ]
       },
       {
-        "title": "3. Payments",
+        "title": "3. Tilastot (vain suostumuksellasi)",
         "body": [
-          "When you open Stripe Checkout, Stripe may set its own cookies on Stripe’s pages to process the card, prevent fraud, and complete 3-D Secure.",
-          "Those cookies are controlled by Stripe, not by Mindkeep. See Stripe’s cookie documentation."
+          "Jos painat ”Hyväksy”, Google Analytics asettaa evästeet _ga ja _ga_…, jotka erottavat kävijät toisistaan. Ne säilyvät enintään 6 kuukautta viimeisestä käynnistäsi.",
+          "Näemme niiden avulla, mitä julkisia sivuja luetaan ja mistä kävijät tulevat. Tilastointi ei toimi tilisi sisällä, ja Googlen mainosominaisuudet on poistettu käytöstä.",
+          "Jos painat ”Hylkää”, Google Analyticsista ei ladata mitään. Kysymme uudelleen 6 kuukauden kuluttua."
         ]
       },
       {
-        "title": "4. What we do not use",
+        "title": "4. Maksut",
         "body": [
-          "We do not run advertising networks, social tracking pixels, or cross-site marketing cookies on mindkeep.cloud.",
-          "Scan photos are processed and discarded as described in the Privacy Policy — they are not stored as cookies."
+          "Kun avaat Stripe Checkoutin, Stripe voi asettaa sivuillaan omia evästeitään maksun käsittelyyn, petosten estämiseen ja 3-D Secure -vahvistukseen.",
+          "Näitä evästeitä hallinnoi Stripe, ei Mindkeep. Katso Stripen evästedokumentaatio."
         ]
       },
       {
-        "title": "5. Your controls",
+        "title": "5. Mitä emme käytä",
         "body": [
-          "You can block cookies in the browser. Blocking essential cookies will sign you out and may prevent login.",
-          "For more on data, read the Privacy Policy."
+          "Osoitteessa mindkeep.cloud ei ole mainosverkostoja, sosiaalisen median seurantapikseleitä eikä sivustojen välisiä markkinointievästeitä.",
+          "Skannatut kuvat käsitellään ja hävitetään tietosuojaselosteen mukaisesti – niitä ei tallenneta evästeinä."
+        ]
+      },
+      {
+        "title": "6. Omat valintasi",
+        "body": [
+          "Voit muuttaa tilastoja koskevaa vastaustasi milloin tahansa julkisten sivujen alareunan kohdasta ”Evästeasetukset”. Jos hylkäät, poistamme Google Analyticsin evästeet.",
+          "Voit estää evästeet myös selaimessa. Välttämättömien evästeiden estäminen kirjaa sinut ulos ja voi estää kirjautumisen.",
+          "Lisää tietojen käsittelystä kerrotaan tietosuojaselosteessa."
         ]
       }
     ]
@@ -3509,5 +3523,14 @@
       "body": "Tehtävästä poistetaan ajastimen aika {{time}}. Merkityt osat säilyvät.",
       "yes": "Tyhjennä"
     }
+  },
+  "consent": {
+    "label": "Sivuston tilastot",
+    "title": "Auta tekemään MindKeepistä parempi",
+    "text": "Saammeko laskea käyntejä Google Analyticsin evästeillä? Näemme niistä, mitkä sivut ovat hyödyllisiä ja mistä meidät löydetään. Vain julkiset sivut, ei mainoksia.",
+    "more": "Lue lisää",
+    "accept": "Hyväksy",
+    "decline": "Hylkää",
+    "manage": "Evästeasetukset"
   }
 }

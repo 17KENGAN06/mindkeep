@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { featureSlugs } from '@/content/features';
+import { isPublicPath } from '@/seo/locale';
 import { useLocalePath } from '@/seo/useLocalePath';
 import { Trans, useTranslation } from 'react-i18next';
 import { StoreBadges } from '@/components/app/StoreBadges';
 import { BrandMark } from '@/components/brand/BrandMark';
 import { PaymentMarks } from '@/components/layout/PaymentMarks';
 import { PAGE_SHELL } from '@/config/layout';
+import { openAnalyticsSettings } from '@/features/analytics/consent';
+import { isAnalyticsAvailable } from '@/features/analytics/ga';
 import { useAuth } from '@/features/auth/useAuth';
 
 const STUDIO_URL = 'https://weisezahoy.com/';
@@ -260,6 +263,15 @@ export function SiteFooter({ compact = false, embedded = false, screen = false }
                   {link.label}
                 </Link>
               ))}
+              {isAnalyticsAvailable() && isPublicPath(basePath) ? (
+                <button
+                  type="button"
+                  onClick={openAnalyticsSettings}
+                  className="inline-flex min-h-11 items-center text-muted transition hover:text-brand-500 md:min-h-0"
+                >
+                  {t('consent.manage')}
+                </button>
+              ) : null}
             </nav>
           </div>
           <PaymentMarks

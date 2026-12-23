@@ -1713,8 +1713,8 @@
   "privacy": {
     "eyebrow": "Legal",
     "title": "Política de privacidad",
-    "updated": "Actualizado: 22 de diciembre de 2026",
-    "intro": "Esta política explica qué datos recoge Mindkeep en mindkeep.cloud y en las apps de Mindkeep para iPhone y Android, para qué los necesitamos, quién nos ayuda a tratarlos y qué puedes hacer con ellos. Mindkeep no tiene anuncios, no vende tus datos ni los usa para rastrearte.",
+    "updated": "Actualizado: 23 de diciembre de 2026",
+    "intro": "Esta política explica qué datos recoge Mindkeep en mindkeep.cloud y en las apps de Mindkeep para iPhone y Android, para qué los necesitamos, quién nos ayuda a tratarlos y qué puedes hacer con ellos. Mindkeep no tiene anuncios, no vende tus datos ni los usa para rastreo publicitario.",
     "contactLabel": "Preguntas sobre datos:",
     "sections": [
       {
@@ -1735,7 +1735,8 @@
           "La entrada de voz en el sitio web usa el reconocimiento de voz de tu navegador: su fabricante puede procesar el sonido en sus propios servidores. Nosotros recibimos solo el texto, nunca la grabación.",
           "Suscripción: plan, periodo de facturación e IDs de cliente de Stripe si compras un plan en el sitio web; si te suscribes en la app, la suscripción de App Store o Google Play (producto, tienda, vencimiento y estado de renovación). Los datos de la tarjeta los gestionan Stripe, Apple o Google y nunca nos llegan.",
           "Datos técnicos: sesiones iniciadas (puedes verlas y cerrarlas en Cuenta) y registros básicos del servidor necesarios para la seguridad y la estabilidad.",
-          "No recogemos ubicación, contactos, identificadores publicitarios ni analítica, y las apps no incluyen SDK de anuncios ni de rastreo."
+          "Estadísticas del sitio web, solo si aceptas: Google Analytics registra qué páginas públicas abres, de dónde vienes, los clics en los enlaces a las tiendas de apps, el hecho de que se creó una cuenta, tu región aproximada y el tipo de dispositivo y navegador. No funciona dentro de tu cuenta, así que tus tareas, diario, nutrición y presupuesto nunca se le envían.",
+          "No recogemos ubicación exacta, contactos ni identificadores publicitarios, y las apps no incluyen SDK de analítica, anuncios ni rastreo."
         ]
       },
       {
@@ -1744,6 +1745,7 @@
           "Para prestar el servicio: mantener tu cuenta, mostrar tus días, programar repasos a los 3, 7 y 30 días y mostrar avisos dentro del servicio. Los recordatorios en el móvil de tareas importantes se programan en tu dispositivo.",
           "Para que puedas iniciar sesión, proteger tu cuenta y evitar abusos.",
           "Para gestionar un plan comprado en el sitio web y responder a tus mensajes.",
+          "Para entender qué páginas públicas del sitio son útiles y cómo se encuentran, solo con tu consentimiento, que puedes retirar en cualquier momento en «Configurar cookies», al pie del sitio.",
           "Bases jurídicas en la UE/EEE: la ejecución de nuestro contrato contigo; nuestro interés legítimo en la seguridad; y tu consentimiento explícito para los datos de nutrición y cuerpo, que das al introducirlos y puedes retirar en cualquier momento borrándolos."
         ]
       },
@@ -1763,6 +1765,7 @@
           "Hostinger: alojamiento del sitio web.",
           "Resend: envío de códigos de acceso y correos del servicio.",
           "Google Gemini: las fotos de comidas y recibos se envían solo para estimar calorías o leer operaciones y después se descartan. No guardamos las fotos. Si usas la configuración con IA, el texto y las respuestas que das allí se envían para crear tu plan; no guardamos ese texto, solo el plan que apruebas.",
+          "Google Analytics: estadísticas de las páginas públicas del sitio, solo si aceptas. Las funciones publicitarias están desactivadas.",
           "Stripe: pagos de planes comprados en el sitio web; Stripe recibe tu email y tus datos de facturación.",
           "Google y Apple: solo si eliges iniciar sesión con ellos.",
           "Apple, Google y RevenueCat: las suscripciones compradas en la app se pagan a través de App Store o Google Play. RevenueCat las gestiona por nosotros y recibe el ID de tu cuenta de Mindkeep y el registro de compra de la tienda, no tu nombre, correo ni tarjeta.",
@@ -1774,7 +1777,8 @@
         "body": [
           "Tus datos se guardan mientras exista tu cuenta.",
           "Al eliminar la cuenta, tu perfil y todo el contenido se borran de nuestra base de datos de inmediato y se revoca el acceso de «Iniciar sesión con Apple». Las copias de seguridad pueden conservar una copia durante un tiempo limitado hasta que se sobrescriban.",
-          "Los códigos de acceso y las sesiones caducan solos. Stripe conserva los registros de pago el tiempo que exige la ley."
+          "Los códigos de acceso y las sesiones caducan solos. Stripe conserva los registros de pago el tiempo que exige la ley.",
+          "Los datos de Google Analytics sobre visitas concretas se guardan hasta 14 meses; sus cookies duran hasta 6 meses desde tu última visita."
         ]
       },
       {
@@ -1797,7 +1801,8 @@
         "body": [
           "El sitio web guarda una cookie de sesión y tu idioma y tema en el navegador.",
           "Las apps guardan los tokens de sesión en almacenamiento seguro, y el idioma, el tema y los ajustes de recordatorios en el dispositivo.",
-          "Nada de esto se usa para publicidad ni para rastreo."
+          "Si aceptas, Google Analytics también instala sus cookies en el sitio web. Las apps no lo usan.",
+          "Nada de esto se usa para publicidad."
         ]
       },
       {
@@ -2375,43 +2380,52 @@
   "cookies": {
     "eyebrow": "Legal",
     "title": "Política de cookies",
-    "updated": "Actualizado: 5 de octubre de 2026",
+    "updated": "Actualizado: 23 de diciembre de 2026",
     "intro": "Cómo usa cookies Mindkeep. Sin cookies publicitarias y sin venta de datos de navegación.",
     "contactLabel": "Preguntas de cookies:",
     "sections": [
       {
-        "title": "1. What we use",
+        "title": "1. Cookies esenciales",
         "body": [
-          "Essential cookies keep you signed in on the website (a secure session) and help stop cross-site request forgery.",
-          "Without them, the signed-in workspace cannot run. They are not used to profile you for ads."
+          "Las cookies esenciales mantienen tu sesión iniciada en el sitio (sesión segura) y ayudan a evitar la falsificación de peticiones entre sitios (CSRF).",
+          "Sin ellas, el espacio con sesión iniciada no funciona. No se usan para crear perfiles publicitarios."
         ]
       },
       {
-        "title": "2. Local storage",
+        "title": "2. Almacenamiento local",
         "body": [
-          "The browser may keep interface language and theme locally so the product looks the same next time.",
-          "That storage stays on your device. You can clear it in the browser; you may need to choose language and theme again."
+          "El navegador puede guardar el idioma, el tema, los ajustes de la interfaz y tu respuesta sobre las estadísticas para que el sitio funcione igual la próxima vez.",
+          "Puedes borrar este almacenamiento en el navegador; quizá tengas que elegir de nuevo."
         ]
       },
       {
-        "title": "3. Payments",
+        "title": "3. Estadísticas (solo con tu consentimiento)",
         "body": [
-          "When you open Stripe Checkout, Stripe may set its own cookies on Stripe’s pages to process the card, prevent fraud, and complete 3-D Secure.",
-          "Those cookies are controlled by Stripe, not by Mindkeep. See Stripe’s cookie documentation."
+          "Si pulsas «Aceptar», Google Analytics instala las cookies _ga y _ga_…, que distinguen a un visitante de otro. Duran hasta 6 meses desde tu última visita.",
+          "Nos ayudan a ver qué páginas públicas se leen y de dónde llegan los visitantes. Las estadísticas no funcionan dentro de tu cuenta y las funciones publicitarias de Google están desactivadas.",
+          "Si pulsas «Rechazar», no se carga nada de Google Analytics. Volveremos a preguntar a los 6 meses."
         ]
       },
       {
-        "title": "4. What we do not use",
+        "title": "4. Pagos",
         "body": [
-          "We do not run advertising networks, social tracking pixels, or cross-site marketing cookies on mindkeep.cloud.",
-          "Scan photos are processed and discarded as described in the Privacy Policy — they are not stored as cookies."
+          "Al abrir Stripe Checkout, Stripe puede instalar sus propias cookies en sus páginas para procesar la tarjeta, prevenir el fraude y completar 3-D Secure.",
+          "Esas cookies las controla Stripe, no Mindkeep. Consulta la documentación de cookies de Stripe."
         ]
       },
       {
-        "title": "5. Your controls",
+        "title": "5. Lo que no usamos",
         "body": [
-          "You can block cookies in the browser. Blocking essential cookies will sign you out and may prevent login.",
-          "For more on data, read the Privacy Policy."
+          "En mindkeep.cloud no hay redes publicitarias, píxeles de seguimiento de redes sociales ni cookies de marketing entre sitios.",
+          "Las fotos escaneadas se procesan y descartan según la Política de privacidad; no se guardan como cookies."
+        ]
+      },
+      {
+        "title": "6. Tu elección",
+        "body": [
+          "Puedes cambiar tu respuesta sobre las estadísticas en cualquier momento: «Configurar cookies», al pie de las páginas públicas. Si rechazas, borramos las cookies de Google Analytics.",
+          "También puedes bloquear las cookies en el navegador. Si bloqueas las esenciales, se cerrará tu sesión y quizá no puedas entrar.",
+          "Para saber más sobre los datos, lee la Política de privacidad."
         ]
       }
     ]
@@ -3509,5 +3523,14 @@
       "body": "Se quitará de la tarea el tiempo del temporizador: {{time}}. Las partes marcadas se quedan.",
       "yes": "Borrar"
     }
+  },
+  "consent": {
+    "label": "Estadísticas del sitio",
+    "title": "Ayúdanos a mejorar MindKeep",
+    "text": "¿Podemos contar las visitas con cookies de Google Analytics? Así vemos qué páginas son útiles y cómo nos encuentran. Solo páginas públicas, sin publicidad.",
+    "more": "Más información",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "manage": "Configurar cookies"
   }
 }
