@@ -65,6 +65,15 @@ function menuDay(from: string, date: string): number {
   return ((days % 7) + 7) % 7;
 }
 
+/** Texts for what the menu still needs; without all three no menu is made. */
+function missingData(basis: MealPlanBasis) {
+  return [
+    ...(basis.calorieGoalDefault ? (['calories.plan.needCalories'] as const) : []),
+    ...(basis.currentWeightKg === null ? (['calories.plan.needWeight'] as const) : []),
+    ...(basis.weightGoalKg === null ? (['calories.plan.needGoal'] as const) : []),
+  ];
+}
+
 type MealPlanProps = {
   open: boolean;
   onOpen: () => void;
@@ -152,6 +161,7 @@ function MealPlanDialog({
   const quota = data?.quota;
   const left = quota ? Math.max(0, quota.limit - quota.used) : 0;
   const low = data ? data.basis.calorieGoal < data.basis.minCalories : false;
+  const incomplete = data ? missingData(data.basis).length > 0 : false;
 
   const onBuild = () => {
     build.mutate(
@@ -261,15 +271,25 @@ function MealPlanDialog({
               }
             />
             <div className="flex items-center gap-2">
-              <Button
-                type="button"
-                className="flex-1"
-                disabled={low || left === 0}
-                onClick={onBuild}
-              >
-                <Sparkles className="h-4 w-4" aria-hidden />
-                {t('calories.plan.build')}
-              </Button>
+              {incomplete ? (
+                <Button
+                  type="button"
+                  className="flex-1"
+                  onClick={() => props.onCalculate(data?.basis.currentWeightKg ?? null)}
+                >
+                  {t('calories.plan.fill')}
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  className="flex-1"
+                  disabled={low || left === 0}
+                  onClick={onBuild}
+                >
+                  <Sparkles className="h-4 w-4" aria-hidden />
+                  {t('calories.plan.build')}
+                </Button>
+              )}
               {plan ? (
                 <Button
                   type="button"
@@ -312,13 +332,8 @@ function Basis({
 }) {
   const { t } = useTranslation();
   const low = basis.calorieGoal < basis.minCalories;
-  // Every account starts with 2000: it works, but it is not this person's own number.
-  const missing = [
-    basis.calorieGoalDefault ? t('calories.plan.needCalories') : null,
-    basis.currentWeightKg === null ? t('calories.plan.needWeight') : null,
-    basis.weightGoalKg === null ? t('calories.plan.needGoal') : null,
-  ].filter(Boolean);
-  const list = missing.join(', ');
+  const missing = missingData(basis);
+  const list = missing.map((key) => t(key)).join(', ');
   const ok = missing.length === 0 && !low;
   const Icon = ok ? Check : CircleAlert;
   return (
@@ -332,16 +347,19 @@ function Basis({
         aria-hidden
       />
       <div className="min-w-0 flex-1 basis-48">
-        <p className="text-sm font-semibold text-ink tabular-nums">
-          {t('calories.plan.perDay', { kcal: basis.calorieGoal.toLocaleString(language) })}
-        </p>
+        {/* The 2000 every account starts with is not this person's own number: not shown as one. */}
+        {basis.calorieGoalDefault ? null : (
+          <p className="text-sm font-semibold text-ink tabular-nums">
+            {t('calories.plan.perDay', { kcal: basis.calorieGoal.toLocaleString(language) })}
+          </p>
+        )}
         {low ? (
           <p className="mt-0.5 text-sm text-red-500">
             {t('calories.plan.low', { min: basis.minCalories.toLocaleString(language) })}
           </p>
         ) : null}
         {missing.length > 0 ? (
-          <p className="mt-0.5 text-sm text-muted">
+          <p className="mt-0.5 text-sm text-ink">
             {t('calories.plan.missing', {
               // German nouns keep their capital letter.
               list: language === 'de' ? list : list.toLocaleLowerCase(language),
@@ -349,15 +367,18 @@ function Basis({
           </p>
         ) : null}
       </div>
-      <Button
-        type="button"
-        variant={ok ? 'ghost' : 'secondary'}
-        size="sm"
-        className="!w-auto shrink-0"
-        onClick={() => onCalculate(basis.currentWeightKg)}
-      >
-        {ok ? t('common.edit') : t('calories.plan.fill')}
-      </Button>
+      {/* While something is missing, the big button below fills it in. */}
+      {missing.length > 0 ? null : (
+        <Button
+          type="button"
+          variant={ok ? 'ghost' : 'secondary'}
+          size="sm"
+          className="!w-auto shrink-0"
+          onClick={() => onCalculate(basis.currentWeightKg)}
+        >
+          {t('common.edit')}
+        </Button>
+      )}
     </div>
   );
 }

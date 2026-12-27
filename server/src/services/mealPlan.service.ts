@@ -57,6 +57,21 @@ function serializePlan(row: MealPlan | null) {
   };
 }
 
+type Basis = {
+  calorieGoalDefault: boolean;
+  currentWeightKg: number | null;
+  weightGoalKg: number | null;
+};
+
+/** A menu is made only when everything it is based on is this person's own. */
+export function missingForMenu(basis: Basis): Array<'calories' | 'weight' | 'goal'> {
+  return [
+    ...(basis.calorieGoalDefault ? (['calories'] as const) : []),
+    ...(basis.currentWeightKg === null ? (['weight'] as const) : []),
+    ...(basis.weightGoalKg === null ? (['goal'] as const) : []),
+  ];
+}
+
 async function basisFor(userId: string) {
   const [settings, weight] = await Promise.all([
     prisma.nutritionSettings.upsert({ where: { userId }, create: { userId }, update: {} }),
@@ -64,9 +79,8 @@ async function basisFor(userId: string) {
   ]);
   return {
     calorieGoal: settings.calorieGoal,
-    /** Every account starts with 2000; until something about the body is known it is not their own. */
-    calorieGoalDefault:
-      settings.calorieGoal === 2000 && settings.bodySex === null && settings.weightGoal === null,
+    /** Every account starts with 2000; it is their own only after the calculator (it stores the body data). */
+    calorieGoalDefault: settings.calorieGoal === 2000 && settings.bodySex === null,
     currentWeightKg: weight ? Math.round(weight.kg * 10) / 10 : null,
     weightGoalKg: settings.weightGoal === null ? null : Math.round(settings.weightGoal * 10) / 10,
     minCalories: MEAL_PLAN_MIN_CALORIES,
@@ -99,6 +113,14 @@ export const mealPlanService = {
       basisFor(userId),
       getEntitlement(userId),
     ]);
+    const missing = missingForMenu(basis);
+    if (missing.length > 0) {
+      throw new AppError('Fill in the calorie goal and both weights first', {
+        statusCode: 422,
+        code: 'MEAL_PLAN_DATA_MISSING',
+        details: { missing },
+      });
+    }
     if (basis.calorieGoal < MEAL_PLAN_MIN_CALORIES) {
       throw new AppError('The calorie goal is too low for a menu', {
         statusCode: 422,

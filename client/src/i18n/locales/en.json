@@ -1301,8 +1301,8 @@
       "needCalories": "Calorie goal",
       "needWeight": "Current weight",
       "needGoal": "Target weight",
-      "missing": "Missing: {{list}}. Fill it in and the menu will fit you better.",
-      "fill": "Fill in",
+      "missing": "Still needed to make a menu: {{list}}.",
+      "fill": "Fill in the data",
       "low": "Your goal is below {{min}} kcal. No menu is made for that little: check the goal or talk to a doctor.",
       "period": "For how long",
       "meals": "How many times a day do you eat?",
@@ -3176,7 +3176,7 @@
           },
           "plan": {
             "title": "Meal plan",
-            "text": "Tap it, and AI makes a menu for a week or a month for your calories. After that, today’s menu is always shown here. Replace any dish, or log it as eaten with one tap."
+            "text": "Tap it, and AI makes a menu for a week or a month for your calories. First it needs your calorie goal, current weight and target weight. After that, today’s menu is always shown here. Replace any dish, or log it as eaten with one tap."
           }
         },
         "notes": {

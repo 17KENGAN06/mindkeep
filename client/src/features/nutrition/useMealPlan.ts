@@ -16,7 +16,13 @@ function useStoreMealPlan() {
 
 export function useBuildMealPlan() {
   const store = useStoreMealPlan();
-  return useMutation({ mutationFn: nutritionApi.buildMealPlan, onSuccess: store });
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: nutritionApi.buildMealPlan,
+    onSuccess: store,
+    // The goal or the weight may have been removed on another device.
+    onError: () => void queryClient.invalidateQueries({ queryKey: mealPlanKey }),
+  });
 }
 
 export function useSwapDish() {

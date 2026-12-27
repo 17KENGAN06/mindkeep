@@ -1301,8 +1301,8 @@
       "needCalories": "Obiettivo di calorie",
       "needWeight": "Peso attuale",
       "needGoal": "Peso desiderato",
-      "missing": "Manca: {{list}}. Completa e il menù sarà più adatto a te.",
-      "fill": "Completa",
+      "missing": "Per creare il menù manca: {{list}}.",
+      "fill": "Completa i dati",
       "low": "Il tuo obiettivo è sotto {{min}} kcal. Per così poco non si crea un menù: controlla l’obiettivo o parlane con un medico.",
       "period": "Durata",
       "meals": "Quante volte mangi al giorno?",
@@ -3176,7 +3176,7 @@
           },
           "plan": {
             "title": "Piano dei pasti",
-            "text": "Tocca, e l’IA prepara un menù per una settimana o un mese in base alle tue calorie. Poi qui vedi sempre il menù di oggi. Puoi cambiare un piatto o segnarlo come mangiato con un tocco."
+            "text": "Tocca, e l’IA prepara un menù per una settimana o un mese in base alle tue calorie. Prima servono il tuo obiettivo di calorie, il peso attuale e quello desiderato. Poi qui vedi sempre il menù di oggi. Puoi cambiare un piatto o segnarlo come mangiato con un tocco."
           }
         },
         "notes": {

@@ -1301,8 +1301,8 @@
       "needCalories": "Kaloritavoite",
       "needWeight": "Nykyinen paino",
       "needGoal": "Tavoitepaino",
-      "missing": "Puuttuu: {{list}}. Täytä, niin ruokalista sopii sinulle paremmin.",
-      "fill": "Täytä",
+      "missing": "Ruokalistaa varten puuttuu: {{list}}.",
+      "fill": "Täytä tiedot",
       "low": "Tavoitteesi on alle {{min}} kcal. Näin pienelle määrälle ei tehdä ruokalistaa: tarkista tavoite tai kysy lääkäriltä.",
       "period": "Kuinka pitkäksi aikaa",
       "meals": "Montako kertaa päivässä syöt?",
@@ -3176,7 +3176,7 @@
           },
           "plan": {
             "title": "Ateriasuunnitelma",
-            "text": "Napauta, niin AI laatii ruokalistan viikoksi tai kuukaudeksi kaloreidesi mukaan. Sen jälkeen näet tässä aina tämän päivän ruokalistan. Voit vaihtaa ruoan tai kirjata sen syödyksi yhdellä napautuksella."
+            "text": "Napauta, niin AI laatii ruokalistan viikoksi tai kuukaudeksi kaloreidesi mukaan. Ensin tarvitaan kaloritavoite, nykyinen paino ja tavoitepaino. Sen jälkeen näet tässä aina tämän päivän ruokalistan. Voit vaihtaa ruoan tai kirjata sen syödyksi yhdellä napautuksella."
           }
         },
         "notes": {

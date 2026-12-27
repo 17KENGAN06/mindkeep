@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { menusThisWeek } from '@/services/mealPlan.service.js';
+import { menusThisWeek, missingForMenu } from '@/services/mealPlan.service.js';
 import {
   dayKinds,
   menuPrompt,
@@ -88,4 +88,16 @@ test('input limits', () => {
   assert.equal(buildMealPlanSchema.safeParse({ period: 'year' }).success, false);
   assert.equal(buildMealPlanSchema.safeParse({ period: 'week', mealsPerDay: 9 }).success, false);
   assert.equal(swapDishSchema.safeParse({ day: 7, dish: 0, title: 'x' }).success, false);
+});
+
+test('a menu needs the own calorie goal and both weights', () => {
+  const full = { calorieGoalDefault: false, currentWeightKg: 82, weightGoalKg: 75 };
+  assert.deepEqual(missingForMenu(full), []);
+  assert.deepEqual(missingForMenu({ ...full, calorieGoalDefault: true }), ['calories']);
+  assert.deepEqual(missingForMenu({ ...full, currentWeightKg: null }), ['weight']);
+  assert.deepEqual(missingForMenu({ ...full, weightGoalKg: null }), ['goal']);
+  assert.deepEqual(
+    missingForMenu({ calorieGoalDefault: true, currentWeightKg: null, weightGoalKg: null }),
+    ['calories', 'weight', 'goal'],
+  );
 });

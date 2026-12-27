@@ -1301,8 +1301,8 @@
       "needCalories": "Kalorienziel",
       "needWeight": "Aktuelles Gewicht",
       "needGoal": "Wunschgewicht",
-      "missing": "Es fehlt: {{list}}. Trag es ein, dann passt das Menü besser.",
-      "fill": "Eintragen",
+      "missing": "Für das Menü fehlt noch: {{list}}.",
+      "fill": "Daten eintragen",
       "low": "Dein Ziel liegt unter {{min}} kcal. Dafür wird kein Menü erstellt: Prüfe das Ziel oder sprich mit einem Arzt.",
       "period": "Zeitraum",
       "meals": "Wie oft isst du am Tag?",
@@ -3176,7 +3176,7 @@
           },
           "plan": {
             "title": "Ernährungsplan",
-            "text": "Tippe darauf, und die KI erstellt ein Menü für eine Woche oder einen Monat, passend zu deinen Kalorien. Danach siehst du hier immer das Menü für heute. Du kannst Gerichte austauschen oder mit einem Tipp als gegessen eintragen."
+            "text": "Tippe darauf, und die KI erstellt ein Menü für eine Woche oder einen Monat, passend zu deinen Kalorien. Zuerst braucht sie dein Kalorienziel, dein aktuelles Gewicht und dein Wunschgewicht. Danach siehst du hier immer das Menü für heute. Du kannst Gerichte austauschen oder mit einem Tipp als gegessen eintragen."
           }
         },
         "notes": {

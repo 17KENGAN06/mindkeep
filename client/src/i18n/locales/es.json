@@ -1301,8 +1301,8 @@
       "needCalories": "Objetivo de calorías",
       "needWeight": "Peso actual",
       "needGoal": "Peso deseado",
-      "missing": "Falta: {{list}}. Complétalo y el menú se ajustará mejor.",
-      "fill": "Completar",
+      "missing": "Para crear el menú falta: {{list}}.",
+      "fill": "Completar los datos",
       "low": "Tu objetivo está por debajo de {{min}} kcal. No se crean menús para tan poco: revisa el objetivo o consulta a un médico.",
       "period": "Duración",
       "meals": "¿Cuántas veces comes al día?",
@@ -3176,7 +3176,7 @@
           },
           "plan": {
             "title": "Plan de comidas",
-            "text": "Tócalo y la IA preparará un menú para una semana o un mes según tus calorías. Después, aquí verás siempre el menú de hoy. Puedes cambiar un plato o anotarlo como comido con un toque."
+            "text": "Tócalo y la IA preparará un menú para una semana o un mes según tus calorías. Primero hacen falta tu objetivo de calorías, tu peso actual y tu peso deseado. Después, aquí verás siempre el menú de hoy. Puedes cambiar un plato o anotarlo como comido con un toque."
           }
         },
         "notes": {

@@ -1301,8 +1301,8 @@
       "needCalories": "Objectif de calories",
       "needWeight": "Poids actuel",
       "needGoal": "Poids visé",
-      "missing": "Il manque : {{list}}. Complète, et le menu te conviendra mieux.",
-      "fill": "Compléter",
+      "missing": "Pour créer le menu, il manque : {{list}}.",
+      "fill": "Compléter les données",
       "low": "Ton objectif est sous {{min}} kcal. Aucun menu n’est fait pour si peu : vérifie l’objectif ou parles-en à un médecin.",
       "period": "Durée",
       "meals": "Combien de fois manges-tu par jour ?",
@@ -3176,7 +3176,7 @@
           },
           "plan": {
             "title": "Plan de repas",
-            "text": "Appuie, et l’IA prépare un menu pour une semaine ou un mois selon tes calories. Ensuite, le menu du jour est toujours affiché ici. Remplace un plat ou note-le comme mangé d’un geste."
+            "text": "Appuie, et l’IA prépare un menu pour une semaine ou un mois selon tes calories. Il faut d’abord ton objectif de calories, ton poids actuel et ton poids visé. Ensuite, le menu du jour est toujours affiché ici. Remplace un plat ou note-le comme mangé d’un geste."
           }
         },
         "notes": {

@@ -1301,8 +1301,8 @@
       "needCalories": "Cel kalorii",
       "needWeight": "Obecna waga",
       "needGoal": "Docelowa waga",
-      "missing": "Brakuje: {{list}}. Uzupełnij, a menu będzie lepiej dopasowane.",
-      "fill": "Uzupełnij",
+      "missing": "Aby ułożyć menu, brakuje: {{list}}.",
+      "fill": "Uzupełnij dane",
       "low": "Twój cel jest poniżej {{min}} kcal. Dla tak małej liczby menu nie powstaje: sprawdź cel albo porozmawiaj z lekarzem.",
       "period": "Na jak długo",
       "meals": "Ile razy dziennie jesz?",
@@ -3176,7 +3176,7 @@
           },
           "plan": {
             "title": "Plan posiłków",
-            "text": "Dotknij, a AI ułoży menu na tydzień lub miesiąc pod twoje kalorie. Potem zawsze zobaczysz tu menu na dziś. Danie można zamienić albo jednym kliknięciem zapisać jako zjedzone."
+            "text": "Dotknij, a AI ułoży menu na tydzień lub miesiąc pod twoje kalorie. Najpierw potrzebne są cel kalorii, obecna i docelowa waga. Potem zawsze zobaczysz tu menu na dziś. Danie można zamienić albo jednym kliknięciem zapisać jako zjedzone."
           }
         },
         "notes": {
