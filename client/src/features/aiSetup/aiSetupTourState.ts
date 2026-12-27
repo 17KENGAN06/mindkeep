@@ -69,6 +69,7 @@ const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; p
     { key: 'stats', targets: [tour('habits-stats')] },
   ],
   nutrition: [
+    { key: 'plan', targets: ['#nutrition-plan'] },
     { key: 'calendar', targets: [tour('nutrition-calendar')] },
     { key: 'goals', targets: [tour('nutrition-goals')] },
     { key: 'calories', targets: ['#nutrition-calories'] },
@@ -77,7 +78,6 @@ const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; p
     { key: 'water', targets: ['#nutrition-water'] },
     { key: 'steps', targets: ['#nutrition-steps'] },
     { key: 'weight', targets: ['#nutrition-weight'] },
-    { key: 'plan', targets: ['#nutrition-plan'] },
   ],
   // The notes section is the diary now: the day page first, then statistics, then the notes tab.
   notes: [
@@ -120,7 +120,7 @@ const CLOSING_SPOT: AiSetupTourSpot = {
 const HINT_SPOTS: Record<AppModule, string[]> = {
   tasks: ['board', 'views', 'timer', 'ai'],
   habits: ['add'],
-  nutrition: ['goals', 'add', 'water', 'plan'],
+  nutrition: ['plan', 'goals', 'add', 'water'],
   notes: ['weather', 'writing', 'stats'],
   review: ['add', 'tabs'],
   finance: ['add', 'budgets'],

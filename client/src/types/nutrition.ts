@@ -128,3 +128,5 @@ export type NutritionPeriodResponse = {
   weightTrend?: WeightDay[];
   weightAvg?: number | null;
 };
+
+export type MealPlanBasis = MealPlanResponse['basis'];

@@ -1298,28 +1298,21 @@
     "stepsMonthHide": "Piilota kuukausi",
     "plan": {
       "title": "Ateriasuunnitelma",
-      "lead": "AI laatii ruokalistan kaloritavoitteesi ja tavoitepainosi mukaan.",
       "needCalories": "Kaloritavoite",
       "needWeight": "Nykyinen paino",
       "needGoal": "Tavoitepaino",
-      "defaultGoal": "Oletusarvo, ei omasi",
-      "missing": "Ei tietoa",
-      "calculate": "Laske",
+      "missing": "Puuttuu: {{list}}. Täytä, niin ruokalista sopii sinulle paremmin.",
       "fill": "Täytä",
-      "missingHint": "Ruokalistan voi tehdä ilmankin, mutta näillä tiedoilla se sopii sinulle paremmin.",
       "low": "Tavoitteesi on alle {{min}} kcal. Näin pienelle määrälle ei tehdä ruokalistaa: tarkista tavoite tai kysy lääkäriltä.",
       "period": "Kuinka pitkäksi aikaa",
-      "monthHint": "7 eri päivää toistuu joka viikko.",
-      "meals": "Aterioita päivässä",
-      "wishes": "Toiveet",
-      "wishesPlaceholder": "Esimerkiksi: ei kalaa, edullisesti, enintään 30 minuuttia kokkausta",
-      "wishesHint": "Tallennetaan ruokalistan kanssa, jotta ne huomioidaan myös ruokaa vaihdettaessa.",
+      "meals": "Montako kertaa päivässä syöt?",
+      "wishes": "Mitä otetaan huomioon?",
+      "wishesPlaceholder": "Tai kirjoita oma",
       "build": "Tee ruokalista",
       "building": "Teen ruokalistaa…",
       "buildingHint": "Tähän menee yleensä alle minuutti.",
-      "left": "Ruokalistoja jäljellä tällä viikolla: {{count}}.",
+      "left": "Tällä viikolla voit tehdä vielä: {{count}}",
       "noneLeft": "Tämän viikon ruokalistat on käytetty. Seuraavan voi tehdä {{date}}.",
-      "replaceHint": "Uusi korvaa nykyisen.",
       "again": "Tee uusi",
       "remove": "Poista",
       "removeConfirm": "Poistetaanko ruokalista? Tämän viikon kerta ei palaudu.",
@@ -1337,6 +1330,16 @@
         "changed": "Ruokalista on muuttunut. Katso se ja yritä uudelleen.",
         "swapLimit": "Tämän päivän vaihdot on käytetty. Yritä huomenna.",
         "unavailable": "Ateriasuunnitelma ei ole nyt käytettävissä. Yritä myöhemmin."
+      },
+      "offer": "Valmis viikon ruokalista kaloreidesi mukaan",
+      "today": "Tämän päivän ruokalista",
+      "perDay": "{{kcal}} kcal päivässä",
+      "quick": {
+        "cheap": "edullinen",
+        "fast": "nopea valmistaa",
+        "noMeat": "ei lihaa",
+        "noFish": "ei kalaa",
+        "noDairy": "ei maitotuotteita"
       }
     }
   },
@@ -3173,7 +3176,7 @@
           },
           "plan": {
             "title": "Ateriasuunnitelma",
-            "text": "AI laatii ruokalistan viikoksi tai kuukaudeksi kaloritavoitteesi mukaan. Ylhäältä näet, mitä tietoja puuttuu. Voit vaihtaa ruoan tai kirjata sen syödyksi yhdellä napautuksella."
+            "text": "Napauta, niin AI laatii ruokalistan viikoksi tai kuukaudeksi kaloreidesi mukaan. Sen jälkeen näet tässä aina tämän päivän ruokalistan. Voit vaihtaa ruoan tai kirjata sen syödyksi yhdellä napautuksella."
           }
         },
         "notes": {
@@ -3293,7 +3296,7 @@
           "goals": "Aseta kalorit, vesi ja askeleet. Jos et tiedä tarvettasi, laskuri laskee sen.",
           "add": "Kirjaa, mitä söit, ja kalorit. Päivän summa lasketaan itsestään.",
           "water": "Joitko lasillisen vettä? Napsauta sitä.",
-          "plan": "Täällä AI laatii ruokalistan viikoksi tai kuukaudeksi kaloritavoitteesi mukaan."
+          "plan": "Napauta, niin AI laatii viikon ruokalistan kaloreidesi mukaan."
         },
         "notes": {
           "weather": "Merkitse, millainen päivä sisälläsi on. Yksi napsautus riittää.",

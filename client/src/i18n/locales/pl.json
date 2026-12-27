@@ -1298,28 +1298,21 @@
     "stepsMonthHide": "Ukryj miesiąc",
     "plan": {
       "title": "Plan posiłków",
-      "lead": "AI ułoży menu według twojego celu kalorii i docelowej wagi.",
       "needCalories": "Cel kalorii",
       "needWeight": "Obecna waga",
       "needGoal": "Docelowa waga",
-      "defaultGoal": "Wartość domyślna, nie twoja",
-      "missing": "Brak danych",
-      "calculate": "Oblicz",
+      "missing": "Brakuje: {{list}}. Uzupełnij, a menu będzie lepiej dopasowane.",
       "fill": "Uzupełnij",
-      "missingHint": "Menu można ułożyć i bez tego, ale z tymi danymi lepiej do ciebie pasuje.",
       "low": "Twój cel jest poniżej {{min}} kcal. Dla tak małej liczby menu nie powstaje: sprawdź cel albo porozmawiaj z lekarzem.",
       "period": "Na jak długo",
-      "monthHint": "7 różnych dni powtarza się co tydzień.",
-      "meals": "Posiłków dziennie",
-      "wishes": "Życzenia",
-      "wishesPlaceholder": "Na przykład: bez ryb, tanio, gotowanie do 30 minut",
-      "wishesHint": "Zapisujemy je razem z menu, żeby pamiętać o nich przy zamianie dania.",
+      "meals": "Ile razy dziennie jesz?",
+      "wishes": "Co uwzględnić?",
+      "wishesPlaceholder": "Albo napisz swoje",
       "build": "Ułóż menu",
       "building": "Układam menu…",
       "buildingHint": "Zwykle trwa to mniej niż minutę.",
-      "left": "Pozostałe menu w tym tygodniu: {{count}}.",
+      "left": "W tym tygodniu możesz ułożyć jeszcze: {{count}}",
       "noneLeft": "Na ten tydzień nie ma już menu. Następne można ułożyć {{date}}.",
-      "replaceHint": "Nowe zastąpi obecne.",
       "again": "Ułóż od nowa",
       "remove": "Usuń",
       "removeConfirm": "Usunąć menu? Próba z tego tygodnia nie wróci.",
@@ -1337,6 +1330,16 @@
         "changed": "Menu się zmieniło. Zobacz je i spróbuj ponownie.",
         "swapLimit": "Na dziś koniec zamian. Spróbuj jutro.",
         "unavailable": "Plan posiłków jest teraz niedostępny. Spróbuj później."
+      },
+      "offer": "Gotowe menu na tydzień pod twoje kalorie",
+      "today": "Menu na dziś",
+      "perDay": "{{kcal}} kcal dziennie",
+      "quick": {
+        "cheap": "niedrogo",
+        "fast": "szybkie gotowanie",
+        "noMeat": "bez mięsa",
+        "noFish": "bez ryb",
+        "noDairy": "bez nabiału"
       }
     }
   },
@@ -3173,7 +3176,7 @@
           },
           "plan": {
             "title": "Plan posiłków",
-            "text": "AI ułoży menu na tydzień lub miesiąc według twojego celu kalorii. U góry widać, jakich danych brakuje. Danie można zamienić albo jednym kliknięciem zapisać jako zjedzone."
+            "text": "Dotknij, a AI ułoży menu na tydzień lub miesiąc pod twoje kalorie. Potem zawsze zobaczysz tu menu na dziś. Danie można zamienić albo jednym kliknięciem zapisać jako zjedzone."
           }
         },
         "notes": {
@@ -3293,7 +3296,7 @@
           "goals": "Ustaw kalorie, wodę i kroki. Jeśli nie znasz swojej normy, policzy ją kalkulator.",
           "add": "Wpisz, co jesz, i kalorie. Suma dnia policzy się sama.",
           "water": "Szklanka wody wypita? Kliknij ją.",
-          "plan": "Tutaj AI ułoży menu na tydzień lub miesiąc według twojego celu kalorii."
+          "plan": "Dotknij, a AI ułoży menu na tydzień pod twoje kalorie."
         },
         "notes": {
           "weather": "Zaznacz, jaki dziś dzień masz w środku. Wystarczy jedno kliknięcie.",

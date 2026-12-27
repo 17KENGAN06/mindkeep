@@ -20,7 +20,7 @@ import { MacroTotals } from '@/features/nutrition/MacroTotals';
 import { MealMacrosFields, emptyMacroDraft, parseMacroDraft, type MacroDraft } from '@/features/nutrition/MealMacrosFields';
 import { FoodScanMeal } from '@/features/nutrition/FoodScanMeal';
 import { MealKindPicker } from '@/features/nutrition/MealKindPicker';
-import { MealPlanSection } from '@/features/nutrition/MealPlanSection';
+import { MealPlan } from '@/features/nutrition/MealPlan';
 import { MealRow } from '@/features/nutrition/MealRow';
 import { StepsCheck } from '@/features/nutrition/StepsCheck';
 import { StepsProgress } from '@/features/nutrition/StepsProgress';
@@ -103,9 +103,17 @@ export function CaloriesPage() {
     }
   }
 
-  // A water reminder opens the page right at the water card, the AI helper at the menu.
+  // A water reminder opens the page right at the water card, the AI helper opens the menu window.
   const { hash, key: visit } = useLocation();
-  const toCard = hash === '#nutrition-water' || hash === '#nutrition-plan' ? hash.slice(1) : null;
+  const toCard = hash === '#nutrition-water' ? hash.slice(1) : null;
+  const [planOpen, setPlanOpen] = useState(false);
+  const [planVisit, setPlanVisit] = useState<string | null>(null);
+  if (hash === '#nutrition-plan' && planVisit !== visit) {
+    setPlanVisit(visit);
+    setPlanOpen(true);
+  }
+  /** The calculator was opened from the menu window: back there afterwards. */
+  const [planCalc, setPlanCalc] = useState<{ currentWeightKg: number | null } | null>(null);
   const loaded = periodQuery.data !== undefined;
   useEffect(() => {
     if (!toCard || !loaded) return undefined;
@@ -254,10 +262,19 @@ export function CaloriesPage() {
     }
   };
 
-  const goToWeight = () => {
-    const card = document.getElementById('nutrition-weight');
-    card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    card?.querySelector<HTMLInputElement>('form input')?.focus({ preventScroll: true });
+  const closePlan = () => {
+    setPlanOpen(false);
+    // Reloading the page must not open the window again.
+    if (window.location.hash === '#nutrition-plan') {
+      window.history.replaceState(window.history.state, '', window.location.pathname);
+    }
+    document.getElementById('nutrition-plan')?.focus({ preventScroll: true });
+  };
+
+  const closeHelper = () => {
+    setHelperOpen(false);
+    if (planCalc) setPlanOpen(true);
+    setPlanCalc(null);
   };
 
   const openGoals = () => {
@@ -314,11 +331,15 @@ export function CaloriesPage() {
     }
   };
 
-  const onApplyHelper = async (calories: number, targetWeightKg: number) => {
+  const onApplyHelper = async (calories: number, targetWeightKg: number, weightKg: number) => {
     setFormError(null);
     try {
       await updateSettings.mutateAsync({ calorieGoal: calories, weightGoal: targetWeightKg });
-      setHelperOpen(false);
+      // The menu asked for the weight too and there is none yet: it was just typed in.
+      if (planCalc && planCalc.currentWeightKg === null) {
+        await setWeight.mutateAsync({ date: accountToday, kg: weightKg });
+      }
+      closeHelper();
     } catch {
       setFormError(t('auth.errors.generic'));
     }
@@ -390,6 +411,22 @@ export function CaloriesPage() {
         </div>
         <PlanRemain feature="meals" />
       </section>
+
+      <MealPlan
+        open={planOpen}
+        onOpen={() => setPlanOpen(true)}
+        onClose={closePlan}
+        selectedDate={selectedDate}
+        today={accountToday}
+        language={language}
+        dayMeals={dayMeals}
+        macrosEnabled={macrosEnabled}
+        onCalculate={(currentWeightKg) => {
+          setPlanOpen(false);
+          setPlanCalc({ currentWeightKg });
+          setHelperOpen(true);
+        }}
+      />
 
       <div data-tour-id="nutrition-calendar" className="min-w-0">
       <Calendar
@@ -758,17 +795,6 @@ export function CaloriesPage() {
         </section>
 
         <ErrorMessage message={formError ?? undefined} />
-
-        <MealPlanSection
-          selectedDate={selectedDate}
-          today={accountToday}
-          language={language}
-          dayMeals={dayMeals}
-          macrosEnabled={macrosEnabled}
-          onCalculateCalories={() => setHelperOpen(true)}
-          onSetWeightGoal={openGoals}
-          onLogWeight={goToWeight}
-        />
       </section>
 
       <NutritionSourcesSection />
@@ -789,10 +815,12 @@ export function CaloriesPage() {
       <CalorieHelperDialog
         open={helperOpen}
         settings={settings}
-        currentWeightKg={dayWeight}
-        applying={updateSettings.isPending}
-        onClose={() => setHelperOpen(false)}
-        onApply={(calories, targetWeightKg) => void onApplyHelper(calories, targetWeightKg)}
+        currentWeightKg={dayWeight ?? planCalc?.currentWeightKg ?? null}
+        applying={updateSettings.isPending || setWeight.isPending}
+        onClose={closeHelper}
+        onApply={(calories, targetWeightKg, weightKg) =>
+          void onApplyHelper(calories, targetWeightKg, weightKg)
+        }
       />
     </div>
   );

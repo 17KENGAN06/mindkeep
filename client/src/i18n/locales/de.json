@@ -1298,28 +1298,21 @@
     "stepsMonthHide": "Monat ausblenden",
     "plan": {
       "title": "Ernährungsplan",
-      "lead": "Die KI erstellt ein Menü nach deinem Kalorienziel und deinem Wunschgewicht.",
       "needCalories": "Kalorienziel",
       "needWeight": "Aktuelles Gewicht",
       "needGoal": "Wunschgewicht",
-      "defaultGoal": "Standardwert, nicht dein eigener",
-      "missing": "Keine Angabe",
-      "calculate": "Berechnen",
-      "fill": "Ausfüllen",
-      "missingHint": "Ein Menü geht auch so, aber mit diesen Angaben passt es besser zu dir.",
+      "missing": "Es fehlt: {{list}}. Trag es ein, dann passt das Menü besser.",
+      "fill": "Eintragen",
       "low": "Dein Ziel liegt unter {{min}} kcal. Dafür wird kein Menü erstellt: Prüfe das Ziel oder sprich mit einem Arzt.",
       "period": "Zeitraum",
-      "monthHint": "7 verschiedene Tage wiederholen sich jede Woche.",
-      "meals": "Mahlzeiten pro Tag",
-      "wishes": "Wünsche",
-      "wishesPlaceholder": "Zum Beispiel: ohne Fisch, günstig, höchstens 30 Minuten kochen",
-      "wishesHint": "Werden mit dem Menü gespeichert, damit sie auch beim Austauschen gelten.",
+      "meals": "Wie oft isst du am Tag?",
+      "wishes": "Was sollen wir beachten?",
+      "wishesPlaceholder": "Oder schreib selbst etwas",
       "build": "Menü erstellen",
       "building": "Dein Menü entsteht…",
       "buildingHint": "Das dauert meist weniger als eine Minute.",
-      "left": "Menüs übrig in dieser Woche: {{count}}.",
+      "left": "Diese Woche noch möglich: {{count}}",
       "noneLeft": "Für diese Woche sind keine Menüs mehr übrig. Das nächste geht am {{date}}.",
-      "replaceHint": "Das neue ersetzt das jetzige.",
       "again": "Neu erstellen",
       "remove": "Löschen",
       "removeConfirm": "Menü löschen? Der Versuch dieser Woche kommt nicht zurück.",
@@ -1337,6 +1330,16 @@
         "changed": "Das Menü hat sich geändert. Schau nach und versuch es noch einmal.",
         "swapLimit": "Für heute ist kein Austausch mehr übrig. Versuch es morgen.",
         "unavailable": "Der Ernährungsplan ist gerade nicht verfügbar. Versuch es später."
+      },
+      "offer": "Fertiges Wochenmenü, passend zu deinen Kalorien",
+      "today": "Menü für heute",
+      "perDay": "{{kcal}} kcal pro Tag",
+      "quick": {
+        "cheap": "günstig",
+        "fast": "schnell gekocht",
+        "noMeat": "ohne Fleisch",
+        "noFish": "ohne Fisch",
+        "noDairy": "ohne Milchprodukte"
       }
     }
   },
@@ -3173,7 +3176,7 @@
           },
           "plan": {
             "title": "Ernährungsplan",
-            "text": "Die KI erstellt ein Menü für eine Woche oder einen Monat nach deinem Kalorienziel. Oben siehst du, welche Angaben fehlen. Du kannst Gerichte austauschen oder mit einem Tipp als gegessen eintragen."
+            "text": "Tippe darauf, und die KI erstellt ein Menü für eine Woche oder einen Monat, passend zu deinen Kalorien. Danach siehst du hier immer das Menü für heute. Du kannst Gerichte austauschen oder mit einem Tipp als gegessen eintragen."
           }
         },
         "notes": {
@@ -3293,7 +3296,7 @@
           "goals": "Lege Kalorien, Wasser und Schritte fest. Kennst du deinen Bedarf nicht, berechnet ihn der Rechner.",
           "add": "Trag ein, was du gegessen hast, und die Kalorien. Die Tagessumme ergibt sich von selbst.",
           "water": "Ein Glas Wasser getrunken? Klick es an.",
-          "plan": "Hier erstellt die KI ein Menü für eine Woche oder einen Monat nach deinem Kalorienziel."
+          "plan": "Tippe darauf, und die KI erstellt ein Wochenmenü, passend zu deinen Kalorien."
         },
         "notes": {
           "weather": "Markiere, wie der Tag in dir aussieht. Ein Klick genügt.",

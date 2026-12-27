@@ -1298,28 +1298,21 @@
     "stepsMonthHide": "Hide month",
     "plan": {
       "title": "Meal plan",
-      "lead": "AI makes a menu for your calorie goal and your target.",
       "needCalories": "Calorie goal",
       "needWeight": "Current weight",
       "needGoal": "Target weight",
-      "defaultGoal": "The default, not your own",
-      "missing": "No data",
-      "calculate": "Calculate",
+      "missing": "Missing: {{list}}. Fill it in and the menu will fit you better.",
       "fill": "Fill in",
-      "missingHint": "You can make a menu without it, but with this data it will suit you better.",
       "low": "Your goal is below {{min}} kcal. No menu is made for that little: check the goal or talk to a doctor.",
       "period": "For how long",
-      "monthHint": "7 different days repeat every week.",
-      "meals": "Meals a day",
-      "wishes": "Wishes",
-      "wishesPlaceholder": "For example: no fish, on a budget, up to 30 minutes of cooking",
-      "wishesHint": "Kept with the menu, so a replaced dish follows them too.",
+      "meals": "How many times a day do you eat?",
+      "wishes": "Anything to consider?",
+      "wishesPlaceholder": "Or write your own",
       "build": "Make a menu",
       "building": "Making your menu…",
       "buildingHint": "This usually takes less than a minute.",
-      "left": "Menus left this week: {{count}}.",
+      "left": "You can make this many more this week: {{count}}",
       "noneLeft": "No menus left this week. You can make the next one on {{date}}.",
-      "replaceHint": "The new one replaces the current one.",
       "again": "Make a new one",
       "remove": "Delete",
       "removeConfirm": "Delete the menu? This week’s try will not come back.",
@@ -1337,6 +1330,16 @@
         "changed": "The menu has changed. Take a look and try again.",
         "swapLimit": "No replacements left today. Try again tomorrow.",
         "unavailable": "The meal plan is not available right now. Try again later."
+      },
+      "offer": "A ready menu for the week, made for your calories",
+      "today": "Today’s menu",
+      "perDay": "{{kcal}} kcal a day",
+      "quick": {
+        "cheap": "low budget",
+        "fast": "quick to cook",
+        "noMeat": "no meat",
+        "noFish": "no fish",
+        "noDairy": "no dairy"
       }
     }
   },
@@ -3173,7 +3176,7 @@
           },
           "plan": {
             "title": "Meal plan",
-            "text": "AI makes a menu for a week or a month for your calorie goal and target. At the top you see which data is missing. Replace any dish, or log it as eaten with one tap."
+            "text": "Tap it, and AI makes a menu for a week or a month for your calories. After that, today’s menu is always shown here. Replace any dish, or log it as eaten with one tap."
           }
         },
         "notes": {
@@ -3293,7 +3296,7 @@
           "goals": "Set your calories, water and steps. If you don’t know your number, the calculator works it out.",
           "add": "Enter what you ate and the calories. The day’s total adds up by itself.",
           "water": "Had a glass of water? Click it.",
-          "plan": "Here AI makes a menu for a week or a month for your calorie goal."
+          "plan": "Tap it, and AI makes a menu for the week for your calories."
         },
         "notes": {
           "weather": "Mark what kind of day it is inside. One click is enough.",

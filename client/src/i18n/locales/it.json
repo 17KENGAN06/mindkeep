@@ -1298,28 +1298,21 @@
     "stepsMonthHide": "Nascondi il mese",
     "plan": {
       "title": "Piano dei pasti",
-      "lead": "L’IA prepara un menù in base al tuo obiettivo di calorie e al peso desiderato.",
       "needCalories": "Obiettivo di calorie",
       "needWeight": "Peso attuale",
       "needGoal": "Peso desiderato",
-      "defaultGoal": "Valore standard, non il tuo",
-      "missing": "Nessun dato",
-      "calculate": "Calcola",
-      "fill": "Compila",
-      "missingHint": "Il menù si può creare anche così, ma con questi dati sarà più adatto a te.",
+      "missing": "Manca: {{list}}. Completa e il menù sarà più adatto a te.",
+      "fill": "Completa",
       "low": "Il tuo obiettivo è sotto {{min}} kcal. Per così poco non si crea un menù: controlla l’obiettivo o parlane con un medico.",
       "period": "Durata",
-      "monthHint": "7 giorni diversi si ripetono ogni settimana.",
-      "meals": "Pasti al giorno",
-      "wishes": "Desideri",
-      "wishesPlaceholder": "Per esempio: senza pesce, economico, massimo 30 minuti ai fornelli",
-      "wishesHint": "Restano salvati con il menù, così valgono anche quando cambi un piatto.",
+      "meals": "Quante volte mangi al giorno?",
+      "wishes": "Di cosa tenere conto?",
+      "wishesPlaceholder": "Oppure scrivi tu",
       "build": "Crea il menù",
       "building": "Preparo il menù…",
       "buildingHint": "Di solito ci vuole meno di un minuto.",
-      "left": "Menù rimasti questa settimana: {{count}}.",
+      "left": "Questa settimana puoi crearne ancora: {{count}}",
       "noneLeft": "Per questa settimana i menù sono finiti. Il prossimo si può creare il {{date}}.",
-      "replaceHint": "Quello nuovo sostituirà l’attuale.",
       "again": "Crea di nuovo",
       "remove": "Elimina",
       "removeConfirm": "Eliminare il menù? Il tentativo di questa settimana non torna.",
@@ -1337,6 +1330,16 @@
         "changed": "Il menù è cambiato. Guardalo e riprova.",
         "swapLimit": "Per oggi i cambi sono finiti. Riprova domani.",
         "unavailable": "Il piano dei pasti non è disponibile ora. Riprova più tardi."
+      },
+      "offer": "Un menù pronto per la settimana, per le tue calorie",
+      "today": "Menù di oggi",
+      "perDay": "{{kcal}} kcal al giorno",
+      "quick": {
+        "cheap": "economico",
+        "fast": "veloce da cucinare",
+        "noMeat": "senza carne",
+        "noFish": "senza pesce",
+        "noDairy": "senza latticini"
       }
     }
   },
@@ -3173,7 +3176,7 @@
           },
           "plan": {
             "title": "Piano dei pasti",
-            "text": "L’IA prepara un menù per una settimana o un mese in base al tuo obiettivo di calorie. In alto vedi quali dati mancano. Puoi cambiare un piatto o segnarlo come mangiato con un tocco."
+            "text": "Tocca, e l’IA prepara un menù per una settimana o un mese in base alle tue calorie. Poi qui vedi sempre il menù di oggi. Puoi cambiare un piatto o segnarlo come mangiato con un tocco."
           }
         },
         "notes": {
@@ -3293,7 +3296,7 @@
           "goals": "Imposta calorie, acqua e passi. Se non sai quante calorie ti servono, le calcola il calcolatore.",
           "add": "Scrivi cosa hai mangiato e le calorie. Il totale del giorno si calcola da solo.",
           "water": "Hai bevuto un bicchiere d’acqua? Fai clic su di esso.",
-          "plan": "Qui l’IA prepara un menù per una settimana o un mese in base al tuo obiettivo di calorie."
+          "plan": "Tocca, e l’IA prepara un menù per la settimana in base alle tue calorie."
         },
         "notes": {
           "weather": "Segna che giornata è dentro di te. Basta un clic.",

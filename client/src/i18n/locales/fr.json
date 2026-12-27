@@ -1298,28 +1298,21 @@
     "stepsMonthHide": "Masquer le mois",
     "plan": {
       "title": "Plan de repas",
-      "lead": "L’IA prépare un menu selon ton objectif de calories et ton poids visé.",
       "needCalories": "Objectif de calories",
       "needWeight": "Poids actuel",
       "needGoal": "Poids visé",
-      "defaultGoal": "Valeur par défaut, pas la tienne",
-      "missing": "Pas de donnée",
-      "calculate": "Calculer",
-      "fill": "Remplir",
-      "missingHint": "Le menu est possible sans cela, mais avec ces données il te conviendra mieux.",
+      "missing": "Il manque : {{list}}. Complète, et le menu te conviendra mieux.",
+      "fill": "Compléter",
       "low": "Ton objectif est sous {{min}} kcal. Aucun menu n’est fait pour si peu : vérifie l’objectif ou parles-en à un médecin.",
       "period": "Durée",
-      "monthHint": "7 jours différents se répètent chaque semaine.",
-      "meals": "Repas par jour",
-      "wishes": "Souhaits",
-      "wishesPlaceholder": "Par exemple : sans poisson, pas cher, 30 minutes de cuisine maximum",
-      "wishesHint": "Gardés avec le menu pour en tenir compte si tu remplaces un plat.",
+      "meals": "Combien de fois manges-tu par jour ?",
+      "wishes": "De quoi tenir compte ?",
+      "wishesPlaceholder": "Ou écris le tien",
       "build": "Créer le menu",
       "building": "Je prépare ton menu…",
       "buildingHint": "Cela prend en général moins d’une minute.",
-      "left": "Menus restants cette semaine : {{count}}.",
+      "left": "Encore possible cette semaine : {{count}}",
       "noneLeft": "Plus de menu pour cette semaine. Le prochain sera possible le {{date}}.",
-      "replaceHint": "Le nouveau remplacera l’actuel.",
       "again": "Refaire un menu",
       "remove": "Supprimer",
       "removeConfirm": "Supprimer le menu ? L’essai de cette semaine ne sera pas rendu.",
@@ -1337,6 +1330,16 @@
         "changed": "Le menu a changé. Regarde-le et réessaie.",
         "swapLimit": "Plus de remplacements aujourd’hui. Réessaie demain.",
         "unavailable": "Le plan de repas n’est pas disponible pour le moment. Réessaie plus tard."
+      },
+      "offer": "Un menu prêt pour la semaine, selon tes calories",
+      "today": "Menu du jour",
+      "perDay": "{{kcal}} kcal par jour",
+      "quick": {
+        "cheap": "petit budget",
+        "fast": "rapide à cuisiner",
+        "noMeat": "sans viande",
+        "noFish": "sans poisson",
+        "noDairy": "sans produits laitiers"
       }
     }
   },
@@ -3173,7 +3176,7 @@
           },
           "plan": {
             "title": "Plan de repas",
-            "text": "L’IA prépare un menu pour une semaine ou un mois selon ton objectif de calories. En haut, tu vois les données qui manquent. Remplace un plat ou note-le comme mangé d’un geste."
+            "text": "Appuie, et l’IA prépare un menu pour une semaine ou un mois selon tes calories. Ensuite, le menu du jour est toujours affiché ici. Remplace un plat ou note-le comme mangé d’un geste."
           }
         },
         "notes": {
@@ -3293,7 +3296,7 @@
           "goals": "Fixe tes calories, ton eau et tes pas. Si tu ne connais pas ton besoin, le calculateur le trouve.",
           "add": "Note ce que tu as mangé et les calories. Le total du jour se fait tout seul.",
           "water": "Un verre d’eau bu ? Clique dessus.",
-          "plan": "Ici, l’IA prépare un menu pour une semaine ou un mois selon ton objectif de calories."
+          "plan": "Appuie, et l’IA prépare un menu pour la semaine selon tes calories."
         },
         "notes": {
           "weather": "Indique quel temps il fait en toi aujourd’hui. Un clic suffit.",

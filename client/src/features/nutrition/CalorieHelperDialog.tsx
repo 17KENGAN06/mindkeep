@@ -34,7 +34,7 @@ type CalorieHelperDialogProps = {
   currentWeightKg: number | null;
   applying: boolean;
   onClose: () => void;
-  onApply: (calories: number, targetWeightKg: number) => void;
+  onApply: (calories: number, targetWeightKg: number, weightKg: number) => void;
 };
 
 function emptyDraft(settings: NutritionSettings, currentWeightKg: number | null): Draft {
@@ -328,7 +328,11 @@ export function CalorieHelperDialog({
               type="button"
               isLoading={applying}
               disabled={!acknowledged}
-              onClick={() => onApply(estimate.calories, estimate.targetWeightKg)}
+              onClick={() => onApply(
+                  estimate.calories,
+                  estimate.targetWeightKg,
+                  parseNumber(draft.weightKg) ?? estimate.targetWeightKg,
+                )}
             >
               {t('calories.helper.apply')}
             </Button>
