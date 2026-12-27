@@ -26,6 +26,7 @@ import type {
 import { formatDayMonth, weekdayShort } from '@/utils/date';
 import { AI_SETUP_MAX_HABITS } from '@/features/aiSetup/aiSetupAnswers';
 import {
+  cleanSteps,
   daysOf,
   habitToTask,
   isoWeekday,
@@ -157,7 +158,15 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
     } else if (!task.everyDay) {
       when = task.weekdays.map(weekdayLabel).join(', ');
     }
-    return [when, task.time, `${task.minutes} ${t('aiSetup.review.min')}`].filter(Boolean).join(' · ');
+    const steps = cleanSteps(task.steps).length;
+    return [
+      when,
+      task.time,
+      `${task.minutes} ${t('aiSetup.review.min')}`,
+      steps > 0 ? t('aiSetup.review.stepsCount', { count: steps }) : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
   };
 
   const setHabit = (index: number, change: Partial<AiSetupHabit>) =>
@@ -455,6 +464,15 @@ export function AiSetupReview({ draft, language, onChange, enable, onEnableChang
                       {count === 0 ? t('aiSetup.review.noDays') : t('aiSetup.review.occurrences', { count })}
                     </span>
                   </div>
+                  <label className="block space-y-1">
+                    <span className="block text-xs text-muted">{t('aiSetup.review.steps')}</span>
+                    <textarea
+                      className={`${inputClass} resize-y leading-relaxed`}
+                      rows={Math.min(8, Math.max(2, task.steps?.length ?? 0))}
+                      value={(task.steps ?? []).join('\n')}
+                      onChange={(event) => setTask(index, { steps: event.target.value.split('\n') })}
+                    />
+                  </label>
                 </PlanRow>
               );
             })}

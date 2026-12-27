@@ -389,6 +389,35 @@
       "left": "Offen",
       "hint": "Drück auf ein Kästchen und zieh über die anderen, um mehrere auf einmal abzuhaken. Zieh eine Aufgabe auf einen anderen Tag, um sie zu verschieben. Klick auf einen Tag, um ihn mit allen Aktionen zu öffnen."
     },
+    "inside": {
+      "title": "Aufgabe",
+      "open": "Aufgabe öffnen",
+      "minutes": "Minuten",
+      "steps": "Schritte",
+      "stepsHint": "Schreib auf, was zu tun ist: Übungen, Einkaufsliste, Teile der Arbeit.",
+      "addStep": "Schritt hinzufügen",
+      "stepName": "Schritt {{n}}",
+      "removeStep": "Schritt entfernen",
+      "moveStep": "Schritt verschieben",
+      "stepsFull": "Eine Aufgabe fasst bis zu {{count}} Schritte.",
+      "text": "Beschreibung",
+      "textPlaceholder": "Notizen, Links und alles Wichtige zu dieser Aufgabe",
+      "saving": "Speichert…",
+      "saved": "Gespeichert",
+      "done": "Fertig",
+      "ai": {
+        "open": "Mit KI aufteilen",
+        "hint": "Die KI schlägt Schritte für diese Aufgabe vor. Du kannst Details ergänzen.",
+        "placeholder": "Zum Beispiel: Beintraining, Anfänger, nur Kurzhanteln",
+        "privacy": "Dein Text wird nur für diesen Vorschlag genutzt und nicht gespeichert.",
+        "build": "Schritte vorschlagen",
+        "check": "Ändere oder entferne, was nicht passt, und füge die Schritte dann hinzu.",
+        "add": "Zur Aufgabe hinzufügen",
+        "limit": "Die KI-Vorschläge für heute sind aufgebraucht. Versuch es morgen wieder.",
+        "unclear": "KI hat nicht verstanden, was hier zu tun ist. Beschreibe die Aufgabe etwas genauer.",
+        "failed": "Das hat nicht geklappt. Versuch es noch einmal."
+      }
+    },
     "toHabit": {
       "action": "Gewohnheit aufbauen",
       "text": "Sie erscheint unter „Gewohnheiten“, wo du Tage abhakst. Diese Aufgabe und ihre offenen Wiederholungen ab heute verschwinden aus den Aufgaben. Erledigte bleiben.",
@@ -1266,7 +1295,50 @@
     "goalsSave": "Ziele speichern",
     "goalsWeightOptional": "Das Gewichtsziel kann leer bleiben.",
     "stepsMonthShow": "Monat zeigen",
-    "stepsMonthHide": "Monat ausblenden"
+    "stepsMonthHide": "Monat ausblenden",
+    "plan": {
+      "title": "Ernährungsplan",
+      "lead": "Die KI erstellt ein Menü nach deinem Kalorienziel und deinem Wunschgewicht.",
+      "needCalories": "Kalorienziel",
+      "needWeight": "Aktuelles Gewicht",
+      "needGoal": "Wunschgewicht",
+      "defaultGoal": "Standardwert, nicht dein eigener",
+      "missing": "Keine Angabe",
+      "calculate": "Berechnen",
+      "fill": "Ausfüllen",
+      "missingHint": "Ein Menü geht auch so, aber mit diesen Angaben passt es besser zu dir.",
+      "low": "Dein Ziel liegt unter {{min}} kcal. Dafür wird kein Menü erstellt: Prüfe das Ziel oder sprich mit einem Arzt.",
+      "period": "Zeitraum",
+      "monthHint": "7 verschiedene Tage wiederholen sich jede Woche.",
+      "meals": "Mahlzeiten pro Tag",
+      "wishes": "Wünsche",
+      "wishesPlaceholder": "Zum Beispiel: ohne Fisch, günstig, höchstens 30 Minuten kochen",
+      "wishesHint": "Werden mit dem Menü gespeichert, damit sie auch beim Austauschen gelten.",
+      "build": "Menü erstellen",
+      "building": "Dein Menü entsteht…",
+      "buildingHint": "Das dauert meist weniger als eine Minute.",
+      "left": "Menüs übrig in dieser Woche: {{count}}.",
+      "noneLeft": "Für diese Woche sind keine Menüs mehr übrig. Das nächste geht am {{date}}.",
+      "replaceHint": "Das neue ersetzt das jetzige.",
+      "again": "Neu erstellen",
+      "remove": "Löschen",
+      "removeConfirm": "Menü löschen? Der Versuch dieser Woche kommt nicht zurück.",
+      "ended": "Dieses Menü endete am {{date}}. Du kannst ein neues erstellen.",
+      "goalChanged": "Das Menü ist für {{from}} kcal, dein Ziel ist jetzt {{to}} kcal.",
+      "total": "Tag gesamt ≈ {{total}} von {{goal}} kcal",
+      "days": "Menütage",
+      "swap": "Austauschen",
+      "eat": "Gegessen",
+      "eaten": "Eingetragen",
+      "eatOn": "Gegessenes wird für den {{date}} eingetragen.",
+      "note": "Die Kalorien sind ungefähr. Das ist kein ärztlicher Rat: Frag bei Krankheit, Allergie oder Schwangerschaft zuerst einen Arzt.",
+      "errors": {
+        "failed": "Das Menü hat nicht geklappt. Versuch es noch einmal.",
+        "changed": "Das Menü hat sich geändert. Schau nach und versuch es noch einmal.",
+        "swapLimit": "Für heute ist kein Austausch mehr übrig. Versuch es morgen.",
+        "unavailable": "Der Ernährungsplan ist gerade nicht verfügbar. Versuch es später."
+      }
+    }
   },
   "dashboard": {
     "welcome": "Hallo, {{name}}",
@@ -1348,7 +1420,7 @@
     "planFree": "Free-Plan",
     "start": {
       "aiTitle": "Was willst du? Die KI macht den Plan",
-      "aiText": "Wähle eine Idee oder schreib in deinen Worten. Die KI verteilt alles auf deine Tage, du prüfst und speicherst.",
+      "aiText": "Wähle ein Thema oder schreib in deinen Worten. Die KI verteilt alles auf deine Tage, du prüfst und speicherst.",
       "aiButton": "Meinen Plan erstellen",
       "sections": "Oder öffne einen Bereich und fang dort an"
     }
@@ -1713,7 +1785,7 @@
   "privacy": {
     "eyebrow": "Rechtliches",
     "title": "Datenschutzerklärung",
-    "updated": "Aktualisiert: 23. Dezember 2026",
+    "updated": "Aktualisiert: 27. Dezember 2026",
     "intro": "Diese Richtlinie erklärt, welche Daten Mindkeep auf mindkeep.cloud und in den Mindkeep-Apps für iPhone und Android erhebt, wozu wir sie brauchen, wer uns bei der Verarbeitung hilft und was du damit tun kannst. Mindkeep zeigt keine Werbung, verkauft deine Daten nicht und nutzt sie nicht zum Werbe-Tracking.",
     "contactLabel": "Fragen zu Daten:",
     "sections": [
@@ -1734,7 +1806,7 @@
           "Fotos: Ein Mahlzeit- oder Belegfoto, das du hinzufügst, wird zur Schätzung gesendet und nicht gespeichert (siehe Abschnitt 5).",
           "Die Spracheingabe auf der Website nutzt die Spracherkennung deines Browsers: Dessen Hersteller kann den Ton auf eigenen Servern verarbeiten. Wir erhalten nur den Text, nie die Aufnahme.",
           "Abo: Plan, Abrechnungszeitraum und Stripe-Kunden-IDs, wenn du einen Plan auf der Website kaufst; wenn du in der App abonnierst, das App-Store- oder Google-Play-Abo (Produkt, Store, Ablauf und Verlängerungsstatus). Kartendaten verarbeiten Stripe, Apple oder Google, sie erreichen uns nie.",
-          "Technisches: Anmeldesitzungen (im Konto einsehbar und beendbar) und einfache Serverprotokolle für Sicherheit und Stabilität.",
+          "Technisches: Anmeldesitzungen (im Konto einsehbar und beendbar) und einfache Serverprotokolle für Sicherheit und Stabilität. Wir speichern außerdem den Zeitpunkt deines letzten Besuchs, um dich an den Dienst zu erinnern, wenn du diese Erinnerung eingeschaltet hast, sowie die Zustelladresse für Mitteilungen in deinem Browser, wenn du sie erlaubt hast.",
           "Website-Statistik, nur mit deiner Einwilligung: Google Analytics erfasst, welche öffentlichen Seiten du öffnest, woher du kommst, Klicks auf die App-Store-Links, dass ein Konto erstellt wurde, deine ungefähre Region sowie Geräte- und Browsertyp. In deinem Konto läuft es nicht, deshalb werden Aufgaben, Tagebuch, Ernährung und Budget nie dorthin gesendet.",
           "Wir erheben keinen genauen Standort, keine Kontakte und keine Werbe-IDs; die Apps enthalten keine Analyse-, Werbe- oder Tracking-SDKs."
         ]
@@ -1764,7 +1836,7 @@
           "Railway: Server und Datenbank für die API.",
           "Hostinger: Hosting der Website.",
           "Resend: Versand von Anmeldecodes und Service-E-Mails.",
-          "Google Gemini: Mahlzeit- und Belegfotos werden nur zur Kalorienschätzung oder zum Auslesen von Buchungen gesendet und danach verworfen. Wir speichern die Fotos nicht. Wenn du die KI-Einrichtung nutzt, werden dein Text und deine Antworten gesendet, um deinen Plan zu erstellen; den Text speichern wir nicht, nur den Plan, den du bestätigst.",
+          "Google Gemini: Mahlzeit- und Belegfotos werden nur zur Kalorienschätzung oder zum Auslesen von Buchungen gesendet und danach verworfen. Wir speichern die Fotos nicht. Wenn du die KI-Einrichtung nutzt, werden dein Text und deine Antworten gesendet, um deinen Plan zu erstellen; den Text speichern wir nicht, nur den Plan, den du bestätigst. Genauso funktionieren Aufgabenschritte und der Ernährungsplan: Gesendet werden der Titel der Aufgabe, die Wünsche, das Kalorienziel und ob das Gewicht sinken, bleiben oder steigen soll; das Gewicht selbst wird nicht gesendet. Wünsche zum Menü werden mit dem Menü gespeichert, bis es gelöscht wird.",
           "Google Analytics: Statistik der öffentlichen Website-Seiten, nur mit deiner Einwilligung. Werbefunktionen sind ausgeschaltet.",
           "Stripe: Zahlungen für auf der Website gekaufte Pläne; Stripe erhält deine E-Mail und Zahlungsdaten.",
           "Google und Apple: nur, wenn du dich damit anmeldest.",
@@ -2971,7 +3043,15 @@
       "weightChangeDone": "Zielgewicht: {{change}} kg von {{from}} kg.",
       "caloriesHint": "Noch kein Kalorienziel: Gib bei den Fragen Geschlecht, Alter, Größe, Aktivität und Gewicht an, dann wird es berechnet.",
       "caloriesNeedWeight": "Gib dein aktuelles Gewicht ein, dann wird das Kalorienziel aus deinem Profil berechnet.",
-      "asHabit": "Gewohnheit aufbauen"
+      "asHabit": "Gewohnheit aufbauen",
+      "steps": "Schritte, einer pro Zeile",
+      "stepsCount": "Schritte: {{count}}",
+      "cannot": "Was nicht geht",
+      "menu": "Das Menü entsteht getrennt: Ernährung → Ernährungsplan.",
+      "menuOff": "Das Menü entsteht im Bereich Ernährung. Schalte ihn zuerst in den Einstellungen ein.",
+      "menuOpen": "Ernährungsplan öffnen",
+      "noPlan": "Noch kein Plan",
+      "noPlanHint": "Ändere deine Anfrage und versuch es noch einmal. Es wurde kein Versuch verbraucht."
     },
     "errors": {
       "tooShort": "Schreib etwas mehr: mindestens 10 Zeichen in den gewählten Bereichen.",
@@ -3020,7 +3100,7 @@
           },
           "ai": {
             "title": "Mit KI planen",
-            "text": "Schreib in eigenen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage. Nichts wird gespeichert, bevor du den Plan prüfst und „Übernehmen“ drückst."
+            "text": "Wähle ein Thema oder schreib, was du schaffen willst: Training, Lernen, Erledigungen. Die KI verteilt alles auf die Tage und schreibt die Schritte in die Aufgaben. Was nicht geht, sagt sie sofort. Ohne deine Bestätigung wird nichts gespeichert."
           },
           "play": {
             "title": "Mit Timer arbeiten",
@@ -3030,6 +3110,10 @@
             "title": "Timer ohne Aufgabe",
             "text": "Für alles, was du tust: Drücke „Timer einstellen“, wähle Zeit und Abschnitte. Du kannst den Timer minimieren, er läuft weiter. Du findest ihn in der Ansicht „Tag“.",
             "phone": "Für alles, was du tust: Drücke „Timer einstellen“, wähle Zeit und Abschnitte. Du kannst den Timer minimieren, er läuft weiter."
+          },
+          "open": {
+            "title": "In der Aufgabe",
+            "text": "Tippe auf den Namen einer Aufgabe: Im Fenster schreibst du Schritte auf, hakst sie ab und fügst eine Beschreibung hinzu. Die KI kann Schritte vorschlagen, zum Beispiel die Übungen für ein Training."
           }
         },
         "habits": {
@@ -3086,6 +3170,10 @@
           "weight": {
             "title": "Gewicht",
             "text": "Wieg dich ab und zu, z. B. einmal pro Woche morgens, und trag es für den Tag ein. Das Diagramm zeigt, wie sich dein Gewicht ändert und wie weit das Ziel ist."
+          },
+          "plan": {
+            "title": "Ernährungsplan",
+            "text": "Die KI erstellt ein Menü für eine Woche oder einen Monat nach deinem Kalorienziel. Oben siehst du, welche Angaben fehlen. Du kannst Gerichte austauschen oder mit einem Tipp als gegessen eintragen."
           }
         },
         "notes": {
@@ -3168,7 +3256,11 @@
         },
         "again": {
           "title": "Das alles kannst du wieder öffnen",
-          "text": "„KI-Einrichtung“ im Menü hilft beim Planen der nächsten Woche oder des nächsten Monats, und „Tour anzeigen“ führt dich wieder durch alle Bereiche."
+          "text": "Die KI-Hilfe im Menü unterstützt dich bei Training, Lernen, Erledigungen und Zielen für eine Woche oder einen Monat. Die Tour kannst du jederzeit wieder starten."
+        },
+        "reminders": {
+          "title": "Alle Erinnerungen an einem Ort",
+          "text": "Tagebuch, Wasser und „Melde dich, wenn ich lange weg bin“. Schalte ein, was du brauchst, und wähle die Zeit. Jedes Gerät wird einzeln eingeschaltet."
         }
       },
       "start": "Tour anzeigen",
@@ -3188,10 +3280,10 @@
       "hintBadge": "{{section}} · Tipp {{step}} von {{steps}}",
       "hints": {
         "tasks": {
-          "board": "Jede Spalte ist ein Tag. Füge am passenden Tag eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist.",
+          "board": "Jede Spalte ist ein Tag. Füge am passenden Tag eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist. Tippe auf den Namen, um die Schritte darin aufzuschreiben.",
           "views": "Hier wechselst du die Ansicht: Tag, Woche oder Monat.",
           "ai": "Schreib in deinen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage.",
-          "boardPhone": "Wähle einen Tag im Kalender. Füge unten eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist.",
+          "boardPhone": "Wähle einen Tag im Kalender. Füge unten eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist. Tippe auf den Namen, um die Schritte darin aufzuschreiben.",
           "timer": "Stelle eine Zeit für irgendetwas ein oder drücke ▶ bei einer Aufgabe. Du kannst in Abschnitten von 20 oder 30 Minuten mit Pausen arbeiten."
         },
         "habits": {
@@ -3200,7 +3292,8 @@
         "nutrition": {
           "goals": "Lege Kalorien, Wasser und Schritte fest. Kennst du deinen Bedarf nicht, berechnet ihn der Rechner.",
           "add": "Trag ein, was du gegessen hast, und die Kalorien. Die Tagessumme ergibt sich von selbst.",
-          "water": "Ein Glas Wasser getrunken? Klick es an."
+          "water": "Ein Glas Wasser getrunken? Klick es an.",
+          "plan": "Hier erstellt die KI ein Menü für eine Woche oder einen Monat nach deinem Kalorienziel."
         },
         "notes": {
           "weather": "Markiere, wie der Tag in dir aussieht. Ein Klick genügt.",
@@ -3219,19 +3312,40 @@
     },
     "menu": "KI-Einrichtung",
     "quick": {
-      "title": "Was möchtest du?",
-      "hint": "Tippe auf Ideen oder schreib in deinen Worten. Die KI macht den Plan. Alles kommt in die Aufgaben. Willst du eine Gewohnheit, schreib es so: „Lesen soll zur Gewohnheit werden“.",
+      "title": "Wobei kann ich helfen?",
+      "hint": "Wähle ein Thema oder schreib es in eigenen Worten. Was ich nicht kann, sage ich sofort.",
       "placeholder": "Zum Beispiel: bis 20. Januar auf die Prüfung vorbereiten",
-      "ideas": [
-        "3-mal pro Woche laufen",
-        "20 Minuten lesen am Tag",
-        "Vor 23:00 schlafen",
-        "8 Gläser Wasser am Tag",
-        "10.000 Schritte am Tag",
-        "5 kg abnehmen",
-        "Werktags 1 Stunde Englisch",
-        "Jeden Samstag die Wohnung putzen"
-      ]
+      "gets": "Du bekommst: {{what}}",
+      "topics": {
+        "training": {
+          "label": "Training",
+          "example": "Fitnessstudio 3-mal pro Woche: Montag Beine, Mittwoch Rücken, Freitag Brust. Je 60 Minuten, ich bin Anfänger.",
+          "gets": "Trainings nach Tagen mit den Übungen darin"
+        },
+        "menu": {
+          "label": "Menü"
+        },
+        "study": {
+          "label": "Lernen",
+          "example": "In 3 Wochen auf die Geschichtsprüfung vorbereiten, werktags 40 Minuten.",
+          "gets": "Lerneinheiten nach Tagen und was jeweils zu tun ist"
+        },
+        "chores": {
+          "label": "Erledigungen",
+          "example": "Am Samstag die Wohnung putzen, am Dienstag Wocheneinkauf, am Donnerstag Unterlagen sortieren.",
+          "gets": "Aufgaben an den richtigen Tagen mit Listen darin"
+        },
+        "habit": {
+          "label": "Gewohnheit",
+          "example": "Ich möchte die Gewohnheit, jeden Tag 20 Minuten zu lesen.",
+          "gets": "eine Gewohnheit zum täglichen Abhaken"
+        },
+        "goals": {
+          "label": "Wasser, Schritte, Gewicht",
+          "example": "8 Gläser Wasser trinken, 8000 Schritte gehen, 5 kg abnehmen.",
+          "gets": "Ziele im Bereich Ernährung"
+        }
+      }
     }
   },
   "diary": {
@@ -3409,7 +3523,6 @@
     }
   },
   "reminders": {
-    "settingsTitle": "Erinnerungen auf diesem Gerät",
     "saveError": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
     "water": {
       "title": "Ans Wassertrinken erinnern",
@@ -3440,16 +3553,19 @@
       "device": "Wird auf jedem Gerät einzeln eingeschaltet, die Zeiten gelten überall."
     },
     "offer": {
-      "body": "Auf deinem anderen Gerät ist das an, auf diesem noch nicht.",
+      "title": "Woran sollen wir dich erinnern?",
+      "body": "Lass an, was du brauchst. Ändern kannst du es in den Einstellungen.",
       "yes": "Einschalten",
-      "no": "Nein danke",
-      "water": "Auch hier ans Trinken erinnern?",
-      "diary": "Auch hier ans Tagebuch erinnern?",
-      "both": "Auch hier an Wasser und Tagebuch erinnern?"
+      "no": "Nein danke"
     },
     "focus": {
       "title": "Aufgaben-Timer",
       "hint": "Wenn ein Teil oder eine Pause vorbei ist"
+    },
+    "back": {
+      "title": "Melde dich, wenn ich lange weg bin",
+      "hint": "Nach 1, 3, 7, 14 und 30 Tagen, mittags",
+      "needsPush": "Dafür braucht es Browser-Mitteilungen: Erlaube sie für diese Website."
     }
   },
   "focus": {

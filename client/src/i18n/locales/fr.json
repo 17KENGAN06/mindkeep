@@ -389,6 +389,35 @@
       "left": "Reste",
       "hint": "Appuyez sur une case et glissez sur les autres pour en cocher plusieurs à la fois. Faites glisser une tâche sur un autre jour pour la déplacer. Cliquez sur un jour pour l’ouvrir avec toutes les actions."
     },
+    "inside": {
+      "title": "Tâche",
+      "open": "Ouvrir la tâche",
+      "minutes": "Minutes",
+      "steps": "Étapes",
+      "stepsHint": "Note quoi faire : exercices, liste de courses, parties du travail.",
+      "addStep": "Ajouter une étape",
+      "stepName": "Étape {{n}}",
+      "removeStep": "Supprimer l’étape",
+      "moveStep": "Déplacer l’étape",
+      "stepsFull": "Une tâche contient jusqu’à {{count}} étapes.",
+      "text": "Description",
+      "textPlaceholder": "Notes, liens et tout ce qui compte pour cette tâche",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré",
+      "done": "Terminé",
+      "ai": {
+        "open": "Détailler avec l’IA",
+        "hint": "L’IA proposera des étapes pour cette tâche. Tu peux ajouter des précisions.",
+        "placeholder": "Par exemple : séance jambes, débutant, haltères seulement",
+        "privacy": "Ton texte sert uniquement à cette suggestion et n’est pas conservé.",
+        "build": "Proposer des étapes",
+        "check": "Corrige ou retire ce qui ne va pas, puis ajoute les étapes à la tâche.",
+        "add": "Ajouter à la tâche",
+        "limit": "Tu as utilisé les suggestions IA du jour. Réessaie demain.",
+        "unclear": "L’IA n’a pas compris quoi faire ici. Décris la tâche un peu plus en détail.",
+        "failed": "Ça n’a pas marché. Réessaie."
+      }
+    },
     "toHabit": {
       "action": "Prendre l’habitude",
       "text": "Elle apparaîtra dans Habitudes, où tu coches les jours. Cette tâche et ses répétitions non faites à partir d’aujourd’hui quitteront les tâches. Celles déjà faites restent.",
@@ -1266,7 +1295,50 @@
     "goalsSave": "Enregistrer les objectifs",
     "goalsWeightOptional": "L’objectif de poids peut rester vide.",
     "stepsMonthShow": "Afficher le mois",
-    "stepsMonthHide": "Masquer le mois"
+    "stepsMonthHide": "Masquer le mois",
+    "plan": {
+      "title": "Plan de repas",
+      "lead": "L’IA prépare un menu selon ton objectif de calories et ton poids visé.",
+      "needCalories": "Objectif de calories",
+      "needWeight": "Poids actuel",
+      "needGoal": "Poids visé",
+      "defaultGoal": "Valeur par défaut, pas la tienne",
+      "missing": "Pas de donnée",
+      "calculate": "Calculer",
+      "fill": "Remplir",
+      "missingHint": "Le menu est possible sans cela, mais avec ces données il te conviendra mieux.",
+      "low": "Ton objectif est sous {{min}} kcal. Aucun menu n’est fait pour si peu : vérifie l’objectif ou parles-en à un médecin.",
+      "period": "Durée",
+      "monthHint": "7 jours différents se répètent chaque semaine.",
+      "meals": "Repas par jour",
+      "wishes": "Souhaits",
+      "wishesPlaceholder": "Par exemple : sans poisson, pas cher, 30 minutes de cuisine maximum",
+      "wishesHint": "Gardés avec le menu pour en tenir compte si tu remplaces un plat.",
+      "build": "Créer le menu",
+      "building": "Je prépare ton menu…",
+      "buildingHint": "Cela prend en général moins d’une minute.",
+      "left": "Menus restants cette semaine : {{count}}.",
+      "noneLeft": "Plus de menu pour cette semaine. Le prochain sera possible le {{date}}.",
+      "replaceHint": "Le nouveau remplacera l’actuel.",
+      "again": "Refaire un menu",
+      "remove": "Supprimer",
+      "removeConfirm": "Supprimer le menu ? L’essai de cette semaine ne sera pas rendu.",
+      "ended": "Ce menu s’est terminé le {{date}}. Tu peux en créer un nouveau.",
+      "goalChanged": "Le menu est fait pour {{from}} kcal, et ton objectif est maintenant de {{to}} kcal.",
+      "total": "Total du jour ≈ {{total}} sur {{goal}} kcal",
+      "days": "Jours du menu",
+      "swap": "Remplacer",
+      "eat": "Mangé",
+      "eaten": "Noté",
+      "eatOn": "Les plats mangés sont notés au {{date}}.",
+      "note": "Les calories sont approximatives. Ce n’est pas un avis médical : en cas de maladie, d’allergie ou de grossesse, demande d’abord à un médecin.",
+      "errors": {
+        "failed": "Le menu n’a pas abouti. Réessaie.",
+        "changed": "Le menu a changé. Regarde-le et réessaie.",
+        "swapLimit": "Plus de remplacements aujourd’hui. Réessaie demain.",
+        "unavailable": "Le plan de repas n’est pas disponible pour le moment. Réessaie plus tard."
+      }
+    }
   },
   "dashboard": {
     "welcome": "Bonjour, {{name}}",
@@ -1348,7 +1420,7 @@
     "planFree": "Offre Free",
     "start": {
       "aiTitle": "Que veux-tu ? L’IA fait le plan",
-      "aiText": "Choisis une idée ou écris avec tes mots. L’IA répartit tout sur tes journées, tu vérifies et tu enregistres.",
+      "aiText": "Choisis un sujet ou écris avec tes mots. L’IA répartit tout sur tes journées, tu vérifies et tu enregistres.",
       "aiButton": "Créer mon plan",
       "sections": "Ou ouvre une section et commence là"
     }
@@ -1713,7 +1785,7 @@
   "privacy": {
     "eyebrow": "Mentions légales",
     "title": "Politique de confidentialité",
-    "updated": "Mis à jour : 23 décembre 2026",
+    "updated": "Mis à jour : 27 décembre 2026",
     "intro": "Cette politique explique quelles données Mindkeep collecte sur mindkeep.cloud et dans les apps Mindkeep pour iPhone et Android, pourquoi nous en avons besoin, qui nous aide à les traiter et ce que vous pouvez en faire. Mindkeep n’affiche aucune publicité, ne vend pas vos données et ne les utilise pas pour du suivi publicitaire.",
     "contactLabel": "Questions relatives aux données :",
     "sections": [
@@ -1734,7 +1806,7 @@
           "Photos : une photo de repas ou de ticket que vous ajoutez est envoyée pour une estimation et n’est pas conservée (voir section 5).",
           "La saisie vocale sur le site utilise la reconnaissance vocale de votre navigateur : son éditeur peut traiter le son sur ses propres serveurs. Nous recevons seulement le texte, jamais l’enregistrement.",
           "Abonnement : formule, période de facturation et identifiants client Stripe si vous achetez une formule sur le site ; si vous vous abonnez dans l’app, l’abonnement App Store ou Google Play (produit, store, échéance et état du renouvellement). Les données de carte sont traitées par Stripe, Apple ou Google et ne nous parviennent jamais.",
-          "Données techniques : sessions de connexion (visibles et révocables dans Compte) et journaux serveur de base nécessaires à la sécurité et à la fiabilité.",
+          "Données techniques : sessions de connexion (visibles et révocables dans Compte) et journaux serveur de base nécessaires à la sécurité et à la fiabilité. Nous conservons aussi la date de votre dernière visite, pour vous rappeler le service si vous avez activé ce rappel, et l’adresse d’envoi des notifications vers votre navigateur si vous les avez autorisées.",
           "Statistiques du site, seulement si vous acceptez : Google Analytics enregistre les pages publiques que vous ouvrez, votre provenance, les clics sur les liens des boutiques d’apps, le fait qu’un compte a été créé, votre région approximative et le type d’appareil et de navigateur. Il ne fonctionne pas dans votre compte : vos tâches, votre journal, votre nutrition et votre budget ne lui sont jamais envoyés.",
           "Nous ne collectons ni localisation précise, ni contacts, ni identifiants publicitaires, et les apps ne contiennent aucun SDK d’analyse, de publicité ou de suivi."
         ]
@@ -1764,7 +1836,7 @@
           "Railway : serveurs et base de données de l’API.",
           "Hostinger : hébergement du site web.",
           "Resend : envoi des codes de connexion et des e-mails du service.",
-          "Google Gemini : les photos de repas et de tickets sont envoyées uniquement pour estimer les calories ou lire les opérations, puis supprimées. Nous ne conservons pas les photos. Si vous utilisez la configuration par IA, le texte et les réponses que vous y donnez sont envoyés pour créer votre plan ; nous ne conservons pas ce texte, seulement le plan que vous approuvez.",
+          "Google Gemini : les photos de repas et de tickets sont envoyées uniquement pour estimer les calories ou lire les opérations, puis supprimées. Nous ne conservons pas les photos. Si vous utilisez la configuration par IA, le texte et les réponses que vous y donnez sont envoyés pour créer votre plan ; nous ne conservons pas ce texte, seulement le plan que vous approuvez. Les étapes des tâches et le plan de repas fonctionnent de la même façon : sont envoyés le titre de la tâche, les souhaits, l’objectif de calories et le sens voulu pour le poids (baisser, garder ou augmenter) ; le poids lui-même n’est pas envoyé. Les souhaits pour un menu sont conservés avec le menu jusqu’à sa suppression.",
           "Google Analytics : statistiques des pages publiques du site, seulement si vous acceptez. Les fonctions publicitaires sont désactivées.",
           "Stripe : paiements des formules achetées sur le site ; Stripe reçoit votre e-mail et vos données de facturation.",
           "Google et Apple : seulement si vous choisissez de vous connecter avec eux.",
@@ -2971,7 +3043,15 @@
       "weightChangeDone": "Cible : {{change}} kg depuis {{from}} kg.",
       "caloriesHint": "Pas encore d’objectif calories : indique sexe, âge, taille, activité et poids dans les questions et il sera calculé.",
       "caloriesNeedWeight": "Saisis ton poids actuel et l’objectif calories sera calculé à partir de ton profil.",
-      "asHabit": "Prendre l’habitude"
+      "asHabit": "Prendre l’habitude",
+      "steps": "Étapes, une par ligne",
+      "stepsCount": "Étapes : {{count}}",
+      "cannot": "Ce qui n’est pas possible",
+      "menu": "Le menu se fait à part : Nutrition → Plan de repas.",
+      "menuOff": "Le menu se fait dans Nutrition. Active d’abord cette section dans les réglages.",
+      "menuOpen": "Ouvrir le plan de repas",
+      "noPlan": "Pas encore de plan",
+      "noPlanHint": "Change ta demande et réessaie. Aucun essai n’a été utilisé."
     },
     "errors": {
       "tooShort": "Écris un peu plus : au moins 10 caractères dans les sections choisies.",
@@ -3020,7 +3100,7 @@
           },
           "ai": {
             "title": "Planifier avec l’IA",
-            "text": "Écris avec tes mots ce que tu veux faire, et l’IA répartit les tâches sur les jours. Rien n’est enregistré tant que tu n’as pas vérifié le plan et appuyé sur « Valider »."
+            "text": "Choisis un sujet ou écris ce que tu veux faire : sport, études, tâches. L’IA répartit tout sur les jours et écrit les étapes dans les tâches. Si quelque chose est impossible, elle le dit tout de suite. Rien n’est enregistré sans ton accord."
           },
           "play": {
             "title": "Travailler avec le minuteur",
@@ -3030,6 +3110,10 @@
             "title": "Un minuteur sans tâche",
             "text": "Pour tout ce que tu fais : appuie sur « Régler le minuteur », choisis la durée et les tranches. Tu peux le réduire, il continue de tourner. Il se trouve dans la vue « Jour ».",
             "phone": "Pour tout ce que tu fais : appuie sur « Régler le minuteur », choisis la durée et les tranches. Tu peux le réduire, il continue de tourner."
+          },
+          "open": {
+            "title": "Dans une tâche",
+            "text": "Appuie sur le nom d’une tâche pour l’ouvrir : note les étapes, coche-les et ajoute une description. L’IA peut proposer les étapes, par exemple les exercices d’une séance."
           }
         },
         "habits": {
@@ -3086,6 +3170,10 @@
           "weight": {
             "title": "Poids",
             "text": "Pèse-toi de temps en temps, par exemple une fois par semaine le matin, et note-le pour ce jour. Le graphique montre l’évolution et la distance jusqu’à ton objectif."
+          },
+          "plan": {
+            "title": "Plan de repas",
+            "text": "L’IA prépare un menu pour une semaine ou un mois selon ton objectif de calories. En haut, tu vois les données qui manquent. Remplace un plat ou note-le comme mangé d’un geste."
           }
         },
         "notes": {
@@ -3168,7 +3256,11 @@
         },
         "again": {
           "title": "Tu peux tout rouvrir",
-          "text": "« Config IA » dans le menu t’aide à planifier la semaine ou le mois suivant, et « Voir la visite » te repasse par toutes les sections."
+          "text": "L’aide IA du menu t’accompagne pour le sport, les études, les tâches et les objectifs d’une semaine ou d’un mois. Tu peux relancer la visite quand tu veux."
+        },
+        "reminders": {
+          "title": "Tous les rappels au même endroit",
+          "text": "Le journal, l’eau et « Me faire signe si je m’absente ». Active ce qu’il te faut et choisis l’heure. Chaque appareil s’active séparément."
         }
       },
       "start": "Voir la visite",
@@ -3188,10 +3280,10 @@
       "hintBadge": "{{section}} · astuce {{step}} sur {{steps}}",
       "hints": {
         "tasks": {
-          "board": "Chaque colonne est un jour. Ajoute une tâche au jour voulu et coche-la une fois terminée.",
+          "board": "Chaque colonne est un jour. Ajoute une tâche au jour voulu et coche-la une fois terminée. Appuie sur un nom pour noter les étapes.",
           "views": "Change la vue ici : jour, semaine ou mois.",
           "ai": "Écris avec tes mots ce que tu veux faire, et l’IA répartit les tâches sur les jours.",
-          "boardPhone": "Choisis un jour dans le calendrier. Ajoute une tâche en bas et coche-la une fois terminée.",
+          "boardPhone": "Choisis un jour dans le calendrier. Ajoute une tâche en bas et coche-la une fois terminée. Appuie sur un nom pour noter les étapes.",
           "timer": "Règle une durée pour ce que tu veux ou appuie sur ▶ à côté d’une tâche. Tu peux travailler par tranches de 20 ou 30 minutes avec des pauses."
         },
         "habits": {
@@ -3200,7 +3292,8 @@
         "nutrition": {
           "goals": "Fixe tes calories, ton eau et tes pas. Si tu ne connais pas ton besoin, le calculateur le trouve.",
           "add": "Note ce que tu as mangé et les calories. Le total du jour se fait tout seul.",
-          "water": "Un verre d’eau bu ? Clique dessus."
+          "water": "Un verre d’eau bu ? Clique dessus.",
+          "plan": "Ici, l’IA prépare un menu pour une semaine ou un mois selon ton objectif de calories."
         },
         "notes": {
           "weather": "Indique quel temps il fait en toi aujourd’hui. Un clic suffit.",
@@ -3219,19 +3312,40 @@
     },
     "menu": "Config IA",
     "quick": {
-      "title": "Que veux-tu ?",
-      "hint": "Touche des idées ou écris avec tes mots. L’IA fait le plan. Tout va dans les tâches. Tu veux une habitude ? Écris-le : « je veux l’habitude de lire ».",
+      "title": "Je t’aide pour quoi ?",
+      "hint": "Choisis un sujet ou écris avec tes mots. Si je ne peux pas faire quelque chose, je le dis tout de suite.",
       "placeholder": "Par exemple : préparer mon examen pour le 20 janvier",
-      "ideas": [
-        "Courir 3 fois par semaine",
-        "Lire 20 minutes par jour",
-        "Dormir avant 23:00",
-        "8 verres d’eau par jour",
-        "10 000 pas par jour",
-        "Perdre 5 kg",
-        "1 heure d’anglais en semaine",
-        "Ménage chaque samedi"
-      ]
+      "gets": "Tu obtiens : {{what}}",
+      "topics": {
+        "training": {
+          "label": "Sport",
+          "example": "Salle de sport 3 fois par semaine : jambes le lundi, dos le mercredi, pectoraux le vendredi. 60 minutes, je débute.",
+          "gets": "des séances par jour avec les exercices"
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "study": {
+          "label": "Études",
+          "example": "Préparer un examen d’histoire en 3 semaines, 40 minutes en semaine.",
+          "gets": "des séances par jour et quoi faire à chacune"
+        },
+        "chores": {
+          "label": "À faire",
+          "example": "Ménage samedi, courses de la semaine mardi, trier mes papiers jeudi.",
+          "gets": "des tâches aux bons jours avec des listes"
+        },
+        "habit": {
+          "label": "Habitude",
+          "example": "Je veux prendre l’habitude de lire 20 minutes par jour.",
+          "gets": "une habitude à cocher chaque jour"
+        },
+        "goals": {
+          "label": "Eau, pas, poids",
+          "example": "Boire 8 verres d’eau, faire 8000 pas, perdre 5 kg.",
+          "gets": "des objectifs dans Nutrition"
+        }
+      }
     }
   },
   "diary": {
@@ -3409,7 +3523,6 @@
     }
   },
   "reminders": {
-    "settingsTitle": "Rappels sur cet appareil",
     "saveError": "Échec de l’enregistrement. Réessaie.",
     "water": {
       "title": "Me rappeler de boire de l’eau",
@@ -3440,16 +3553,19 @@
       "device": "S’active séparément sur chaque appareil ; les horaires sont communs."
     },
     "offer": {
-      "body": "C’est activé sur ton autre appareil, mais pas encore sur celui-ci.",
+      "title": "Que veux-tu qu’on te rappelle ?",
+      "body": "Garde ce qu’il te faut. Tu peux changer dans les réglages.",
       "yes": "Activer",
-      "no": "Non merci",
-      "water": "Te rappeler de boire ici aussi ?",
-      "diary": "Te rappeler le journal ici aussi ?",
-      "both": "Te rappeler l’eau et le journal ici aussi ?"
+      "no": "Non merci"
     },
     "focus": {
       "title": "Minuteur de tâches",
       "hint": "Quand une partie ou une pause est finie"
+    },
+    "back": {
+      "title": "Me faire signe si je m’absente",
+      "hint": "Après 1, 3, 7, 14 et 30 jours, vers midi",
+      "needsPush": "Il faut les notifications du navigateur : autorise-les pour ce site."
     }
   },
   "focus": {

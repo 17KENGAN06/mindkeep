@@ -389,6 +389,35 @@
       "left": "Jäljellä",
       "hint": "Paina ruutua ja vedä muiden yli merkitäksesi useita kerralla. Siirrä tehtävä toiseen päivään vetämällä se sen päälle. Avaa päivä kaikkine toimintoineen klikkaamalla sitä."
     },
+    "inside": {
+      "title": "Tehtävä",
+      "open": "Avaa tehtävä",
+      "minutes": "Minuutit",
+      "steps": "Vaiheet",
+      "stepsHint": "Kirjoita, mitä tehdä: harjoitukset, ostoslista, työn osat.",
+      "addStep": "Lisää vaihe",
+      "stepName": "Vaihe {{n}}",
+      "removeStep": "Poista vaihe",
+      "moveStep": "Siirrä vaihetta",
+      "stepsFull": "Tehtävään mahtuu enintään {{count}} vaihetta.",
+      "text": "Kuvaus",
+      "textPlaceholder": "Muistiinpanot, linkit ja muu tehtävään liittyvä",
+      "saving": "Tallennetaan…",
+      "saved": "Tallennettu",
+      "done": "Valmis",
+      "ai": {
+        "open": "Pilko AI:n avulla",
+        "hint": "AI ehdottaa vaiheita tähän tehtävään. Voit lisätä yksityiskohtia.",
+        "placeholder": "Esimerkiksi: jalkatreeni, aloittelija, vain käsipainot",
+        "privacy": "Tekstiä käytetään vain tähän ehdotukseen, eikä sitä tallenneta.",
+        "build": "Ehdota vaiheita",
+        "check": "Korjaa tai poista turhat ja lisää vaiheet sitten tehtävään.",
+        "add": "Lisää tehtävään",
+        "limit": "Päivän AI-ehdotukset on käytetty. Yritä huomenna uudelleen.",
+        "unclear": "AI ei ymmärtänyt, mitä tässä pitää tehdä. Kuvaile tehtävää hieman tarkemmin.",
+        "failed": "Ei onnistunut. Yritä uudelleen."
+      }
+    },
     "toHabit": {
       "action": "Tee tästä tapa",
       "text": "Se ilmestyy Tapoihin, jossa kuittaat päiviä. Tämä tehtävä ja sen tekemättömät toistot tästä päivästä alkaen poistuvat tehtävistä. Tehdyt jäävät.",
@@ -1266,7 +1295,50 @@
     "goalsSave": "Tallenna tavoitteet",
     "goalsWeightOptional": "Painotavoitteen voi jättää tyhjäksi.",
     "stepsMonthShow": "Näytä kuukausi",
-    "stepsMonthHide": "Piilota kuukausi"
+    "stepsMonthHide": "Piilota kuukausi",
+    "plan": {
+      "title": "Ateriasuunnitelma",
+      "lead": "AI laatii ruokalistan kaloritavoitteesi ja tavoitepainosi mukaan.",
+      "needCalories": "Kaloritavoite",
+      "needWeight": "Nykyinen paino",
+      "needGoal": "Tavoitepaino",
+      "defaultGoal": "Oletusarvo, ei omasi",
+      "missing": "Ei tietoa",
+      "calculate": "Laske",
+      "fill": "Täytä",
+      "missingHint": "Ruokalistan voi tehdä ilmankin, mutta näillä tiedoilla se sopii sinulle paremmin.",
+      "low": "Tavoitteesi on alle {{min}} kcal. Näin pienelle määrälle ei tehdä ruokalistaa: tarkista tavoite tai kysy lääkäriltä.",
+      "period": "Kuinka pitkäksi aikaa",
+      "monthHint": "7 eri päivää toistuu joka viikko.",
+      "meals": "Aterioita päivässä",
+      "wishes": "Toiveet",
+      "wishesPlaceholder": "Esimerkiksi: ei kalaa, edullisesti, enintään 30 minuuttia kokkausta",
+      "wishesHint": "Tallennetaan ruokalistan kanssa, jotta ne huomioidaan myös ruokaa vaihdettaessa.",
+      "build": "Tee ruokalista",
+      "building": "Teen ruokalistaa…",
+      "buildingHint": "Tähän menee yleensä alle minuutti.",
+      "left": "Ruokalistoja jäljellä tällä viikolla: {{count}}.",
+      "noneLeft": "Tämän viikon ruokalistat on käytetty. Seuraavan voi tehdä {{date}}.",
+      "replaceHint": "Uusi korvaa nykyisen.",
+      "again": "Tee uusi",
+      "remove": "Poista",
+      "removeConfirm": "Poistetaanko ruokalista? Tämän viikon kerta ei palaudu.",
+      "ended": "Tämä ruokalista päättyi {{date}}. Voit tehdä uuden.",
+      "goalChanged": "Ruokalista on tehty {{from}} kcal:lle, ja tavoitteesi on nyt {{to}} kcal.",
+      "total": "Päivässä yhteensä ≈ {{total}} / {{goal}} kcal",
+      "days": "Ruokalistan päivät",
+      "swap": "Vaihda",
+      "eat": "Söin tämän",
+      "eaten": "Kirjattu",
+      "eatOn": "Syödyt ruoat kirjataan päivälle {{date}}.",
+      "note": "Kalorit ovat arvioita. Tämä ei ole lääkärin neuvo: jos sinulla on sairaus tai allergia tai olet raskaana, kysy ensin lääkäriltä.",
+      "errors": {
+        "failed": "Ruokalista ei onnistunut. Yritä uudelleen.",
+        "changed": "Ruokalista on muuttunut. Katso se ja yritä uudelleen.",
+        "swapLimit": "Tämän päivän vaihdot on käytetty. Yritä huomenna.",
+        "unavailable": "Ateriasuunnitelma ei ole nyt käytettävissä. Yritä myöhemmin."
+      }
+    }
   },
   "dashboard": {
     "welcome": "Hei, {{name}}",
@@ -1348,7 +1420,7 @@
     "planFree": "Free-paketti",
     "start": {
       "aiTitle": "Mitä haluat? AI tekee suunnitelman",
-      "aiText": "Valitse idea tai kirjoita omin sanoin. AI jakaa kaiken päiville, sinä tarkistat ja tallennat.",
+      "aiText": "Valitse aihe tai kirjoita omin sanoin. AI jakaa kaiken päiville, sinä tarkistat ja tallennat.",
       "aiButton": "Tee suunnitelmani",
       "sections": "Tai avaa osio ja aloita sieltä"
     }
@@ -1713,7 +1785,7 @@
   "privacy": {
     "eyebrow": "Oikeudellinen",
     "title": "Tietosuojaseloste",
-    "updated": "Päivitetty: 23. joulukuuta 2026",
+    "updated": "Päivitetty: 27. joulukuuta 2026",
     "intro": "Tämä seloste kertoo, mitä tietoja Mindkeep kerää osoitteessa mindkeep.cloud ja Mindkeep-sovelluksissa iPhonelle ja Androidille, miksi tarvitsemme niitä, kuka auttaa niiden käsittelyssä ja mitä voit tehdä niille. Mindkeepissä ei ole mainoksia, emmekä myy tietojasi tai käytä niitä mainosseurantaan.",
     "contactLabel": "Tietopyynnöt:",
     "sections": [
@@ -1734,7 +1806,7 @@
           "Kuvat: lisäämäsi ateria- tai kuittikuva lähetetään arviota varten eikä sitä tallenneta (katso kohta 5).",
           "Sivuston puhesyöttö käyttää selaimesi puheentunnistusta: selaimen valmistaja voi käsitellä ääntä omilla palvelimillaan. Me saamme vain tekstin, emme koskaan tallennetta.",
           "Tilaus: tilaus, laskutusjakso ja Stripen asiakastunnukset, jos ostat tilauksen verkkosivustolta; jos tilaat sovelluksessa, App Store- tai Google Play -tilaus (tuote, kauppa, voimassaolo ja uusiutumisen tila). Korttitiedot käsittelee Stripe, Apple tai Google, eivätkä ne tule meille.",
-          "Tekniset tiedot: kirjautumisistunnot (näet ja voit päättää ne Tili-osiossa) sekä turvallisuuden ja luotettavuuden vaatimat perustason palvelinlokit.",
+          "Tekniset tiedot: kirjautumisistunnot (näet ja voit päättää ne Tili-osiossa) sekä turvallisuuden ja luotettavuuden vaatimat perustason palvelinlokit. Tallennamme myös viimeisimmän käyntisi ajan, jotta voimme muistuttaa palvelusta, jos otit sen käyttöön, sekä osoitteen ilmoitusten toimittamiseen selaimeesi, jos sallit ne.",
           "Sivuston tilastot, vain suostumuksellasi: Google Analytics tallentaa, mitä julkisia sivuja avaat, mistä tulit, sovelluskauppalinkkien napautukset, tilin luomisen, likimääräisen alueesi sekä laite- ja selaintyypin. Se ei toimi tilisi sisällä, joten tehtäviä, päiväkirjaa, ravintotietoja tai budjettia ei koskaan lähetetä sille.",
           "Emme kerää tarkkaa sijaintia, yhteystietoja tai mainostunnisteita, eikä sovelluksissa ole analytiikka-, mainos- tai seuranta-SDK:ita."
         ]
@@ -1764,7 +1836,7 @@
           "Railway: API:n palvelimet ja tietokanta.",
           "Hostinger: verkkosivuston ylläpito.",
           "Resend: kirjautumiskoodien ja palvelusähköpostien toimitus.",
-          "Google Gemini: ateria- ja kuittikuvat lähetetään vain kalorien arviointiin tai tapahtumien lukemiseen, ja ne hävitetään sen jälkeen. Emme tallenna kuvia. Jos käytät tekoälyn tekemää suunnitelmaa, siinä antamasi teksti ja vastaukset lähetetään suunnitelman laatimiseen; tekstiä emme tallenna, vain hyväksymäsi suunnitelman.",
+          "Google Gemini: ateria- ja kuittikuvat lähetetään vain kalorien arviointiin tai tapahtumien lukemiseen, ja ne hävitetään sen jälkeen. Emme tallenna kuvia. Jos käytät tekoälyn tekemää suunnitelmaa, siinä antamasi teksti ja vastaukset lähetetään suunnitelman laatimiseen; tekstiä emme tallenna, vain hyväksymäsi suunnitelman. Tehtävien vaiheet ja ateriasuunnitelma toimivat samoin: lähetetään tehtävän nimi, toiveet, kaloritavoite ja se, pitäisikö painon laskea, pysyä vai nousta; itse painoa ei lähetetä. Ruokalistan toiveet säilytetään ruokalistan kanssa, kunnes se poistetaan.",
           "Google Analytics: sivuston julkisten sivujen tilastot, vain suostumuksellasi. Mainosominaisuudet on poistettu käytöstä.",
           "Stripe: verkkosivustolta ostettujen tilausten maksut; Stripe saa sähköpostisi ja laskutustietosi.",
           "Google ja Apple: vain jos valitset kirjautumisen niiden kautta.",
@@ -2971,7 +3043,15 @@
       "weightChangeDone": "Tavoitepaino: {{change}} kg painosta {{from}} kg.",
       "caloriesHint": "Kaloritavoitetta ei vielä ole: kerro kysymyksissä sukupuoli, ikä, pituus, aktiivisuus ja paino, niin se lasketaan.",
       "caloriesNeedWeight": "Kirjoita nykyinen painosi, niin kaloritavoite lasketaan profiilistasi.",
-      "asHabit": "Tee tästä tapa"
+      "asHabit": "Tee tästä tapa",
+      "steps": "Vaiheet, yksi riville",
+      "stepsCount": "Vaiheita: {{count}}",
+      "cannot": "Mikä ei onnistu",
+      "menu": "Ruokalista tehdään erikseen: Ravinto → Ateriasuunnitelma.",
+      "menuOff": "Ruokalista tehdään Ravinto-osiossa. Ota osio ensin käyttöön asetuksissa.",
+      "menuOpen": "Avaa ateriasuunnitelma",
+      "noPlan": "Suunnitelmaa ei vielä ole",
+      "noPlanHint": "Muuta pyyntöä ja yritä uudelleen. Yhtään yritystä ei käytetty."
     },
     "errors": {
       "tooShort": "Kirjoita vähän enemmän: vähintään 10 merkkiä valituissa osioissa.",
@@ -3020,7 +3100,7 @@
           },
           "ai": {
             "title": "Suunnittele AI:n kanssa",
-            "text": "Kirjoita omin sanoin, mitä haluat saada tehdyksi, ja AI jakaa tehtävät päiville. Mitään ei tallenneta, ennen kuin tarkistat suunnitelman ja painat ”Hyväksy”."
+            "text": "Valitse aihe tai kirjoita, mitä haluat saada tehtyä: treenit, opiskelu, askareet. AI jakaa kaiken päiville ja kirjoittaa vaiheet tehtävien sisään. Jos jokin ei onnistu, se sanoo sen heti. Mitään ei tallenneta ilman hyväksyntääsi."
           },
           "play": {
             "title": "Työskentele ajastimella",
@@ -3030,6 +3110,10 @@
             "title": "Ajastin ilman tehtävää",
             "text": "Mihin tahansa: paina ”Aseta ajastin”, valitse aika ja jaksot. Ajastimen voi pienentää, ja se jatkaa käymistä. Löydät sen ”Päivä”-näkymästä.",
             "phone": "Mihin tahansa: paina ”Aseta ajastin”, valitse aika ja jaksot. Ajastimen voi pienentää, ja se jatkaa käymistä."
+          },
+          "open": {
+            "title": "Tehtävän sisällä",
+            "text": "Napauta tehtävän nimeä, niin se avautuu: kirjoita vaiheet, merkitse ne tehdyiksi ja lisää kuvaus. AI voi ehdottaa vaiheita, esimerkiksi treenin harjoitukset."
           }
         },
         "habits": {
@@ -3086,6 +3170,10 @@
           "weight": {
             "title": "Paino",
             "text": "Punnitse itsesi silloin tällöin, esimerkiksi kerran viikossa aamulla, ja kirjaa paino sille päivälle. Kaavio näyttää, miten paino muuttuu ja paljonko tavoitteeseen on matkaa."
+          },
+          "plan": {
+            "title": "Ateriasuunnitelma",
+            "text": "AI laatii ruokalistan viikoksi tai kuukaudeksi kaloritavoitteesi mukaan. Ylhäältä näet, mitä tietoja puuttuu. Voit vaihtaa ruoan tai kirjata sen syödyksi yhdellä napautuksella."
           }
         },
         "notes": {
@@ -3168,7 +3256,11 @@
         },
         "again": {
           "title": "Kaiken tämän voi avata uudelleen",
-          "text": "”AI-asetus” valikossa auttaa suunnittelemaan seuraavan viikon tai kuukauden, ja ”Näytä opastus” vie taas kaikkien osioiden läpi."
+          "text": "Valikon AI-apu auttaa treeneissä, opiskelussa, askareissa ja tavoitteissa viikoksi tai kuukaudeksi. Voit katsoa opastuksen uudelleen milloin vain."
+        },
+        "reminders": {
+          "title": "Kaikki muistutukset yhdessä paikassa",
+          "text": "Päiväkirja, vesi ja ”Kutsu takaisin, jos olen poissa”. Ota käyttöön tarvitsemasi ja valitse aika. Jokainen laite kytketään erikseen."
         }
       },
       "start": "Näytä opastus",
@@ -3188,10 +3280,10 @@
       "hintBadge": "{{section}} · vinkki {{step}}/{{steps}}",
       "hints": {
         "tasks": {
-          "board": "Jokainen sarake on yksi päivä. Lisää tehtävä haluamallesi päivälle ja merkitse se, kun se on tehty.",
+          "board": "Jokainen sarake on yksi päivä. Lisää tehtävä haluamallesi päivälle ja merkitse se, kun se on tehty. Napauta nimeä ja kirjoita vaiheet sen sisään.",
           "views": "Vaihda näkymä tästä: päivä, viikko tai kuukausi.",
           "ai": "Kirjoita omin sanoin, mitä haluat saada tehtyä, niin AI jakaa tehtävät päiville.",
-          "boardPhone": "Valitse päivä kalenterista. Lisää tehtävä alhaalla ja kuittaa se, kun se on tehty.",
+          "boardPhone": "Valitse päivä kalenterista. Lisää tehtävä alhaalla ja kuittaa se, kun se on tehty. Napauta nimeä ja kirjoita vaiheet sen sisään.",
           "timer": "Aseta aika mihin tahansa tai paina tehtävän ▶-painiketta. Voit työskennellä 20 tai 30 minuutin jaksoissa tauoilla."
         },
         "habits": {
@@ -3200,7 +3292,8 @@
         "nutrition": {
           "goals": "Aseta kalorit, vesi ja askeleet. Jos et tiedä tarvettasi, laskuri laskee sen.",
           "add": "Kirjaa, mitä söit, ja kalorit. Päivän summa lasketaan itsestään.",
-          "water": "Joitko lasillisen vettä? Napsauta sitä."
+          "water": "Joitko lasillisen vettä? Napsauta sitä.",
+          "plan": "Täällä AI laatii ruokalistan viikoksi tai kuukaudeksi kaloritavoitteesi mukaan."
         },
         "notes": {
           "weather": "Merkitse, millainen päivä sisälläsi on. Yksi napsautus riittää.",
@@ -3219,19 +3312,40 @@
     },
     "menu": "AI-asetus",
     "quick": {
-      "title": "Mitä haluat?",
-      "hint": "Napauta ideoita tai kirjoita omin sanoin. AI tekee suunnitelman. Asiat menevät tehtäviin. Haluatko tavan? Kirjoita niin: ”haluan lukemisesta tavan”.",
+      "title": "Missä voin auttaa?",
+      "hint": "Valitse aihe tai kirjoita omin sanoin. Jos en pysty johonkin, sanon sen heti.",
       "placeholder": "Esimerkiksi: valmistaudu kokeeseen 20. tammikuuta mennessä",
-      "ideas": [
-        "Juoksu 3 kertaa viikossa",
-        "Lukeminen 20 minuuttia päivässä",
-        "Nukkumaan ennen 23:00",
-        "8 lasia vettä päivässä",
-        "10 000 askelta päivässä",
-        "Pudottaa 5 kg",
-        "Tunti englantia arkisin",
-        "Siivous joka lauantai"
-      ]
+      "gets": "Saat: {{what}}",
+      "topics": {
+        "training": {
+          "label": "Treenit",
+          "example": "Kuntosali 3 kertaa viikossa: maanantaina jalat, keskiviikkona selkä, perjantaina rinta. 60 minuuttia, olen aloittelija.",
+          "gets": "treenit päiville ja harjoitukset niiden sisälle"
+        },
+        "menu": {
+          "label": "Ruokalista"
+        },
+        "study": {
+          "label": "Opiskelu",
+          "example": "Valmistaudu historian kokeeseen 3 viikossa, 40 minuuttia arkisin.",
+          "gets": "opiskeluhetket päiville ja mitä kussakin tehdään"
+        },
+        "chores": {
+          "label": "Askareet",
+          "example": "Lauantaina asunnon siivous, tiistaina viikon ruokaostokset, torstaina papereiden järjestäminen.",
+          "gets": "tehtävät oikeille päiville listoineen"
+        },
+        "habit": {
+          "label": "Tapa",
+          "example": "Haluan tavan lukea 20 minuuttia joka päivä.",
+          "gets": "tavan, jonka voi merkitä joka päivä"
+        },
+        "goals": {
+          "label": "Vesi, askeleet, paino",
+          "example": "Juo 8 lasia vettä, kävele 8000 askelta, pudota 5 kg.",
+          "gets": "tavoitteet Ravinto-osioon"
+        }
+      }
     }
   },
   "diary": {
@@ -3409,7 +3523,6 @@
     }
   },
   "reminders": {
-    "settingsTitle": "Muistutukset tällä laitteella",
     "saveError": "Tallennus ei onnistunut. Yritä uudelleen.",
     "water": {
       "title": "Muistuta juomaan vettä",
@@ -3440,16 +3553,19 @@
       "device": "Kytketään päälle erikseen joka laitteella, ajat ovat yhteiset."
     },
     "offer": {
-      "body": "Tämä on päällä toisella laitteellasi, mutta ei vielä tällä.",
+      "title": "Mistä muistutetaan?",
+      "body": "Jätä päälle se, mitä tarvitset. Voit muuttaa tätä asetuksissa.",
       "yes": "Ota käyttöön",
-      "no": "Ei kiitos",
-      "water": "Muistutetaanko vedestä täälläkin?",
-      "diary": "Muistutetaanko päiväkirjasta täälläkin?",
-      "both": "Muistutetaanko vedestä ja päiväkirjasta täälläkin?"
+      "no": "Ei kiitos"
     },
     "focus": {
       "title": "Tehtäväajastin",
       "hint": "Kun osa tai tauko päättyy"
+    },
+    "back": {
+      "title": "Kutsu takaisin, jos olen poissa",
+      "hint": "1, 3, 7, 14 ja 30 päivän jälkeen, keskipäivällä",
+      "needsPush": "Tähän tarvitaan selaimen ilmoitukset: salli ne tälle sivustolle."
     }
   },
   "focus": {

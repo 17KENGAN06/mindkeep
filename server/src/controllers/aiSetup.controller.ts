@@ -20,6 +20,9 @@ export const aiSetupController = {
       req.body as AiSetupPreviewInput,
       req.header('x-app-language') ?? req.header('accept-language'),
     );
+    // Nothing could be planned, only explained: this does not use up one of the day's tries.
+    res.locals.nothingPlanned =
+      result.habits.length + result.tasks.length + result.notes.length === 0 && !result.nutrition;
     res.status(200).json(result);
   },
 

@@ -55,13 +55,21 @@ export function setFocusSignalsWanted(on: boolean): void {
 
 const offerKey = (userId: string) => `mk_reminder_offer:${userId}`;
 
-/** "Remind here too?" is asked once in a browser, whatever happens to the answer on the server. */
+const backOfferKey = (userId: string) => `mk_back_offer:${userId}`;
+
+/** The question is asked once in a browser, whatever happens to the answer on the server. */
 export function offerAnswered(userId: string): boolean {
   return read(offerKey(userId)) !== null;
 }
 
+/** The come-back reminder is newer: those who answered about the others are asked once more. */
+export function backOfferAnswered(userId: string): boolean {
+  return read(backOfferKey(userId)) !== null;
+}
+
 export function rememberOfferAnswer(userId: string): void {
   write(offerKey(userId), '1');
+  write(backOfferKey(userId), '1');
 }
 
 /** The diary reminder already worked in this browser before it became a per-device switch. */

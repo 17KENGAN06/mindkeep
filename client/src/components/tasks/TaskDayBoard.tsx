@@ -20,6 +20,7 @@ import { FocusCard } from '@/components/focus/FocusCard';
 import { FocusButton, TaskTime } from '@/components/focus/FocusTaskParts';
 import { begunShare } from '@/features/focus/begunShare';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
+import { TaskInside } from '@/components/tasks/TaskInside';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { useDailyTasksPeriod, useUpdateDailyTask } from '@/features/tasks/useDailyTasks';
 import type { AppLanguage } from '@/i18n';
@@ -406,9 +407,18 @@ export function TaskDayBoard({
                           }`}
                         >
                           {task.important ? <Flag className="mr-1.5 mb-0.5 inline h-3.5 w-3.5 fill-current text-brand-500" aria-hidden /> : null}
-                          {task.title}
+                          <button
+                            type="button"
+                            data-tour-id="task-open"
+                            title={t('tasks.inside.open')}
+                            className="inline rounded text-left [text-decoration:inherit] transition hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                            onClick={() => onEdit(task)}
+                          >
+                            {task.title}
+                          </button>
                         </p>
                         {task.note ? <p className="mt-0.5 text-xs leading-relaxed break-words text-muted">{task.note}</p> : null}
+                        <TaskInside task={task} className="mt-1" />
 
                         {count > 1 ? (
                           <div className="mt-2.5 flex max-w-md items-center gap-3">

@@ -7,6 +7,7 @@ import {
   completeNutrition,
   mergeNumberedTasks,
   parseAiSetupPayload,
+  parseCannot,
   askedForHabit,
   scheduleOnlyNote,
   planModules,
@@ -721,4 +722,43 @@ test('numbered steps on separate dates become one task; real names stay apart', 
     task('Learn 20 words', []),
   ];
   assert.deepEqual(mergeNumberedTasks(apart), apart);
+});
+
+test('steps come with their task, are cleaned, and are saved on every day', () => {
+  const draft = parseAiSetupPayload(
+    {
+      tasks: [
+        { title: 'Gym: legs', minutes: 60, weekdays: [1], steps: ['1. Warm-up', '- Squats 4x10', ' ', 7] },
+        { title: 'Read', minutes: 20, everyDay: true, steps: ['Read'] },
+        { title: 'Shop', minutes: 30, dates: ['2026-12-18'] },
+      ],
+    },
+    allModules,
+    week,
+  );
+  assert.deepEqual(
+    draft.tasks.map((task) => task.steps),
+    [['Warm-up', 'Squats 4x10'], [], []],
+  );
+  const writes = buildAiSetupWrites('u', applyInput({ period: 'week', tasks: draft.tasks }), week, {
+    onboarded: true,
+    enabledModules: ['tasks'],
+  });
+  assert.deepEqual(writes.tasks.find((task) => task.title === 'Gym: legs')?.steps, [
+    { id: 's1', text: 'Warm-up', done: false },
+    { id: 's2', text: 'Squats 4x10', done: false },
+  ]);
+  // Plans from older apps have no steps.
+  assert.deepEqual(applyInput({ tasks: [{ title: 'Old', minutes: 5, everyDay: true }] }).tasks[0]!.steps, []);
+});
+
+test('what the app cannot do is kept short; older apps do not ask for it', () => {
+  assert.deepEqual(parseCannot(['  I cannot  call. ', 'I cannot call.', 5, '', 'a', 'b', 'c']), [
+    'I cannot call.',
+    'a',
+    'b',
+  ]);
+  assert.deepEqual(parseCannot('no'), []);
+  const input = { period: 'week', modules: ['tasks'], texts: { tasks: 'Make me a meal plan' } };
+  assert.equal(aiSetupPreviewSchema.parse(input).explain, false);
 });

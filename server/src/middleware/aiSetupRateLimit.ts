@@ -12,8 +12,9 @@ export const aiSetupRateLimit = rateLimit({
     const entitlement = await getEntitlement(req.user.id);
     return entitlement.pro ? AI_SETUP_DAILY_PAID : AI_SETUP_DAILY_FREE;
   },
-  // A failed draft (AI down, bad input) does not use up the day's tries.
+  // A failed draft (AI down, bad input) or an answer without a plan does not use up the day's tries.
   skipFailedRequests: true,
+  requestWasSuccessful: (_req, res) => res.statusCode < 400 && !res.locals.nothingPlanned,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   keyGenerator: (req) => req.user?.id ?? ipKeyGenerator(req.ip ?? 'anonymous'),

@@ -17,10 +17,11 @@ function refreshFocus(queryClient: QueryClient, id: string) {
   if (cached?.focus?.taskId === id) void queryClient.invalidateQueries({ queryKey: ['focus'] });
 }
 
-type TaskProgress = Pick<DailyTask, 'completed' | 'splitDone'>;
+/** Fields an open task saves by itself; the list and a reopened task show them at once. */
+const TYPED_FIELDS = ['title', 'minutes', 'note', 'details', 'steps'] as const;
 
-/** What a tick (or a split part) does to the task — the same rules as the server. */
-function tickedTask(task: DailyTask, payload: UpdateDailyTaskPayload): DailyTask {
+/** What a tick, a split part or typing does to the task — the same rules as the server. */
+function changedTask(task: DailyTask, payload: UpdateDailyTaskPayload): DailyTask {
   const parts = Math.max(1, task.splitCount ?? 1);
   let { completed } = task;
   let splitDone = task.splitDone ?? 0;
@@ -32,7 +33,10 @@ function tickedTask(task: DailyTask, payload: UpdateDailyTaskPayload): DailyTask
     completed = payload.completed;
     if (parts > 1) splitDone = completed ? parts : 0;
   }
-  return { ...task, completed, splitDone };
+  const typed = Object.fromEntries(
+    TYPED_FIELDS.filter((field) => payload[field] !== undefined).map((field) => [field, payload[field]]),
+  );
+  return { ...task, ...typed, completed, splitDone };
 }
 
 /** Changes one task in a cached month / day response; anything else is returned untouched. */
@@ -112,16 +116,25 @@ export function useUpdateDailyTask() {
     mutationKey: updateTaskKey,
     // Saved one after another, so quick clicks on the same task reach the server in order.
     scope: { id: 'daily-task-update' },
-    // Ticks and split parts show at once; the save runs in the background.
+    // Ticks, split parts and typed text show at once; the save runs in the background.
     onMutate: async ({ id, payload }) => {
       const tick = payload.completed !== undefined || payload.splitDone !== undefined;
-      if (!tick || payload.splitCount !== undefined) return undefined;
+      const typed = TYPED_FIELDS.some((field) => payload[field] !== undefined);
+      if ((!tick && !typed) || payload.splitCount !== undefined) return undefined;
       await queryClient.cancelQueries({ queryKey: tasksKey });
-      let before: TaskProgress | undefined;
+      let before: Partial<DailyTask> | undefined;
       queryClient.setQueriesData({ queryKey: tasksKey }, (old: unknown) =>
         patchTask(old, id, (task) => {
-          before ??= { completed: task.completed, splitDone: task.splitDone };
-          return tickedTask(task, payload);
+          before ??= {
+            ...(tick ? { completed: task.completed, splitDone: task.splitDone } : {}),
+            ...Object.fromEntries(
+              TYPED_FIELDS.filter((field) => payload[field] !== undefined).map((field) => [
+                field,
+                task[field],
+              ]),
+            ),
+          };
+          return changedTask(task, payload);
         }),
       );
       return { before };

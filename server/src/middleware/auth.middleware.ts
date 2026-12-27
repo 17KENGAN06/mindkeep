@@ -5,6 +5,7 @@ import { env } from '@/config/env.js';
 import { prisma } from '@/config/prisma.js';
 import { asyncHandler } from '@/middleware/asyncHandler.js';
 import { AppError } from '@/utils/AppError.js';
+import { markVisit } from '@/services/lastVisit.js';
 import { findActiveAuthSession } from '@/services/session.service.js';
 import { getAccessTokenFromRequest } from '@/utils/accessToken.js';
 import { verifyAccessToken } from '@/utils/jwt.js';
@@ -44,17 +45,20 @@ export const requireAuth = asyncHandler(async (req: Request, res: Response, next
     });
   }
 
-  let user = await prisma.user.findUnique({
+  const found = await prisma.user.findUnique({
     where: { id: payload.sub },
-    select: publicUserSelect,
+    select: { ...publicUserSelect, lastSeenAt: true },
   });
 
-  if (!user) {
+  if (!found) {
     throw new AppError('User not found', {
       statusCode: 401,
       code: 'UNAUTHORIZED',
     });
   }
+
+  const { lastSeenAt, ...account } = found;
+  let user = account;
 
   // Promote / keep admin from ADMIN_EMAILS without manual SQL.
   if (isAdminEmail(user.email) && user.role !== UserRole.ADMIN) {
@@ -78,6 +82,7 @@ export const requireAuth = asyncHandler(async (req: Request, res: Response, next
     });
   }
 
+  markVisit({ id: user.id, updatedAt: user.updatedAt, lastSeenAt });
   req.user = user;
   req.authSessionId = session.id;
   next();

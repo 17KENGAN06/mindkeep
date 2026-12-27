@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { diaryApi } from '@/api/diary';
+import { dayIsFilled } from '@/features/diary/useDiaryReminder';
+import { markOfferMoment } from '@/features/reminders/offerMoment';
 import type { DiaryDay, DiaryDayPayload, DiaryDayResponse } from '@/types/diary';
 
 export function useDiaryDay(date: string) {
@@ -69,6 +71,7 @@ export function useSaveDiaryDay() {
       if (context?.previous) queryClient.setQueryData(['diary', 'day', date], context.previous);
     },
     onSuccess: ({ day }, { date }) => {
+      if (dayIsFilled(day)) markOfferMoment('diary');
       // With quick taps another save may still be on its way: keep the newer optimistic day.
       if (queryClient.isMutating({ mutationKey: ['diary', 'save'] }) <= 1) {
         queryClient.setQueryData<DiaryDayResponse>(['diary', 'day', date], (current) =>

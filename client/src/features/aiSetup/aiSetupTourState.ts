@@ -8,7 +8,7 @@ const HINTS_SINCE = Date.parse('2026-12-22T00:00:00Z');
 
 /** One stop of the tour: a page and the element on it the hint points at. */
 export type AiSetupTourSpot = {
-  /** Section the stop belongs to; null for the closing "AI setup is always here" stop. */
+  /** Section the stop belongs to; null for the last stops: reminders and "AI setup is always here". */
   module: AppModule | null;
   key: string;
   /** Page to open first (null = stay where the person is). */
@@ -55,6 +55,8 @@ const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; p
   tasks: [
     { key: 'board', targets: [tour('tasks-board'), '#tasks-phone-calendar'], phoneText: true },
     { key: 'views', targets: [tour('tasks-layout')], only: 'wide' },
+    // The name of a task opens its window; an empty day lights the list.
+    { key: 'open', targets: [tour('task-open'), tour('tasks-list')], day: true },
     // An empty day has no start button: the whole list is lit then.
     { key: 'play', targets: [tour('task-start'), tour('tasks-list')], day: true },
     { key: 'timer', targets: [tour('tasks-timer')], phoneText: true, day: true },
@@ -75,6 +77,7 @@ const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; p
     { key: 'water', targets: ['#nutrition-water'] },
     { key: 'steps', targets: ['#nutrition-steps'] },
     { key: 'weight', targets: ['#nutrition-weight'] },
+    { key: 'plan', targets: ['#nutrition-plan'] },
   ],
   // The notes section is the diary now: the day page first, then statistics, then the notes tab.
   notes: [
@@ -98,6 +101,14 @@ const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; p
   ],
 };
 
+/** All reminders live in one card of the settings. */
+const REMINDERS_SPOT: AiSetupTourSpot = {
+  module: null,
+  key: 'reminders',
+  path: '/settings',
+  targets: [tour('reminders')],
+};
+
 const CLOSING_SPOT: AiSetupTourSpot = {
   module: null,
   key: 'again',
@@ -109,7 +120,7 @@ const CLOSING_SPOT: AiSetupTourSpot = {
 const HINT_SPOTS: Record<AppModule, string[]> = {
   tasks: ['board', 'views', 'timer', 'ai'],
   habits: ['add'],
-  nutrition: ['goals', 'add', 'water'],
+  nutrition: ['goals', 'add', 'water', 'plan'],
   notes: ['weather', 'writing', 'stats'],
   review: ['add', 'tabs'],
   finance: ['add', 'budgets'],
@@ -143,6 +154,8 @@ export function tourSpots(
       { module, key: 'intro', path: MODULE_PATH[module], targets: [tour(MENU_ID[module])] },
       ...SECTION_SPOTS[module].filter(here).map((spot) => ({ ...spot, module, path: spot.path ?? MODULE_PATH[module] })),
     ]),
+    // After AI setup there is one card only, without a trip to the settings.
+    ...(steps.length > 0 ? [REMINDERS_SPOT] : []),
     CLOSING_SPOT,
   ];
 }

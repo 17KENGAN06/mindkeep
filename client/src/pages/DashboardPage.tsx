@@ -55,6 +55,8 @@ import {
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { FocusButton } from '@/components/focus/FocusTaskParts';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
+import { TaskInside } from '@/components/tasks/TaskInside';
+import { TaskDialog } from '@/features/tasks/TaskDialog';
 import type { AppLanguage } from '@/i18n';
 import type { DailyTask } from '@/types/dailyTask';
 import type { Meal } from '@/types/nutrition';
@@ -215,6 +217,7 @@ export function DashboardPage() {
   const weekTabId: WeekTab =
     showTasks && (!showReview || weekTab === 'tasks') ? 'tasks' : 'reviews';
   const [busyTaskId, setBusyTaskId] = useState<string | null>(null);
+  const [openTaskId, setOpenTaskId] = useState<string | null>(null);
 
   const dashboardQuery = useDashboardStatistics();
   const activityQuery = useActivityStatistics();
@@ -498,13 +501,17 @@ export function DashboardPage() {
                     </span>
                   </button>
                   <div className="min-w-0 flex-1 py-1.5">
-                    <p
-                      className={`break-words text-sm leading-snug font-medium ${
+                    <button
+                      type="button"
+                      title={t('tasks.inside.open')}
+                      className={`block w-full rounded text-left text-sm leading-snug font-medium break-words transition hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                         task.completed ? 'text-muted line-through decoration-brand-500/60' : 'text-ink'
                       }`}
+                      onClick={() => setOpenTaskId(task.id)}
                     >
                       {task.title}
-                    </p>
+                    </button>
+                    <TaskInside task={task} className="mt-1" />
                     {count > 1 ? (
                       <div className="mt-1.5 flex max-w-48 items-center gap-2">
                         <div className="flex flex-1 gap-0.5">
@@ -934,6 +941,10 @@ export function DashboardPage() {
         </div>
       </div>
       )}
+      <TaskDialog
+        task={todayTasks.find((task) => task.id === openTaskId) ?? null}
+        onClose={() => setOpenTaskId(null)}
+      />
       {/* The side menu (AI setup, the tour) is hidden on narrow screens. */}
       {freshAccount ? null : <AiSetupCard className="min-[1200px]:hidden" />}
     </div>

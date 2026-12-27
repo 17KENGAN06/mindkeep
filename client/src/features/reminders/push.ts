@@ -15,6 +15,17 @@ export async function askNotificationAccess(): Promise<NotificationAccess> {
   }
 }
 
+/** Can this browser be reached with the site closed (now, or after the person allows it)? */
+export function pushPossible(pushKey: string | null): boolean {
+  const access = notificationAccess();
+  return (
+    Boolean(pushKey) &&
+    'serviceWorker' in navigator &&
+    'PushManager' in window &&
+    (access === 'granted' || access === 'default')
+  );
+}
+
 function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
   const base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
   const raw = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='));

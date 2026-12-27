@@ -23,6 +23,8 @@ export type AiSetupTask = {
   dates: string[];
   time: string | null;
   note: string;
+  /** What to do inside; saved as the steps of the task (older servers leave it out). */
+  steps?: string[];
 };
 
 export type AiSetupNutrition = {
@@ -69,6 +71,8 @@ export type AiSetupPreviewPayload = {
   texts: Record<AiSetupModule, string>;
   nutrition?: AiSetupNutritionNumbers;
   answers?: AiSetupAnswers;
+  /** Also answer when nothing can be planned (`cannot`, `wantsMenu`). */
+  explain?: boolean;
 };
 
 export type AiSetupDraft = {
@@ -80,6 +84,10 @@ export type AiSetupDraft = {
   nutrition: AiSetupNutrition | null;
   notes: AiSetupNote[];
   modulesToEnable: AiSetupModule[];
+  /** What the app cannot do, in the AI's words (older servers leave both out). */
+  cannot?: string[];
+  /** They asked for a menu, which is made in Nutrition. */
+  wantsMenu?: boolean;
   /** Last weight saved in the account (older servers leave it out). */
   lastWeightKg?: number | null;
 };

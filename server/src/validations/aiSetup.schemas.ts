@@ -11,6 +11,9 @@ export const AI_SETUP_TEXT_MAX = 8000;
 export const AI_SETUP_MAX_HABITS = 10;
 export const AI_SETUP_MAX_TASK_RULES = 20;
 export const AI_SETUP_MAX_NOTES = 5;
+/** Steps inside one planned task. */
+export const AI_SETUP_MAX_STEPS = 15;
+export const AI_SETUP_STEP_MAX = 200;
 
 const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const clockTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
@@ -111,6 +114,8 @@ export const aiSetupPreviewSchema = z
       .default({ tasks: '', habits: '', nutrition: '', notes: '' }),
     nutrition: nutritionNumbers,
     answers,
+    /** The client can show what the AI cannot do; without it an empty plan stays an error. */
+    explain: z.boolean().optional().default(false),
   })
   .superRefine((value, ctx) => {
     const picked = new Set(value.modules);
@@ -156,6 +161,12 @@ export const aiSetupTaskSchema = z
     dates: z.array(dateKey).max(62).default([]),
     time: clockTime.nullable().optional().default(null),
     note: z.string().trim().max(300).optional().default(''),
+    /** What to do inside the task; saved as its steps on every day. */
+    steps: z
+      .array(z.string().trim().min(1).max(AI_SETUP_STEP_MAX))
+      .max(AI_SETUP_MAX_STEPS)
+      .optional()
+      .default([]),
   })
   .refine((task) => task.everyDay || task.weekdays.length > 0 || task.dates.length > 0, {
     message: 'Pick at least one day',

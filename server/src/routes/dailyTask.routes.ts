@@ -3,6 +3,7 @@ import { dailyTaskController } from '@/controllers/dailyTask.controller.js';
 import { asyncHandler } from '@/middleware/asyncHandler.js';
 import { requireAuth } from '@/middleware/auth.middleware.js';
 import { taskPlannerRateLimit } from '@/middleware/taskPlannerRateLimit.js';
+import { taskStepsRateLimit } from '@/middleware/taskStepsRateLimit.js';
 import { validate } from '@/middleware/validate.js';
 import {
   batchCreateDailyTasksSchema,
@@ -13,6 +14,7 @@ import {
   dailyTaskIdParamsSchema,
   dailyTaskPeriodQuerySchema,
   taskPlannerSchema,
+  taskStepsSuggestSchema,
   taskToHabitSchema,
   updateDailyTaskSchema,
 } from '@/validations/dailyTask.schemas.js';
@@ -56,6 +58,14 @@ dailyTaskRouter.post(
   taskPlannerRateLimit,
   validate(taskPlannerSchema),
   asyncHandler((req, res) => dailyTaskController.aiPlan(req, res)),
+);
+
+/** Suggests steps for one task; nothing is saved. */
+dailyTaskRouter.post(
+  '/ai-steps',
+  taskStepsRateLimit,
+  validate(taskStepsSuggestSchema),
+  asyncHandler((req, res) => dailyTaskController.aiSteps(req, res)),
 );
 
 dailyTaskRouter.post(

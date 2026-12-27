@@ -3,13 +3,16 @@ import { nutritionController } from '@/controllers/nutrition.controller.js';
 import { asyncHandler } from '@/middleware/asyncHandler.js';
 import { requireAuth } from '@/middleware/auth.middleware.js';
 import { foodScanRateLimit } from '@/middleware/foodScanRateLimit.js';
+import { mealPlanRateLimit, mealSwapRateLimit } from '@/middleware/mealPlanRateLimit.js';
 import { validate } from '@/middleware/validate.js';
 import {
+  buildMealPlanSchema,
   createMealSchema,
   estimateCaloriesSchema,
   mealIdParamsSchema,
   nutritionPeriodQuerySchema,
   scanFoodSchema,
+  swapDishSchema,
   syncDeviceStepsSchema,
   updateMealSchema,
   updateNutritionSettingsSchema,
@@ -74,6 +77,30 @@ nutritionRouter.post(
   foodScanRateLimit,
   validate(scanFoodSchema),
   asyncHandler((req, res) => nutritionController.scanFood(req, res)),
+);
+
+nutritionRouter.get(
+  '/meal-plan',
+  asyncHandler((req, res) => nutritionController.getMealPlan(req, res)),
+);
+
+nutritionRouter.post(
+  '/meal-plan',
+  mealPlanRateLimit,
+  validate(buildMealPlanSchema),
+  asyncHandler((req, res) => nutritionController.buildMealPlan(req, res)),
+);
+
+nutritionRouter.post(
+  '/meal-plan/swap',
+  mealSwapRateLimit,
+  validate(swapDishSchema),
+  asyncHandler((req, res) => nutritionController.swapDish(req, res)),
+);
+
+nutritionRouter.delete(
+  '/meal-plan',
+  asyncHandler((req, res) => nutritionController.removeMealPlan(req, res)),
 );
 
 nutritionRouter.post(

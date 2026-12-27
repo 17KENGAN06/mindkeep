@@ -20,6 +20,18 @@ export function daysOf(from: string, to: string): string[] {
   return days;
 }
 
+/** Limits of the server for the steps of one task. */
+const STEPS_MAX = 15;
+const STEP_TEXT_MAX = 200;
+
+/** Steps as they are saved: the field holds one per line, empty lines and extra ones go. */
+export function cleanSteps(steps: string[] | undefined): string[] {
+  return (steps ?? [])
+    .map((step) => step.trim().slice(0, STEP_TEXT_MAX).trim())
+    .filter(Boolean)
+    .slice(0, STEPS_MAX);
+}
+
 /** How many daily tasks a rule makes in the plan period. */
 export function taskOccurrences(task: AiSetupTask, from: string, to: string): number {
   const days = daysOf(from, to);

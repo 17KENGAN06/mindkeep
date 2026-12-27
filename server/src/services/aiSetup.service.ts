@@ -24,11 +24,13 @@ import {
   type BodyActivity,
   type BodySex,
 } from '@/services/nutrition-profile.js';
+import { cleanStepLines } from '@/services/taskStepsAi.service.js';
 import { AppError } from '@/utils/AppError.js';
 import { todayKeyInTimeZone } from '@/utils/timezone.js';
 import {
   AI_SETUP_MAX_HABITS,
   AI_SETUP_MAX_NOTES,
+  AI_SETUP_MAX_STEPS,
   AI_SETUP_MAX_TASK_RULES,
   AI_SETUP_MODULES,
   aiSetupHabitSchema,
@@ -43,6 +45,7 @@ import {
   type AiSetupPreviewInput,
   type AiSetupTask,
 } from '@/validations/aiSetup.schemas.js';
+import type { TaskStep } from '@/validations/dailyTask.schemas.js';
 import { MAX_HABITS } from '@/validations/rhythm.schemas.js';
 
 /**
@@ -78,6 +81,10 @@ export type AiSetupDraft = {
   modulesToEnable: AiSetupModule[];
   /** Always false now (habits are only what the person asked for); apps up to 1.2.0 read it. */
   habitsSuggested: boolean;
+  /** What the person asked for and the app cannot do, one short sentence each. */
+  cannot: string[];
+  /** They asked for a menu: it is made in Nutrition, not here. */
+  wantsMenu: boolean;
   /** Last weight saved in the account, used to turn "lose 5 kg" into a target. */
   lastWeightKg: number | null;
 };
@@ -344,7 +351,13 @@ export function mergeNumberedTasks(tasks: AiSetupTask[]): AiSetupTask[] {
     return base.length >= 3 ? base : task.title;
   };
   const keyOf = (task: AiSetupTask) =>
-    JSON.stringify([baseOf(task).toLowerCase(), task.minutes, task.time, task.note]);
+    JSON.stringify([
+      baseOf(task).toLowerCase(),
+      task.minutes,
+      task.time,
+      task.note,
+      task.steps ?? [],
+    ]);
   const merged = new Map<string, AiSetupTask>();
   const result: AiSetupTask[] = [];
   for (const task of tasks) {
@@ -361,8 +374,28 @@ export function mergeNumberedTasks(tasks: AiSetupTask[]): AiSetupTask[] {
   return result;
 }
 
+/** Steps by task title: the planner's own parser does not know them. */
+function stepsByTitle(raw: unknown): Map<string, string[]> {
+  const steps = new Map<string, string[]>();
+  for (const item of Array.isArray(raw) ? raw : []) {
+    if (!item || typeof item !== 'object') continue;
+    const record = item as Record<string, unknown>;
+    const lines = cleanStepLines(record.steps, AI_SETUP_MAX_STEPS);
+    // One "step" says nothing the title does not.
+    if (lines.length > 1) steps.set(plainWords(cleanText(record.title, 200)), lines);
+  }
+  return steps;
+}
+
+/** The AI's own words about what it cannot do. */
+export function parseCannot(raw: unknown): string[] {
+  const lines = Array.isArray(raw) ? raw.map((item) => cleanText(item, 240)).filter(Boolean) : [];
+  return [...new Set(lines)].slice(0, 3);
+}
+
 function parseTasks(raw: unknown, range: PlannerRange): AiSetupTask[] {
   const rules = parsePlannerPayload({ items: raw });
+  const steps = stepsByTitle(raw);
   const tasks: AiSetupTask[] = [];
   for (const rule of rules) {
     const base = {
@@ -370,6 +403,7 @@ function parseTasks(raw: unknown, range: PlannerRange): AiSetupTask[] {
       minutes: rule.minutes,
       time: rule.time,
       note: scheduleOnlyNote(rule.note) ? '' : rule.note,
+      steps: steps.get(plainWords(rule.title)) ?? [],
     };
     if (rule.dates.length > 0) {
       const dates = [...new Set(rule.dates)]
@@ -444,6 +478,7 @@ function routineToTask(habit: AiSetupHabit): AiSetupTask {
     dates: [],
     time: habit.time,
     note: '',
+    steps: [],
   };
 }
 
@@ -633,9 +668,9 @@ export function aiSetupPrompt(
     'Tasks and habits are strictly separate, and one thing is never in both. By default everything to do is a task, also when it repeats (sport 3 times a week, reading every day, sleep by 23:00, a course). Something is a habit only if the person wrote it in the habits section or said in words that they want it as a habit ("I want to build a habit of reading"). Being repeated or healthy does not make it a habit. If in doubt, it is a task.',
     'Reply with JSON only, exactly this shape:',
     '{"habits":[{"title":string,"timesPerWeek":integer,"time":string|null,"minutes":integer|null,"quote":string}],' +
-      '"tasks":[{"title":string,"minutes":integer,"weekdays":integer[],"dates":string[],"everyDay":boolean,"timesPerWeek":integer|null,"time":string|null,"note":string}],' +
+      '"tasks":[{"title":string,"minutes":integer,"weekdays":integer[],"dates":string[],"everyDay":boolean,"timesPerWeek":integer|null,"time":string|null,"note":string,"steps":string[]}],' +
       '"nutrition":{"calorieGoal":integer|null,"waterGoal":integer|null,"stepsGoal":integer|null,"weightGoalKg":number|null,"currentWeightKg":number|null,"weightChangeKg":number|null}|null,' +
-      '"notes":[{"title":string,"content":string}]}',
+      '"notes":[{"title":string,"content":string}],"cannot":string[],"menu":boolean}',
     `Write every title, note and content in the language the person wrote in; if that is unclear, use ${LANGUAGE_NAME[locale]}.`,
     'Titles are short (max 50 characters), capitalised, without schedule words.',
     'habits: only what the person asked to make a habit; usually []. quote is the exact words of the person that ask for it, copied without changes from their text. timesPerWeek is 1 to 7 (7 = every day). time is "HH:MM" (24h) only if a clock time was said, else null. minutes is how long each time, if said or obvious, else null. At most 10.',
@@ -644,6 +679,9 @@ export function aiSetupPrompt(
     'For a task on named days use weekdays (1 = Monday … 7 = Sunday). For "every day" set everyDay true. For "N times a week" without days set timesPerWeek. For calendar days (deadlines, "on the 28th", "tomorrow") use dates as YYYY-MM-DD inside the plan period. Keep the plan short: usually 3 to 8 tasks in total, more only if the person listed more things.',
     'nutrition: daily calorie goal, glasses of water (1 to 20), daily steps goal (1000 to 100000), target weight and current weight in kg. For a relative goal ("lose 5 kg", "gain 3 kg") set weightChangeKg (-5, 3) and leave weightGoalKg null unless the target itself was said. Fill only numbers the person said or clearly implied; else null. Never guess calories. Convert pounds to kg.',
     'notes: 0 to 3 short notes worth keeping, e.g. "Why I am doing this" with the person\'s reasons in their own words. Only if they wrote reasons, thoughts or ideas.',
+    'steps: what to do inside the task, in order, each max 80 characters, without numbering. Give 3 to 8 steps when the task has parts: a workout (warm-up, exercises with sets and repetitions at a moderate load, cool-down), a shopping list, cleaning, preparing for something. If the days differ ("Monday legs, Wednesday back"), make a separate task per day with its own title and steps. For simple things (read 20 minutes, go to bed) use []. Never invent personal facts.',
+    'This app can only: plan tasks with steps, track habits, set daily goals for calories, water, steps and weight, and keep notes. cannot: for each thing they asked for that the app cannot do (call or message someone, book, buy, pay, look things up online, open other apps, medical advice or treatment), one sentence of max 120 characters: what is not possible and what you planned instead, e.g. "I cannot book a doctor, but I added a task to call the clinic." Plan that replacement as a task when it makes sense. Budgets and reviews of learned material are other sections the person fills in by hand: say so if they ask. If everything is possible, []. Write it in the language of the person, addressing them informally.',
+    'menu: true if they ask for a menu, a meal plan or what to eat, else false. The menu is made in the Nutrition section, not here: do not create tasks, notes or a "cannot" line for it. A number of calories or a weight goal alone is not a menu.',
     'If a section has nothing usable, use [] (or null for nutrition). No extra keys, no markdown.',
   ];
   const typedNumbers = Object.entries(typed).filter(
@@ -658,20 +696,27 @@ export function aiSetupPrompt(
 }
 
 /** Daily tasks for the approved rules, from today to the end of the period (past days skipped). */
-export function expandAiSetupTasks(tasks: AiSetupTask[], range: PlannerRange): PlannedTask[] {
-  const rules = tasks.map((task) => ({
-    title: task.title,
-    minutes: task.minutes,
-    dates: task.dates,
-    weekdays: task.weekdays,
-    everyDay: task.everyDay,
-    timesPerWeek: null,
-    time: task.time ?? null,
-    note: task.note ?? '',
-  }));
+export function expandAiSetupTasks(
+  tasks: AiSetupTask[],
+  range: PlannerRange,
+): Array<PlannedTask & { steps: string[] }> {
   // expandPlannerRules caps at its own maximum; spread the rules ourselves to keep the bigger cap.
-  const planned: PlannedTask[] = [];
-  for (const rule of rules) planned.push(...expandPlannerRules([rule], range));
+  const planned: Array<PlannedTask & { steps: string[] }> = [];
+  for (const task of tasks) {
+    const rule = {
+      title: task.title,
+      minutes: task.minutes,
+      dates: task.dates,
+      weekdays: task.weekdays,
+      everyDay: task.everyDay,
+      timesPerWeek: null,
+      time: task.time ?? null,
+      note: task.note ?? '',
+    };
+    for (const item of expandPlannerRules([rule], range)) {
+      planned.push({ ...item, steps: task.steps ?? [] });
+    }
+  }
   return planned
     .sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1))
     .slice(0, AI_SETUP_MAX_TASKS);
@@ -700,7 +745,14 @@ export function planModules(
 
 export type AiSetupWrites = {
   habits: Array<{ userId: string; title: string; targetPerWeek: number }>;
-  tasks: Array<{ userId: string; title: string; minutes: number; date: Date; note: string }>;
+  tasks: Array<{
+    userId: string;
+    title: string;
+    minutes: number;
+    date: Date;
+    note: string;
+    steps: TaskStep[];
+  }>;
   notes: Array<{ userId: string; title: string; content: string }>;
   nutrition: {
     calorieGoal?: number;
@@ -760,6 +812,7 @@ export function buildAiSetupWrites(
       minutes: task.minutes,
       date: parseDateKeyUtc(task.date),
       note: task.note,
+      steps: task.steps.map((text, index) => ({ id: `s${index + 1}`, text, done: false })),
     })),
     notes: plan.notes.map((note) => ({ userId, title: note.title, content: note.content })),
     nutrition: Object.keys(goals).length > 0 ? goals : null,
@@ -938,7 +991,11 @@ export const aiSetupService = {
     const parsed = parseAiSetupPayload(raw, input, range);
     const draft = { ...parsed, nutrition: completeNutrition(parsed.nutrition, body) };
     const used = planModules(draft);
-    if (used.length === 0) {
+    const answer = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+    const cannot = parseCannot(answer.cannot);
+    const wantsMenu = answer.menu === true;
+    // An honest "I cannot" is an answer too, for the clients that show it.
+    if (used.length === 0 && !(input.explain && (cannot.length > 0 || wantsMenu))) {
       throw new AppError('Nothing to plan in this text', {
         statusCode: 422,
         code: 'AI_SETUP_EMPTY',
@@ -952,6 +1009,8 @@ export const aiSetupService = {
       ...draft,
       modulesToEnable: current ? used.filter((module) => !current.includes(module)) : [],
       habitsSuggested: false,
+      cannot,
+      wantsMenu,
       lastWeightKg: body?.lastWeightKg ?? null,
     };
   },

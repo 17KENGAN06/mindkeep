@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isPushEndpoint } from '@/config/webPush.js';
-import { dueReminders } from '@/jobs/pushReminderJob.js';
+import { dueReminders, remindsDaily } from '@/jobs/pushReminderJob.js';
+import { COME_BACK_DAYS } from '@/services/comeBack.js';
 import { APP_LOCALES } from '@/services/emailCopy.js';
-import { reminderPushCopy } from '@/services/reminderPushCopy.js';
+import { visitIsNew } from '@/services/lastVisit.js';
+import { comeBackCopy, reminderPushCopy } from '@/services/reminderPushCopy.js';
 import { currentWaterSlot, isFresh } from '@/services/reminderSlots.js';
 import {
   reminderDeviceParamsSchema,
@@ -35,13 +37,16 @@ test('a reminder is fresh only for the first minutes', () => {
 const target = {
   water: true,
   diary: true,
+  back: null as boolean | null,
   lastWaterKey: null as string | null,
   lastDiaryKey: null as string | null,
+  lastBackKey: null as string | null,
   user: {
     id: 'u1',
     timezone: 'Europe/Helsinki',
     enabledModules: [] as string[],
     diaryReminderTime: null as string | null,
+    lastSeenAt: null as Date | null,
     reminderSchedule: schedule,
   },
 };
@@ -108,7 +113,68 @@ test('schemas: clock, interval, device id', () => {
 
 test('every language has its own reminder text', () => {
   for (const kind of ['water', 'diary'] as const) {
-    const titles = APP_LOCALES.map((locale) => reminderPushCopy(kind, locale).title);
+    const texts = APP_LOCALES.map((locale) =>
+      Object.values(reminderPushCopy(kind, locale, '2026-12-23 11:00')).join(' '),
+    );
+    assert.equal(new Set(texts).size, APP_LOCALES.length);
+  }
+  for (const day of COME_BACK_DAYS) {
+    const titles = APP_LOCALES.map((locale) => comeBackCopy(day, locale).title);
     assert.equal(new Set(titles).size, APP_LOCALES.length);
   }
+});
+
+test('the same words do not come twice in a row', () => {
+  const text = (kind: 'water' | 'diary', key: string) => reminderPushCopy(kind, 'en', key).title;
+  assert.notEqual(text('water', '2026-12-23 09:00'), text('water', '2026-12-23 11:00'));
+  assert.notEqual(text('water', '2026-12-23 09:00'), text('water', '2026-12-23 12:00'));
+  assert.notEqual(text('diary', '2026-12-23 21:00'), text('diary', '2026-12-24 21:00'));
+});
+
+// 12:03 in Helsinki on the 23rd; the last visit is late in the evening, `days` days earlier.
+const noon = at('10:03');
+const away = (days: number) => ({
+  ...target,
+  water: false,
+  diary: false,
+  back: true as boolean | null,
+  user: {
+    ...target.user,
+    lastSeenAt: new Date(Date.parse('2026-12-23T21:30:00.000Z') - days * 86_400_000),
+  },
+});
+
+test('come back: after 1, 3, 7, 14 and 30 calendar days, once, at midday', () => {
+  const called = Array.from({ length: 60 }, (_, days) => days).filter(
+    (days) => dueReminders(away(days), noon).length > 0,
+  );
+  assert.deepEqual(called, [1, 3, 7, 14, 30]);
+  assert.deepEqual(dueReminders(away(3), noon), [
+    { kind: 'back', key: '2026-12-23 12:00', day: 3 },
+  ]);
+  assert.deepEqual(dueReminders(away(3), at('09:59')), []);
+  assert.deepEqual(dueReminders(away(3), at('10:10')), []);
+  assert.deepEqual(dueReminders({ ...away(3), lastBackKey: '2026-12-23 12:00' }, noon), []);
+});
+
+test('come back: only when switched on and a visit is known', () => {
+  assert.deepEqual(dueReminders({ ...away(3), back: null }, noon), []);
+  assert.deepEqual(dueReminders({ ...away(3), back: false }, noon), []);
+  assert.deepEqual(
+    dueReminders({ ...away(3), user: { ...target.user, lastSeenAt: null } }, noon),
+    [],
+  );
+});
+
+test('a device with daily reminders is known, sections switched off do not count', () => {
+  assert.equal(remindsDaily(target), true);
+  assert.equal(remindsDaily(away(3)), false);
+  const tasksOnly = { ...target.user, enabledModules: ['tasks'] };
+  assert.equal(remindsDaily({ ...target, user: tasksOnly }), false);
+});
+
+test('a visit is written down at most once in a quarter of an hour', () => {
+  assert.equal(visitIsNew(null, noon), true);
+  assert.equal(visitIsNew(at('09:50'), noon), false);
+  assert.equal(visitIsNew(at('09:48'), noon), true);
 });

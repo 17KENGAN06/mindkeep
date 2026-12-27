@@ -5,18 +5,20 @@ import { env } from '@/config/env.js';
 import { logger } from '@/config/logger.js';
 import { prisma } from '@/config/prisma.js';
 import { vapidDetails, type VapidDetails } from '@/config/webPush.js';
+import { COME_BACK_AT, dueComeBack, type ComeBackDay } from '@/services/comeBack.js';
 import { resolveAppLocale } from '@/services/emailCopy.js';
 import { DEFAULT_REMINDER_SCHEDULE } from '@/services/reminderDevice.service.js';
-import { reminderPushCopy } from '@/services/reminderPushCopy.js';
+import { comeBackCopy, reminderPushCopy } from '@/services/reminderPushCopy.js';
 import { currentWaterSlot, isFresh, WATER_QUIET_MS } from '@/services/reminderSlots.js';
-import { findActiveAuthSession } from '@/services/session.service.js';
+import { findActiveAuthSession, wasNotSignedOut } from '@/services/session.service.js';
 import { todayKeyInTimeZone } from '@/utils/timezone.js';
 
 /** Minutes after its time a reminder may still go out (restart, slow tick). */
 const LATE_MINUTES = 10;
 const BATCH = 20;
 
-type Kind = 'water' | 'diary';
+type DailyKind = 'water' | 'diary';
+type Due = { kind: DailyKind; key: string } | { kind: 'back'; key: string; day: ComeBackDay };
 
 type Target = {
   id: string;
@@ -24,8 +26,10 @@ type Target = {
   locale: string;
   water: boolean;
   diary: boolean;
+  back: boolean | null;
   lastWaterKey: string | null;
   lastDiaryKey: string | null;
+  lastBackKey: string | null;
   pushEndpoint: string | null;
   pushP256dh: string | null;
   pushAuth: string | null;
@@ -34,25 +38,28 @@ type Target = {
     timezone: string;
     enabledModules: string[];
     diaryReminderTime: string | null;
+    lastSeenAt: Date | null;
     reminderSchedule: typeof DEFAULT_REMINDER_SCHEDULE | null;
   };
 };
 
 /** Which reminders this device is due for right now, before looking at the day's records. */
 export function dueReminders(
-  target: Pick<Target, 'water' | 'diary' | 'lastWaterKey' | 'lastDiaryKey' | 'user'>,
+  target: Pick<
+    Target,
+    'water' | 'diary' | 'back' | 'lastWaterKey' | 'lastDiaryKey' | 'lastBackKey' | 'user'
+  >,
   now: Date,
-): { kind: Kind; key: string }[] {
+): Due[] {
   const { user } = target;
   const timeZone = user.timezone || 'Europe/Helsinki';
   const clock = formatInTimeZone(now, timeZone, 'HH:mm');
   const today = todayKeyInTimeZone(timeZone, now);
   const schedule = user.reminderSchedule ?? DEFAULT_REMINDER_SCHEDULE;
   const diaryAt = user.reminderSchedule?.diaryAt ?? user.diaryReminderTime ?? schedule.diaryAt;
-  const stored = normalizeAppModules(user.enabledModules);
-  const modules = stored.length > 0 ? stored : ALL_APP_MODULES;
+  const modules = modulesOf(user);
 
-  const due: { kind: Kind; key: string }[] = [];
+  const due: Due[] = [];
   if (target.water && modules.includes('nutrition')) {
     const slot = currentWaterSlot(schedule, clock);
     const key = `${today} ${slot}`;
@@ -67,11 +74,49 @@ export function dueReminders(
       due.push({ kind: 'diary', key: `${today} ${diaryAt}` });
     }
   }
+  if (target.back && !target.lastBackKey?.startsWith(today)) {
+    const day = dueComeBack(
+      { lastSeenAt: user.lastSeenAt, timeZone, clock, lateMinutes: LATE_MINUTES },
+      now,
+    );
+    if (day) due.push({ kind: 'back', key: `${today} ${COME_BACK_AT}`, day });
+  }
   return due;
 }
 
+function modulesOf(user: Pick<Target['user'], 'enabledModules'>) {
+  const stored = normalizeAppModules(user.enabledModules);
+  return stored.length > 0 ? stored : ALL_APP_MODULES;
+}
+
+/** Water or the diary already reminds on this device every day. */
+export function remindsDaily(target: Pick<Target, 'water' | 'diary' | 'user'>): boolean {
+  const modules = modulesOf(target.user);
+  return (
+    (target.water && modules.includes('nutrition')) || (target.diary && modules.includes('notes'))
+  );
+}
+
+/**
+ * May this reminder go to this browser? After signing out nothing comes any more. A sign-in lives
+ * for a week, so a person who is away longer is signed out by time alone: the daily reminders end
+ * there and the come-back one, which says nothing personal, takes over. Never both on one day.
+ */
+async function mayRemind(target: Target, kind: Due['kind']): Promise<boolean> {
+  const { sessionId, user } = target;
+  if (!sessionId) return false;
+  const signedIn = Boolean(await findActiveAuthSession(sessionId, user.id));
+  if (kind !== 'back') return signedIn;
+  return signedIn ? !remindsDaily(target) : wasNotSignedOut(sessionId, user.id);
+}
+
 /** The day already has what the reminder asks for. */
-async function isDone(kind: Kind, userId: string, dateKey: string, now: Date): Promise<boolean> {
+async function isDone(
+  kind: DailyKind,
+  userId: string,
+  dateKey: string,
+  now: Date,
+): Promise<boolean> {
   const where = { userId_date: { userId, date: new Date(`${dateKey}T12:00:00.000Z`) } };
   if (kind === 'water') {
     const [day, settings] = await Promise.all([
@@ -93,7 +138,14 @@ async function isDone(kind: Kind, userId: string, dateKey: string, now: Date): P
 }
 
 /** Marks the reminder as sent; false when another server instance was first. */
-async function claim(id: string, kind: Kind, key: string): Promise<boolean> {
+async function claim(id: string, kind: Due['kind'], key: string): Promise<boolean> {
+  if (kind === 'back') {
+    const { count } = await prisma.reminderDevice.updateMany({
+      where: { id, OR: [{ lastBackKey: null }, { lastBackKey: { not: key } }] },
+      data: { lastBackKey: key },
+    });
+    return count > 0;
+  }
   const { count } =
     kind === 'water'
       ? await prisma.reminderDevice.updateMany({
@@ -140,16 +192,22 @@ export async function deliverPush(
   }
 }
 
-function send(target: Target, kind: Kind, key: string, vapid: VapidDetails): Promise<boolean> {
+const TTL_SECONDS = { water: 20 * 60, diary: 2 * 60 * 60, back: 8 * 60 * 60 };
+
+function send(target: Target, due: Due, vapid: VapidDetails): Promise<boolean> {
+  const { kind, key } = due;
+  const locale = resolveAppLocale(target.locale);
   const payload = {
-    ...reminderPushCopy(kind, resolveAppLocale(target.locale)),
+    ...(due.kind === 'back'
+      ? comeBackCopy(due.day, locale)
+      : reminderPushCopy(due.kind, locale, key)),
     kind,
     tag: `mindkeep-${kind}-${key.slice(0, 10)}`,
   };
-  return deliverPush(target, payload, kind === 'water' ? 20 * 60 : 2 * 60 * 60, vapid);
+  return deliverPush(target, payload, TTL_SECONDS[kind], vapid);
 }
 
-/** Runs every minute: water and diary reminders for browsers, also with the site closed. */
+/** Runs every minute: water, diary and come-back reminders for browsers, also with the site closed. */
 export async function runPushReminderJob(now: Date = new Date()): Promise<{ sent: number }> {
   const vapid = vapidDetails();
   if (!vapid || env.MAINTENANCE_MODE) return { sent: 0 };
@@ -158,7 +216,7 @@ export async function runPushReminderJob(now: Date = new Date()): Promise<{ sent
     where: {
       pushEndpoint: { not: null },
       sessionId: { not: null },
-      OR: [{ water: true }, { diary: true }],
+      OR: [{ water: true }, { diary: true }, { back: true }],
     },
     select: {
       id: true,
@@ -166,8 +224,10 @@ export async function runPushReminderJob(now: Date = new Date()): Promise<{ sent
       locale: true,
       water: true,
       diary: true,
+      back: true,
       lastWaterKey: true,
       lastDiaryKey: true,
+      lastBackKey: true,
       pushEndpoint: true,
       pushP256dh: true,
       pushAuth: true,
@@ -177,6 +237,7 @@ export async function runPushReminderJob(now: Date = new Date()): Promise<{ sent
           timezone: true,
           enabledModules: true,
           diaryReminderTime: true,
+          lastSeenAt: true,
           reminderSchedule: {
             select: { diaryAt: true, waterFrom: true, waterTo: true, waterEvery: true },
           },
@@ -187,7 +248,7 @@ export async function runPushReminderJob(now: Date = new Date()): Promise<{ sent
 
   const jobs = targets.flatMap((target) => {
     try {
-      return dueReminders(target, now).map((due) => ({ target, ...due }));
+      return dueReminders(target, now).map((due) => ({ target, due }));
     } catch (error) {
       // An unknown time zone must not stop the others.
       logger.warn('Push reminder skipped', { reason: String(error) });
@@ -198,13 +259,13 @@ export async function runPushReminderJob(now: Date = new Date()): Promise<{ sent
   let sent = 0;
   for (let start = 0; start < jobs.length; start += BATCH) {
     const results = await Promise.allSettled(
-      jobs.slice(start, start + BATCH).map(async ({ target, kind, key }) => {
-        // Signed out there: nothing may come to that browser any more.
-        if (!target.sessionId || !(await findActiveAuthSession(target.sessionId, target.user.id))) {
+      jobs.slice(start, start + BATCH).map(async ({ target, due }) => {
+        const { kind, key } = due;
+        if (!(await mayRemind(target, kind))) return false;
+        if (kind !== 'back' && (await isDone(kind, target.user.id, key.slice(0, 10), now))) {
           return false;
         }
-        if (await isDone(kind, target.user.id, key.slice(0, 10), now)) return false;
-        return (await claim(target.id, kind, key)) && (await send(target, kind, key, vapid));
+        return (await claim(target.id, kind, key)) && (await send(target, due, vapid));
       }),
     );
     for (const result of results) {

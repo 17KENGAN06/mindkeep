@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { Check, Lock, Mic, Plus, Sparkles, Square, X } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowUpRight, Lock, Mic, Sparkles, Square, UtensilsCrossed, X } from 'lucide-react';
 import { aiSetupApi } from '@/api/aiSetup';
 import { ApiError } from '@/api/client';
 import { Button } from '@/components/ui/Button';
@@ -21,19 +22,21 @@ import type {
   AiSetupPeriod,
 } from '@/types/aiSetup';
 import { AiSetupReview } from '@/features/aiSetup/AiSetupReview';
-import { planIsEmpty, savedModules } from '@/features/aiSetup/aiSetupPlan';
+import { AI_TOPICS, MENU_PATH, type AiTopic } from '@/features/aiSetup/aiSetupTopics';
+import { userHasModule } from '@/config/appModules';
+import { useAuth } from '@/features/auth/useAuth';
+import { cleanSteps, planIsEmpty, savedModules } from '@/features/aiSetup/aiSetupPlan';
 import { useSpeechInput } from '@/features/speech/useSpeechInput';
 import { AI_SETUP_TEXT_MIN } from '@/features/aiSetup/aiSetupAnswers';
 
 /** The AI may use every section; switched-off ones are offered in the review. */
 const ALL_SECTIONS: AiSetupModule[] = ['tasks', 'habits', 'nutrition', 'notes'];
-/** Leaves room for the tapped ideas within the server's limit for one field. */
 const QUICK_MAX = 2500;
 
 type AiSetupDialogProps = {
   open: boolean;
-  /** Ideas already tapped before it opened (the start card on the dashboard). */
-  initialIdeas?: string[];
+  /** Topic tapped before it opened (the start card on the dashboard). */
+  initialTopic?: AiTopic;
   initialPeriod?: AiSetupPeriod;
   onClose: () => void;
   /** Called after Approve saved the plan. */
@@ -62,10 +65,10 @@ function errorKey(error: unknown): string | null {
   }
 }
 
-/** AI setup: tap ideas or write what you want, then check the plan. Nothing is saved before Approve. */
+/** AI setup: pick a topic or write what you want, then check the plan. Nothing is saved before Approve. */
 export function AiSetupDialog({
   open,
-  initialIdeas,
+  initialTopic,
   initialPeriod,
   onClose,
   onSaved,
@@ -75,10 +78,16 @@ export function AiSetupDialog({
   const queryClient = useQueryClient();
 
   const [period, setPeriod] = useState<AiSetupPeriod>(initialPeriod ?? 'week');
-  const [ideas, setIdeas] = useState<string[]>(initialIdeas ?? []);
-  const [quickText, setQuickText] = useState('');
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const hasNutrition = userHasModule(user, 'nutrition');
+  const exampleOf = (id: AiTopic) => t(`aiSetup.quick.topics.${id}.example`);
+  const [topic, setTopic] = useState<AiTopic | null>(initialTopic ?? null);
+  const [quickText, setQuickText] = useState(() => (initialTopic ? exampleOf(initialTopic) : ''));
   const [draft, setDraft] = useState<AiSetupDraft | null>(null);
   const [enable, setEnable] = useState<AiSetupModule[]>([]);
+  /** The AI answered without a plan (set once: emptying a plan by hand is something else). */
+  const [answerOnly, setAnswerOnly] = useState(false);
   const [building, setBuilding] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -92,8 +101,8 @@ export function AiSetupDialog({
     setWasOpen(open);
     if (open) {
       setPeriod(initialPeriod ?? 'week');
-      setIdeas(initialIdeas ?? []);
-      setQuickText('');
+      setTopic(initialTopic ?? null);
+      setQuickText(initialTopic ? exampleOf(initialTopic) : '');
       setDraft(null);
       setEnable([]);
       setError(null);
@@ -162,10 +171,23 @@ export function AiSetupDialog({
 
   if (!open) return null;
 
-  const wish = [...ideas, quickText.trim()]
-    .filter(Boolean)
-    .map((part) => part.replace(/[.!?]?$/, '.'))
-    .join(' ');
+  const wish = quickText.trim();
+
+  /** An untouched example gives way to the next one; the person's own words are never lost. */
+  const pickTopic = (id: AiTopic) => {
+    speech.stop();
+    const example = exampleOf(id);
+    const untouched = AI_TOPICS.some((item) => item.id !== 'menu' && exampleOf(item.id) === wish);
+    setTopic(id);
+    setError(null);
+    if (!wish || untouched) setQuickText(example);
+    else if (!wish.includes(example)) setQuickText(`${wish}\n${example}`.slice(0, QUICK_MAX));
+  };
+
+  const openMenu = () => {
+    onClose();
+    void navigate(MENU_PATH);
+  };
 
   const onBuild = async () => {
     speech.stop();
@@ -182,8 +204,10 @@ export function AiSetupDialog({
         // Repeated things come back as tasks; habits are only what the person asks to make a habit.
         texts: { tasks: wish, habits: '', nutrition: '', notes: '' },
         answers: {},
+        explain: true,
       });
       setDraft(result);
+      setAnswerOnly(savedModules(result).length === 0);
       setEnable(result.modulesToEnable);
     } catch (buildError) {
       const key = errorKey(buildError);
@@ -202,7 +226,11 @@ export function AiSetupDialog({
       const result = await aiSetupApi.apply({
         period: draft.period,
         habits: draft.habits.map((habit) => ({ ...habit, title: habit.title.trim() })),
-        tasks: draft.tasks.map((task) => ({ ...task, title: task.title.trim() })),
+        tasks: draft.tasks.map((task) => ({
+          ...task,
+          title: task.title.trim(),
+          steps: cleanSteps(task.steps),
+        })),
         nutrition: draft.nutrition,
         notes: draft.notes.map((note) => ({
           title: note.title.trim(),
@@ -224,14 +252,16 @@ export function AiSetupDialog({
   };
 
   const busy = building || saving;
-  const title = draft
+  // Only an answer, no plan: the AI said what it cannot do.
+  const onlyAnswer = draft !== null && answerOnly;
+  const title = onlyAnswer
+    ? t('aiSetup.review.noPlan')
+    : draft
     ? `${t('aiSetup.review.title')} · ${t('aiSetup.review.period', {
         from: formatDayMonth(draft.from, language),
         to: formatDayMonth(draft.to, language),
       })}`
     : t('aiSetup.quick.title');
-
-  const quickIdeas = t('aiSetup.quick.ideas', { returnObjects: true });
 
   const periodSwitch = (
     <div
@@ -255,7 +285,11 @@ export function AiSetupDialog({
   );
 
   const isListening = speech.listening === 'quick';
-  const changeText = (next: string) => setQuickText(next.slice(0, QUICK_MAX));
+  const changeText = (next: string) => {
+    setQuickText(next.slice(0, QUICK_MAX));
+    // Rewritten from the start: the promise of the topic no longer fits the text.
+    if (topic && !next.includes(exampleOf(topic).slice(0, 12))) setTopic(null);
+  };
 
   return createPortal(
     <div
@@ -311,7 +345,13 @@ export function AiSetupDialog({
             {title}
           </h2>
           <p className="mt-1 text-sm text-muted">
-            {t(draft ? 'aiSetup.review.hint' : 'aiSetup.quick.hint')}
+            {t(
+              onlyAnswer
+                ? 'aiSetup.review.noPlanHint'
+                : draft
+                  ? 'aiSetup.review.hint'
+                  : 'aiSetup.quick.hint',
+            )}
           </p>
         </div>
 
@@ -321,7 +361,34 @@ export function AiSetupDialog({
           ref={bodyRef}
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
         >
-          {draft ? (
+          {draft?.cannot?.length || draft?.wantsMenu ? (
+            <div className="mb-5 space-y-2">
+              {draft.cannot?.length ? (
+                <div className="rounded-2xl bg-amber-500/10 px-4 py-3 ring-1 ring-amber-500/40">
+                  <p className="text-sm font-semibold text-ink">{t('aiSetup.review.cannot')}</p>
+                  <ul className="mt-1 space-y-1 text-sm text-ink">
+                    {draft.cannot.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {draft.wantsMenu ? (
+                <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-brand-500/[0.07] px-4 py-3 ring-1 ring-brand-500/25">
+                  <UtensilsCrossed className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
+                  <p className="min-w-0 flex-1 basis-52 text-sm text-ink">
+                    {t(hasNutrition ? 'aiSetup.review.menu' : 'aiSetup.review.menuOff')}
+                  </p>
+                  {hasNutrition && onlyAnswer ? (
+                    <Button type="button" size="sm" className="!w-auto" onClick={openMenu}>
+                      {t('aiSetup.review.menuOpen')}
+                    </Button>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+          {onlyAnswer ? null : draft ? (
             <AiSetupReview
               draft={draft}
               language={language}
@@ -356,7 +423,7 @@ export function AiSetupDialog({
                       }
                     }}
                     placeholder={t('aiSetup.quick.placeholder')}
-                    className="block min-h-28 w-full resize-y rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
+                    className="block min-h-32 w-full resize-y rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
                   />
                   {speech.supported ? (
                     <button
@@ -395,31 +462,28 @@ export function AiSetupDialog({
                   </p>
                 ) : null}
               </div>
-              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-                {(Array.isArray(quickIdeas) ? (quickIdeas as string[]) : []).map((idea) => {
-                  const on = ideas.includes(idea);
+              {topic && topic !== 'menu' ? (
+                <p className="!mt-2 text-sm text-brand-500" role="status">
+                  {t('aiSetup.quick.gets', { what: t(`aiSetup.quick.topics.${topic}.gets`) })}
+                </p>
+              ) : null}
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {AI_TOPICS.filter(({ id }) => id !== 'menu' || hasNutrition).map(({ id, Icon }) => {
+                  const on = topic === id;
+                  const isMenu = id === 'menu';
                   return (
                     <button
-                      key={idea}
+                      key={id}
                       type="button"
-                      aria-pressed={on}
-                      className={`inline-flex min-h-12 min-w-0 items-center gap-2 rounded-2xl px-3 py-1.5 text-left text-[0.8125rem] leading-tight font-medium transition sm:min-h-11 sm:rounded-full sm:px-4 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
-                        on
-                          ? 'bg-brand-500 text-on-brand'
-                          : 'bg-panel text-ink ring-1 ring-line hover:ring-brand-400'
+                      aria-pressed={isMenu ? undefined : on}
+                      className={`flex min-h-12 min-w-0 items-center gap-2.5 rounded-2xl px-3.5 py-2 text-left text-sm leading-tight font-medium text-ink transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                        on ? 'bg-brand-500/15 ring-1 ring-brand-500' : 'ring-1 ring-line hover:ring-brand-400'
                       }`}
-                      onClick={() =>
-                        setIdeas((all) =>
-                          all.includes(idea) ? all.filter((item) => item !== idea) : [...all, idea],
-                        )
-                      }
+                      onClick={() => (isMenu ? openMenu() : pickTopic(id))}
                     >
-                      {on ? (
-                        <Check className="h-4 w-4 shrink-0" aria-hidden />
-                      ) : (
-                        <Plus className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
-                      )}
-                      {idea}
+                      <Icon className="h-[1.125rem] w-[1.125rem] shrink-0 text-brand-500" aria-hidden />
+                      <span className="min-w-0 flex-1">{t(`aiSetup.quick.topics.${id}.label`)}</span>
+                      {isMenu ? <ArrowUpRight className="h-4 w-4 shrink-0 text-muted" aria-hidden /> : null}
                     </button>
                   );
                 })}
@@ -445,21 +509,23 @@ export function AiSetupDialog({
                 <Button
                   type="button"
                   variant="secondary"
-                  className="!w-auto shrink-0"
+                  className={onlyAnswer ? 'flex-1 sm:flex-none' : '!w-auto shrink-0'}
                   onClick={() => setDraft(null)}
                   disabled={busy}
                 >
                   {t('aiSetup.review.edit')}
                 </Button>
-                <Button
-                  type="button"
-                  className="flex-1 sm:flex-none"
-                  isLoading={saving}
-                  disabled={planIsEmpty(draft)}
-                  onClick={() => void onApprove()}
-                >
-                  ✓ {t('aiSetup.review.approve')}
-                </Button>
+                {onlyAnswer ? null : (
+                  <Button
+                    type="button"
+                    className="flex-1 sm:flex-none"
+                    isLoading={saving}
+                    disabled={planIsEmpty(draft)}
+                    onClick={() => void onApprove()}
+                  >
+                    ✓ {t('aiSetup.review.approve')}
+                  </Button>
+                )}
               </>
             ) : (
               <Button

@@ -17,7 +17,7 @@ import { Loader } from '@/components/ui/Loader';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { PlanRemain } from '@/components/billing/PlanRemain';
 import { TaskCopyDialog } from '@/features/tasks/TaskCopyDialog';
-import { TaskEditDialog } from '@/features/tasks/TaskEditDialog';
+import { TaskDialog } from '@/features/tasks/TaskDialog';
 import { TaskImportDialog } from '@/features/tasks/TaskImportDialog';
 import { useAiSetup } from '@/features/aiSetup/aiSetupContext';
 import { TaskDemoPlayer } from '@/features/tasks/TaskDemoPlayer';
@@ -91,7 +91,6 @@ export function TasksPage() {
   const [importError, setImportError] = useState<string | null>(null);
   const [copyError, setCopyError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editError, setEditError] = useState<string | null>(null);
   const [boardEditing, setBoardEditing] = useState<DailyTask | null>(null);
   // Week board: tablets and desktops; phones keep the day view.
   const isDesktop = useMediaQuery('(min-width: 768px)');
@@ -454,26 +453,10 @@ export function TasksPage() {
               setMonth(Number(date.slice(5, 7)));
               setLayout('day');
             }}
-            onEdit={(task) => {
-              setEditError(null);
-              setBoardEditing(task);
-            }}
+            onEdit={setBoardEditing}
           />
           </div>
-          <TaskEditDialog
-            task={boardEditing}
-            isLoading={updateTask.isPending}
-            error={editError}
-            onClose={() => setBoardEditing(null)}
-            onSave={(values) => {
-              if (!boardEditing) return;
-              setEditError(null);
-              updateTask
-                .mutateAsync({ id: boardEditing.id, payload: values })
-                .then(() => setBoardEditing(null))
-                .catch((error: unknown) => setEditError(mutationErrorMessage(error, t)));
-            }}
-          />
+          <TaskDialog task={boardEditing} onClose={() => setBoardEditing(null)} />
         </>
       ) : null}
 
@@ -544,10 +527,7 @@ export function TasksPage() {
               onToggle={(task) => void onToggle(task)}
               onImportant={(task) => void onImportant(task)}
               onDelete={(id) => void onDelete(id)}
-              onEdit={(task) => {
-                setEditError(null);
-                setEditingId(task.id);
-              }}
+              onEdit={(task) => setEditingId(task.id)}
               onSplit={(task, count) => void onSplit(task, count)}
               onSetPart={(task, done) => void onSetPart(task, done)}
               onImport={() => {
@@ -602,10 +582,7 @@ export function TasksPage() {
               onToggle={(task) => void onToggle(task)}
               onImportant={(task) => void onImportant(task)}
               onDelete={(id) => void onDelete(id)}
-              onEdit={(task) => {
-                setEditError(null);
-                setEditingId(task.id);
-              }}
+              onEdit={(task) => setEditingId(task.id)}
               onSplit={(task, count) => void onSplit(task, count)}
               onSetPart={(task, done) => void onSetPart(task, done)}
               busyId={busyId}
@@ -678,19 +655,9 @@ export function TasksPage() {
           </>
           )}
 
-          <TaskEditDialog
+          <TaskDialog
             task={dayTasks.find((task) => task.id === editingId) ?? null}
-            isLoading={updateTask.isPending}
-            error={editError}
             onClose={() => setEditingId(null)}
-            onSave={(values) => {
-              if (!editingId) return;
-              setEditError(null);
-              updateTask
-                .mutateAsync({ id: editingId, payload: values })
-                .then(() => setEditingId(null))
-                .catch((error: unknown) => setEditError(mutationErrorMessage(error, t)));
-            }}
           />
           <TaskImportDialog
             open={importOpen}

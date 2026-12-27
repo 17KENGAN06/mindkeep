@@ -82,6 +82,42 @@ export type NutritionDaySummary = {
   waterMet: boolean;
 };
 
+export type MealPlanPeriod = 'week' | 'month';
+
+export type PlannedDish = {
+  kind: 'breakfast' | 'lunch' | 'dinner' | 'snack';
+  title: string;
+  /** Main products with amounts. */
+  portion: string;
+  calories: number;
+  protein: number | null;
+  fat: number | null;
+  carbs: number | null;
+};
+
+export type MealPlanResponse = {
+  plan: {
+    period: MealPlanPeriod;
+    from: string;
+    to: string;
+    calorieGoal: number;
+    wishes: string;
+    /** 7 different days from `from`; a month repeats them. */
+    days: PlannedDish[][];
+  } | null;
+  /** What a new menu is made from. */
+  basis: {
+    calorieGoal: number;
+    /** The goal every account starts with, not this person's own. */
+    calorieGoalDefault: boolean;
+    currentWeightKg: number | null;
+    weightGoalKg: number | null;
+    minCalories: number;
+  };
+  /** Menus made this week. */
+  quota: { used: number; limit: number; resetsAt: string | null };
+};
+
 export type NutritionPeriodResponse = {
   settings: NutritionSettings;
   days: NutritionDaySummary[];

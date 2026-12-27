@@ -389,6 +389,35 @@
       "left": "Zostało",
       "hint": "Przytrzymaj pole i przeciągnij po pozostałych, aby zaznaczyć kilka naraz. Przeciągnij zadanie na inny dzień, aby je przenieść. Kliknij dzień, aby otworzyć go ze wszystkimi akcjami."
     },
+    "inside": {
+      "title": "Zadanie",
+      "open": "Otwórz zadanie",
+      "minutes": "Minuty",
+      "steps": "Kroki",
+      "stepsHint": "Zapisz, co zrobić: ćwiczenia, listę zakupów, części pracy.",
+      "addStep": "Dodaj krok",
+      "stepName": "Krok {{n}}",
+      "removeStep": "Usuń krok",
+      "moveStep": "Przenieś krok",
+      "stepsFull": "Zadanie mieści do {{count}} kroków.",
+      "text": "Opis",
+      "textPlaceholder": "Notatki, linki i wszystko, co ważne dla tego zadania",
+      "saving": "Zapisuję…",
+      "saved": "Zapisano",
+      "done": "Gotowe",
+      "ai": {
+        "open": "Rozpisz z AI",
+        "hint": "AI zaproponuje kroki do tego zadania. Możesz dodać szczegóły.",
+        "placeholder": "Na przykład: trening nóg, początkujący, tylko hantle",
+        "privacy": "Tekst służy tylko do tej podpowiedzi i nie jest zapisywany.",
+        "build": "Zaproponuj kroki",
+        "check": "Popraw lub usuń to, co zbędne, a potem dodaj kroki do zadania.",
+        "add": "Dodaj do zadania",
+        "limit": "Podpowiedzi AI na dziś się skończyły. Spróbuj jutro.",
+        "unclear": "AI nie wie, co tu zrobić. Opisz zadanie trochę dokładniej.",
+        "failed": "Nie udało się. Spróbuj ponownie."
+      }
+    },
     "toHabit": {
       "action": "Wyrób nawyk",
       "text": "Pojawi się w Nawykach, gdzie odhaczasz dni. To zadanie i jego niewykonane powtórki od dziś znikną z zadań. Wykonane zostaną.",
@@ -1266,7 +1295,50 @@
     "goalsSave": "Zapisz cele",
     "goalsWeightOptional": "Cel wagi może zostać pusty.",
     "stepsMonthShow": "Pokaż miesiąc",
-    "stepsMonthHide": "Ukryj miesiąc"
+    "stepsMonthHide": "Ukryj miesiąc",
+    "plan": {
+      "title": "Plan posiłków",
+      "lead": "AI ułoży menu według twojego celu kalorii i docelowej wagi.",
+      "needCalories": "Cel kalorii",
+      "needWeight": "Obecna waga",
+      "needGoal": "Docelowa waga",
+      "defaultGoal": "Wartość domyślna, nie twoja",
+      "missing": "Brak danych",
+      "calculate": "Oblicz",
+      "fill": "Uzupełnij",
+      "missingHint": "Menu można ułożyć i bez tego, ale z tymi danymi lepiej do ciebie pasuje.",
+      "low": "Twój cel jest poniżej {{min}} kcal. Dla tak małej liczby menu nie powstaje: sprawdź cel albo porozmawiaj z lekarzem.",
+      "period": "Na jak długo",
+      "monthHint": "7 różnych dni powtarza się co tydzień.",
+      "meals": "Posiłków dziennie",
+      "wishes": "Życzenia",
+      "wishesPlaceholder": "Na przykład: bez ryb, tanio, gotowanie do 30 minut",
+      "wishesHint": "Zapisujemy je razem z menu, żeby pamiętać o nich przy zamianie dania.",
+      "build": "Ułóż menu",
+      "building": "Układam menu…",
+      "buildingHint": "Zwykle trwa to mniej niż minutę.",
+      "left": "Pozostałe menu w tym tygodniu: {{count}}.",
+      "noneLeft": "Na ten tydzień nie ma już menu. Następne można ułożyć {{date}}.",
+      "replaceHint": "Nowe zastąpi obecne.",
+      "again": "Ułóż od nowa",
+      "remove": "Usuń",
+      "removeConfirm": "Usunąć menu? Próba z tego tygodnia nie wróci.",
+      "ended": "To menu skończyło się {{date}}. Można ułożyć nowe.",
+      "goalChanged": "Menu jest na {{from}} kcal, a twój cel to teraz {{to}} kcal.",
+      "total": "Razem dziennie ≈ {{total}} z {{goal}} kcal",
+      "days": "Dni menu",
+      "swap": "Zamień",
+      "eat": "Zjedzone",
+      "eaten": "Zapisano",
+      "eatOn": "Zjedzone dania zapiszą się na {{date}}.",
+      "note": "Kalorie są przybliżone. To nie jest porada lekarska: przy chorobie, alergii lub ciąży najpierw zapytaj lekarza.",
+      "errors": {
+        "failed": "Menu się nie udało. Spróbuj jeszcze raz.",
+        "changed": "Menu się zmieniło. Zobacz je i spróbuj ponownie.",
+        "swapLimit": "Na dziś koniec zamian. Spróbuj jutro.",
+        "unavailable": "Plan posiłków jest teraz niedostępny. Spróbuj później."
+      }
+    }
   },
   "dashboard": {
     "welcome": "Cześć, {{name}}",
@@ -1348,7 +1420,7 @@
     "planFree": "Plan Free",
     "start": {
       "aiTitle": "Czego chcesz? AI ułoży plan",
-      "aiText": "Wybierz pomysł albo napisz własnymi słowami. AI rozłoży wszystko na dni, a ty sprawdzisz i zapiszesz.",
+      "aiText": "Wybierz temat albo napisz własnymi słowami. AI rozłoży wszystko na dni, a ty sprawdzisz i zapiszesz.",
       "aiButton": "Ułóż mój plan",
       "sections": "Albo otwórz sekcję i zacznij tam"
     }
@@ -1713,7 +1785,7 @@
   "privacy": {
     "eyebrow": "Informacje prawne",
     "title": "Polityka prywatności",
-    "updated": "Zaktualizowano: 23 grudnia 2026",
+    "updated": "Zaktualizowano: 27 grudnia 2026",
     "intro": "Ta polityka wyjaśnia, jakie dane Mindkeep zbiera na mindkeep.cloud i w aplikacjach Mindkeep na iPhone’a i Androida, do czego ich potrzebujemy, kto pomaga nam je przetwarzać i co możesz z nimi zrobić. W Mindkeep nie ma reklam, nie sprzedajemy Twoich danych i nie używamy ich do śledzenia reklamowego.",
     "contactLabel": "Pytania o dane:",
     "sections": [
@@ -1734,7 +1806,7 @@
           "Zdjęcia: zdjęcie posiłku lub paragonu, które dodajesz, jest wysyłane do oszacowania i nie jest przechowywane (zob. punkt 5).",
           "Wprowadzanie głosowe na stronie korzysta z rozpoznawania mowy Twojej przeglądarki: jej producent może przetwarzać dźwięk na własnych serwerach. My otrzymujemy tylko tekst, nigdy nagranie.",
           "Subskrypcja: plan, okres rozliczeniowy i identyfikatory klienta Stripe, jeśli kupujesz plan na stronie; jeśli subskrybujesz w aplikacji — subskrypcja App Store lub Google Play (produkt, sklep, data wygaśnięcia i status odnowienia). Dane karty obsługują Stripe, Apple lub Google i nigdy do nas nie trafiają.",
-          "Dane techniczne: sesje logowania (możesz je przejrzeć i zakończyć w zakładce Konto) oraz podstawowe logi serwera potrzebne do bezpieczeństwa i niezawodności.",
+          "Dane techniczne: sesje logowania (możesz je przejrzeć i zakończyć w zakładce Konto) oraz podstawowe logi serwera potrzebne do bezpieczeństwa i niezawodności. Przechowujemy też czas Twojej ostatniej wizyty, aby przypomnieć o serwisie, jeśli włączysz takie przypomnienie, oraz adres do dostarczania powiadomień do Twojej przeglądarki, jeśli na nie zezwolisz.",
           "Statystyki strony, tylko za Twoją zgodą: Google Analytics zapisuje, które strony publiczne otwierasz, skąd przychodzisz, kliknięcia linków do sklepów z aplikacjami, fakt utworzenia konta, przybliżony region oraz typ urządzenia i przeglądarki. Nie działa wewnątrz konta, więc zadania, dziennik, odżywianie i budżet nigdy tam nie trafiają.",
           "Nie zbieramy dokładnej lokalizacji, kontaktów ani identyfikatorów reklamowych, a aplikacje nie zawierają SDK analitycznych, reklamowych ani śledzących."
         ]
@@ -1764,7 +1836,7 @@
           "Railway: serwery i baza danych API.",
           "Hostinger: hosting strony.",
           "Resend: wysyłka kodów logowania i wiadomości serwisowych.",
-          "Google Gemini: zdjęcia posiłków i paragonów są wysyłane tylko do oszacowania kalorii lub odczytu operacji, a potem usuwane. Nie przechowujemy zdjęć. Jeśli korzystasz z konfiguracji AI, podany tam tekst i odpowiedzi są wysyłane, aby ułożyć plan; samego tekstu nie przechowujemy, tylko zatwierdzony przez Ciebie plan.",
+          "Google Gemini: zdjęcia posiłków i paragonów są wysyłane tylko do oszacowania kalorii lub odczytu operacji, a potem usuwane. Nie przechowujemy zdjęć. Jeśli korzystasz z konfiguracji AI, podany tam tekst i odpowiedzi są wysyłane, aby ułożyć plan; samego tekstu nie przechowujemy, tylko zatwierdzony przez Ciebie plan. Tak samo działają kroki zadań i plan posiłków: wysyłane są tytuł zadania, życzenia, cel kalorii oraz to, czy waga ma spaść, zostać czy wzrosnąć; sama waga nie jest wysyłana. Życzenia do menu są przechowywane razem z menu, dopóki nie zostanie usunięte.",
           "Google Analytics: statystyki publicznych stron witryny, tylko za Twoją zgodą. Funkcje reklamowe są wyłączone.",
           "Stripe: płatności za plany kupione na stronie; Stripe otrzymuje Twój e-mail i dane rozliczeniowe.",
           "Google i Apple: tylko jeśli wybierzesz logowanie przez nie.",
@@ -2971,7 +3043,15 @@
       "weightChangeDone": "Docelowo: {{change}} kg od {{from}} kg.",
       "caloriesHint": "Brak celu kalorii: podaj w pytaniach płeć, wiek, wzrost, aktywność i wagę, a policzy się sam.",
       "caloriesNeedWeight": "Wpisz obecną wagę, a cel kalorii policzy się z twojego profilu.",
-      "asHabit": "Wyrób nawyk"
+      "asHabit": "Wyrób nawyk",
+      "steps": "Kroki, każdy w nowej linii",
+      "stepsCount": "Kroki: {{count}}",
+      "cannot": "Czego się nie da",
+      "menu": "Menu powstaje osobno: Żywienie → Plan posiłków.",
+      "menuOff": "Menu powstaje w dziale Żywienie. Najpierw włącz go w ustawieniach.",
+      "menuOpen": "Otwórz plan posiłków",
+      "noPlan": "Planu jeszcze nie ma",
+      "noPlanHint": "Zmień prośbę i spróbuj ponownie. Próba nie została zużyta."
     },
     "errors": {
       "tooShort": "Napisz trochę więcej: co najmniej 10 znaków w wybranych sekcjach.",
@@ -3020,7 +3100,7 @@
           },
           "ai": {
             "title": "Zaplanuj z AI",
-            "text": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni. Nic się nie zapisze, dopóki nie sprawdzisz planu i nie naciśniesz „Zatwierdź”."
+            "text": "Wybierz temat albo napisz, co chcesz zrobić: treningi, naukę, sprawy. AI rozłoży wszystko na dni, a w zadaniach rozpisze kroki. Jeśli czegoś się nie da, od razu to powie. Bez twojej zgody nic się nie zapisze."
           },
           "play": {
             "title": "Praca z minutnikiem",
@@ -3030,6 +3110,10 @@
             "title": "Minutnik bez zadania",
             "text": "Do wszystkiego: naciśnij „Ustaw minutnik”, wybierz czas i odcinki. Minutnik można zwinąć, a czas dalej płynie. Znajdziesz go w widoku „Dzień”.",
             "phone": "Do wszystkiego: naciśnij „Ustaw minutnik”, wybierz czas i odcinki. Minutnik można zwinąć, a czas dalej płynie."
+          },
+          "open": {
+            "title": "Wnętrze zadania",
+            "text": "Kliknij nazwę zadania, a otworzy się okno: rozpisz kroki, odhaczaj je i dodaj opis. AI może samo zaproponować kroki, na przykład ćwiczenia na trening."
           }
         },
         "habits": {
@@ -3086,6 +3170,10 @@
           "weight": {
             "title": "Waga",
             "text": "Waż się co jakiś czas, np. raz w tygodniu rano, i zapisuj wagę dla tego dnia. Wykres pokaże, jak zmienia się waga i ile zostało do celu."
+          },
+          "plan": {
+            "title": "Plan posiłków",
+            "text": "AI ułoży menu na tydzień lub miesiąc według twojego celu kalorii. U góry widać, jakich danych brakuje. Danie można zamienić albo jednym kliknięciem zapisać jako zjedzone."
           }
         },
         "notes": {
@@ -3168,7 +3256,11 @@
         },
         "again": {
           "title": "Wszystko to możesz otworzyć ponownie",
-          "text": "„Konfiguracja AI” w menu pomoże zaplanować kolejny tydzień lub miesiąc, a „Pokaż samouczek” znów przeprowadzi cię przez wszystkie sekcje."
+          "text": "Pomoc AI w menu wspiera treningi, naukę, sprawy i cele na tydzień lub miesiąc. Przewodnik możesz włączyć ponownie w każdej chwili."
+        },
+        "reminders": {
+          "title": "Przypomnienia w jednym miejscu",
+          "text": "Dziennik, woda i „Odezwij się, gdy długo mnie nie ma”. Włącz to, czego potrzebujesz, i wybierz godzinę. Każde urządzenie włącza się osobno."
         }
       },
       "start": "Pokaż samouczek",
@@ -3188,10 +3280,10 @@
       "hintBadge": "{{section}} · wskazówka {{step}} z {{steps}}",
       "hints": {
         "tasks": {
-          "board": "Każda kolumna to dzień. Dodaj zadanie w wybranym dniu i odhacz je, gdy będzie zrobione.",
+          "board": "Każda kolumna to dzień. Dodaj zadanie w wybranym dniu i odhacz je, gdy będzie zrobione. Kliknij nazwę, żeby rozpisać kroki w środku.",
           "views": "Tutaj zmienisz widok: dzień, tydzień albo miesiąc.",
           "ai": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni.",
-          "boardPhone": "Wybierz dzień w kalendarzu. Dodaj zadanie na dole i odhacz je, gdy będzie zrobione.",
+          "boardPhone": "Wybierz dzień w kalendarzu. Dodaj zadanie na dole i odhacz je, gdy będzie zrobione. Kliknij nazwę, żeby rozpisać kroki w środku.",
           "timer": "Ustaw czas na cokolwiek albo naciśnij ▶ przy zadaniu. Możesz pracować odcinkami po 20 lub 30 minut z przerwami."
         },
         "habits": {
@@ -3200,7 +3292,8 @@
         "nutrition": {
           "goals": "Ustaw kalorie, wodę i kroki. Jeśli nie znasz swojej normy, policzy ją kalkulator.",
           "add": "Wpisz, co jesz, i kalorie. Suma dnia policzy się sama.",
-          "water": "Szklanka wody wypita? Kliknij ją."
+          "water": "Szklanka wody wypita? Kliknij ją.",
+          "plan": "Tutaj AI ułoży menu na tydzień lub miesiąc według twojego celu kalorii."
         },
         "notes": {
           "weather": "Zaznacz, jaki dziś dzień masz w środku. Wystarczy jedno kliknięcie.",
@@ -3219,19 +3312,40 @@
     },
     "menu": "Konfiguracja AI",
     "quick": {
-      "title": "Czego chcesz?",
-      "hint": "Dotknij pomysłów albo napisz własnymi słowami. AI ułoży plan. Sprawy trafią do zadań. Chcesz nawyk? Napisz to: „chcę nawyk czytania”.",
+      "title": "W czym pomóc?",
+      "hint": "Wybierz temat albo napisz własnymi słowami. Jeśli czegoś nie mogę, od razu powiem.",
       "placeholder": "Na przykład: przygotować się do egzaminu do 20 stycznia",
-      "ideas": [
-        "Bieganie 3 razy w tygodniu",
-        "Czytanie 20 minut dziennie",
-        "Spać przed 23:00",
-        "8 szklanek wody dziennie",
-        "10 000 kroków dziennie",
-        "Schudnąć 5 kg",
-        "Godzina angielskiego w dni robocze",
-        "Sprzątanie w każdą sobotę"
-      ]
+      "gets": "Dostaniesz: {{what}}",
+      "topics": {
+        "training": {
+          "label": "Treningi",
+          "example": "Siłownia 3 razy w tygodniu: poniedziałek nogi, środa plecy, piątek klatka. Po 60 minut, dopiero zaczynam.",
+          "gets": "treningi na dni, a w środku ćwiczenia"
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "study": {
+          "label": "Nauka",
+          "example": "Przygotować się do egzaminu z historii w 3 tygodnie, po 40 minut w dni robocze.",
+          "gets": "sesje na dni i co robić na każdej"
+        },
+        "chores": {
+          "label": "Sprawy",
+          "example": "W sobotę sprzątanie mieszkania, we wtorek zakupy na tydzień, w czwartek uporządkować dokumenty.",
+          "gets": "zadania na właściwe dni z listami w środku"
+        },
+        "habit": {
+          "label": "Nawyk",
+          "example": "Chcę mieć nawyk czytania 20 minut każdego dnia.",
+          "gets": "nawyk do odhaczania każdego dnia"
+        },
+        "goals": {
+          "label": "Woda, kroki, waga",
+          "example": "Pić 8 szklanek wody, robić 8000 kroków, schudnąć 5 kg.",
+          "gets": "cele w dziale „Żywienie”"
+        }
+      }
     }
   },
   "diary": {
@@ -3409,7 +3523,6 @@
     }
   },
   "reminders": {
-    "settingsTitle": "Przypomnienia na tym urządzeniu",
     "saveError": "Nie udało się zapisać. Spróbuj ponownie.",
     "water": {
       "title": "Przypominaj o piciu wody",
@@ -3440,16 +3553,19 @@
       "device": "Włącza się osobno na każdym urządzeniu, godziny są wspólne."
     },
     "offer": {
-      "body": "Na innym urządzeniu jest to włączone, na tym jeszcze nie.",
+      "title": "O czym przypominać?",
+      "body": "Zostaw to, czego potrzebujesz. Zmienisz to w ustawieniach.",
       "yes": "Włącz",
-      "no": "Nie, dziękuję",
-      "water": "Przypominać o wodzie także tutaj?",
-      "diary": "Przypominać o dzienniku także tutaj?",
-      "both": "Przypominać o wodzie i dzienniku także tutaj?"
+      "no": "Nie, dziękuję"
     },
     "focus": {
       "title": "Minutnik zadań",
       "hint": "Gdy skończy się część lub przerwa"
+    },
+    "back": {
+      "title": "Odezwij się, gdy długo mnie nie ma",
+      "hint": "Po 1, 3, 7, 14 i 30 dniach, około południa",
+      "needsPush": "Potrzebne są powiadomienia przeglądarki: zezwól na nie dla tej strony."
     }
   },
   "focus": {

@@ -72,6 +72,8 @@ export const reminderDeviceService = {
       schedule,
       device: {
         known: own ? own.answered || own.water || own.diary : false,
+        /** null = not asked in this browser yet. */
+        back: own?.back ?? null,
         water: own?.water ?? false,
         diary: own?.diary ?? false,
         focus: own?.focus ?? false,
@@ -92,6 +94,7 @@ export const reminderDeviceService = {
     const answered =
       input.water !== undefined ||
       input.diary !== undefined ||
+      input.back !== undefined ||
       (input.focus === undefined && push === undefined);
     const data = {
       ...flags,

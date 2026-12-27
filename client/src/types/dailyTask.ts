@@ -1,3 +1,6 @@
+/** One line of the checklist inside a task. */
+export type TaskStep = { id: string; text: string; done: boolean };
+
 export type DailyTask = {
   id: string;
   title: string;
@@ -12,6 +15,9 @@ export type DailyTask = {
   /** Real time from the task timer, in seconds. */
   spentSeconds?: number;
   partSeconds?: number[];
+  /** Free text inside the task; `note` is the short line under the title. */
+  details?: string;
+  steps?: TaskStep[];
   userId: string;
   createdAt: string;
   updatedAt: string;

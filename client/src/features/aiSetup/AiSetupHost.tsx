@@ -29,7 +29,7 @@ export function AiSetupHost({ children }: { children: ReactNode }) {
   const [options, setOptions] = useState<AiSetupOpenOptions | null>(null);
   const [tour, setTour] = useState<AiSetupTourState | null>(null);
   const { user } = useAuth();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   // Open once from the URL (adjusted during render), then drop the parameter so a reload
   // does not reopen it.
@@ -43,7 +43,8 @@ export function AiSetupHost({ children }: { children: ReactNode }) {
   }, [fromUrl, searchParams, setSearchParams]);
 
   if (hintsLeft(tour, pathname)) setTour(null);
-  const due = tour || options ? null : hintsDue(user, pathname, selectedModules(user));
+  // A link to one card of the page (a reminder, the menu): the person came for that card.
+  const due = tour || options || hash ? null : hintsDue(user, pathname, selectedModules(user));
   const userId = user?.id;
   useEffect(() => {
     if (!due || !userId) return undefined;
@@ -74,7 +75,7 @@ export function AiSetupHost({ children }: { children: ReactNode }) {
       {children}
       <AiSetupDialog
         open={options !== null}
-        initialIdeas={options?.ideas}
+        initialTopic={options?.topic}
         initialPeriod={options?.period}
         onClose={close}
         onSaved={(result) => {

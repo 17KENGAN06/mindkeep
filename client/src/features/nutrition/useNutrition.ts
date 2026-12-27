@@ -6,6 +6,7 @@ import {
   type UpdateMealPayload,
 } from '@/api/nutrition';
 import { useAuth } from '@/features/auth/useAuth';
+import { markOfferMoment } from '@/features/reminders/offerMoment';
 import { writeWaterMemory } from '@/features/reminders/localState';
 import type { NutritionSettings } from '@/types/nutrition';
 
@@ -80,7 +81,8 @@ export function useSetWater() {
   return useMutation({
     mutationFn: ({ date, glasses }: { date: string; glasses: number }) =>
       nutritionApi.setWater(date, glasses),
-    onSuccess: () => {
+    onSuccess: (_data, { glasses }) => {
+      if (glasses > 0) markOfferMoment('water');
       // A glass just now: the next water reminder may wait.
       if (user) writeWaterMemory(user.id, { loggedAt: Date.now() });
       void queryClient.invalidateQueries({ queryKey: nutritionKey });

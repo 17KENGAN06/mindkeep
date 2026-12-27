@@ -4,6 +4,8 @@ import type {
   BodySex,
   CalorieEstimate,
   Meal,
+  MealPlanPeriod,
+  MealPlanResponse,
   NutritionPeriodResponse,
   NutritionSettings,
   StepsChange,
@@ -72,4 +74,10 @@ export const nutritionApi = {
     apiClient.put<{ steps: StepsDay }>('/api/nutrition/steps', { date, ...change }),
   setWeight: (date: string, kg: number) =>
     apiClient.put<{ weight: WeightDay }>('/api/nutrition/weight', { date, kg }),
+  getMealPlan: () => apiClient.get<MealPlanResponse>('/api/nutrition/meal-plan'),
+  buildMealPlan: (payload: { period: MealPlanPeriod; mealsPerDay: number; wishes: string }) =>
+    apiClient.post<MealPlanResponse>('/api/nutrition/meal-plan', payload, { timeoutMs: 75_000 }),
+  swapDish: (payload: { day: number; dish: number; title: string }) =>
+    apiClient.post<MealPlanResponse>('/api/nutrition/meal-plan/swap', payload, { timeoutMs: 75_000 }),
+  removeMealPlan: () => apiClient.delete<MealPlanResponse>('/api/nutrition/meal-plan'),
 };

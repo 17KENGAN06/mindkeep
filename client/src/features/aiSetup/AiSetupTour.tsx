@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
+import { BellRing, 
   GraduationCap,
   ListChecks,
   NotebookPen,
@@ -200,7 +200,8 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
     const selectors = targets ? targets.split(',') : [];
     let scrolled = false;
     let lastTop: number | null = null;
-    const started = Date.now();
+    let started = Date.now();
+    let width = window.innerWidth;
     const update = () => {
       if (selectors.length === 0) {
         setGaveUp(true);
@@ -225,6 +226,12 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
       setHole((current) => (sameBox(current, next) ? current : next));
     };
     const onResize = () => {
+      // A turned phone lays the page out anew. The height alone changes with the browser's bars.
+      if (window.innerWidth !== width) {
+        width = window.innerWidth;
+        scrolled = false;
+        started = Date.now();
+      }
       setViewport(window.innerWidth * 10_000 + window.innerHeight);
       update();
     };
@@ -284,8 +291,8 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
   const nextModule = nextSectionStart >= 0 ? spots[nextSectionStart]!.module : null;
   const place = placeCard(hole, cardHeight);
   const lit = place.hole;
-  const Icon = spot.module ? MODULE_ICONS[spot.module] : Sparkles;
-  const textKey = spot.module ? `aiSetup.tour.spots.${spot.module}.${spot.key}` : 'aiSetup.tour.spots.again';
+  const Icon = spot.module ? MODULE_ICONS[spot.module] : spot.key === 'reminders' ? BellRing : Sparkles;
+  const textKey = spot.module ? `aiSetup.tour.spots.${spot.module}.${spot.key}` : `aiSetup.tour.spots.${spot.key}`;
   // Hints share the tour's titles but have shorter texts.
   const forPhone = phone && spot.phoneText;
   const hintKey = `aiSetup.tour.hints.${spot.module}.${spot.key}`;
@@ -350,7 +357,9 @@ export function AiSetupTour({ tour, onChange }: AiSetupTourProps) {
                     step: stepInSection + 1,
                     steps: sectionSpots.length,
                   })
-                : t('aiSetup.tour.finalBadge')}
+                : last
+                ? t('aiSetup.tour.finalBadge')
+                : t('settings.title')}
             </span>
           </p>
           <button

@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { resolveAppLocale } from '@/services/emailCopy.js';
 import { dailyTaskService } from '@/services/dailyTask.service.js';
 import { taskPlannerService } from '@/services/taskPlanner.service.js';
+import { taskStepsService } from '@/services/taskStepsAi.service.js';
 import { AppError } from '@/utils/AppError.js';
 import type {
   BatchCreateDailyTasksInput,
@@ -10,6 +11,7 @@ import type {
   CreateDailyTaskInput,
   DailyTaskPeriodQuery,
   TaskPlannerInput,
+  TaskStepsSuggestInput,
   TaskToHabitInput,
   UpdateDailyTaskInput,
 } from '@/validations/dailyTask.schemas.js';
@@ -67,6 +69,14 @@ export class DailyTaskController {
     const result = await taskPlannerService.plan(
       requireUserId(req),
       req.body as TaskPlannerInput,
+      req.header('x-app-language') ?? req.header('accept-language'),
+    );
+    res.status(200).json(result);
+  }
+
+  async aiSteps(req: Request, res: Response): Promise<void> {
+    const result = await taskStepsService.suggest(
+      req.body as TaskStepsSuggestInput,
       req.header('x-app-language') ?? req.header('accept-language'),
     );
     res.status(200).json(result);

@@ -121,6 +121,8 @@ model User {
   enabledModules        String[]     @default([])
   /// Evening "how was your day?" reminder of the diary, "HH:MM" in the account zone; null = off.
   diaryReminderTime     String?
+  /// Last time the account was open on the site or in an app; the come-back reminder counts from it
+  lastSeenAt            DateTime?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -135,6 +137,7 @@ model User {
   notes              Note[]
   noteFolders        NoteFolder[]
   nutritionSettings  NutritionSettings?
+  mealPlan           MealPlan?
   meals              Meal[]
   waterDays          WaterDay[]
   weightDays         WeightDay[]
@@ -205,6 +208,8 @@ model ReminderDevice {
   kind         String   @default("web")
   water        Boolean  @default(false)
   diary        Boolean  @default(false)
+  /// Call back after some days without a visit; null = not asked yet
+  back         Boolean?
   /// Notify here when a part of a task or a rest is over
   focus        Boolean  @default(false)
   /// The person chose about water / diary here, so "remind here too?" is not asked
@@ -217,6 +222,7 @@ model ReminderDevice {
   /// Last reminder sent ("YYYY-MM-DD HH:MM"), so each one goes out once
   lastWaterKey String?
   lastDiaryKey String?
+  lastBackKey  String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -499,6 +505,10 @@ model DailyTask {
   /** Real time from the task timer, in seconds: in all and per part (empty after a new split) */
   spentSeconds Int      @default(0)
   partSeconds  Int[]    @default([])
+  /** Free text inside the task; `note` stays the short line under the title */
+  details     String    @default("")
+  /** Checklist inside the task: [{ id, text, done }] */
+  steps       Json      @default("[]")
   userId      String
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
@@ -527,6 +537,28 @@ model NutritionSettings {
   userId        String   @unique
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// The menu made by AI in Nutrition, one per account. A deleted menu leaves the row (days empty),
+/// so the weekly count of menus is not reset.
+model MealPlan {
+  id             String    @id @default(cuid())
+  /// "week" or "month"; both hold 7 different days, a month repeats them.
+  period         String    @default("week")
+  /// First day of the menu (UTC noon); null while there is no menu.
+  startDate      DateTime?
+  /// Calorie goal the menu was made for.
+  calorieGoal    Int       @default(0)
+  /// What the person asked to consider; kept so a replaced dish follows it too.
+  wishes         String    @default("")
+  days           Json      @default("[]")
+  buildCount     Int       @default(0)
+  buildWeekStart DateTime?
+  userId         String    @unique
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

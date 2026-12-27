@@ -20,6 +20,7 @@ import { MacroTotals } from '@/features/nutrition/MacroTotals';
 import { MealMacrosFields, emptyMacroDraft, parseMacroDraft, type MacroDraft } from '@/features/nutrition/MealMacrosFields';
 import { FoodScanMeal } from '@/features/nutrition/FoodScanMeal';
 import { MealKindPicker } from '@/features/nutrition/MealKindPicker';
+import { MealPlanSection } from '@/features/nutrition/MealPlanSection';
 import { MealRow } from '@/features/nutrition/MealRow';
 import { StepsCheck } from '@/features/nutrition/StepsCheck';
 import { StepsProgress } from '@/features/nutrition/StepsProgress';
@@ -102,18 +103,19 @@ export function CaloriesPage() {
     }
   }
 
-  // A water reminder opens the page right at the water card.
-  const toWater = useLocation().hash === '#nutrition-water';
+  // A water reminder opens the page right at the water card, the AI helper at the menu.
+  const { hash, key: visit } = useLocation();
+  const toCard = hash === '#nutrition-water' || hash === '#nutrition-plan' ? hash.slice(1) : null;
   const loaded = periodQuery.data !== undefined;
   useEffect(() => {
-    if (!toWater || !loaded) return undefined;
+    if (!toCard || !loaded) return undefined;
     // After the page's own jump to the top and its entrance animation.
     const timer = window.setTimeout(
-      () => document.getElementById('nutrition-water')?.scrollIntoView({ behavior: 'smooth' }),
+      () => document.getElementById(toCard)?.scrollIntoView({ behavior: 'smooth' }),
       400,
     );
     return () => window.clearTimeout(timer);
-  }, [toWater, loaded]);
+  }, [toCard, visit, loaded]);
 
   // Re-seed the weight input from the logged value when the data or the selected day changes.
   const [weightSeededFrom, setWeightSeededFrom] = useState<{ data: typeof periodQuery.data; date: string } | null>(null);
@@ -250,6 +252,12 @@ export function CaloriesPage() {
     } catch {
       setGoalsError(t('auth.errors.generic'));
     }
+  };
+
+  const goToWeight = () => {
+    const card = document.getElementById('nutrition-weight');
+    card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card?.querySelector<HTMLInputElement>('form input')?.focus({ preventScroll: true });
   };
 
   const openGoals = () => {
@@ -750,6 +758,17 @@ export function CaloriesPage() {
         </section>
 
         <ErrorMessage message={formError ?? undefined} />
+
+        <MealPlanSection
+          selectedDate={selectedDate}
+          today={accountToday}
+          language={language}
+          dayMeals={dayMeals}
+          macrosEnabled={macrosEnabled}
+          onCalculateCalories={() => setHelperOpen(true)}
+          onSetWeightGoal={openGoals}
+          onLogWeight={goToWeight}
+        />
       </section>
 
       <NutritionSourcesSection />

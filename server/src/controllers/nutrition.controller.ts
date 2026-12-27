@@ -1,12 +1,15 @@
 import type { Request, Response } from 'express';
 import { foodScanService } from '@/services/food-scan.service.js';
+import { mealPlanService } from '@/services/mealPlan.service.js';
 import { nutritionService } from '@/services/nutrition.service.js';
 import { AppError } from '@/utils/AppError.js';
 import type {
+  BuildMealPlanInput,
   CreateMealInput,
   EstimateCaloriesInput,
   NutritionPeriodQuery,
   ScanFoodInput,
+  SwapDishInput,
   UpdateMealInput,
   UpdateNutritionSettingsInput,
   SyncDeviceStepsInput,
@@ -116,6 +119,32 @@ export class NutritionController {
       req.header('x-app-language') ?? req.header('accept-language'),
     );
     res.status(200).json(estimate);
+  }
+
+  async getMealPlan(req: Request, res: Response): Promise<void> {
+    res.status(200).json(await mealPlanService.read(requireUserId(req)));
+  }
+
+  async buildMealPlan(req: Request, res: Response): Promise<void> {
+    const result = await mealPlanService.build(
+      requireUserId(req),
+      req.body as BuildMealPlanInput,
+      req.header('x-app-language') ?? req.header('accept-language'),
+    );
+    res.status(201).json(result);
+  }
+
+  async swapDish(req: Request, res: Response): Promise<void> {
+    const result = await mealPlanService.swap(
+      requireUserId(req),
+      req.body as SwapDishInput,
+      req.header('x-app-language') ?? req.header('accept-language'),
+    );
+    res.status(200).json(result);
+  }
+
+  async removeMealPlan(req: Request, res: Response): Promise<void> {
+    res.status(200).json(await mealPlanService.remove(requireUserId(req)));
   }
 }
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Flag, Pencil, Split, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { DailyTask } from '@/types/dailyTask';
+import { TaskInside } from '@/components/tasks/TaskInside';
 import { FocusButton, TaskTime } from '@/components/focus/FocusTaskParts';
 import { begunShare } from '@/features/focus/begunShare';
 import { buttonClasses } from '@/components/ui/Button';
@@ -13,7 +14,7 @@ type TaskListProps = {
   onToggle: (task: DailyTask) => void;
   onImportant: (task: DailyTask) => void;
   onDelete: (id: string) => void;
-  /** Opens the edit dialog for the task's title and minutes. */
+  /** Opens the task: name, time, steps and text. */
   onEdit?: (task: DailyTask) => void;
   onSplit: (task: DailyTask, splitCount: number) => void;
   onSetPart: (task: DailyTask, splitDone: number) => void;
@@ -37,26 +38,25 @@ export function sortDailyTasks(tasks: DailyTask[]) {
   });
 }
 
-function TaskTitle({
-  title,
-  completed,
-  note,
-}: {
-  title: string;
-  completed: boolean;
-  note?: string;
-}) {
+function TaskTitle({ task, onOpen }: { task: DailyTask; onOpen?: () => void }) {
+  const { t } = useTranslation();
+  const { title, completed, note } = task;
+  const Tag = onOpen ? 'button' : 'div';
   return (
-    <div className="min-w-0">
-      <p
-        className={`break-words text-[0.9375rem] leading-snug font-medium [overflow-wrap:anywhere] sm:text-base ${
+    <Tag
+      {...(onOpen ? { type: 'button' as const, 'data-tour-id': 'task-open', title: t('tasks.inside.open'), onClick: onOpen } : {})}
+      className="block w-full min-w-0 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+    >
+      <span
+        className={`block break-words text-[0.9375rem] leading-snug font-medium [overflow-wrap:anywhere] sm:text-base ${
           completed ? 'text-emerald-400 line-through' : 'text-ink'
         }`}
       >
         {title}
-      </p>
-      {note ? <p className="mt-0.5 break-words text-xs leading-relaxed text-muted">{note}</p> : null}
-    </div>
+      </span>
+      {note ? <span className="mt-0.5 block break-words text-xs leading-relaxed text-muted">{note}</span> : null}
+      <TaskInside task={task} className="mt-1" />
+    </Tag>
   );
 }
 
@@ -123,7 +123,7 @@ export function DailyTaskList({
               </button>
 
               <div className="min-w-0 flex-1">
-                <TaskTitle title={task.title} completed={task.completed} note={task.note} />
+                <TaskTitle task={task} onOpen={onEdit ? () => onEdit(task) : undefined} />
                 <div className="mt-2 flex items-center gap-1 sm:hidden">
                   <p
                     className={`mr-auto text-sm font-semibold tabular-nums ${

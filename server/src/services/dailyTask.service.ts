@@ -8,6 +8,7 @@ import type {
   TaskToHabitInput,
   UpdateDailyTaskInput,
 } from '@/validations/dailyTask.schemas.js';
+import { restartSteps, storedSteps } from '@/services/taskSteps.js';
 import { AppError } from '@/utils/AppError.js';
 import { requireDeleted, requireOwned } from '@/utils/owned.js';
 import { todayKeyInTimeZone } from '@/utils/timezone.js';
@@ -70,6 +71,8 @@ export class DailyTaskService {
     important: boolean;
     spentSeconds: number;
     partSeconds: number[];
+    details: string;
+    steps: unknown;
     userId: string;
     createdAt: Date;
     updatedAt: Date;
@@ -80,6 +83,7 @@ export class DailyTaskService {
       splitCount: Math.max(1, task.splitCount ?? 1),
       splitDone: Math.max(0, task.splitDone ?? 0),
       important: Boolean(task.important),
+      steps: storedSteps(task.steps),
     };
   }
 
@@ -316,6 +320,8 @@ export class DailyTaskService {
           minutes: task.minutes,
           date: parseDateOnly(date),
           note: task.note,
+          details: task.details,
+          steps: restartSteps(task.steps),
           important: task.important,
           splitCount: Math.max(1, task.splitCount ?? 1),
           splitDone: 0,
@@ -394,6 +400,8 @@ export class DailyTaskService {
         ...(input.title !== undefined ? { title: input.title } : {}),
         ...(input.minutes !== undefined ? { minutes: input.minutes } : {}),
         ...(input.note !== undefined ? { note: input.note } : {}),
+        ...(input.details !== undefined ? { details: input.details } : {}),
+        ...(input.steps !== undefined ? { steps: input.steps } : {}),
         ...(input.important !== undefined ? { important: input.important } : {}),
         splitCount,
         splitDone,

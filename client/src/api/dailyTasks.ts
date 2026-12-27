@@ -4,6 +4,7 @@ import type {
   DailyTaskDayResponse,
   DailyTaskPeriodParams,
   DailyTaskPeriodResponse,
+  TaskStep,
 } from '@/types/dailyTask';
 
 function periodQuery(params: DailyTaskPeriodParams): string {
@@ -28,6 +29,8 @@ export type UpdateDailyTaskPayload = {
   title?: string;
   minutes?: number;
   note?: string;
+  details?: string;
+  steps?: TaskStep[];
   completed?: boolean;
   important?: boolean;
   splitCount?: number;
@@ -67,6 +70,11 @@ export const dailyTasksApi = {
   /** AI planner preview: turns free text into tasks for the days from–to. Saves nothing. */
   aiPlan: (payload: { text: string; from: string; to: string }) =>
     apiClient.post<TaskPlannerResponse>('/api/tasks/ai-plan', payload),
+  /** Steps the AI suggests for one task. Saves nothing. */
+  aiSteps: (payload: { title: string; minutes: number; text: string }) =>
+    apiClient.post<{ steps: string[]; details: string }>('/api/tasks/ai-steps', payload, {
+      timeoutMs: 75_000,
+    }),
   copyDay: (payload: { from: string; to: string[] }) =>
     apiClient.post<{ created: number }>('/api/tasks/copy', payload),
   update: (id: string, payload: UpdateDailyTaskPayload) =>

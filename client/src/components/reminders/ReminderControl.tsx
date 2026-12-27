@@ -1,7 +1,8 @@
-import { BellRing, Droplet, Timer, Volume2, type LucideIcon } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ReminderKind, ReminderSchedule } from '@/api/reminderDevice';
+import { REMINDER_ICONS } from '@/components/reminders/reminderIcons';
 import { SwitchRow } from '@/components/reminders/SwitchRow';
 import { Select } from '@/components/ui/Select';
 import { playChime } from '@/features/reminders/chime';
@@ -17,7 +18,6 @@ import { waterSlots } from '@/features/reminders/waterSlots';
 const DIARY_TIMES = ['19:00', '20:00', '21:00', '22:00', '23:00'];
 const WATER_EVERY = [60, 90, 120, 180];
 const HOURS = Array.from({ length: 18 }, (_, index) => `${String(index + 6).padStart(2, '0')}:00`);
-const ICONS: Record<ReminderKind, LucideIcon> = { water: Droplet, diary: BellRing, focus: Timer };
 
 function withValue(options: string[], value: string): string[] {
   return options.includes(value) ? options : [...options, value].sort();
@@ -115,21 +115,25 @@ export function ReminderControl({ kind, note = true }: { kind: ReminderKind; not
   const schedule = useSetReminderSchedule();
   if (!data) return null;
 
-  const on = data.device[kind];
+  const on = Boolean(data.device[kind]);
   return (
     <div>
       <SwitchRow
-        icon={ICONS[kind]}
+        icon={REMINDER_ICONS[kind]}
         title={t(`reminders.${kind}.title`)}
         hint={t(`reminders.${kind}.hint`)}
         on={on}
         onToggle={() => {
-          if (!on) playChime(kind === 'focus' ? 'workEnd' : kind);
+          if (!on && kind !== 'back') playChime(kind === 'focus' ? 'workEnd' : kind);
           if (kind === 'focus') setFocusSignalsWanted(!on);
           switchReminders({ [kind]: !on });
         }}
       />
-      {on && (kind !== 'focus' || note) ? (
+      {on && kind === 'back' ? (
+        data.device.push ? null : (
+          <p className="mt-2 text-xs leading-relaxed text-muted">{t('reminders.back.needsPush')}</p>
+        )
+      ) : on && (kind !== 'focus' || note) ? (
         <div className="mt-3 space-y-2.5">
           {kind === 'water' ? (
             <WaterTimes schedule={data.schedule} onChange={(change) => schedule.mutate(change)} />
@@ -198,9 +202,12 @@ export function ReminderCard({
   if (!data || kinds.length === 0) return null;
   const anyOn = kinds.some((kind) => data.device[kind]);
   return (
-    <section className="dash-card space-y-4 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5">
+    <section
+      data-tour-id={titled ? 'reminders' : undefined}
+      className="dash-card space-y-4 rounded-3xl bg-panel p-4 shadow-sm ring-1 ring-line sm:p-5"
+    >
       {titled ? (
-        <h2 className="text-base font-semibold text-ink">{t('reminders.settingsTitle')}</h2>
+        <h2 className="text-base font-semibold text-ink">{t('reminders.offer.title')}</h2>
       ) : null}
       {kinds.map((kind) => (
         <ReminderControl key={kind} kind={kind} note={!titled} />

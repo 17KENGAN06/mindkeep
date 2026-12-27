@@ -80,6 +80,12 @@ export async function findActiveAuthSession(jti: string, userId: string) {
   });
 }
 
+/** The person has not signed out there; the sign-in itself may have run out meanwhile. */
+export async function wasNotSignedOut(jti: string, userId: string): Promise<boolean> {
+  const count = await prisma.authSession.count({ where: { id: jti, userId, revokedAt: null } });
+  return count > 0;
+}
+
 export async function revokeAuthSession(jti: string, userId: string): Promise<void> {
   await prisma.authSession.updateMany({
     where: { id: jti, userId, revokedAt: null },

@@ -1,9 +1,10 @@
 import { createContext, useContext } from 'react';
+import type { AiTopic } from '@/features/aiSetup/aiSetupTopics';
 import type { AiSetupPeriod } from '@/types/aiSetup';
 
 export type AiSetupOpenOptions = {
-  /** Ideas that are already picked when it opens. */
-  ideas?: string[];
+  /** Its example is already in the field when it opens. */
+  topic?: AiTopic;
   period?: AiSetupPeriod;
 };
 

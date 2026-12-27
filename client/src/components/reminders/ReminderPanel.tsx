@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 export const REMINDER_LINK =
   'inline-flex min-h-11 items-center text-sm font-semibold text-brand-500 no-underline';
 export const REMINDER_LATER =
-  'min-h-11 rounded-full px-3 text-sm font-medium text-muted transition hover:text-ink';
+  'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 text-sm font-medium text-muted transition hover:text-ink';
 
 /** The small card of every reminder; ReminderHost stacks them in the corner. */
 export function ReminderPanel({

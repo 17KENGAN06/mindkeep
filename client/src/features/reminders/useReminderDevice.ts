@@ -45,7 +45,8 @@ function optimistic<T>(
 type Switches = Partial<Record<ReminderKind, boolean>>;
 type SwitchRequest = { switches: Switches; access: Promise<unknown> | null };
 
-const anyOn = ({ water, diary, focus }: ReminderDeviceState['device']) => water || diary || focus;
+const anyOn = ({ water, diary, back, focus }: ReminderDeviceState['device']) =>
+  water || diary || Boolean(back) || focus;
 
 /** Switches reminders on or off in this browser only. */
 export function useSwitchReminders() {

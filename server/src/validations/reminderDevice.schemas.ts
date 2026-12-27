@@ -30,6 +30,8 @@ export const reminderDeviceSchema = z
     kind: z.enum(['web', 'ios', 'android']).optional(),
     water: z.boolean().optional(),
     diary: z.boolean().optional(),
+    /** Call back after some days without a visit. */
+    back: z.boolean().optional(),
     /** Task timer: a part or a rest is over. */
     focus: z.boolean().optional(),
     /** Browser push address; null = the browser no longer has one. */

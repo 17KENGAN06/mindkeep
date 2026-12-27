@@ -157,9 +157,10 @@ export function SettingsPage() {
       <ReminderCard
         titled
         kinds={[
-          ...(modules.includes('tasks') ? (['focus'] as const) : []),
-          ...(modules.includes('nutrition') ? (['water'] as const) : []),
           ...(modules.includes('notes') ? (['diary'] as const) : []),
+          ...(modules.includes('nutrition') ? (['water'] as const) : []),
+          'back',
+          ...(modules.includes('tasks') ? (['focus'] as const) : []),
         ]}
       />
 

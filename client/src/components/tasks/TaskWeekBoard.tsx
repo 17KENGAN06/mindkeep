@@ -13,6 +13,7 @@ import { FocusButton, TaskTime } from '@/components/focus/FocusTaskParts';
 import { begunShare } from '@/features/focus/begunShare';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { sortDailyTasks } from '@/components/tasks/DailyTaskList';
+import { TaskInside } from '@/components/tasks/TaskInside';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import {
   useCreateDailyTask,
@@ -510,7 +511,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                           className={`min-w-0 flex-1 text-left text-[0.8125rem] leading-5 break-words transition [overflow-wrap:anywhere] ${
                             task.completed ? 'text-muted line-through decoration-brand-500/60' : 'text-ink'
                           }`}
-                          title={t('tasks.edit')}
+                          title={t('tasks.inside.open')}
                           onClick={() => onEdit(task)}
                         >
                           {task.title}
@@ -540,6 +541,7 @@ export function TaskWeekBoard({ anchorDate, today, onAnchorChange, onOpenDay, on
                           <FocusButton task={task} compact="small" quiet={!isToday} disabled={splitBusy === task.id} />
                         </span>
                       </div>
+                      <TaskInside task={task} className="ml-7 text-[0.6875rem] leading-4" />
                       {count === 1 && (task.spentSeconds ?? 0) >= 60 ? (
                         <p className="ml-7 text-[0.6875rem] leading-4 text-muted tabular-nums">
                           <TaskTime task={task} />

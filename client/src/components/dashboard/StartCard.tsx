@@ -1,11 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ChevronRight,
   GraduationCap,
   ListChecks,
   NotebookPen,
-  Plus,
   Repeat,
   Sparkles,
   Utensils,
@@ -14,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { selectedModules, type AppModule } from '@/config/appModules';
+import { AI_TOPICS, MENU_PATH } from '@/features/aiSetup/aiSetupTopics';
 import { useAiSetup } from '@/features/aiSetup/aiSetupContext';
 import { useAuth } from '@/features/auth/useAuth';
 
@@ -26,12 +26,12 @@ const SECTIONS: { module: AppModule; to: string; Icon: LucideIcon }[] = [
   { module: 'finance', to: '/finance', Icon: Wallet },
 ];
 
-/** How many of the AI window's ideas are shown on the card. */
-const IDEAS = 4;
+/** How many of the AI window's topics are shown on the card. */
+const TOPICS = 4;
 
 /**
- * The dashboard while nothing is planned: one way to begin, a plan from AI. Clicking an idea opens
- * the AI window with it picked. `withSections` adds the switched-on sections, for a brand-new
+ * The dashboard while nothing is planned: one way to begin, a plan from AI. Clicking a topic opens
+ * the AI window with its example. `withSections` adds the switched-on sections, for a brand-new
  * account that sees nothing else on the page yet.
  */
 export function StartCard({ withSections }: { withSections: boolean }) {
@@ -39,8 +39,8 @@ export function StartCard({ withSections }: { withSections: boolean }) {
   const { user } = useAuth();
   const { openAiSetup } = useAiSetup();
   const enabled = selectedModules(user);
-  const allIdeas = t('aiSetup.quick.ideas', { returnObjects: true });
-  const ideas = Array.isArray(allIdeas) ? (allIdeas as string[]).slice(0, IDEAS) : [];
+  const navigate = useNavigate();
+  const topics = AI_TOPICS.filter(({ id }) => id !== 'menu' || enabled.includes('nutrition')).slice(0, TOPICS);
 
   return (
     <div className="space-y-6">
@@ -56,15 +56,17 @@ export function StartCard({ withSections }: { withSections: boolean }) {
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{t('dashboard.start.aiText')}</p>
 
         <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {ideas.map((idea) => (
+          {topics.map(({ id, Icon }) => (
             <button
-              key={idea}
+              key={id}
               type="button"
               className="flex min-h-12 min-w-0 items-center gap-2 rounded-2xl bg-brand-500/[0.08] px-3 py-2 text-left text-[0.8125rem] leading-tight font-medium text-ink ring-1 ring-brand-400/25 transition hover:ring-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:text-sm"
-              onClick={() => openAiSetup({ period: 'month', ideas: [idea] })}
+              onClick={() =>
+                id === 'menu' ? void navigate(MENU_PATH) : openAiSetup({ period: 'month', topic: id })
+              }
             >
-              <Plus className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
-              {idea}
+              <Icon className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+              {t(`aiSetup.quick.topics.${id}.label`)}
             </button>
           ))}
         </div>

@@ -147,3 +147,34 @@ export type UpsertStepsInput = z.infer<typeof upsertStepsSchema>;
 export type SyncDeviceStepsInput = z.infer<typeof syncDeviceStepsSchema>;
 export type UpsertWeightInput = z.infer<typeof upsertWeightSchema>;
 export type ScanFoodInput = z.infer<typeof scanFoodSchema>;
+
+export const MEAL_PLAN_WISHES_MAX = 500;
+/** Different days in a menu; a month repeats them week by week. */
+export const MEAL_PLAN_DAYS = 7;
+
+export const buildMealPlanSchema = z.object({
+  period: z.enum(['week', 'month']),
+  mealsPerDay: z.coerce.number().int().min(3).max(5).default(4),
+  wishes: z.string().trim().max(MEAL_PLAN_WISHES_MAX).optional().default(''),
+});
+
+/** Another dish in place of this one. The title guards against a menu changed meanwhile. */
+export const swapDishSchema = z.object({
+  day: z.coerce.number().int().min(0).max(MEAL_PLAN_DAYS - 1),
+  dish: z.coerce.number().int().min(0).max(4),
+  title: z.string().trim().min(1).max(120),
+});
+
+export const plannedDishSchema = z.object({
+  kind: z.enum(['breakfast', 'lunch', 'dinner', 'snack']),
+  title: z.string().trim().min(1).max(120),
+  portion: z.string().trim().max(200).default(''),
+  calories: z.number().int().min(10).max(5000),
+  protein: z.number().min(0).max(500).nullable().default(null),
+  fat: z.number().min(0).max(500).nullable().default(null),
+  carbs: z.number().min(0).max(1000).nullable().default(null),
+});
+
+export type PlannedDish = z.infer<typeof plannedDishSchema>;
+export type BuildMealPlanInput = z.infer<typeof buildMealPlanSchema>;
+export type SwapDishInput = z.infer<typeof swapDishSchema>;
