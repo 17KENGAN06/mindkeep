@@ -2981,8 +2981,14 @@
     "badge": "Konfiguracja AI",
     "close": "Zamknij",
     "periods": {
-      "week": "Ten tydzień",
-      "month": "Ten miesiąc"
+      "week": "Tydzień",
+      "month": "Miesiąc"
+    },
+    "start": {
+      "week": "Na które dni",
+      "month": "Na który miesiąc",
+      "today": "Od dziś: {{range}}",
+      "later": "Zadania zaczną się {{date}}, a nawyki i cele zadziałają od razu po zatwierdzeniu."
     },
     "sections": {
       "tasks": {
@@ -3103,7 +3109,7 @@
           },
           "ai": {
             "title": "Zaplanuj z AI",
-            "text": "Wybierz temat albo napisz, co chcesz zrobić: treningi, naukę, sprawy. AI rozłoży wszystko na dni, a w zadaniach rozpisze kroki. Jeśli czegoś się nie da, od razu to powie. Bez twojej zgody nic się nie zapisze."
+            "text": "Wybierz temat albo napisz, co chcesz zrobić: treningi, naukę, sprawy. AI rozłoży wszystko na dni, a w zadaniach rozpisze kroki. Jeśli czegoś się nie da, od razu to powie. Możesz też planować z wyprzedzeniem: wybierz tydzień lub miesiąc. Bez twojej zgody nic się nie zapisze."
           },
           "play": {
             "title": "Praca z minutnikiem",
@@ -3259,7 +3265,7 @@
         },
         "again": {
           "title": "Wszystko to możesz otworzyć ponownie",
-          "text": "Pomoc AI w menu wspiera treningi, naukę, sprawy i cele na tydzień lub miesiąc. Przewodnik możesz włączyć ponownie w każdej chwili."
+          "text": "Pomoc AI w menu wspiera treningi, naukę, sprawy i cele na tydzień lub miesiąc. Przewodnik możesz włączyć ponownie w każdej chwili. Możesz też planować z wyprzedzeniem: wybierz tydzień lub miesiąc."
         },
         "reminders": {
           "title": "Przypomnienia w jednym miejscu",
@@ -3285,7 +3291,7 @@
         "tasks": {
           "board": "Każda kolumna to dzień. Dodaj zadanie w wybranym dniu i odhacz je, gdy będzie zrobione. Kliknij nazwę, żeby rozpisać kroki w środku.",
           "views": "Tutaj zmienisz widok: dzień, tydzień albo miesiąc.",
-          "ai": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni.",
+          "ai": "Napisz własnymi słowami, co chcesz zrobić, a AI rozłoży zadania na dni. Możesz też planować z wyprzedzeniem: wybierz tydzień lub miesiąc.",
           "boardPhone": "Wybierz dzień w kalendarzu. Dodaj zadanie na dole i odhacz je, gdy będzie zrobione. Kliknij nazwę, żeby rozpisać kroki w środku.",
           "timer": "Ustaw czas na cokolwiek albo naciśnij ▶ przy zadaniu. Możesz pracować odcinkami po 20 lub 30 minut z przerwami."
         },

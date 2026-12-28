@@ -2981,8 +2981,14 @@
     "badge": "Configurazione IA",
     "close": "Chiudi",
     "periods": {
-      "week": "Questa settimana",
-      "month": "Questo mese"
+      "week": "Settimana",
+      "month": "Mese"
+    },
+    "start": {
+      "week": "Per quali giorni",
+      "month": "Per quale mese",
+      "today": "Da oggi: {{range}}",
+      "later": "Le attività iniziano il {{date}}; abitudini e obiettivi valgono subito dopo l’approvazione."
     },
     "sections": {
       "tasks": {
@@ -3103,7 +3109,7 @@
           },
           "ai": {
             "title": "Pianifica con l’IA",
-            "text": "Scegli un tema o scrivi cosa vuoi fare: allenamenti, studio, cose da fare. L’IA distribuisce tutto nei giorni e scrive i passi dentro le attività. Se qualcosa non è possibile, lo dice subito. Senza la tua approvazione non si salva nulla."
+            "text": "Scegli un tema o scrivi cosa vuoi fare: allenamenti, studio, cose da fare. L’IA distribuisce tutto nei giorni e scrive i passi dentro le attività. Se qualcosa non è possibile, lo dice subito. Puoi anche pianificare in anticipo: scegli la settimana o il mese che ti serve. Senza la tua approvazione non si salva nulla."
           },
           "play": {
             "title": "Lavorare con il timer",
@@ -3259,7 +3265,7 @@
         },
         "again": {
           "title": "Puoi riaprire tutto questo",
-          "text": "L’aiuto IA nel menu serve per allenamenti, studio, cose da fare e obiettivi di una settimana o di un mese. Puoi rivedere la guida quando vuoi."
+          "text": "L’aiuto IA nel menu serve per allenamenti, studio, cose da fare e obiettivi di una settimana o di un mese. Puoi rivedere la guida quando vuoi. Puoi anche pianificare in anticipo: scegli la settimana o il mese che ti serve."
         },
         "reminders": {
           "title": "Tutti i promemoria in un posto",
@@ -3285,7 +3291,7 @@
         "tasks": {
           "board": "Ogni colonna è un giorno. Aggiungi un’attività al giorno che vuoi e spuntala quando è fatta. Tocca il nome per scrivere i passi dentro.",
           "views": "Qui cambi la vista: giorno, settimana o mese.",
-          "ai": "Scrivi con parole tue cosa vuoi fare e l’IA distribuisce le attività nei giorni.",
+          "ai": "Scrivi con parole tue cosa vuoi fare e l’IA distribuisce le attività nei giorni. Puoi anche pianificare in anticipo: scegli la settimana o il mese che ti serve.",
           "boardPhone": "Scegli un giorno nel calendario. Aggiungi un’attività in basso e spuntala quando è fatta. Tocca il nome per scrivere i passi dentro.",
           "timer": "Imposta un tempo per qualsiasi cosa o premi ▶ su un’attività. Puoi lavorare a tratti di 20 o 30 minuti con pause."
         },

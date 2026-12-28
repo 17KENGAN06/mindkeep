@@ -67,6 +67,8 @@ export type AiSetupAnswers = {
 
 export type AiSetupPreviewPayload = {
   period: AiSetupPeriod;
+  /** First day of a plan made ahead; left out = from today. */
+  start?: string;
   modules: AiSetupModule[];
   texts: Record<AiSetupModule, string>;
   nutrition?: AiSetupNutritionNumbers;
@@ -94,6 +96,8 @@ export type AiSetupDraft = {
 
 export type AiSetupApplyPayload = {
   period: AiSetupPeriod;
+  /** The same start as in the preview. */
+  start?: string;
   habits: AiSetupHabit[];
   tasks: AiSetupTask[];
   nutrition: AiSetupNutrition | null;

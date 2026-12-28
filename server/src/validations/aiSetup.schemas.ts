@@ -18,6 +18,14 @@ export const AI_SETUP_STEP_MAX = 200;
 const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const clockTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const period = z.enum(['week', 'month']);
+/** First day of a plan made ahead; left out = from today (apps up to 1.3.0 never send it). */
+const planStart = dateKey
+  .refine((key) => {
+    const day = new Date(`${key}T12:00:00Z`);
+    return !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === key;
+  }, 'Invalid date')
+  .nullable()
+  .optional();
 const aiSetupModule = z.enum(AI_SETUP_MODULES);
 const sectionText = z.string().trim().max(AI_SETUP_FIELD_MAX).optional().default('');
 const weekday = z.number().int().min(1).max(7);
@@ -103,6 +111,7 @@ export function aiSetupWrittenLength(value: {
 export const aiSetupPreviewSchema = z
   .object({
     period,
+    start: planStart,
     modules: z.array(aiSetupModule).min(1).max(AI_SETUP_MODULES.length),
     texts: z
       .object({
@@ -196,6 +205,7 @@ export const aiSetupNoteSchema = z.object({
 export const aiSetupApplySchema = z
   .object({
     period,
+    start: planStart,
     habits: z.array(aiSetupHabitSchema).max(AI_SETUP_MAX_HABITS).default([]),
     tasks: z.array(aiSetupTaskSchema).max(AI_SETUP_MAX_TASK_RULES).default([]),
     nutrition: aiSetupNutritionSchema.nullable().default(null),

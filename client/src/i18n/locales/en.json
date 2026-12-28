@@ -2981,8 +2981,14 @@
     "badge": "AI setup",
     "close": "Close",
     "periods": {
-      "week": "This week",
-      "month": "This month"
+      "week": "Week",
+      "month": "Month"
+    },
+    "start": {
+      "week": "Which days",
+      "month": "Which month",
+      "today": "From today: {{range}}",
+      "later": "Tasks start on {{date}}; habits and goals work as soon as you approve."
     },
     "sections": {
       "tasks": {
@@ -3103,7 +3109,7 @@
           },
           "ai": {
             "title": "Plan with AI",
-            "text": "Pick a topic or write what you want to get done: workouts, studying, chores. AI spreads it over the days and writes the steps inside the tasks. If it can’t do something, it says so right away. Nothing is saved until you approve."
+            "text": "Pick a topic or write what you want to get done: workouts, studying, chores. AI spreads it over the days and writes the steps inside the tasks. If it can’t do something, it says so right away. You can plan ahead too: choose the week or month you need. Nothing is saved until you approve."
           },
           "play": {
             "title": "Work with a timer",
@@ -3259,7 +3265,7 @@
         },
         "again": {
           "title": "You can open all this again",
-          "text": "“AI setup” in the menu helps with workouts, studying, chores and goals for a week or a month, and “Show the tour” takes you through all sections again."
+          "text": "“AI setup” in the menu helps with workouts, studying, chores and goals for a week or a month, and “Show the tour” takes you through all sections again. You can plan ahead too: choose the week or month you need."
         },
         "reminders": {
           "title": "Reminders in one place",
@@ -3285,7 +3291,7 @@
         "tasks": {
           "board": "Each column is a day. Add a task to the day you want and tick it off when it is done. Tap a name to write the steps inside.",
           "views": "Switch the view here: day, week or month.",
-          "ai": "Write in your own words what you want to get done, and AI spreads the tasks over the days.",
+          "ai": "Write in your own words what you want to get done, and AI spreads the tasks over the days. You can plan ahead too: choose the week or month you need.",
           "boardPhone": "Pick a day in the calendar. Add a task at the bottom and tick it off when it is done. Tap a name to write the steps inside.",
           "timer": "Set a time for anything, or press ▶ on a task. You can work in stretches of 20 or 30 minutes with rests."
         },

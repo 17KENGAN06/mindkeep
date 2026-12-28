@@ -41,6 +41,60 @@ test('a week runs from today for 7 days, a month for 30', () => {
   assert.equal(month.to, '2027-01-14');
 });
 
+test('a plan made ahead covers the chosen week or the whole calendar month', () => {
+  const today = '2026-12-28';
+  assert.deepEqual(aiSetupRange('month', today, '2027-01-01'), {
+    from: '2027-01-01',
+    to: '2027-01-31',
+    today,
+  });
+  assert.equal(aiSetupRange('month', today, '2027-02-01').to, '2027-02-28');
+  assert.deepEqual(aiSetupRange('week', today, '2027-01-04'), {
+    from: '2027-01-04',
+    to: '2027-01-10',
+    today,
+  });
+  // No start, or a period that is over: from today, as before.
+  assert.equal(aiSetupRange('month', today).to, '2027-01-26');
+  assert.equal(aiSetupRange('month', today, null).from, today);
+  assert.equal(aiSetupRange('week', today, '2026-12-01').from, today);
+  // Approved after midnight: the plan keeps its end.
+  assert.deepEqual(aiSetupRange('month', '2027-01-02', '2027-01-01'), {
+    from: '2027-01-02',
+    to: '2027-01-31',
+    today: '2027-01-02',
+  });
+  assert.throws(() => aiSetupRange('month', today, '2028-02-01'), /too far ahead/);
+});
+
+test('a plan made ahead writes its tasks into the chosen month only', () => {
+  const plan = applyInput({
+    start: '2027-01-01',
+    tasks: [
+      { title: 'Read', minutes: 20, everyDay: true },
+      { title: 'Early', minutes: 20, dates: ['2026-12-30', '2027-01-05'] },
+    ],
+  });
+  const range = aiSetupRange(plan.period, '2026-12-28', plan.start);
+  const { tasks } = buildAiSetupWrites('u1', plan, range, { onboarded: true, enabledModules: [] });
+  const days = tasks.map((task) => task.date.toISOString().slice(0, 10));
+  assert.equal(tasks.length, 32);
+  assert.equal(days[0], '2027-01-01');
+  assert.equal(days.at(-1), '2027-01-31');
+});
+
+test('the start of a plan is optional and must be a real date', () => {
+  const base = { period: 'month', modules: ['tasks'], texts: { tasks: 'Read every day' } };
+  assert.equal(aiSetupPreviewSchema.safeParse(base).success, true);
+  assert.equal(aiSetupPreviewSchema.safeParse({ ...base, start: '2027-01-01' }).success, true);
+  assert.equal(aiSetupPreviewSchema.safeParse({ ...base, start: '2027-02-30' }).success, false);
+  const parsed = aiSetupPreviewSchema.parse({ ...base, start: '2027-01-01' });
+  const ahead = aiSetupPrompt(parsed, aiSetupRange('month', '2026-12-28', parsed.start), 'en');
+  assert.match(ahead, /covers 2027-01-01 to 2027-01-31/);
+  assert.match(ahead, /planning ahead/);
+  assert.doesNotMatch(aiSetupPrompt(parsed, aiSetupRange('month', '2026-12-28'), 'en'), /planning ahead/);
+});
+
 test('preview input needs some text in a picked section, within the limits', () => {
   const ok = aiSetupPreviewSchema.safeParse({
     period: 'week',

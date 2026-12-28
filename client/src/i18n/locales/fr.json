@@ -2981,8 +2981,14 @@
     "badge": "Configuration IA",
     "close": "Fermer",
     "periods": {
-      "week": "Cette semaine",
-      "month": "Ce mois-ci"
+      "week": "Semaine",
+      "month": "Mois"
+    },
+    "start": {
+      "week": "Pour quels jours",
+      "month": "Pour quel mois",
+      "today": "À partir d’aujourd’hui : {{range}}",
+      "later": "Les tâches commencent le {{date}} ; les habitudes et les objectifs s’appliquent dès ton accord."
     },
     "sections": {
       "tasks": {
@@ -3103,7 +3109,7 @@
           },
           "ai": {
             "title": "Planifier avec l’IA",
-            "text": "Choisis un sujet ou écris ce que tu veux faire : sport, études, tâches. L’IA répartit tout sur les jours et écrit les étapes dans les tâches. Si quelque chose est impossible, elle le dit tout de suite. Rien n’est enregistré sans ton accord."
+            "text": "Choisis un sujet ou écris ce que tu veux faire : sport, études, tâches. L’IA répartit tout sur les jours et écrit les étapes dans les tâches. Si quelque chose est impossible, elle le dit tout de suite. Tu peux aussi planifier à l’avance : choisis la semaine ou le mois voulu. Rien n’est enregistré sans ton accord."
           },
           "play": {
             "title": "Travailler avec le minuteur",
@@ -3259,7 +3265,7 @@
         },
         "again": {
           "title": "Tu peux tout rouvrir",
-          "text": "L’aide IA du menu t’accompagne pour le sport, les études, les tâches et les objectifs d’une semaine ou d’un mois. Tu peux relancer la visite quand tu veux."
+          "text": "L’aide IA du menu t’accompagne pour le sport, les études, les tâches et les objectifs d’une semaine ou d’un mois. Tu peux relancer la visite quand tu veux. Tu peux aussi planifier à l’avance : choisis la semaine ou le mois voulu."
         },
         "reminders": {
           "title": "Tous les rappels au même endroit",
@@ -3285,7 +3291,7 @@
         "tasks": {
           "board": "Chaque colonne est un jour. Ajoute une tâche au jour voulu et coche-la une fois terminée. Appuie sur un nom pour noter les étapes.",
           "views": "Change la vue ici : jour, semaine ou mois.",
-          "ai": "Écris avec tes mots ce que tu veux faire, et l’IA répartit les tâches sur les jours.",
+          "ai": "Écris avec tes mots ce que tu veux faire, et l’IA répartit les tâches sur les jours. Tu peux aussi planifier à l’avance : choisis la semaine ou le mois voulu.",
           "boardPhone": "Choisis un jour dans le calendrier. Ajoute une tâche en bas et coche-la une fois terminée. Appuie sur un nom pour noter les étapes.",
           "timer": "Règle une durée pour ce que tu veux ou appuie sur ▶ à côté d’une tâche. Tu peux travailler par tranches de 20 ou 30 minutes avec des pauses."
         },

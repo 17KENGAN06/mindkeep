@@ -2981,8 +2981,14 @@
     "badge": "AI-asetus",
     "close": "Sulje",
     "periods": {
-      "week": "Tämä viikko",
-      "month": "Tämä kuukausi"
+      "week": "Viikko",
+      "month": "Kuukausi"
+    },
+    "start": {
+      "week": "Mille päiville",
+      "month": "Mille kuukaudelle",
+      "today": "Tästä päivästä: {{range}}",
+      "later": "Tehtävät alkavat {{date}}, mutta tavat ja tavoitteet ovat käytössä heti hyväksynnän jälkeen."
     },
     "sections": {
       "tasks": {
@@ -3103,7 +3109,7 @@
           },
           "ai": {
             "title": "Suunnittele AI:n kanssa",
-            "text": "Valitse aihe tai kirjoita, mitä haluat saada tehtyä: treenit, opiskelu, askareet. AI jakaa kaiken päiville ja kirjoittaa vaiheet tehtävien sisään. Jos jokin ei onnistu, se sanoo sen heti. Mitään ei tallenneta ilman hyväksyntääsi."
+            "text": "Valitse aihe tai kirjoita, mitä haluat saada tehtyä: treenit, opiskelu, askareet. AI jakaa kaiken päiville ja kirjoittaa vaiheet tehtävien sisään. Jos jokin ei onnistu, se sanoo sen heti. Voit suunnitella myös etukäteen: valitse haluamasi viikko tai kuukausi. Mitään ei tallenneta ilman hyväksyntääsi."
           },
           "play": {
             "title": "Työskentele ajastimella",
@@ -3259,7 +3265,7 @@
         },
         "again": {
           "title": "Kaiken tämän voi avata uudelleen",
-          "text": "Valikon AI-apu auttaa treeneissä, opiskelussa, askareissa ja tavoitteissa viikoksi tai kuukaudeksi. Voit katsoa opastuksen uudelleen milloin vain."
+          "text": "Valikon AI-apu auttaa treeneissä, opiskelussa, askareissa ja tavoitteissa viikoksi tai kuukaudeksi. Voit katsoa opastuksen uudelleen milloin vain. Voit suunnitella myös etukäteen: valitse haluamasi viikko tai kuukausi."
         },
         "reminders": {
           "title": "Kaikki muistutukset yhdessä paikassa",
@@ -3285,7 +3291,7 @@
         "tasks": {
           "board": "Jokainen sarake on yksi päivä. Lisää tehtävä haluamallesi päivälle ja merkitse se, kun se on tehty. Napauta nimeä ja kirjoita vaiheet sen sisään.",
           "views": "Vaihda näkymä tästä: päivä, viikko tai kuukausi.",
-          "ai": "Kirjoita omin sanoin, mitä haluat saada tehtyä, niin AI jakaa tehtävät päiville.",
+          "ai": "Kirjoita omin sanoin, mitä haluat saada tehtyä, niin AI jakaa tehtävät päiville. Voit suunnitella myös etukäteen: valitse haluamasi viikko tai kuukausi.",
           "boardPhone": "Valitse päivä kalenterista. Lisää tehtävä alhaalla ja kuittaa se, kun se on tehty. Napauta nimeä ja kirjoita vaiheet sen sisään.",
           "timer": "Aseta aika mihin tahansa tai paina tehtävän ▶-painiketta. Voit työskennellä 20 tai 30 minuutin jaksoissa tauoilla."
         },

@@ -2981,8 +2981,14 @@
     "badge": "KI-Einrichtung",
     "close": "Schließen",
     "periods": {
-      "week": "Diese Woche",
-      "month": "Diesen Monat"
+      "week": "Woche",
+      "month": "Monat"
+    },
+    "start": {
+      "week": "Für welche Tage",
+      "month": "Für welchen Monat",
+      "today": "Ab heute: {{range}}",
+      "later": "Die Aufgaben beginnen am {{date}}, Gewohnheiten und Ziele gelten sofort nach deiner Bestätigung."
     },
     "sections": {
       "tasks": {
@@ -3103,7 +3109,7 @@
           },
           "ai": {
             "title": "Mit KI planen",
-            "text": "Wähle ein Thema oder schreib, was du schaffen willst: Training, Lernen, Erledigungen. Die KI verteilt alles auf die Tage und schreibt die Schritte in die Aufgaben. Was nicht geht, sagt sie sofort. Ohne deine Bestätigung wird nichts gespeichert."
+            "text": "Wähle ein Thema oder schreib, was du schaffen willst: Training, Lernen, Erledigungen. Die KI verteilt alles auf die Tage und schreibt die Schritte in die Aufgaben. Was nicht geht, sagt sie sofort. Du kannst auch im Voraus planen: Wähle die passende Woche oder den Monat. Ohne deine Bestätigung wird nichts gespeichert."
           },
           "play": {
             "title": "Mit Timer arbeiten",
@@ -3259,7 +3265,7 @@
         },
         "again": {
           "title": "Das alles kannst du wieder öffnen",
-          "text": "Die KI-Hilfe im Menü unterstützt dich bei Training, Lernen, Erledigungen und Zielen für eine Woche oder einen Monat. Die Tour kannst du jederzeit wieder starten."
+          "text": "Die KI-Hilfe im Menü unterstützt dich bei Training, Lernen, Erledigungen und Zielen für eine Woche oder einen Monat. Die Tour kannst du jederzeit wieder starten. Du kannst auch im Voraus planen: Wähle die passende Woche oder den Monat."
         },
         "reminders": {
           "title": "Alle Erinnerungen an einem Ort",
@@ -3285,7 +3291,7 @@
         "tasks": {
           "board": "Jede Spalte ist ein Tag. Füge am passenden Tag eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist. Tippe auf den Namen, um die Schritte darin aufzuschreiben.",
           "views": "Hier wechselst du die Ansicht: Tag, Woche oder Monat.",
-          "ai": "Schreib in deinen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage.",
+          "ai": "Schreib in deinen Worten, was du schaffen willst, und die KI verteilt die Aufgaben auf die Tage. Du kannst auch im Voraus planen: Wähle die passende Woche oder den Monat.",
           "boardPhone": "Wähle einen Tag im Kalender. Füge unten eine Aufgabe hinzu und hake sie ab, wenn sie erledigt ist. Tippe auf den Namen, um die Schritte darin aufzuschreiben.",
           "timer": "Stelle eine Zeit für irgendetwas ein oder drücke ▶ bei einer Aufgabe. Du kannst in Abschnitten von 20 oder 30 Minuten mit Pausen arbeiten."
         },

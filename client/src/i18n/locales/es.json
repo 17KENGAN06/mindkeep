@@ -2981,8 +2981,14 @@
     "badge": "Configuración con IA",
     "close": "Cerrar",
     "periods": {
-      "week": "Esta semana",
-      "month": "Este mes"
+      "week": "Semana",
+      "month": "Mes"
+    },
+    "start": {
+      "week": "Para qué días",
+      "month": "Para qué mes",
+      "today": "Desde hoy: {{range}}",
+      "later": "Las tareas empiezan el {{date}}; los hábitos y objetivos se aplican en cuanto apruebes."
     },
     "sections": {
       "tasks": {
@@ -3103,7 +3109,7 @@
           },
           "ai": {
             "title": "Planificar con IA",
-            "text": "Elige un tema o escribe lo que quieres hacer: entrenos, estudio, tareas. La IA lo reparte por días y escribe los pasos dentro de las tareas. Si algo no es posible, lo dice enseguida. Nada se guarda sin tu aprobación."
+            "text": "Elige un tema o escribe lo que quieres hacer: entrenos, estudio, tareas. La IA lo reparte por días y escribe los pasos dentro de las tareas. Si algo no es posible, lo dice enseguida. También puedes planificar con antelación: elige la semana o el mes que necesites. Nada se guarda sin tu aprobación."
           },
           "play": {
             "title": "Trabajar con temporizador",
@@ -3259,7 +3265,7 @@
         },
         "again": {
           "title": "Puedes volver a abrir todo esto",
-          "text": "La ayuda con IA del menú sirve para entrenos, estudio, tareas y objetivos de una semana o un mes. Puedes volver a ver la guía cuando quieras."
+          "text": "La ayuda con IA del menú sirve para entrenos, estudio, tareas y objetivos de una semana o un mes. Puedes volver a ver la guía cuando quieras. También puedes planificar con antelación: elige la semana o el mes que necesites."
         },
         "reminders": {
           "title": "Todos los recordatorios en un lugar",
@@ -3285,7 +3291,7 @@
         "tasks": {
           "board": "Cada columna es un día. Añade una tarea al día que quieras y márcala cuando la termines. Pulsa el nombre para escribir los pasos dentro.",
           "views": "Aquí cambias la vista: día, semana o mes.",
-          "ai": "Escribe con tus palabras lo que quieres hacer y la IA repartirá las tareas por días.",
+          "ai": "Escribe con tus palabras lo que quieres hacer y la IA repartirá las tareas por días. También puedes planificar con antelación: elige la semana o el mes que necesites.",
           "boardPhone": "Elige un día en el calendario. Añade una tarea abajo y márcala cuando la termines. Pulsa el nombre para escribir los pasos dentro.",
           "timer": "Pon un tiempo para lo que quieras o pulsa ▶ en una tarea. Puedes trabajar en tramos de 20 o 30 minutos con descansos."
         },

@@ -13,7 +13,7 @@ import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { VoiceBars } from '@/features/speech/VoiceBars';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useVisibleArea } from '@/hooks/useVisibleArea';
-import { formatDayMonth } from '@/utils/date';
+import { formatDayMonth, formatMonthTitle } from '@/utils/date';
 import type { AppLanguage } from '@/i18n';
 import type {
   AiSetupApplyResult,
@@ -25,7 +25,14 @@ import { AiSetupReview } from '@/features/aiSetup/AiSetupReview';
 import { AI_TOPICS, MENU_PATH, type AiTopic } from '@/features/aiSetup/aiSetupTopics';
 import { userHasModule } from '@/config/appModules';
 import { useAuth } from '@/features/auth/useAuth';
-import { cleanSteps, planIsEmpty, savedModules } from '@/features/aiSetup/aiSetupPlan';
+import {
+  cleanSteps,
+  nutritionHasValues,
+  planIsEmpty,
+  savedModules,
+} from '@/features/aiSetup/aiSetupPlan';
+import { aiSetupStarts, type AiSetupStart } from '@/features/aiSetup/aiSetupStarts';
+import { useAccountToday } from '@/features/time/useAccountToday';
 import { useSpeechInput } from '@/features/speech/useSpeechInput';
 import { AI_SETUP_TEXT_MIN } from '@/features/aiSetup/aiSetupAnswers';
 
@@ -78,6 +85,9 @@ export function AiSetupDialog({
   const queryClient = useQueryClient();
 
   const [period, setPeriod] = useState<AiSetupPeriod>(initialPeriod ?? 'week');
+  const { today } = useAccountToday();
+  /** First day of a plan made ahead; '' = from today. */
+  const [start, setStart] = useState('');
   const navigate = useNavigate();
   const { user } = useAuth();
   const hasNutrition = userHasModule(user, 'nutrition');
@@ -101,6 +111,7 @@ export function AiSetupDialog({
     setWasOpen(open);
     if (open) {
       setPeriod(initialPeriod ?? 'week');
+      setStart('');
       setTopic(initialTopic ?? null);
       setQuickText(initialTopic ? exampleOf(initialTopic) : '');
       setDraft(null);
@@ -200,6 +211,7 @@ export function AiSetupDialog({
     try {
       const result = await aiSetupApi.preview({
         period,
+        ...(start ? { start } : {}),
         modules: ALL_SECTIONS,
         // Repeated things come back as tasks; habits are only what the person asks to make a habit.
         texts: { tasks: wish, habits: '', nutrition: '', notes: '' },
@@ -225,6 +237,7 @@ export function AiSetupDialog({
       const modulesInPlan = savedModules(draft);
       const result = await aiSetupApi.apply({
         period: draft.period,
+        ...(start ? { start } : {}),
         habits: draft.habits.map((habit) => ({ ...habit, title: habit.title.trim() })),
         tasks: draft.tasks.map((task) => ({
           ...task,
@@ -276,13 +289,51 @@ export function AiSetupDialog({
           className={`min-h-10 rounded-full px-3 text-sm font-semibold transition ${
             period === option ? 'bg-brand-500 text-on-brand shadow-sm' : 'text-muted hover:text-ink'
           }`}
-          onClick={() => setPeriod(option)}
+          onClick={() => {
+            if (option === period) return;
+            setPeriod(option);
+            setStart('');
+          }}
         >
           {t(`aiSetup.periods.${option}`)}
         </button>
       ))}
     </div>
   );
+
+  const startLabel = ({ value, from, to }: AiSetupStart) => {
+    const [year, month] = from.split('-').map(Number);
+    if (value && period === 'month') {
+      const name = formatMonthTitle(year!, month!, language);
+      return name.charAt(0).toLocaleUpperCase(language) + name.slice(1);
+    }
+    const range = t('aiSetup.review.period', {
+      from: formatDayMonth(from, language),
+      to: formatDayMonth(to, language),
+    });
+    return value ? range : t('aiSetup.start.today', { range });
+  };
+  const startPicker = (
+    <label className="!mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink">
+      <span className="font-medium">{t(`aiSetup.start.${period}`)}</span>
+      <select
+        value={start}
+        onChange={(event) => setStart(event.target.value)}
+        className="min-h-11 min-w-0 flex-1 basis-64 rounded-xl border border-line bg-panel px-3 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
+      >
+        {aiSetupStarts(period, today).map((option) => (
+          <option key={option.value} value={option.value}>
+            {startLabel(option)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  // Only tasks have days: habits and goals work from the moment they are saved.
+  const startsLater =
+    draft !== null &&
+    draft.from > today &&
+    (draft.habits.length > 0 || nutritionHasValues(draft.nutrition));
 
   const isListening = speech.listening === 'quick';
   const changeText = (next: string) => {
@@ -388,6 +439,11 @@ export function AiSetupDialog({
               ) : null}
             </div>
           ) : null}
+          {startsLater ? (
+            <p className="mb-5 rounded-2xl bg-brand-500/[0.07] px-4 py-3 text-sm text-ink ring-1 ring-brand-500/25">
+              {t('aiSetup.start.later', { date: formatDayMonth(draft.from, language) })}
+            </p>
+          ) : null}
           {onlyAnswer ? null : draft ? (
             <AiSetupReview
               draft={draft}
@@ -489,6 +545,7 @@ export function AiSetupDialog({
                 })}
               </div>
               {periodSwitch}
+              {startPicker}
               <p className="flex items-start gap-1.5 text-xs text-muted">
                 <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
                 {t('aiSetup.privacy')}
