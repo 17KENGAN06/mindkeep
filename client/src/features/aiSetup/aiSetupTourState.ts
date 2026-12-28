@@ -62,6 +62,7 @@ const SECTION_SPOTS: Record<AppModule, Array<{ key: string; targets: string[]; p
     { key: 'timer', targets: [tour('tasks-timer')], phoneText: true, day: true },
     { key: 'stats', targets: [tour('tasks-stats')], only: 'phone' },
     { key: 'ai', targets: [tour('tasks-ai')] },
+    { key: 'clear', targets: [tour('tasks-clear')] },
   ],
   habits: [
     { key: 'add', targets: [tour('habits-add')] },

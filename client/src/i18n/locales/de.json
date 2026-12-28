@@ -2990,6 +2990,7 @@
       "today": "Ab heute: {{range}}",
       "later": "Die Aufgaben beginnen am {{date}}, Gewohnheiten und Ziele gelten sofort nach deiner Bestätigung."
     },
+    "menuSaved": "Dein Menü ist gespeichert. Du findest es immer unter Ernährung → Ernährungsplan.",
     "sections": {
       "tasks": {
         "label": "Aufgaben"
@@ -3056,7 +3057,7 @@
       "steps": "Schritte, einer pro Zeile",
       "stepsCount": "Schritte: {{count}}",
       "cannot": "Was nicht geht",
-      "menu": "Das Menü entsteht getrennt: Ernährung → Ernährungsplan.",
+      "menu": "Das Menü kannst du direkt hier erstellen.",
       "menuOff": "Das Menü entsteht im Bereich Ernährung. Schalte ihn zuerst in den Einstellungen ein.",
       "menuOpen": "Ernährungsplan öffnen",
       "noPlan": "Noch kein Plan",
@@ -3123,6 +3124,10 @@
           "open": {
             "title": "In der Aufgabe",
             "text": "Tippe auf den Namen einer Aufgabe: Im Fenster schreibst du Schritte auf, hakst sie ab und fügst eine Beschreibung hinzu. Die KI kann Schritte vorschlagen, zum Beispiel die Übungen für ein Training."
+          },
+          "clear": {
+            "title": "Überflüssiges leeren",
+            "text": "Ein Monat wurde falsch gefüllt? Wähle eine Woche, einen Monat oder eigene Daten und leere alles auf einmal. Du kannst es 7 Tage lang zurückholen."
           }
         },
         "habits": {
@@ -3265,7 +3270,7 @@
         },
         "again": {
           "title": "Das alles kannst du wieder öffnen",
-          "text": "Die KI-Hilfe im Menü unterstützt dich bei Training, Lernen, Erledigungen und Zielen für eine Woche oder einen Monat. Die Tour kannst du jederzeit wieder starten. Du kannst auch im Voraus planen: Wähle die passende Woche oder den Monat."
+          "text": "Die KI-Hilfe im Menü unterstützt dich bei Training, Lernen, Erledigungen, Menüs und Zielen für eine Woche oder einen Monat. Die Tour kannst du jederzeit wieder starten. Du kannst auch im Voraus planen: Wähle die passende Woche oder den Monat."
         },
         "reminders": {
           "title": "Alle Erinnerungen an einem Ort",
@@ -3657,5 +3662,38 @@
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
     "manage": "Cookie-Einstellungen"
+  },
+  "clear": {
+    "open": "Leeren",
+    "title": "Zeitraum leeren",
+    "fromAi": "Plan nicht gelungen? Zeitraum leeren",
+    "period": "Welcher Zeitraum",
+    "custom": "Eigene Daten",
+    "from": "Von",
+    "to": "Bis",
+    "badPeriod": "Prüfe die Daten: „Bis“ darf nicht vor „Von“ liegen, höchstens ein Jahr.",
+    "sections": {
+      "tasks": "Offene Aufgaben",
+      "tasksDone": "Erledigte Aufgaben",
+      "food": "Essen und Wasser",
+      "menu": "Ernährungsplan",
+      "finance": "Finanzbuchungen",
+      "diary": "Tagebucheinträge"
+    },
+    "foodHint": "Gerichte: {{meals}} · Tage mit Wasser: {{water}}",
+    "menuHint": "Es gibt nur ein Menü, deshalb wird es ganz gelöscht. Der Versuch dieser Woche kommt nicht zurück.",
+    "habits": "Gewohnheiten",
+    "habitsHint": "Sie haben keine Daten. Markiere, was du nicht mehr brauchst.",
+    "empty": "In diesem Zeitraum gibt es nichts zu leeren.",
+    "submit": "Leeren: {{range}}",
+    "note": "Du kannst alles 7 Tage lang zurückholen. Gewicht, Schritte, Ziele und Wiederholungen bleiben unverändert.",
+    "done": "Geleert: {{range}}",
+    "doneHint": "Doch anders überlegt? Hol alles mit einem Tipp zurück, bis {{date}}.",
+    "restored": "Alles ist wieder da: {{range}}",
+    "restore": "Zurückholen",
+    "ok": "Fertig",
+    "earlier": "Kann zurückgeholt werden",
+    "until": "Bis {{date}}",
+    "gone": "Das lässt sich nicht mehr zurückholen."
   }
 }

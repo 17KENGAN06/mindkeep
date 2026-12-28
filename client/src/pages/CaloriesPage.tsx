@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/Input';
 import { Loader } from '@/components/ui/Loader';
 import { mutationErrorMessage, isProAccount } from '@/features/billing/planLimit';
 import { PlanRemain } from '@/components/billing/PlanRemain';
+import { ClearDialog } from '@/features/clear/ClearDialog';
 import { CalorieHelperDialog } from '@/features/nutrition/CalorieHelperDialog';
 import { NutritionSourcesSection } from '@/features/nutrition/NutritionSources';
 import { MacroTotals } from '@/features/nutrition/MacroTotals';
@@ -107,6 +108,7 @@ export function CaloriesPage() {
   const { hash, key: visit } = useLocation();
   const toCard = hash === '#nutrition-water' ? hash.slice(1) : null;
   const [planOpen, setPlanOpen] = useState(false);
+  const [clearOpen, setClearOpen] = useState(false);
   const [planVisit, setPlanVisit] = useState<string | null>(null);
   if (hash === '#nutrition-plan' && planVisit !== visit) {
     setPlanVisit(visit);
@@ -405,9 +407,25 @@ export function CaloriesPage() {
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1 className="text-2xl font-semibold text-ink">{t('calories.title')}</h1>
           {/* Health numbers need their sources within easy reach (App Store 1.4.1, same on the web). */}
-          <a href="#nutrition-sources" className="text-sm font-semibold text-brand-500 no-underline hover:text-brand-400">
-            {t('calories.sources.jump')}
-          </a>
+          <span className="flex items-baseline gap-5">
+            <button
+              type="button"
+              className="min-h-9 text-sm font-semibold text-brand-500 hover:text-brand-400"
+              onClick={() => setClearOpen(true)}
+            >
+              {t('clear.open')}
+            </button>
+            <a href="#nutrition-sources" className="text-sm font-semibold text-brand-500 no-underline hover:text-brand-400">
+              {t('calories.sources.jump')}
+            </a>
+          </span>
+          {clearOpen ? (
+            <ClearDialog
+              initialSections={['food', 'menu']}
+              initialDate={selectedDate}
+              onClose={() => setClearOpen(false)}
+            />
+          ) : null}
         </div>
         <PlanRemain feature="meals" />
       </section>

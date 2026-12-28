@@ -8,7 +8,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-/** What the AI helps with. Texts: `aiSetup.quick.topics.<id>` (label, example, gets). */
+/** What the AI helps with; the menu has its own form instead of an example. Texts: `aiSetup.quick.topics.<id>` (label, example, gets). */
 export const AI_TOPICS = [
   { id: 'training', Icon: Dumbbell },
   { id: 'menu', Icon: UtensilsCrossed },
@@ -19,6 +19,3 @@ export const AI_TOPICS = [
 ] as const satisfies ReadonlyArray<{ id: string; Icon: LucideIcon }>;
 
 export type AiTopic = (typeof AI_TOPICS)[number]['id'];
-
-/** The menu is made in Nutrition: this topic is a link there, not a text for the AI. */
-export const MENU_PATH = '/nutrition#nutrition-plan';

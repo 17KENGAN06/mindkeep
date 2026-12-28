@@ -151,6 +151,7 @@ model User {
   reminderSchedule   ReminderSchedule?
   reminderDevices    ReminderDevice[]
   taskFocus          TaskFocus?
+  cleanups           Cleanup[]
 }
 
 /// The running task timer, one per account (rules: services/focusTimer.ts).
@@ -689,6 +690,23 @@ model DiaryDay {
 
   @@unique([userId, date])
   @@index([userId, date])
+}
+
+/// What "Clear a period" removed, kept a few days so the person can bring it back.
+model Cleanup {
+  id        String   @id @default(cuid())
+  fromDate  DateTime
+  toDate    DateTime
+  /// The removed rows as they were (services/cleanup.service.ts, CleanupSnapshot)
+  data      Json
+  expiresAt DateTime
+  userId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([expiresAt])
 }
 
 model GoogleSignInTicket {

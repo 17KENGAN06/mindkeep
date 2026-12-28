@@ -2990,6 +2990,7 @@
       "today": "Tästä päivästä: {{range}}",
       "later": "Tehtävät alkavat {{date}}, mutta tavat ja tavoitteet ovat käytössä heti hyväksynnän jälkeen."
     },
+    "menuSaved": "Ruokalista on tallennettu. Löydät sen aina kohdasta Ravinto → Ateriasuunnitelma.",
     "sections": {
       "tasks": {
         "label": "Tehtävät"
@@ -3056,7 +3057,7 @@
       "steps": "Vaiheet, yksi riville",
       "stepsCount": "Vaiheita: {{count}}",
       "cannot": "Mikä ei onnistu",
-      "menu": "Ruokalista tehdään erikseen: Ravinto → Ateriasuunnitelma.",
+      "menu": "Voit tehdä ruokalistan suoraan tässä.",
       "menuOff": "Ruokalista tehdään Ravinto-osiossa. Ota osio ensin käyttöön asetuksissa.",
       "menuOpen": "Avaa ateriasuunnitelma",
       "noPlan": "Suunnitelmaa ei vielä ole",
@@ -3123,6 +3124,10 @@
           "open": {
             "title": "Tehtävän sisällä",
             "text": "Napauta tehtävän nimeä, niin se avautuu: kirjoita vaiheet, merkitse ne tehdyiksi ja lisää kuvaus. AI voi ehdottaa vaiheita, esimerkiksi treenin harjoitukset."
+          },
+          "clear": {
+            "title": "Tyhjennä turha",
+            "text": "Täyttyikö kuukausi väärin? Valitse viikko, kuukausi tai omat päivät ja tyhjennä kaikki kerralla. Voit palauttaa sen 7 päivän ajan."
           }
         },
         "habits": {
@@ -3265,7 +3270,7 @@
         },
         "again": {
           "title": "Kaiken tämän voi avata uudelleen",
-          "text": "Valikon AI-apu auttaa treeneissä, opiskelussa, askareissa ja tavoitteissa viikoksi tai kuukaudeksi. Voit katsoa opastuksen uudelleen milloin vain. Voit suunnitella myös etukäteen: valitse haluamasi viikko tai kuukausi."
+          "text": "Valikon AI-apu auttaa treeneissä, opiskelussa, askareissa, ruokalistassa ja tavoitteissa viikoksi tai kuukaudeksi. Voit katsoa opastuksen uudelleen milloin vain. Voit suunnitella myös etukäteen: valitse haluamasi viikko tai kuukausi."
         },
         "reminders": {
           "title": "Kaikki muistutukset yhdessä paikassa",
@@ -3657,5 +3662,38 @@
     "accept": "Hyväksy",
     "decline": "Hylkää",
     "manage": "Evästeasetukset"
+  },
+  "clear": {
+    "open": "Tyhjennä",
+    "title": "Tyhjennä ajanjakso",
+    "fromAi": "Eikö suunnitelma onnistunut? Tyhjennä ajanjakso",
+    "period": "Mikä ajanjakso",
+    "custom": "Omat päivät",
+    "from": "Alkaen",
+    "to": "Asti",
+    "badPeriod": "Tarkista päivät: loppu ei voi olla ennen alkua, ja enintään vuosi.",
+    "sections": {
+      "tasks": "Tekemättömät tehtävät",
+      "tasksDone": "Tehdyt tehtävät",
+      "food": "Ruoka ja vesi",
+      "menu": "Ateriasuunnitelma",
+      "finance": "Talouden tapahtumat",
+      "diary": "Päiväkirjamerkinnät"
+    },
+    "foodHint": "Ruoat: {{meals}} · vesipäivät: {{water}}",
+    "menuHint": "Ruokalistoja on yksi, joten se poistuu kokonaan. Tämän viikon kerta ei palaudu.",
+    "habits": "Tavat",
+    "habitsHint": "Niillä ei ole päivämääriä. Valitse ne, joita et enää tarvitse.",
+    "empty": "Tällä ajanjaksolla ei ole tyhjennettävää.",
+    "submit": "Tyhjennä: {{range}}",
+    "note": "Voit palauttaa tyhjennetyn 7 päivän ajan. Paino, askeleet, tavoitteet ja kertaukset eivät muutu.",
+    "done": "Tyhjennetty: {{range}}",
+    "doneHint": "Muutitko mielesi? Palauta kaikki yhdellä painalluksella, viimeistään {{date}}.",
+    "restored": "Kaikki palautettu: {{range}}",
+    "restore": "Palauta",
+    "ok": "Valmis",
+    "earlier": "Voit palauttaa",
+    "until": "Viimeistään {{date}}",
+    "gone": "Tätä ei voi enää palauttaa."
   }
 }

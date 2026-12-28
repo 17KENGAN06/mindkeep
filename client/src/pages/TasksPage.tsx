@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Sparkles } from 'lucide-react';
+import { Eraser, Sparkles } from 'lucide-react';
 import { ApiError } from '@/api/client';
 import { Calendar } from '@/components/Calendar';
 import { FocusCard } from '@/components/focus/FocusCard';
@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/Input';
 import { Loader } from '@/components/ui/Loader';
 import { mutationErrorMessage } from '@/features/billing/planLimit';
 import { PlanRemain } from '@/components/billing/PlanRemain';
+import { ClearDialog } from '@/features/clear/ClearDialog';
 import { TaskCopyDialog } from '@/features/tasks/TaskCopyDialog';
 import { TaskDialog } from '@/features/tasks/TaskDialog';
 import { TaskImportDialog } from '@/features/tasks/TaskImportDialog';
@@ -88,6 +89,7 @@ export function TasksPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [copyOpen, setCopyOpen] = useState(false);
+  const [clearOpen, setClearOpen] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const [copyError, setCopyError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -378,6 +380,28 @@ export function TasksPage() {
             <Sparkles className="h-4 w-4 text-brand-500" aria-hidden />
             {t('aiSetup.open')}
           </Button>
+        ) : null}
+        <Button
+          type="button"
+          variant="ghost"
+          className="!w-auto px-4 py-2 text-sm"
+          data-tour-id="tasks-clear"
+          onClick={() => setClearOpen(true)}
+        >
+          <Eraser className="h-4 w-4" aria-hidden />
+          {t('clear.open')}
+        </Button>
+        {clearOpen ? (
+          <ClearDialog
+            initialSections={['tasks']}
+            initialDate={
+              selectedDate && view === 'month'
+                ? selectedDate
+                : `${year}-${String(month).padStart(2, '0')}-01`
+            }
+            initialMode={showWeek ? 'week' : 'month'}
+            onClose={() => setClearOpen(false)}
+          />
         ) : null}
         {isDesktop && user?.role === 'ADMIN' ? (
           <TaskDemoPlayer

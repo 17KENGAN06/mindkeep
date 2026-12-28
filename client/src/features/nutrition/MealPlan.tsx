@@ -34,6 +34,8 @@ const QUICK_WISHES = ['cheap', 'fast', 'noMeat', 'noFish', 'noDairy'] as const;
 const SHOW_LEFT_FROM = 3;
 const PERIOD_LABEL = { week: 'tasks.layoutWeek', month: 'tasks.layoutMonth' } as const;
 const DAY_MS = 86_400_000;
+const FOOTER =
+  'shrink-0 space-y-2 border-t border-line/60 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6';
 
 function errorKey(error: unknown): string | null {
   switch (error instanceof ApiError ? error.code : null) {
@@ -135,93 +137,20 @@ export function MealPlan(props: MealPlanProps) {
           <ChevronRight className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
         )}
       </button>
-      {open ? <MealPlanDialog {...props} build={build} ended={ended} onClose={onClose} /> : null}
+      {open ? <MealPlanDialog {...props} build={build} onClose={onClose} /> : null}
     </>
   );
 }
 
 function MealPlanDialog({
   build,
-  ended,
   ...props
-}: MealPlanProps & { build: ReturnType<typeof useBuildMealPlan>; ended: boolean }) {
+}: MealPlanProps & { build: ReturnType<typeof useBuildMealPlan> }) {
   const { t } = useTranslation();
-  const { language, onClose } = props;
-  const planQuery = useMealPlan();
-  const [period, setPeriod] = useState<MealPlanPeriod>('week');
-  const [meals, setMeals] = useState(4);
-  const [wishes, setWishes] = useState('');
+  const { onClose } = props;
   const [again, setAgain] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => dialogRef.current?.focus({ preventScroll: true }), []);
-
-  const data = planQuery.data;
-  const plan = data?.plan ?? null;
-  const setup = data !== undefined && !build.isPending && (!plan || again);
-  const quota = data?.quota;
-  const left = quota ? Math.max(0, quota.limit - quota.used) : 0;
-  const low = data ? data.basis.calorieGoal < data.basis.minCalories : false;
-  const incomplete = data ? missingData(data.basis).length > 0 : false;
-
-  const onBuild = () => {
-    build.mutate(
-      { period, mealsPerDay: meals, wishes: wishes.trim() },
-      { onSuccess: () => setAgain(false) },
-    );
-  };
-
-  let body: ReactNode;
-  if (planQuery.isError) {
-    body = <ErrorMessage message={t('calories.plan.errors.unavailable')} />;
-  } else if (!data) {
-    body = <LoaderCircle className="h-5 w-5 animate-spin text-brand-500" aria-hidden />;
-  } else if (build.isPending) {
-    body = (
-      <div className="flex flex-col items-center gap-3 py-12 text-center" role="status">
-        <Sparkles className="h-8 w-8 animate-pulse text-brand-500" aria-hidden />
-        <p className="text-base font-semibold text-ink">{t('calories.plan.building')}</p>
-        <p className="text-sm text-muted">{t('calories.plan.buildingHint')}</p>
-      </div>
-    );
-  } else if (plan && !again) {
-    body = (
-      <Menu
-        {...props}
-        plan={plan}
-        ended={ended}
-        goalNow={data.basis.calorieGoal}
-        onAgain={() => {
-          setPeriod(plan.period);
-          setMeals(plan.days[0]?.length ?? 4);
-          setWishes(plan.wishes);
-          build.reset();
-          setAgain(true);
-        }}
-      />
-    );
-  } else {
-    body = (
-      <div className="space-y-5">
-        <Basis basis={data.basis} language={language} onCalculate={props.onCalculate} />
-        <Choice
-          label={t('calories.plan.period')}
-          options={(['week', 'month'] as const).map((value) => ({
-            value,
-            label: t(PERIOD_LABEL[value]),
-          }))}
-          value={period}
-          onChange={setPeriod}
-        />
-        <Choice
-          label={t('calories.plan.meals')}
-          options={[3, 4, 5].map((value) => ({ value, label: String(value) }))}
-          value={meals}
-          onChange={setMeals}
-        />
-        <Wishes value={wishes} onChange={setWishes} />
-      </div>
-    );
-  }
 
   return createPortal(
     <div
@@ -256,67 +185,198 @@ function MealPlanDialog({
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pt-1 pb-5 sm:px-6">
-          {body}
-          <p className="text-xs leading-relaxed text-muted">{t('calories.plan.note')}</p>
-        </div>
-
-        {setup && quota ? (
-          <div className="shrink-0 space-y-2 border-t border-line/60 px-5 py-3 sm:px-6">
-            <ErrorMessage
-              message={
-                build.isError
-                  ? t(errorKey(build.error) ?? 'calories.plan.errors.failed')
-                  : undefined
-              }
-            />
-            <div className="flex items-center gap-2">
-              {incomplete ? (
-                <Button
-                  type="button"
-                  className="flex-1"
-                  onClick={() => props.onCalculate(data?.basis.currentWeightKg ?? null)}
-                >
-                  {t('calories.plan.fill')}
-                </Button>
-              ) : (
-                <Button
-                  type="button"
-                  className="flex-1"
-                  disabled={low || left === 0}
-                  onClick={onBuild}
-                >
-                  <Sparkles className="h-4 w-4" aria-hidden />
-                  {t('calories.plan.build')}
-                </Button>
-              )}
-              {plan ? (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  className="!w-auto shrink-0"
-                  onClick={() => setAgain(false)}
-                >
-                  {t('common.cancel')}
-                </Button>
-              ) : null}
-            </div>
-            {left === 0 ? (
-              <p className="text-center text-xs text-muted">
-                {t('calories.plan.noneLeft', {
-                  date: quota.resetsAt ? endDate(quota.resetsAt.slice(0, 10), language) : '',
-                })}
-              </p>
-            ) : left <= SHOW_LEFT_FROM ? (
-              <p className="text-center text-xs text-muted">
-                {t('calories.plan.left', { count: left })}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
+        <MealPlanContent {...props} build={build} again={again} onAgainChange={setAgain} />
       </div>
     </div>,
     document.body,
+  );
+}
+
+type MealPlanContentProps = Pick<
+  MealPlanProps,
+  'selectedDate' | 'today' | 'language' | 'dayMeals' | 'macrosEnabled' | 'onCalculate'
+> & {
+  build: ReturnType<typeof useBuildMealPlan>;
+  /** The form is open although there is a menu already. */
+  again: boolean;
+  onAgainChange: (again: boolean) => void;
+  initialPeriod?: MealPlanPeriod;
+  /** The AI helper's topics: they stay in the window while the menu is being set up. */
+  topics?: ReactNode;
+  onBack?: () => void;
+};
+
+/** The scrolled part and the buttons of the menu window, shared with the AI helper. */
+export function MealPlanContent({
+  build,
+  again,
+  onAgainChange,
+  initialPeriod = 'week',
+  topics,
+  onBack,
+  ...props
+}: MealPlanContentProps) {
+  const { t } = useTranslation();
+  const { language, today } = props;
+  const planQuery = useMealPlan();
+  const [period, setPeriod] = useState<MealPlanPeriod>(initialPeriod);
+  const [meals, setMeals] = useState(4);
+  const [wishes, setWishes] = useState('');
+
+  const data = planQuery.data;
+  const plan = data?.plan ?? null;
+  const ended = plan !== null && today > plan.to;
+  const setup = data !== undefined && !build.isPending && (!plan || again);
+  const back = onBack && !build.isPending && (!topics || (plan !== null && !again));
+  const quota = data?.quota;
+  const left = quota ? Math.max(0, quota.limit - quota.used) : 0;
+  const low = data ? data.basis.calorieGoal < data.basis.minCalories : false;
+  const incomplete = data ? missingData(data.basis).length > 0 : false;
+
+  const onBuild = () => {
+    build.mutate(
+      { period, mealsPerDay: meals, wishes: wishes.trim() },
+      { onSuccess: () => onAgainChange(false) },
+    );
+  };
+
+  let body: ReactNode;
+  if (planQuery.isError) {
+    body = (
+      <div className="space-y-5">
+        {topics}
+        <ErrorMessage message={t('calories.plan.errors.unavailable')} />
+      </div>
+    );
+  } else if (!data) {
+    body = (
+      <div className="space-y-5">
+        {topics}
+        <LoaderCircle className="h-5 w-5 animate-spin text-brand-500" aria-hidden />
+      </div>
+    );
+  } else if (build.isPending) {
+    body = (
+      <div className="flex flex-col items-center gap-3 py-12 text-center" role="status">
+        <Sparkles className="h-8 w-8 animate-pulse text-brand-500" aria-hidden />
+        <p className="text-base font-semibold text-ink">{t('calories.plan.building')}</p>
+        <p className="text-sm text-muted">{t('calories.plan.buildingHint')}</p>
+      </div>
+    );
+  } else if (plan && !again) {
+    body = (
+      <Menu
+        {...props}
+        plan={plan}
+        ended={ended}
+        goalNow={data.basis.calorieGoal}
+        onAgain={() => {
+          setPeriod(plan.period);
+          setMeals(plan.days[0]?.length ?? 4);
+          setWishes(plan.wishes);
+          build.reset();
+          onAgainChange(true);
+        }}
+      />
+    );
+  } else {
+    body = (
+      <div className="space-y-5">
+        {topics ? <Wishes value={wishes} onChange={setWishes} /> : null}
+        {topics}
+        <Basis basis={data.basis} language={language} onCalculate={props.onCalculate} />
+        <Choice
+          label={t('calories.plan.period')}
+          options={(['week', 'month'] as const).map((value) => ({
+            value,
+            label: t(PERIOD_LABEL[value]),
+          }))}
+          value={period}
+          onChange={setPeriod}
+        />
+        <Choice
+          label={t('calories.plan.meals')}
+          options={[3, 4, 5].map((value) => ({ value, label: String(value) }))}
+          value={meals}
+          onChange={setMeals}
+        />
+        {topics ? null : <Wishes value={wishes} onChange={setWishes} />}
+      </div>
+    );
+  }
+
+  const backButton = (
+    <Button type="button" variant="secondary" className="!w-auto shrink-0" onClick={onBack}>
+      {t('common.back')}
+    </Button>
+  );
+
+  return (
+    <>
+      {/* The finished menu starts at the top. */}
+      <div
+        key={plan && !again && !build.isPending ? 'menu' : 'form'}
+        className={`min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-5 sm:px-6 ${topics || onBack ? 'pt-4' : 'pt-1'}`}
+      >
+        {body}
+        <p className="text-xs leading-relaxed text-muted">{t('calories.plan.note')}</p>
+      </div>
+
+      {setup && quota ? (
+        <div className={FOOTER}>
+          <ErrorMessage
+            message={
+              build.isError ? t(errorKey(build.error) ?? 'calories.plan.errors.failed') : undefined
+            }
+          />
+          <div className="flex items-center gap-2">
+            {back ? backButton : null}
+            {incomplete ? (
+              <Button
+                type="button"
+                className="flex-1"
+                onClick={() => props.onCalculate(data?.basis.currentWeightKg ?? null)}
+              >
+                {t('calories.plan.fill')}
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                className="flex-1"
+                disabled={low || left === 0}
+                onClick={onBuild}
+              >
+                <Sparkles className="h-4 w-4" aria-hidden />
+                {t('calories.plan.build')}
+              </Button>
+            )}
+            {plan ? (
+              <Button
+                type="button"
+                variant="ghost"
+                className="!w-auto shrink-0"
+                onClick={() => onAgainChange(false)}
+              >
+                {t('common.cancel')}
+              </Button>
+            ) : null}
+          </div>
+          {left === 0 ? (
+            <p className="text-center text-xs text-muted">
+              {t('calories.plan.noneLeft', {
+                date: quota.resetsAt ? endDate(quota.resetsAt.slice(0, 10), language) : '',
+              })}
+            </p>
+          ) : left <= SHOW_LEFT_FROM ? (
+            <p className="text-center text-xs text-muted">
+              {t('calories.plan.left', { count: left })}
+            </p>
+          ) : null}
+        </div>
+      ) : back ? (
+        <div className={FOOTER}>{backButton}</div>
+      ) : null}
+    </>
   );
 }
 
@@ -472,10 +532,7 @@ function Choice<T extends string | number>({
   );
 }
 
-type MenuProps = Pick<
-  MealPlanProps,
-  'selectedDate' | 'language' | 'dayMeals' | 'macrosEnabled'
-> & {
+type MenuProps = Pick<MealPlanProps, 'selectedDate' | 'language' | 'dayMeals' | 'macrosEnabled'> & {
   plan: {
     period: MealPlanPeriod;
     from: string;

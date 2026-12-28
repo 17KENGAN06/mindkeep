@@ -2990,6 +2990,7 @@
       "today": "Desde hoy: {{range}}",
       "later": "Las tareas empiezan el {{date}}; los hábitos y objetivos se aplican en cuanto apruebes."
     },
+    "menuSaved": "Tu menú está guardado. Siempre lo tienes en Nutrición → Plan de comidas.",
     "sections": {
       "tasks": {
         "label": "Tareas"
@@ -3056,7 +3057,7 @@
       "steps": "Pasos, uno por línea",
       "stepsCount": "Pasos: {{count}}",
       "cannot": "Lo que no es posible",
-      "menu": "El menú se crea aparte: Nutrición → Plan de comidas.",
+      "menu": "Puedes crear el menú aquí mismo.",
       "menuOff": "El menú se crea en Nutrición. Activa primero esa sección en los ajustes.",
       "menuOpen": "Abrir el plan de comidas",
       "noPlan": "Aún no hay plan",
@@ -3123,6 +3124,10 @@
           "open": {
             "title": "Dentro de la tarea",
             "text": "Pulsa el nombre de una tarea para abrirla: escribe los pasos, márcalos y añade una descripción. La IA puede proponer los pasos, por ejemplo los ejercicios de un entreno."
+          },
+          "clear": {
+            "title": "Vaciar lo que sobra",
+            "text": "¿Un mes se llenó mal? Elige una semana, un mes o tus fechas y vacíalo todo de una vez. Puedes recuperarlo durante 7 días."
           }
         },
         "habits": {
@@ -3265,7 +3270,7 @@
         },
         "again": {
           "title": "Puedes volver a abrir todo esto",
-          "text": "La ayuda con IA del menú sirve para entrenos, estudio, tareas y objetivos de una semana o un mes. Puedes volver a ver la guía cuando quieras. También puedes planificar con antelación: elige la semana o el mes que necesites."
+          "text": "La ayuda con IA del menú sirve para entrenos, estudio, tareas, menús y objetivos de una semana o un mes. Puedes volver a ver la guía cuando quieras. También puedes planificar con antelación: elige la semana o el mes que necesites."
         },
         "reminders": {
           "title": "Todos los recordatorios en un lugar",
@@ -3657,5 +3662,38 @@
     "accept": "Aceptar",
     "decline": "Rechazar",
     "manage": "Configurar cookies"
+  },
+  "clear": {
+    "open": "Vaciar",
+    "title": "Vaciar un periodo",
+    "fromAi": "¿El plan no salió bien? Vaciar un periodo",
+    "period": "Qué periodo",
+    "custom": "Fechas propias",
+    "from": "Desde",
+    "to": "Hasta",
+    "badPeriod": "Revisa las fechas: «Hasta» no puede ser antes de «Desde», y un año como máximo.",
+    "sections": {
+      "tasks": "Tareas sin hacer",
+      "tasksDone": "Tareas hechas",
+      "food": "Comida y agua",
+      "menu": "Plan de comidas",
+      "finance": "Movimientos de finanzas",
+      "diary": "Entradas del diario"
+    },
+    "foodHint": "Platos: {{meals}} · días con agua: {{water}}",
+    "menuHint": "Solo hay un menú, así que se borra entero. El intento de esta semana no se recupera.",
+    "habits": "Hábitos",
+    "habitsHint": "No tienen fechas. Marca los que ya no necesites.",
+    "empty": "No hay nada que vaciar en este periodo.",
+    "submit": "Vaciar: {{range}}",
+    "note": "Puedes recuperarlo durante 7 días. El peso, los pasos, los objetivos y los repasos no cambian.",
+    "done": "Vaciado: {{range}}",
+    "doneHint": "¿Has cambiado de idea? Recupera todo con un toque hasta el {{date}}.",
+    "restored": "Todo ha vuelto: {{range}}",
+    "restore": "Recuperar",
+    "ok": "Listo",
+    "earlier": "Se puede recuperar",
+    "until": "Hasta el {{date}}",
+    "gone": "Ya no se puede recuperar."
   }
 }

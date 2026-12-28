@@ -2990,6 +2990,7 @@
       "today": "Od dziś: {{range}}",
       "later": "Zadania zaczną się {{date}}, a nawyki i cele zadziałają od razu po zatwierdzeniu."
     },
+    "menuSaved": "Menu jest zapisane. Zawsze znajdziesz je w: Żywienie → Plan posiłków.",
     "sections": {
       "tasks": {
         "label": "Zadania"
@@ -3056,7 +3057,7 @@
       "steps": "Kroki, każdy w nowej linii",
       "stepsCount": "Kroki: {{count}}",
       "cannot": "Czego się nie da",
-      "menu": "Menu powstaje osobno: Żywienie → Plan posiłków.",
+      "menu": "Menu możesz ułożyć od razu tutaj.",
       "menuOff": "Menu powstaje w dziale Żywienie. Najpierw włącz go w ustawieniach.",
       "menuOpen": "Otwórz plan posiłków",
       "noPlan": "Planu jeszcze nie ma",
@@ -3123,6 +3124,10 @@
           "open": {
             "title": "Wnętrze zadania",
             "text": "Kliknij nazwę zadania, a otworzy się okno: rozpisz kroki, odhaczaj je i dodaj opis. AI może samo zaproponować kroki, na przykład ćwiczenia na trening."
+          },
+          "clear": {
+            "title": "Wyczyść zbędne",
+            "text": "Miesiąc wypełnił się źle? Wybierz tydzień, miesiąc lub własne daty i wyczyść wszystko naraz. Możesz to przywrócić przez 7 dni."
           }
         },
         "habits": {
@@ -3265,7 +3270,7 @@
         },
         "again": {
           "title": "Wszystko to możesz otworzyć ponownie",
-          "text": "Pomoc AI w menu wspiera treningi, naukę, sprawy i cele na tydzień lub miesiąc. Przewodnik możesz włączyć ponownie w każdej chwili. Możesz też planować z wyprzedzeniem: wybierz tydzień lub miesiąc."
+          "text": "Pomoc AI w menu wspiera treningi, naukę, sprawy, menu i cele na tydzień lub miesiąc. Przewodnik możesz włączyć ponownie w każdej chwili. Możesz też planować z wyprzedzeniem: wybierz tydzień lub miesiąc."
         },
         "reminders": {
           "title": "Przypomnienia w jednym miejscu",
@@ -3657,5 +3662,38 @@
     "accept": "Akceptuj",
     "decline": "Odrzuć",
     "manage": "Ustawienia cookie"
+  },
+  "clear": {
+    "open": "Wyczyść",
+    "title": "Wyczyść okres",
+    "fromAi": "Plan się nie udał? Wyczyść okres",
+    "period": "Jaki okres",
+    "custom": "Własne daty",
+    "from": "Od",
+    "to": "Do",
+    "badPeriod": "Sprawdź daty: „Do” nie może być przed „Od”, najwyżej rok.",
+    "sections": {
+      "tasks": "Niewykonane zadania",
+      "tasksDone": "Wykonane zadania",
+      "food": "Jedzenie i woda",
+      "menu": "Plan posiłków",
+      "finance": "Operacje w finansach",
+      "diary": "Wpisy w dzienniku"
+    },
+    "foodHint": "Dania: {{meals}} · dni z wodą: {{water}}",
+    "menuHint": "Menu jest jedno, więc zniknie w całości. Próba z tego tygodnia nie wróci.",
+    "habits": "Nawyki",
+    "habitsHint": "Nie mają dat. Zaznacz te, których już nie potrzebujesz.",
+    "empty": "W tym okresie nie ma czego czyścić.",
+    "submit": "Wyczyść: {{range}}",
+    "note": "Możesz to przywrócić przez 7 dni. Waga, kroki, cele i powtórki się nie zmienią.",
+    "done": "Wyczyszczono: {{range}}",
+    "doneHint": "Zmiana zdania? Przywróć wszystko jednym kliknięciem do {{date}}.",
+    "restored": "Wszystko wróciło: {{range}}",
+    "restore": "Przywróć",
+    "ok": "Gotowe",
+    "earlier": "Można przywrócić",
+    "until": "Do {{date}}",
+    "gone": "Tego nie można już przywrócić."
   }
 }

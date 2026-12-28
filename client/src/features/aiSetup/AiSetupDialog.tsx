@@ -2,8 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Lock, Mic, Sparkles, Square, UtensilsCrossed, X } from 'lucide-react';
+import { Eraser, Lock, Mic, Sparkles, Square, UtensilsCrossed, X } from 'lucide-react';
 import { aiSetupApi } from '@/api/aiSetup';
 import { ApiError } from '@/api/client';
 import { Button } from '@/components/ui/Button';
@@ -21,10 +20,12 @@ import type {
   AiSetupModule,
   AiSetupPeriod,
 } from '@/types/aiSetup';
+import { AiSetupMenu } from '@/features/aiSetup/AiSetupMenu';
 import { AiSetupReview } from '@/features/aiSetup/AiSetupReview';
-import { AI_TOPICS, MENU_PATH, type AiTopic } from '@/features/aiSetup/aiSetupTopics';
+import { AI_TOPICS, type AiTopic } from '@/features/aiSetup/aiSetupTopics';
 import { userHasModule } from '@/config/appModules';
 import { useAuth } from '@/features/auth/useAuth';
+import { useBuildMealPlan, useMealPlan } from '@/features/nutrition/useMealPlan';
 import {
   cleanSteps,
   nutritionHasValues,
@@ -33,12 +34,16 @@ import {
 } from '@/features/aiSetup/aiSetupPlan';
 import { aiSetupStarts, type AiSetupStart } from '@/features/aiSetup/aiSetupStarts';
 import { useAccountToday } from '@/features/time/useAccountToday';
+import { ClearDialog } from '@/features/clear/ClearDialog';
 import { useSpeechInput } from '@/features/speech/useSpeechInput';
 import { AI_SETUP_TEXT_MIN } from '@/features/aiSetup/aiSetupAnswers';
 
 /** The AI may use every section; switched-off ones are offered in the review. */
 const ALL_SECTIONS: AiSetupModule[] = ['tasks', 'habits', 'nutrition', 'notes'];
 const QUICK_MAX = 2500;
+
+/** Topics written in words; the menu has a form of its own. */
+type TextTopic = Exclude<AiTopic, 'menu'>;
 
 type AiSetupDialogProps = {
   open: boolean;
@@ -88,12 +93,21 @@ export function AiSetupDialog({
   const { today } = useAccountToday();
   /** First day of a plan made ahead; '' = from today. */
   const [start, setStart] = useState('');
-  const navigate = useNavigate();
   const { user } = useAuth();
   const hasNutrition = userHasModule(user, 'nutrition');
-  const exampleOf = (id: AiTopic) => t(`aiSetup.quick.topics.${id}.example`);
-  const [topic, setTopic] = useState<AiTopic | null>(initialTopic ?? null);
-  const [quickText, setQuickText] = useState(() => (initialTopic ? exampleOf(initialTopic) : ''));
+  const exampleOf = (id: TextTopic) => t(`aiSetup.quick.topics.${id}.example`);
+  const firstTopic = initialTopic && initialTopic !== 'menu' ? initialTopic : null;
+  const [topic, setTopic] = useState<TextTopic | null>(firstTopic);
+  const [quickText, setQuickText] = useState(() => (firstTopic ? exampleOf(firstTopic) : ''));
+  /** The menu topic: its form and the finished menu take the place of the text and the plan. */
+  const [menu, setMenu] = useState(initialTopic === 'menu');
+  const [menuAgain, setMenuAgain] = useState(false);
+  const [calculating, setCalculating] = useState(false);
+  /** The window that clears a period is open above this one. */
+  const [clearing, setClearing] = useState(false);
+  const mealPlan = useMealPlan(open && menu);
+  // Lives here: the menu is still being made when the window is closed.
+  const buildMenu = useBuildMealPlan();
   const [draft, setDraft] = useState<AiSetupDraft | null>(null);
   const [enable, setEnable] = useState<AiSetupModule[]>([]);
   /** The AI answered without a plan (set once: emptying a plan by hand is something else). */
@@ -112,8 +126,12 @@ export function AiSetupDialog({
     if (open) {
       setPeriod(initialPeriod ?? 'week');
       setStart('');
-      setTopic(initialTopic ?? null);
-      setQuickText(initialTopic ? exampleOf(initialTopic) : '');
+      setTopic(firstTopic);
+      setQuickText(firstTopic ? exampleOf(firstTopic) : '');
+      setMenu(initialTopic === 'menu');
+      setMenuAgain(false);
+      setCalculating(false);
+      setClearing(false);
       setDraft(null);
       setEnable([]);
       setError(null);
@@ -174,30 +192,36 @@ export function AiSetupDialog({
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !building && !saving) onClose();
+      if (event.key === 'Escape' && !building && !saving && !calculating && !clearing) onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, building, saving, onClose]);
+  }, [open, building, saving, calculating, clearing, onClose]);
 
   if (!open) return null;
 
   const wish = quickText.trim();
 
+  const openMenu = () => {
+    if (!buildMenu.isPending) buildMenu.reset();
+    setMenuAgain(false);
+    setMenu(true);
+  };
+
   /** An untouched example gives way to the next one; the person's own words are never lost. */
   const pickTopic = (id: AiTopic) => {
     speech.stop();
+    setError(null);
+    if (id === 'menu') {
+      openMenu();
+      return;
+    }
+    setMenu(false);
     const example = exampleOf(id);
     const untouched = AI_TOPICS.some((item) => item.id !== 'menu' && exampleOf(item.id) === wish);
     setTopic(id);
-    setError(null);
     if (!wish || untouched) setQuickText(example);
     else if (!wish.includes(example)) setQuickText(`${wish}\n${example}`.slice(0, QUICK_MAX));
-  };
-
-  const openMenu = () => {
-    onClose();
-    void navigate(MENU_PATH);
   };
 
   const onBuild = async () => {
@@ -267,14 +291,19 @@ export function AiSetupDialog({
   const busy = building || saving;
   // Only an answer, no plan: the AI said what it cannot do.
   const onlyAnswer = draft !== null && answerOnly;
-  const title = onlyAnswer
-    ? t('aiSetup.review.noPlan')
-    : draft
-    ? `${t('aiSetup.review.title')} · ${t('aiSetup.review.period', {
-        from: formatDayMonth(draft.from, language),
-        to: formatDayMonth(draft.to, language),
-      })}`
-    : t('aiSetup.quick.title');
+  const showsMenu = menu && !!mealPlan.data?.plan && !menuAgain && !buildMenu.isPending;
+  // Beside a finished plan there are no topics: only the menu and the way back.
+  const menuOnly = menu && (showsMenu || draft !== null);
+  const title = menuOnly
+    ? t('calories.plan.title')
+    : onlyAnswer
+      ? t('aiSetup.review.noPlan')
+      : draft
+        ? `${t('aiSetup.review.title')} · ${t('aiSetup.review.period', {
+            from: formatDayMonth(draft.from, language),
+            to: formatDayMonth(draft.to, language),
+          })}`
+        : t('aiSetup.quick.title');
 
   const periodSwitch = (
     <div
@@ -335,6 +364,28 @@ export function AiSetupDialog({
     draft.from > today &&
     (draft.habits.length > 0 || nutritionHasValues(draft.nutrition));
 
+  const topicTiles = (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      {AI_TOPICS.filter(({ id }) => id !== 'menu' || hasNutrition).map(({ id, Icon }) => {
+        const on = menu ? id === 'menu' : topic === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={on}
+            className={`flex min-h-12 min-w-0 items-center gap-2.5 rounded-2xl px-3.5 py-2 text-left text-sm leading-tight font-medium text-ink transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+              on ? 'bg-brand-500/15 ring-1 ring-brand-500' : 'ring-1 ring-line hover:ring-brand-400'
+            }`}
+            onClick={() => pickTopic(id)}
+          >
+            <Icon className="h-[1.125rem] w-[1.125rem] shrink-0 text-brand-500" aria-hidden />
+            <span className="min-w-0 flex-1">{t(`aiSetup.quick.topics.${id}.label`)}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
   const isListening = speech.listening === 'quick';
   const changeText = (next: string) => {
     setQuickText(next.slice(0, QUICK_MAX));
@@ -370,7 +421,7 @@ export function AiSetupDialog({
             : undefined
         }
         className={`flex h-dvh w-full flex-col overflow-hidden bg-panel sm:h-auto sm:max-h-full sm:rounded-3xl sm:shadow-lg sm:ring-1 sm:ring-line ${
-          draft ? 'sm:max-w-3xl' : 'sm:min-h-[30rem] sm:max-w-xl'
+          menuOnly ? 'sm:max-w-2xl' : draft ? 'sm:max-w-3xl' : 'sm:min-h-[30rem] sm:max-w-xl'
         }`}
       >
         <div className="shrink-0 border-b border-line/60 px-5 pt-3 pb-4 sm:px-6 sm:pt-4">
@@ -397,207 +448,229 @@ export function AiSetupDialog({
           </h2>
           <p className="mt-1 text-sm text-muted">
             {t(
-              onlyAnswer
-                ? 'aiSetup.review.noPlanHint'
-                : draft
-                  ? 'aiSetup.review.hint'
-                  : 'aiSetup.quick.hint',
+              menuOnly
+                ? showsMenu
+                  ? 'aiSetup.menuSaved'
+                  : 'calories.plan.offer'
+                : onlyAnswer
+                  ? 'aiSetup.review.noPlanHint'
+                  : draft
+                    ? 'aiSetup.review.hint'
+                    : 'aiSetup.quick.hint',
             )}
           </p>
         </div>
 
-        {/* The plan starts at the top. */}
-        <div
-          key={draft ? 'review' : building ? 'building' : 'form'}
-          ref={bodyRef}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
-        >
-          {draft?.cannot?.length || draft?.wantsMenu ? (
-            <div className="mb-5 space-y-2">
-              {draft.cannot?.length ? (
-                <div className="rounded-2xl bg-amber-500/10 px-4 py-3 ring-1 ring-amber-500/40">
-                  <p className="text-sm font-semibold text-ink">{t('aiSetup.review.cannot')}</p>
-                  <ul className="mt-1 space-y-1 text-sm text-ink">
-                    {draft.cannot.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {draft.wantsMenu ? (
-                <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-brand-500/[0.07] px-4 py-3 ring-1 ring-brand-500/25">
-                  <UtensilsCrossed className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
-                  <p className="min-w-0 flex-1 basis-52 text-sm text-ink">
-                    {t(hasNutrition ? 'aiSetup.review.menu' : 'aiSetup.review.menuOff')}
-                  </p>
-                  {hasNutrition && onlyAnswer ? (
-                    <Button type="button" size="sm" className="!w-auto" onClick={openMenu}>
-                      {t('aiSetup.review.menuOpen')}
-                    </Button>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-          ) : null}
-          {startsLater ? (
-            <p className="mb-5 rounded-2xl bg-brand-500/[0.07] px-4 py-3 text-sm text-ink ring-1 ring-brand-500/25">
-              {t('aiSetup.start.later', { date: formatDayMonth(draft.from, language) })}
-            </p>
-          ) : null}
-          {onlyAnswer ? null : draft ? (
-            <AiSetupReview
-              draft={draft}
-              language={language}
-              onChange={setDraft}
-              enable={enable}
-              onEnableChange={setEnable}
-            />
-          ) : building ? (
+        {menu ? (
+          <AiSetupMenu
+            language={language}
+            build={buildMenu}
+            again={menuAgain}
+            onAgainChange={setMenuAgain}
+            initialPeriod={period}
+            topics={draft ? undefined : topicTiles}
+            onBack={() => setMenu(false)}
+            calculating={calculating}
+            onCalculatingChange={setCalculating}
+          />
+        ) : (
+          <>
+            {/* The plan starts at the top. */}
             <div
-              className="flex flex-col items-center justify-center gap-3 py-16 text-center"
-              role="status"
+              key={draft ? 'review' : building ? 'building' : 'form'}
+              ref={bodyRef}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
             >
-              <Sparkles className="h-8 w-8 animate-pulse text-brand-500" aria-hidden />
-              <p className="text-base font-semibold text-ink">{t('aiSetup.building')}</p>
-              <p className="max-w-sm text-sm text-muted">{t('aiSetup.buildingHint')}</p>
-            </div>
-          ) : (
-            <div className="space-y-5">
-              {/* On top, so the keyboard never covers it and the phone has nothing to move. */}
-              <div>
-                <div className="relative" data-voice-field>
-                  <textarea
-                    aria-label={title}
-                    value={quickText}
-                    maxLength={QUICK_MAX}
-                    rows={3}
-                    onChange={(event) => changeText(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-                        event.preventDefault();
-                        void onBuild();
-                      }
-                    }}
-                    placeholder={t('aiSetup.quick.placeholder')}
-                    className="block min-h-32 w-full resize-y rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
-                  />
-                  {speech.supported ? (
-                    <button
-                      type="button"
-                      aria-label={isListening ? t('aiSetup.stopVoice') : t('aiSetup.voice')}
-                      aria-pressed={isListening}
-                      title={isListening ? t('aiSetup.stopVoice') : t('aiSetup.voice')}
-                      className={`absolute right-2.5 bottom-2.5 grid h-10 w-10 place-items-center rounded-full transition ${
-                        isListening
-                          ? 'animate-pulse bg-red-500 text-white'
-                          : 'bg-brand-500/10 text-brand-500 hover:bg-brand-500/20'
-                      }`}
-                      onClick={(event) => {
-                        if (isListening) {
-                          speech.stop();
-                          return;
-                        }
-                        const element = event.currentTarget
-                          .closest('[data-voice-field]')
-                          ?.querySelector<HTMLTextAreaElement>('textarea');
-                        speech.start('quick', quickText, changeText, element);
-                      }}
-                    >
-                      {isListening ? (
-                        <Square className="h-4 w-4" aria-hidden />
-                      ) : (
-                        <Mic className="h-4 w-4" aria-hidden />
-                      )}
-                    </button>
+              {draft?.cannot?.length || draft?.wantsMenu ? (
+                <div className="mb-5 space-y-2">
+                  {draft.cannot?.length ? (
+                    <div className="rounded-2xl bg-amber-500/10 px-4 py-3 ring-1 ring-amber-500/40">
+                      <p className="text-sm font-semibold text-ink">{t('aiSetup.review.cannot')}</p>
+                      <ul className="mt-1 space-y-1 text-sm text-ink">
+                        {draft.cannot.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                  {draft.wantsMenu ? (
+                    <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-brand-500/[0.07] px-4 py-3 ring-1 ring-brand-500/25">
+                      <UtensilsCrossed className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
+                      <p className="min-w-0 flex-1 basis-52 text-sm text-ink">
+                        {t(hasNutrition ? 'aiSetup.review.menu' : 'aiSetup.review.menuOff')}
+                      </p>
+                      {hasNutrition ? (
+                        <Button type="button" size="sm" className="!w-auto" onClick={openMenu}>
+                          {t('aiSetup.review.menuOpen')}
+                        </Button>
+                      ) : null}
+                    </div>
                   ) : null}
                 </div>
-                {isListening ? (
-                  <p className="mt-1.5 flex items-center gap-2 text-xs text-muted" role="status">
-                    {speech.ready ? <VoiceBars /> : null}
-                    {speech.ready ? t('aiSetup.listening') : t('aiSetup.micStarting')}
-                  </p>
-                ) : null}
-              </div>
-              {topic && topic !== 'menu' ? (
-                <p className="!mt-2 text-sm text-brand-500" role="status">
-                  {t('aiSetup.quick.gets', { what: t(`aiSetup.quick.topics.${topic}.gets`) })}
+              ) : null}
+              {startsLater ? (
+                <p className="mb-5 rounded-2xl bg-brand-500/[0.07] px-4 py-3 text-sm text-ink ring-1 ring-brand-500/25">
+                  {t('aiSetup.start.later', { date: formatDayMonth(draft.from, language) })}
                 </p>
               ) : null}
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {AI_TOPICS.filter(({ id }) => id !== 'menu' || hasNutrition).map(({ id, Icon }) => {
-                  const on = topic === id;
-                  const isMenu = id === 'menu';
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={isMenu ? undefined : on}
-                      className={`flex min-h-12 min-w-0 items-center gap-2.5 rounded-2xl px-3.5 py-2 text-left text-sm leading-tight font-medium text-ink transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
-                        on ? 'bg-brand-500/15 ring-1 ring-brand-500' : 'ring-1 ring-line hover:ring-brand-400'
-                      }`}
-                      onClick={() => (isMenu ? openMenu() : pickTopic(id))}
-                    >
-                      <Icon className="h-[1.125rem] w-[1.125rem] shrink-0 text-brand-500" aria-hidden />
-                      <span className="min-w-0 flex-1">{t(`aiSetup.quick.topics.${id}.label`)}</span>
-                      {isMenu ? <ArrowUpRight className="h-4 w-4 shrink-0 text-muted" aria-hidden /> : null}
-                    </button>
-                  );
-                })}
-              </div>
-              {periodSwitch}
-              {startPicker}
-              <p className="flex items-start gap-1.5 text-xs text-muted">
-                <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-                {t('aiSetup.privacy')}
-              </p>
-            </div>
-          )}
-        </div>
-
-        <div className="shrink-0 border-t border-line/60 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-4 sm:pb-4">
-          {error ? (
-            <div className="mb-3">
-              <ErrorMessage message={error} />
-            </div>
-          ) : null}
-          <div className="flex items-center justify-between gap-2.5">
-            {draft ? (
-              <>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  className={onlyAnswer ? 'flex-1 sm:flex-none' : '!w-auto shrink-0'}
-                  onClick={() => setDraft(null)}
-                  disabled={busy}
+              {onlyAnswer ? null : draft ? (
+                <AiSetupReview
+                  draft={draft}
+                  language={language}
+                  onChange={setDraft}
+                  enable={enable}
+                  onEnableChange={setEnable}
+                />
+              ) : building ? (
+                <div
+                  className="flex flex-col items-center justify-center gap-3 py-16 text-center"
+                  role="status"
                 >
-                  {t('aiSetup.review.edit')}
-                </Button>
-                {onlyAnswer ? null : (
+                  <Sparkles className="h-8 w-8 animate-pulse text-brand-500" aria-hidden />
+                  <p className="text-base font-semibold text-ink">{t('aiSetup.building')}</p>
+                  <p className="max-w-sm text-sm text-muted">{t('aiSetup.buildingHint')}</p>
+                </div>
+              ) : (
+                <div className="space-y-5">
+                  {/* On top, so the keyboard never covers it and the phone has nothing to move. */}
+                  <div>
+                    <div className="relative" data-voice-field>
+                      <textarea
+                        aria-label={title}
+                        value={quickText}
+                        maxLength={QUICK_MAX}
+                        rows={3}
+                        onChange={(event) => changeText(event.target.value)}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                            event.preventDefault();
+                            void onBuild();
+                          }
+                        }}
+                        placeholder={t('aiSetup.quick.placeholder')}
+                        className="block min-h-32 w-full resize-y rounded-xl border border-line bg-panel px-3 py-2.5 pr-14 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200"
+                      />
+                      {speech.supported ? (
+                        <button
+                          type="button"
+                          aria-label={isListening ? t('aiSetup.stopVoice') : t('aiSetup.voice')}
+                          aria-pressed={isListening}
+                          title={isListening ? t('aiSetup.stopVoice') : t('aiSetup.voice')}
+                          className={`absolute right-2.5 bottom-2.5 grid h-10 w-10 place-items-center rounded-full transition ${
+                            isListening
+                              ? 'animate-pulse bg-red-500 text-white'
+                              : 'bg-brand-500/10 text-brand-500 hover:bg-brand-500/20'
+                          }`}
+                          onClick={(event) => {
+                            if (isListening) {
+                              speech.stop();
+                              return;
+                            }
+                            const element = event.currentTarget
+                              .closest('[data-voice-field]')
+                              ?.querySelector<HTMLTextAreaElement>('textarea');
+                            speech.start('quick', quickText, changeText, element);
+                          }}
+                        >
+                          {isListening ? (
+                            <Square className="h-4 w-4" aria-hidden />
+                          ) : (
+                            <Mic className="h-4 w-4" aria-hidden />
+                          )}
+                        </button>
+                      ) : null}
+                    </div>
+                    {isListening ? (
+                      <p
+                        className="mt-1.5 flex items-center gap-2 text-xs text-muted"
+                        role="status"
+                      >
+                        {speech.ready ? <VoiceBars /> : null}
+                        {speech.ready ? t('aiSetup.listening') : t('aiSetup.micStarting')}
+                      </p>
+                    ) : null}
+                  </div>
+                  {topic ? (
+                    <p className="!mt-2 text-sm text-brand-500" role="status">
+                      {t('aiSetup.quick.gets', { what: t(`aiSetup.quick.topics.${topic}.gets`) })}
+                    </p>
+                  ) : null}
+                  {topicTiles}
+                  {periodSwitch}
+                  {startPicker}
+                  <p className="flex items-start gap-1.5 text-xs text-muted">
+                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                    {t('aiSetup.privacy')}
+                  </p>
+                  <button
+                    type="button"
+                    className="!mt-2 inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted transition hover:text-ink"
+                    onClick={() => {
+                      speech.stop();
+                      setClearing(true);
+                    }}
+                  >
+                    <Eraser className="h-4 w-4" aria-hidden />
+                    {t('clear.fromAi')}
+                  </button>
+                  {clearing ? (
+                    <ClearDialog
+                      initialSections={['tasks']}
+                      initialDate={start || today}
+                      initialMode={period}
+                      onClose={() => setClearing(false)}
+                    />
+                  ) : null}
+                </div>
+              )}
+            </div>
+
+            <div className="shrink-0 border-t border-line/60 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-4 sm:pb-4">
+              {error ? (
+                <div className="mb-3">
+                  <ErrorMessage message={error} />
+                </div>
+              ) : null}
+              <div className="flex items-center justify-between gap-2.5">
+                {draft ? (
+                  <>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      className={onlyAnswer ? 'flex-1 sm:flex-none' : '!w-auto shrink-0'}
+                      onClick={() => setDraft(null)}
+                      disabled={busy}
+                    >
+                      {t('aiSetup.review.edit')}
+                    </Button>
+                    {onlyAnswer ? null : (
+                      <Button
+                        type="button"
+                        className="flex-1 sm:flex-none"
+                        isLoading={saving}
+                        disabled={planIsEmpty(draft)}
+                        onClick={() => void onApprove()}
+                      >
+                        ✓ {t('aiSetup.review.approve')}
+                      </Button>
+                    )}
+                  </>
+                ) : (
                   <Button
                     type="button"
-                    className="flex-1 sm:flex-none"
-                    isLoading={saving}
-                    disabled={planIsEmpty(draft)}
-                    onClick={() => void onApprove()}
+                    className="flex-1 sm:ml-auto sm:flex-none"
+                    isLoading={building}
+                    disabled={!wish}
+                    onClick={() => void onBuild()}
                   >
-                    ✓ {t('aiSetup.review.approve')}
+                    <Sparkles className="h-4 w-4" aria-hidden />
+                    {t('aiSetup.build')}
                   </Button>
                 )}
-              </>
-            ) : (
-              <Button
-                type="button"
-                className="flex-1 sm:ml-auto sm:flex-none"
-                isLoading={building}
-                disabled={!wish}
-                onClick={() => void onBuild()}
-              >
-                <Sparkles className="h-4 w-4" aria-hidden />
-                {t('aiSetup.build')}
-              </Button>
-            )}
-          </div>
-        </div>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>,
     document.body,

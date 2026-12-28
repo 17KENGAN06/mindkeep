@@ -2990,6 +2990,7 @@
       "today": "À partir d’aujourd’hui : {{range}}",
       "later": "Les tâches commencent le {{date}} ; les habitudes et les objectifs s’appliquent dès ton accord."
     },
+    "menuSaved": "Ton menu est enregistré. Tu le retrouves toujours dans Nutrition → Plan de repas.",
     "sections": {
       "tasks": {
         "label": "Tâches"
@@ -3056,7 +3057,7 @@
       "steps": "Étapes, une par ligne",
       "stepsCount": "Étapes : {{count}}",
       "cannot": "Ce qui n’est pas possible",
-      "menu": "Le menu se fait à part : Nutrition → Plan de repas.",
+      "menu": "Tu peux créer le menu ici même.",
       "menuOff": "Le menu se fait dans Nutrition. Active d’abord cette section dans les réglages.",
       "menuOpen": "Ouvrir le plan de repas",
       "noPlan": "Pas encore de plan",
@@ -3123,6 +3124,10 @@
           "open": {
             "title": "Dans une tâche",
             "text": "Appuie sur le nom d’une tâche pour l’ouvrir : note les étapes, coche-les et ajoute une description. L’IA peut proposer les étapes, par exemple les exercices d’une séance."
+          },
+          "clear": {
+            "title": "Vider le superflu",
+            "text": "Un mois mal rempli ? Choisis une semaine, un mois ou tes dates et vide tout d’un coup. Tu peux récupérer pendant 7 jours."
           }
         },
         "habits": {
@@ -3265,7 +3270,7 @@
         },
         "again": {
           "title": "Tu peux tout rouvrir",
-          "text": "L’aide IA du menu t’accompagne pour le sport, les études, les tâches et les objectifs d’une semaine ou d’un mois. Tu peux relancer la visite quand tu veux. Tu peux aussi planifier à l’avance : choisis la semaine ou le mois voulu."
+          "text": "L’aide IA du menu t’accompagne pour le sport, les études, les tâches, les menus et les objectifs d’une semaine ou d’un mois. Tu peux relancer la visite quand tu veux. Tu peux aussi planifier à l’avance : choisis la semaine ou le mois voulu."
         },
         "reminders": {
           "title": "Tous les rappels au même endroit",
@@ -3657,5 +3662,38 @@
     "accept": "Accepter",
     "decline": "Refuser",
     "manage": "Gérer les cookies"
+  },
+  "clear": {
+    "open": "Vider",
+    "title": "Vider une période",
+    "fromAi": "Le plan ne convient pas ? Vider une période",
+    "period": "Quelle période",
+    "custom": "Dates au choix",
+    "from": "Du",
+    "to": "Au",
+    "badPeriod": "Vérifie les dates : la fin ne peut pas précéder le début, et un an au maximum.",
+    "sections": {
+      "tasks": "Tâches non faites",
+      "tasksDone": "Tâches faites",
+      "food": "Repas et eau",
+      "menu": "Plan de repas",
+      "finance": "Opérations financières",
+      "diary": "Entrées du journal"
+    },
+    "foodHint": "Plats : {{meals}} · jours avec eau : {{water}}",
+    "menuHint": "Il n’y a qu’un menu, il sera donc supprimé en entier. L’essai de cette semaine n’est pas rendu.",
+    "habits": "Habitudes",
+    "habitsHint": "Elles n’ont pas de dates. Coche celles dont tu n’as plus besoin.",
+    "empty": "Il n’y a rien à vider sur cette période.",
+    "submit": "Vider : {{range}}",
+    "note": "Tu peux tout récupérer pendant 7 jours. Le poids, les pas, les objectifs et les révisions ne changent pas.",
+    "done": "Vidé : {{range}}",
+    "doneHint": "Tu as changé d’avis ? Récupère tout d’un geste jusqu’au {{date}}.",
+    "restored": "Tout est revenu : {{range}}",
+    "restore": "Récupérer",
+    "ok": "Terminé",
+    "earlier": "Récupérable",
+    "until": "Jusqu’au {{date}}",
+    "gone": "Ce n’est plus récupérable."
   }
 }

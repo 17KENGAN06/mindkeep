@@ -2990,6 +2990,7 @@
       "today": "From today: {{range}}",
       "later": "Tasks start on {{date}}; habits and goals work as soon as you approve."
     },
+    "menuSaved": "Your menu is saved. You can always find it in Nutrition → Meal plan.",
     "sections": {
       "tasks": {
         "label": "Tasks"
@@ -3056,7 +3057,7 @@
       "steps": "Steps, one per line",
       "stepsCount": "Steps: {{count}}",
       "cannot": "What won’t work",
-      "menu": "The menu is made separately: Nutrition → Meal plan.",
+      "menu": "You can make the menu right here.",
       "menuOff": "The menu is made in Nutrition. Turn that section on in Settings first.",
       "menuOpen": "Open the meal plan",
       "noPlan": "No plan yet",
@@ -3123,6 +3124,10 @@
           "open": {
             "title": "Inside a task",
             "text": "Tap the name of a task to open it: write down the steps, tick them off and add a description. “Break it down with AI” suggests the steps for you, for example the exercises of a workout."
+          },
+          "clear": {
+            "title": "Clear what you don’t need",
+            "text": "A month was filled in wrong? Choose a week, a month or your own dates and clear it all at once. You can bring it back for 7 days."
           }
         },
         "habits": {
@@ -3265,7 +3270,7 @@
         },
         "again": {
           "title": "You can open all this again",
-          "text": "“AI setup” in the menu helps with workouts, studying, chores and goals for a week or a month, and “Show the tour” takes you through all sections again. You can plan ahead too: choose the week or month you need."
+          "text": "“AI setup” in the menu helps with workouts, studying, chores, menus and goals for a week or a month, and “Show the tour” takes you through all sections again. You can plan ahead too: choose the week or month you need."
         },
         "reminders": {
           "title": "Reminders in one place",
@@ -3657,5 +3662,38 @@
     "accept": "Accept",
     "decline": "Decline",
     "manage": "Cookie settings"
+  },
+  "clear": {
+    "open": "Clear",
+    "title": "Clear a period",
+    "fromAi": "Plan didn’t work out? Clear a period",
+    "period": "Which period",
+    "custom": "Own dates",
+    "from": "From",
+    "to": "To",
+    "badPeriod": "Check the dates: “To” can’t be before “From”, and a year is the most.",
+    "sections": {
+      "tasks": "Unfinished tasks",
+      "tasksDone": "Finished tasks",
+      "food": "Food and water",
+      "menu": "Meal plan",
+      "finance": "Finance entries",
+      "diary": "Diary entries"
+    },
+    "foodHint": "Dishes: {{meals}} · days with water: {{water}}",
+    "menuHint": "There is one menu, so all of it goes. This week’s try does not come back.",
+    "habits": "Habits",
+    "habitsHint": "They have no dates. Tick the ones you no longer need.",
+    "empty": "There is nothing to clear in this period.",
+    "submit": "Clear: {{range}}",
+    "note": "You can bring it back for 7 days. Weight, steps, goals and reviews stay as they are.",
+    "done": "Cleared: {{range}}",
+    "doneHint": "Changed your mind? Bring everything back with one tap until {{date}}.",
+    "restored": "Everything is back: {{range}}",
+    "restore": "Bring back",
+    "ok": "Done",
+    "earlier": "Can be brought back",
+    "until": "Until {{date}}",
+    "gone": "This can no longer be brought back."
   }
 }

@@ -5,8 +5,8 @@ import type { MealPlanResponse } from '@/types/nutrition';
 /** Under "nutrition", so a changed goal or weight refreshes what the menu is based on. */
 const mealPlanKey = ['nutrition', 'meal-plan'] as const;
 
-export function useMealPlan() {
-  return useQuery({ queryKey: mealPlanKey, queryFn: () => nutritionApi.getMealPlan() });
+export function useMealPlan(enabled = true) {
+  return useQuery({ queryKey: mealPlanKey, queryFn: () => nutritionApi.getMealPlan(), enabled });
 }
 
 function useStoreMealPlan() {

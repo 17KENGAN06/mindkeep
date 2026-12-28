@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ChevronRight,
@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { selectedModules, type AppModule } from '@/config/appModules';
-import { AI_TOPICS, MENU_PATH } from '@/features/aiSetup/aiSetupTopics';
+import { AI_TOPICS } from '@/features/aiSetup/aiSetupTopics';
 import { useAiSetup } from '@/features/aiSetup/aiSetupContext';
 import { useAuth } from '@/features/auth/useAuth';
 
@@ -39,7 +39,6 @@ export function StartCard({ withSections }: { withSections: boolean }) {
   const { user } = useAuth();
   const { openAiSetup } = useAiSetup();
   const enabled = selectedModules(user);
-  const navigate = useNavigate();
   const topics = AI_TOPICS.filter(({ id }) => id !== 'menu' || enabled.includes('nutrition')).slice(0, TOPICS);
 
   return (
@@ -61,9 +60,7 @@ export function StartCard({ withSections }: { withSections: boolean }) {
               key={id}
               type="button"
               className="flex min-h-12 min-w-0 items-center gap-2 rounded-2xl bg-brand-500/[0.08] px-3 py-2 text-left text-[0.8125rem] leading-tight font-medium text-ink ring-1 ring-brand-400/25 transition hover:ring-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:text-sm"
-              onClick={() =>
-                id === 'menu' ? void navigate(MENU_PATH) : openAiSetup({ period: 'month', topic: id })
-              }
+              onClick={() => openAiSetup({ period: 'month', topic: id })}
             >
               <Icon className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
               {t(`aiSetup.quick.topics.${id}.label`)}

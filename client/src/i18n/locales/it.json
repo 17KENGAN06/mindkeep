@@ -2990,6 +2990,7 @@
       "today": "Da oggi: {{range}}",
       "later": "Le attività iniziano il {{date}}; abitudini e obiettivi valgono subito dopo l’approvazione."
     },
+    "menuSaved": "Il menù è salvato. Lo trovi sempre in Nutrizione → Piano dei pasti.",
     "sections": {
       "tasks": {
         "label": "Attività"
@@ -3056,7 +3057,7 @@
       "steps": "Passi, uno per riga",
       "stepsCount": "Passi: {{count}}",
       "cannot": "Cosa non si può fare",
-      "menu": "Il menù si crea a parte: Nutrizione → Piano dei pasti.",
+      "menu": "Puoi creare il menù direttamente qui.",
       "menuOff": "Il menù si crea in Nutrizione. Prima attiva la sezione nelle impostazioni.",
       "menuOpen": "Apri il piano dei pasti",
       "noPlan": "Ancora nessun piano",
@@ -3123,6 +3124,10 @@
           "open": {
             "title": "Dentro l’attività",
             "text": "Tocca il nome di un’attività per aprirla: scrivi i passi, spuntali e aggiungi una descrizione. L’IA può proporre i passi, per esempio gli esercizi di un allenamento."
+          },
+          "clear": {
+            "title": "Svuota il superfluo",
+            "text": "Un mese compilato male? Scegli una settimana, un mese o le tue date e svuota tutto in una volta. Puoi recuperarlo per 7 giorni."
           }
         },
         "habits": {
@@ -3265,7 +3270,7 @@
         },
         "again": {
           "title": "Puoi riaprire tutto questo",
-          "text": "L’aiuto IA nel menu serve per allenamenti, studio, cose da fare e obiettivi di una settimana o di un mese. Puoi rivedere la guida quando vuoi. Puoi anche pianificare in anticipo: scegli la settimana o il mese che ti serve."
+          "text": "L’aiuto IA nel menu serve per allenamenti, studio, cose da fare, menù e obiettivi di una settimana o di un mese. Puoi rivedere la guida quando vuoi. Puoi anche pianificare in anticipo: scegli la settimana o il mese che ti serve."
         },
         "reminders": {
           "title": "Tutti i promemoria in un posto",
@@ -3657,5 +3662,38 @@
     "accept": "Accetta",
     "decline": "Rifiuta",
     "manage": "Impostazioni cookie"
+  },
+  "clear": {
+    "open": "Svuota",
+    "title": "Svuota un periodo",
+    "fromAi": "Il piano non va bene? Svuota un periodo",
+    "period": "Quale periodo",
+    "custom": "Date a scelta",
+    "from": "Dal",
+    "to": "Al",
+    "badPeriod": "Controlla le date: la fine non può venire prima dell’inizio, e un anno al massimo.",
+    "sections": {
+      "tasks": "Attività non fatte",
+      "tasksDone": "Attività fatte",
+      "food": "Cibo e acqua",
+      "menu": "Piano dei pasti",
+      "finance": "Movimenti finanziari",
+      "diary": "Voci del diario"
+    },
+    "foodHint": "Piatti: {{meals}} · giorni con acqua: {{water}}",
+    "menuHint": "Il menù è uno solo, quindi si elimina tutto. Il tentativo di questa settimana non torna.",
+    "habits": "Abitudini",
+    "habitsHint": "Non hanno date. Seleziona quelle che non ti servono più.",
+    "empty": "In questo periodo non c’è nulla da svuotare.",
+    "submit": "Svuota: {{range}}",
+    "note": "Puoi recuperare tutto per 7 giorni. Peso, passi, obiettivi e ripassi non cambiano.",
+    "done": "Svuotato: {{range}}",
+    "doneHint": "Hai cambiato idea? Recupera tutto con un tocco entro il {{date}}.",
+    "restored": "È tornato tutto: {{range}}",
+    "restore": "Recupera",
+    "ok": "Fatto",
+    "earlier": "Si può recuperare",
+    "until": "Entro il {{date}}",
+    "gone": "Non si può più recuperare."
   }
 }
